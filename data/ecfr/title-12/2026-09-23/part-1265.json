@@ -1,0 +1,63 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-1265",
+  "title": "PART 1265—CORE MISSION ACTIVITIES",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:24+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XII",
+      "heading": "CHAPTER XII—FEDERAL HOUSING FINANCE AGENCY"
+    },
+    "subchapter": {
+      "id": "D",
+      "heading": "SUBCHAPTER D—FEDERAL HOME LOAN BANKS"
+    },
+    "part": "1265",
+    "citation": "12 CFR Part 1265",
+    "authority": "Authority: 12 U.S.C. 1430, 1430b, 1431, 4511, 4513 and 4526.",
+    "source_note": "Source: 65 FR 25278, May 1, 2000, unless otherwise noted. Redesignated at 75 FR 8240, Feb. 24, 2010.",
+    "section_count": 3,
+    "char_count": 3959
+  },
+  "sections": [
+    {
+      "id": "1265.1",
+      "type": "section",
+      "citation": "12 CFR 1265.1",
+      "heading": "§ 1265.1 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1265.1",
+      "source_citation": "[75 FR 8240, Feb. 24, 2010, as amended at 78 FR 2324, Jan. 11, 2013]",
+      "text": "As used in this part:\nAdvance means a loan from a Bank that is:\n(1) Provided pursuant to a written agreement;\n(2) Supported by a note or other written evidence of the borrower's obligations; and\n(3) Fully secured by collateral in accordance with the Federal Home Loan Bank Act (12 U.S.C. 1421 through 1449) and applicable regulations.\nSBIC means a small business investment company formed pursuant to section 301 of the Small Business Investment Act (15 U.S.C. 681).\nTargeted income level means:\n(1) For rural areas, incomes at or below 115 percent of the median income for the area, as adjusted for family size in accordance with the methodology of the applicable area median income standard or, at the option of the Bank, for a family of four; and\n(2) For urban areas, incomes at or below 100 percent of the median income for the area, as adjusted for family size in accordance with the methodology of the applicable area median income standard or, at the option of the Bank, for a family of four.",
+      "images": []
+    },
+    {
+      "id": "1265.2",
+      "type": "section",
+      "citation": "12 CFR 1265.2",
+      "heading": "§ 1265.2 Mission of the Banks.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1265.2",
+      "source_citation": "[65 FR 25278, May 1, 2000, as amended at 67 FR 12850, Mar. 20, 2002; 67 FR 39791, June 10, 2002]",
+      "text": "The mission of the Banks is to provide to their members' and housing associates financial products and services, including but not limited to advances, that assist and enhance such members' and housing associates financing:\n(a) Financing of housing, including single-family and multi-family housing serving consumers at all income levels; and\n(b) Community lending.",
+      "images": []
+    },
+    {
+      "id": "1265.3",
+      "type": "section",
+      "citation": "12 CFR 1265.3",
+      "heading": "§ 1265.3 Core mission activities.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1265.3",
+      "source_citation": "[65 FR 43981, July 17, 2000]",
+      "text": "The following Bank activities qualify as core mission activities:\n(a) Advances;\n(b) Acquired member assets (AMA), except that United States government-insured or guaranteed whole single-family residential mortgage loans acquired under a commitment entered into after April 12, 2000 shall qualify only in a cumulative dollar amount up to 33 percent of: The cumulative total dollar amount of AMA acquired by a Bank after April 12, 2000, less the cumulative dollar amount of United States government-insured or guaranteed whole single-family residential mortgage loans acquired after April 12, 2000 under commitments entered into on or before April 12, 2000 (which calculation, at the discretion of two or more Banks, may be made based on aggregate transactions among those Banks);\n(c) Standby letters of credit;\n(d) Intermediary derivative contracts;\n(e) Debt or equity investments:\n(1) That primarily benefit households having a targeted income level, a significant proportion of which must benefit households with incomes at or below 80 percent of area median income, or areas targeted for redevelopment by local, state, tribal or Federal government (including Federal Empowerment Zones and Enterprise and Champion Communities), by providing or supporting one or more of the following activities:\n(i) Housing;\n(ii) Economic development;\n(iii) Community services;\n(iv) Permanent jobs; or\n(v) Area revitalization or stabilization;\n(2) In the case of mortgage- or asset-backed securities, the acquisition of which would expand liquidity for loans that are not otherwise adequately provided by the private sector and do not have a readily available or well established secondary market; and\n(3) That involve one or more members or housing associates in a manner, financial or otherwise, and to a degree to be determined by the Bank;\n(f) Investments in SBICs, where one or more members or housing associates of the Bank also make a material investment in the same activity;\n(g) SBIC debentures, the short term tranche of SBIC securities, ore other debentures that are guaranteed by the Small Business Administration under title III of the Small Business Investment Act of 1958, as amended (15 U.S.C. 681 et seq.);\n(h) Section 108 Interim Notes and Participation Certificates guaranteed by the Department of Housing and Urban Development under section 108 of the Housing and Community Development Act of 1974, as amended (42 U.S.C. 5308); and\n(i) Investments and obligations issued or guaranteed under the Native American Housing Assistance and Self-Determination Act of 1996 (25 U.S.C. 4101 et seq.).",
+      "images": []
+    }
+  ]
+}

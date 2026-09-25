@@ -116,6 +116,32 @@ def hierarchy(el) -> dict:
     return {}
 
 
+def fallback_hierarchy(el, part_n: str | None) -> dict:
+    """Deterministically reconstruct what hierarchy_metadata would have
+    given, for the (confirmed) case where eCFR's API omits that attribute
+    entirely on a full-title (unfiltered) fetch -- it's present when the
+    fetch is scoped with ?part= or ?chapter=, so this is a fallback, not
+    a replacement; hierarchy() is tried first.
+    """
+    n = el.get("N") or ""
+    tag = el.tag
+    if tag == "DIV5":  # PART
+        return {"path": f"/on/_SUBSTITUTE_DATE_/title-{TITLE}/part-{n}", "citation": f"{TITLE} CFR Part {n}"}
+    if tag == "DIV6":  # SUBPART
+        return {
+            "path": f"/on/_SUBSTITUTE_DATE_/title-{TITLE}/part-{part_n}/subpart-{n}",
+            "citation": f"{TITLE} CFR Part {part_n} Subpart {n}",
+        }
+    if tag == "DIV8":  # SECTION
+        return {"path": f"/on/_SUBSTITUTE_DATE_/title-{TITLE}/section-{n}", "citation": f"{TITLE} CFR {n}"}
+    if tag == "DIV9":  # APPENDIX
+        return {
+            "path": f"/on/_SUBSTITUTE_DATE_/title-{TITLE}/part-{part_n}/appendix-{n}",
+            "citation": f"{n}, Title {TITLE}",
+        }
+    return {}
+
+
 def ecfr_url(meta: dict, date: str) -> str | None:
     path = meta.get("path")
     return SITE_BASE + quote(path.replace("_SUBSTITUTE_DATE_", date)) if path else None
@@ -145,13 +171,13 @@ def part_notes(part, tag: str) -> str | None:
 
 def parse_part(part, date: str) -> dict:
     """Turn one DIV5 PART element into a JSON-ready record."""
-    part_meta = hierarchy(part)
+    part_meta = hierarchy(part) or fallback_hierarchy(part, part.get("N"))
     chapter = ancestor(part, "CHAPTER")
     subchapter = ancestor(part, "SUBCHAP")
 
     sections = []
     for el in part.iter(*RECORD_TAGS):
-        meta = hierarchy(el)
+        meta = hierarchy(el) or fallback_hierarchy(el, part.get("N"))
         cita = el.find("CITA")
         text = "\n".join(block_texts(el))
         heading = head_of(el)

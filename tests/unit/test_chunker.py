@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from src.indexing.chunker import chunk_ecfr_part, chunk_sec_filing
+from src.indexing.indexer import compute_content_hash
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
@@ -156,3 +157,39 @@ def test_every_chunk_from_real_scraped_data_respects_target_chars():
             f"eCFR median chunk size {median_size} is too small; "
             f"suggests clause-boundary splitting without remerge regression"
         )
+
+
+@pytest.mark.skipif(not DATA_DIR.exists(), reason="data/ not present in this checkout")
+def test_real_ecfr_corpus_has_non_null_citations_and_no_hash_collisions():
+    """Regression guard for the eCFR hierarchy_metadata gap (see
+    scrapers/ecfr_scraper.py's fallback_hierarchy): a full-title fetch omits
+    hierarchy_metadata entirely, which used to leave citation/source_url
+    null for every eCFR chunk and collapse compute_content_hash's key to
+    just (text, chunk_index) -- letting distinct regulations at the same
+    chunk position silently overwrite each other on ingest.
+    """
+    ecfr_dates = sorted((DATA_DIR / "ecfr" / "title-12").glob("*"))
+    assert ecfr_dates, "no eCFR snapshot directories found under data/ecfr/title-12"
+    latest = ecfr_dates[-1]
+
+    all_chunks = []
+    for path in sorted(latest.glob("part-*.json")):
+        part = json.loads(path.read_text())
+        all_chunks.extend(chunk_ecfr_part(part))
+
+    assert all_chunks, f"no chunks produced from {latest}"
+
+    missing_citation = [
+        f"{c.metadata.get('part')}:{c.metadata.get('section_id')}"
+        for c in all_chunks
+        if not c.metadata.get("citation")
+    ]
+    assert missing_citation == [], (
+        f"{len(missing_citation)} eCFR chunks have a null/empty citation: {missing_citation[:10]}"
+    )
+
+    hashes = [compute_content_hash(c.text, c.metadata) for c in all_chunks]
+    assert len(hashes) == len(set(hashes)), (
+        f"{len(hashes) - len(set(hashes))} duplicate content_hash values across "
+        f"{len(hashes)} real eCFR chunks (hash key collapsed / collided)"
+    )

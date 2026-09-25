@@ -1,0 +1,75 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-1267",
+  "title": "PART 1267—FEDERAL HOME LOAN BANK INVESTMENTS",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:24+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XII",
+      "heading": "CHAPTER XII—FEDERAL HOUSING FINANCE AGENCY"
+    },
+    "subchapter": {
+      "id": "D",
+      "heading": "SUBCHAPTER D—FEDERAL HOME LOAN BANKS"
+    },
+    "part": "1267",
+    "citation": "12 CFR Part 1267",
+    "authority": "Authority: 12 U.S.C. 1429, 1430, 1430b, 1431, 1436, 4511, 4513, 4526.",
+    "source_note": "Source: 76 FR 29151, May 20, 2011, unless otherwise noted.",
+    "section_count": 4,
+    "char_count": 10113
+  },
+  "sections": [
+    {
+      "id": "1267.1",
+      "type": "section",
+      "citation": "12 CFR 1267.1",
+      "heading": "§ 1267.1 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1267.1",
+      "source_citation": "[76 FR 29151, May 20, 2011, as amended at 78 FR 2324, Jan. 11, 2013; 78 FR 67008, Nov. 8, 2013; 81 FR 76298, Nov. 2, 2016]",
+      "text": "As used in this part:\nAsset-backed security means a debt instrument backed by loans, but does not include debt instruments that meet the definition of a mortgage-backed security.\nDeposits in banks or trust companies means:\n(1) A deposit in another Bank;\n(2) A demand account in a Federal Reserve Bank;\n(3) A deposit in or sale of Federal funds to:\n(i) An insured depository institution, as defined in section 2(9) of the Bank Act, that is designated by the Bank's board of directors;\n(ii) A trust company that is a member of the Federal Reserve System or insured by the Federal Deposit Insurance Corporation and is designated by the Bank's board of directors; or\n(iii) A U.S. branch or agency of a foreign Bank as defined in the International Banking Act of 1978, as amended, (12 U.S.C. 3101 et seq.) that is subject to supervision of the Board of Governors of the Federal Reserve System and is designated by the Bank's board of directors.\nDerivative contract means generally a financial contract the value of which is derived from the values of one or more referenced assets, rates, or indices of asset values, or credit-related events. Derivative contracts include interest rate derivative contracts, foreign exchange rate derivative contracts, equity derivative contracts, precious metals derivative contracts, commodity derivative contracts and credit derivatives, and any other instruments that pose similar risks.\nIndexed principal swap means an interest rate swap agreement in which the notional principal balance amortizes based upon the prepayment experience of a specified group of mortgage-backed securities or asset-backed securities or the behavior of an interest rate index.\nInterest-only stripped security means a class of mortgage-backed or asset-backed security that is allocated only the interest payments made on the underlying mortgages or loans and receives no principal payments.\nInvestment quality means a determination made by the Bank with respect to a security or obligation that, based on documented analysis, including consideration of the sources for repayment on the security or obligation:\n(1) There is adequate financial backing so that full and timely payment of principal and interest on such security or obligation is expected; and\n(2) There is minimal risk that the timely payment of principal or interest would not occur because of adverse changes in economic and financial conditions during the projected life of the security or obligation.\nMortgage-backed security means a security or instrument, including collateralized mortgage obligations (CMOs), and Real Estate Mortgage Investment Trusts (REMICS), that represents an interest in, or is secured by, one or more pools of mortgage loans.\nPrincipal-only stripped security means a class of mortgage-backed or asset-backed security that is allocated only the principal payments made on the underlying mortgages or loans and receives no interest payments.\nTotal capital shall have the meaning set forth in § 1229.1 of this chapter.",
+      "images": []
+    },
+    {
+      "id": "1267.2",
+      "type": "section",
+      "citation": "12 CFR 1267.2",
+      "heading": "§ 1267.2 Authorized investments and transactions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1267.2",
+      "source_citation": "[76 FR 29151, May 20, 2011, as amended at 81 FR 91688, Dec. 19, 2016]",
+      "text": "(a) In addition to assets enumerated in parts 1266 and 1268 of this chapter and subject to the applicable limitations set forth in this part, and in part 1272 of this chapter, each Bank may invest in:\n(1) Obligations of the United States;\n(2) Deposits in banks or trust companies;\n(3) Obligations, participations or other instruments of, or issued by, the Federal National Mortgage Association or the Government National Mortgage Association;\n(4) Mortgages, obligations, or other securities that are, or ever have been, sold by the Federal Home Loan Mortgage Corporation pursuant to section 305 or 306 of the Federal Home Loan Mortgage Corporation Act (12 U.S.C. 1454 or 1455);\n(5) Stock, obligations, or other securities of any small business investment company formed pursuant to 15 U.S.C. 681, to the extent such investment is made for purposes of aiding members of the Bank; and\n(6) Instruments that the Bank has determined are permissible investments for fiduciary or trust funds under the laws of the state in which the Bank is located.\n(b) Subject to any applicable limitations set forth in this part and in part 1272 of this chapter, a Bank also may enter into the following types of transactions:\n(1) Derivative contracts;\n(2) Standby letters of credit, pursuant to the requirements of part 1269 of this title;\n(3) Forward asset purchases and sales;\n(4) Commitments to make advances; and\n(5) Commitments to make or purchase other loans.",
+      "images": []
+    },
+    {
+      "id": "1267.3",
+      "type": "section",
+      "citation": "12 CFR 1267.3",
+      "heading": "§ 1267.3 Prohibited investments and prudential rules.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1267.3",
+      "source_citation": "[76 FR 29151, May 20, 2011, as amended at 79 FR 67009, Nov. 8, 2013]",
+      "text": "(a) Prohibited investments. A Bank may not invest in:\n(1) Instruments that provide an ownership interest in an entity, except for investments described in § 1265.3(e) and (f) of this chapter;\n(2) Instruments issued by non-United States entities, except United States branches and agency offices of foreign commercial banks;\n(3) Debt instruments that are not investment quality, except:\n(i) Investments described in § 1265.3(e) of this chapter; and\n(ii) Debt instruments that a Bank determined became less than investment quality because of developments or events that occurred after acquisition of the instrument by the Bank;\n(4) Whole mortgages or other whole loans, or interests in mortgages or loans, except:\n(i) Acquired member assets;\n(ii) Investments described in § 1265.3(e) of this chapter;\n(iii) Marketable direct obligations of state, local, or Tribal government units or agencies, that are investment quality, where the purchase of such obligations by the Bank provides to the issuer the customized terms, necessary liquidity, or favorable pricing required to generate needed funding for housing or community lending;\n(iv) Mortgage-backed securities, or asset-backed securities collateralized by manufactured housing loans or home equity loans, that meet the definition of the term “securities” under 15 U.S.C. 77b(a)(1) and are not otherwise prohibited under paragraphs (a)(5) through (a)(7) of this section; and\n(v) Loans held or acquired pursuant to section 12(b) of the Bank Act (12 U.S.C. 1432(b)).\n(5) Residual interest and interest accrual classes of securities;\n(6) Interest-only and principal-only stripped securities; and\n(7) Fixed rate mortgage-backed securities or eligible asset-backed securities or floating rate mortgage-backed securities or eligible asset-backed securities that on the trade date are at rates equal to their contractual cap, with average lives that vary more than six years under an assumed instantaneous interest rate change of 300 basis points, unless the instrument qualifies as an acquired member asset under part 955 of this title.\n(b) Foreign currency or commodity positions prohibited. A Bank may not take a position in any commodity or foreign currency. The Banks may issue consolidated obligations denominated in a currency other than U.S. Dollars or linked to equity or commodity prices, provided that the Banks meet the requirements of § 1270.9(d) of this chapter, and all other applicable requirements related to issuing consolidated obligations.\n(c) Limits on certain investments. (1) A purchase, otherwise authorized under this part, of mortgage-backed securities or asset-backed securities, may not cause the aggregate value of all such securities held by the Bank to exceed 300 percent of the Bank's total capital. For purposes of this limitation, such aggregate value will be measured as of the transaction trade date for such purchase, and total capital will be the most recent amount reported by a Bank to FHFA. A Bank will not be required to divest securities solely to bring the level of its holdings into compliance with the limits of this paragraph, provided that the original purchase of the securities complied with the limits in this paragraph.\n(2) A Bank's purchase of any mortgage-backed or asset-backed security may not cause the value of its total holdings of mortgage-backed and asset-backed securities, measured as of the transaction trade date for such purchase, to increase in any calendar quarter by more than 50 percent of its total capital as of the beginning of such quarter.\n(3) For purposes of applying the limits under this paragraph (c), the value of relevant mortgage-backed or asset-backed securities shall be calculated based on amortized historical costs for securities classified as held-to-maturity or available-for-sale and on fair value for trading securities.",
+      "images": []
+    },
+    {
+      "id": "1267.4",
+      "type": "section",
+      "citation": "12 CFR 1267.4",
+      "heading": "§ 1267.4 Limitations and prudential requirements on use of derivative instruments.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1267.4",
+      "source_citation": null,
+      "text": "(a) Non-speculative use. Derivative instruments that do not qualify as hedging instruments pursuant to GAAP may be used only if a non-speculative use is documented by the Bank.\n(b) Additional Prohibitions. (1) A Bank may not enter into interest rate swaps that amortize according to behavior of instruments described in § 1267.3(a)(5) or (6) of this part.\n(2) A Bank may not enter into indexed principal swaps that have average lives that vary by more than six years under an assumed instantaneous change in interest rates of 300 basis points, unless they are entered into in conjunction with the issuance of consolidated obligations or the purchase of permissible investments or entry into a permissible transaction in which all interest rate risk is passed through to the investor or counterparty.\n(c) Documentation requirements. (1) Derivative transactions with a single counterparty shall be governed by a single master agreement when practicable.\n(2) A Bank's agreement with the counterparty for over-the-counter derivative contracts shall include:\n(i) A requirement that market value determinations and subsequent adjustments of collateral be made at least on a monthly basis;\n(ii) A statement that failure of a counterparty to meet a collateral call will result in an early termination event;\n(iii) A description of early termination pricing and methodology, with the methodology reflecting a reasonable estimate of the market value of the over-the-counter derivative contract at termination (standard International Swaps and Derivatives Association, Inc. language relative to early termination pricing and methodology may be used to satisfy this requirement); and\n(iv) A requirement that the Bank's consent be obtained prior to the transfer of an agreement or contract by a counterparty.",
+      "images": []
+    }
+  ]
+}

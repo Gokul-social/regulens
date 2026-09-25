@@ -1,0 +1,51 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-1252",
+  "title": "PART 1252—PORTFOLIO HOLDINGS",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:24+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XII",
+      "heading": "CHAPTER XII—FEDERAL HOUSING FINANCE AGENCY"
+    },
+    "subchapter": {
+      "id": "C",
+      "heading": "SUBCHAPTER C—ENTERPRISES"
+    },
+    "part": "1252",
+    "citation": "12 CFR Part 1252",
+    "authority": "Authority: 12 U.S.C. 4624.",
+    "source_note": "Source: 74 FR 5618, Jan. 30, 2009, unless otherwise noted.",
+    "section_count": 2,
+    "char_count": 473
+  },
+  "sections": [
+    {
+      "id": "1252.1",
+      "type": "section",
+      "citation": "12 CFR 1252.1",
+      "heading": "§ 1252.1 Enterprise portfolio holding criteria.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1252.1",
+      "source_citation": null,
+      "text": "The Enterprises are required to comply with the portfolio holdings criteria set forth in their respective Senior Preferred Stock Purchase Agreements with the Department of the Treasury, as they may be amended from time to time.",
+      "images": []
+    },
+    {
+      "id": "1252.2",
+      "type": "section",
+      "citation": "12 CFR 1252.2",
+      "heading": "§ 1252.2 Effective duration.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1252.2",
+      "source_citation": null,
+      "text": "This part shall be in effect for each Enterprise so long as—\n(a) This part has not been superseded through amendment, and\n(b) The Enterprise remains subject to the terms and obligations of the respective Senior Preferred Stock Purchase Agreement.",
+      "images": []
+    }
+  ]
+}

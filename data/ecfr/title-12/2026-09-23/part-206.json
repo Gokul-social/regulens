@@ -1,0 +1,99 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-206",
+  "title": "PART 206—LIMITATIONS ON INTERBANK LIABILITIES (REGULATION F)",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:23+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "II",
+      "heading": "CHAPTER II—FEDERAL RESERVE SYSTEM"
+    },
+    "subchapter": {
+      "id": "A",
+      "heading": "SUBCHAPTER A—BOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM"
+    },
+    "part": "206",
+    "citation": "12 CFR Part 206",
+    "authority": "Authority: 12 U.S.C. 371b-2",
+    "source_note": "Source: Reg. F, 57 FR 60106, Dec. 18, 1992, unless otherwise noted.",
+    "section_count": 6,
+    "char_count": 15594
+  },
+  "sections": [
+    {
+      "id": "206.1",
+      "type": "section",
+      "citation": "12 CFR 206.1",
+      "heading": "§ 206.1 Authority, purpose, and scope.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-206.1",
+      "source_citation": "[Reg. F, 57 FR 60106, Dec. 18, 1992, as amended at 68 FR 53283, Sept. 10, 2003]",
+      "text": "(a) Authority and purpose. This part (Regulation F, 12 CFR part 206) is issued by the Board of Governors of the Federal Reserve System (Board) under authority of section 23 of the Federal Reserve Act (12 U.S.C. 371b-2). The purpose of this part is to limit the risks that the failure of a depository institution would pose to insured depository institutions.\n(b) Scope. This part applies to all depository institutions insured by the Federal Deposit Insurance Corporation.",
+      "images": []
+    },
+    {
+      "id": "206.2",
+      "type": "section",
+      "citation": "12 CFR 206.2",
+      "heading": "§ 206.2 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-206.2",
+      "source_citation": "[Reg. F, 57 FR 60106, Dec. 18, 1992, as amended at 68 FR 53283, Sept. 10, 2003; 84 FR 61796, Nov. 13, 2019]",
+      "text": "As used in this part, unless the context requires otherwise:\n(a) Bank means an insured depository institution, as defined in section 3 of the Federal Deposit Insurance Act (12 U.S.C. 1813), and includes an insured national bank, state bank, District bank, or savings association, and an insured branch of a foreign bank.\n(b) Commonly-controlled correspondent means a correspondent that is commonly controlled with the bank and for which the bank is subject to liability under section 5(e) of the Federal Deposit Insurance Act. A correspondent is considered to be commonly controlled with the bank if:\n(1) 25 percent or more of any class of voting securities of the bank and the correspondent are owned, directly or indirectly, by the same depository institution or company; or\n(2) Either the bank or the correspondent owns 25 percent or more of any class of voting securities of the other.\n(c) Correspondent means a U.S. depository institution or a foreign bank, as defined in this part, to which a bank has exposure, but does not include a commonly controlled correspondent.\n(d) Exposure means the potential that an obligation will not be paid in a timely manner or in full. “Exposure” includes credit and liquidity risks, including operational risks, related to intraday and interday transactions.\n(e) Foreign bank means an institution that: (1) Is organized under the laws of a country other than the United States;\n(2) Engages in the business of banking;\n(3) Is recognized as a bank by the bank supervisory or monetary authorities of the country of the bank's organization;\n(4) Receives deposits to a substantial extent in the regular course of business; and\n(5) Has the power to accept demand deposits.\n(f) Primary federal supervisor has the same meaning as the term “appropriate Federal banking agency” in section 3 of the Federal Deposit Insurance Act (12 U.S.C. 1813).\n(g) Total capital means the total of a bank's Tier 1 and Tier 2 capital under the risk-based capital guidelines provided by the bank's primary federal supervisor. For a qualifying community banking organization (as defined in § 217.12 of this chapter) that is subject to the community bank leverage ratio framework (as defined in § 217.12 of this chapter), total capital means the bank's Tier 1 capital (as defined in § 217.2 of this chapter and calculated in accordance with § 217.12(b) of this chapter). For an insured branch of a foreign bank organized under the laws of a country that subscribes to the principles of the Basel Capital Accord, “total capital” means total Tier 1 and Tier 2 capital as calculated under the standards of that country. For an insured branch of a foreign bank organized under the laws of a country that does not subscribe to the principles of the Basel Capital Accord (Accord), “total capital” means total Tier 1 and Tier 2 capital as calculated under the provisions of the Accord.\n(h) U.S. depository institution means a bank, as defined in § 206.2(a) of this part, other than an insured branch of a foreign bank.",
+      "images": []
+    },
+    {
+      "id": "206.3",
+      "type": "section",
+      "citation": "12 CFR 206.3",
+      "heading": "§ 206.3 Prudential standards.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-206.3",
+      "source_citation": "[Reg. F, 57 FR 60106, Dec. 18, 1992, as amended at 68 FR 53283, Sept. 10, 2003]",
+      "text": "(a) General. A bank shall establish and maintain written policies and procedures to prevent excessive exposure to any individual correspondent in relation to the condition of the correspondent.\n(b) Standards for selecting correspondents. (1) A bank shall establish policies and procedures that take into account credit and liquidity risks, including operational risks, in selecting correspondents and terminating those relationships.\n(2) Where exposure to a correspondent is significant, the policies and procedures shall require periodic reviews of the financial condition of the correspondent and shall take into account any deterioration in the correspondent's financial condition. Factors bearing on the financial condition of the correspondent include the capital level of the correspondent, level of nonaccrual and past due loans and leases, level of earnings, and other factors affecting the financial condition of the correspondent. Where public information on the financial condition of the correspondent is available, a bank may base its review of the financial condition of a correspondent on such information, and is not required to obtain non-public information for its review. However, for those foreign banks for which there is no public source of financial information, a bank will be required to obtain information for its review.\n(3) A bank may rely on another party, such as a bank rating agency or the bank's holding company, to assess the financial condition of or select a correspondent, provided that the bank's board of directors has reviewed and approved the general assessment or selection criteria used by that party.\n(c) Internal limits on exposure. (1) Where the financial condition of the correspondent and the form or maturity of the exposure create a significant risk that payments will not be made in full or in a timely manner, a bank's policies and procedures shall limit the bank's exposure to the correspondent, either by the establishment of internal limits or by other means. Limits shall be consistent with the risk undertaken, considering the financial condition and the form and maturity of exposure to the correspondent. Limits may be fixed as to amount or flexible, based on such factors as the monitoring of exposure and the financial condition of the correspondent. Different limits may be set for different forms of exposure, different products, and different maturities.\n(2) A bank shall structure transactions with a correspondent or monitor exposure to a correspondent, directly or through another party, to ensure that its exposure ordinarily does not exceed the bank's internal limits, including limits established for credit exposure, except for occasional excesses resulting from unusual market disturbances, market movements favorable to the bank, increases in activity, operational problems, or other unusual circumstances. Generally, monitoring may be done on a retrospective basis. The level of monitoring required depends on:\n(i) The extent to which exposure approaches the bank's internal limits;\n(ii) The volatility of the exposure; and\n(iii) The financial condition of the correspondent.\n(3) A bank shall establish appropriate procedures to address excesses over its internal limits.\n(d) Review by board of directors. The policies and procedures established under this section shall be reviewed and approved by the bank's board of directors at least annually.",
+      "images": []
+    },
+    {
+      "id": "206.4",
+      "type": "section",
+      "citation": "12 CFR 206.4",
+      "heading": "§ 206.4 Credit exposure.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-206.4",
+      "source_citation": "[Reg. F, 57 FR 60106, Dec. 18, 1992, as amended at 68 FR 53283, Sept. 10, 2003]",
+      "text": "(a) Limits on credit exposure. (1) The policies and procedures on exposure established by a bank under § 206.3(c) of this part shall limit a bank's interday credit exposure to an individual correspondent to not more than 25 percent of the bank's total capital, unless the bank can demonstrate that its correspondent is at least adequately capitalized, as defined in § 206.5(a) of this part.\n(2) Where a bank is no longer able to demonstrate that a correspondent is at least adequately capitalized for the purposes of § 206.4(a) of this part, including where the bank cannot obtain adequate information concerning the capital ratios of the correspondent, the bank shall reduce its credit exposure to comply with the requirements of § 206.4(a)(1) of this part within 120 days after the date when the current Report of Condition and Income or other relevant report normally would be available.\n(b) Calculation of credit exposure. Except as provided in §§ 206.4 (c) and (d) of this part, the credit exposure of a bank to a correspondent shall consist of the bank's assets and off-balance sheet items that are subject to capital requirements under the capital adequacy guidelines of the bank's primary federal supervisor, and that involve claims on the correspondent or capital instruments issued by the correspondent. For this purpose, off-balance sheet items shall be valued on the basis of current exposure. The term “credit exposure” does not include exposure related to the settlement of transactions, intraday exposure, transactions in an agency or similar capacity where losses will be passed back to the principal or other party, or other sources of exposure that are not covered by the capital adequacy guidelines.\n(c) Netting. Transactions covered by netting agreements that are valid and enforceable under all applicable laws may be netted in calculating credit exposure.\n(d) Exclusions. A bank may exclude the following from the calculation of credit exposure to a correspondent:\n(1) Transactions, including reverse repurchase agreements, to the extent that the transactions are secured by government securities or readily marketable collateral, as defined in paragraph (f) of this section, based on the current market value of the collateral;\n(2) The proceeds of checks and other cash items deposited in an account at a correspondent that are not yet available for withdrawal;\n(3) Quality assets, as defined in paragraph (f) of this section, on which the correspondent is secondarily liable, or obligations of the correspondent on which a creditworthy obligor in addition to the correspondent is available, including but not limited to:\n(i) Loans to third parties secured by stock or debt obligations of the correspondent;\n(ii) Loans to third parties purchased from the correspondent with recourse;\n(iii) Loans or obligations of third parties backed by stand-by letters of credit issued by the correspondent; or\n(iv) Obligations of the correspondent backed by stand-by letters of credit issued by a creditworthy third party;\n(4) exposure that results from the merger with or acquisition of another bank for one year after that merger or acquisition is consummated; and\n(5) The portion of the bank's exposure to the correspondent that is covered by federal deposit insurance.\n(e) Credit exposure of subsidiaries. In calculating credit exposure to a correspondent under this part, a bank shall include credit exposure to the correspondent of any entity that the bank is required to consolidate on its Report of Condition and Income or Thrift Financial Report.\n(f) Definitions. As used in this section:\n(1) Government securities means obligations of, or obligations fully guaranteed as to principal and interest by, the United States government or any department, agency, bureau, board, commission, or establishment of the United States, or any corporation wholly owned, directly or indirectly, by the United States.\n(2) Readily marketable collateral means financial instruments or bullion that may be sold in ordinary circumstances with reasonable promptness at a fair market value determined by quotations based on actual transactions on an auction or a similarly available daily bid- ask-price market.\n(3)(i) Quality asset means an asset:\n(A) That is not in a nonaccrual status;\n(B) On which principal or interest is not more than thirty days past due; and\n(C) Whose terms have not been renegotiated or compromised due to the deteriorating financial conditions of the additional obligor.\n(ii) An asset is not considered a “quality asset” if any other loans to the primary obligor on the asset have been classified as “substandard,” “doubtful,” or “loss,” or treated as “other loans specially mentioned” in the most recent report of examination or inspection of the bank or an affiliate prepared by either a federal or a state supervisory agency.",
+      "images": []
+    },
+    {
+      "id": "206.5",
+      "type": "section",
+      "citation": "12 CFR 206.5",
+      "heading": "§ 206.5 Capital levels of correspondents.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-206.5",
+      "source_citation": "[Reg. F, 57 FR 60106, Dec. 18, 1992, as amended at 68 FR 53283, Sept. 10, 2003; 84 FR 61796, Nov. 13, 2019]",
+      "text": "(a) Adequately capitalized correspondents. 1 For the purpose of this part, a correspondent is considered adequately capitalized if the correspondent has:\n1 As used in this part, the term “adequately capitalized” is similar but not identical to the definition of that term as used for the purposes of the prompt corrective action standards. See, e.g. 12 CFR part 208, subpart D.\n(1) A total risk-based capital ratio, as defined in paragraph (e)(1) of this section, of 8.0 percent or greater;\n(2) A Tier 1 risk-based capital ratio, as defined in paragraph (e)(2) of this section, of 4.0 percent or greater; and\n(3) A leverage ratio, as defined in paragraph (e)(3) of this section, of 4.0 percent or greater.\n(4) Notwithstanding paragraphs (a)(1) through (3) of this section, a qualifying community banking organization (as defined in § 217.12 of this chapter) that is subject to the community bank leverage ratio (as defined in § 217.12 of this chapter) is considered to have met the minimum capital requirements in this paragraph (a).\n(b) Frequency of monitoring capital levels. A bank shall obtain information to demonstrate that a correspondent is at least adequately capitalized on a quarterly basis, either from the most recently available Report of Condition and Income, Thrift Financial Report, financial statement, or bank rating report for the correspondent. For a foreign bank correspondent for which quarterly financial statements or reports are not available, a bank shall obtain such information on as frequent a basis as such information is available. Information obtained directly from a correspondent for the purpose of this section should be based on the most recently available Report of Condition and Income, Thrift Financial Report, or financial statement of the correspondent.\n(c) Foreign banks. A correspondent that is a foreign bank may be considered adequately capitalized under this section without regard to the minimum leverage ratio required under paragraph (a)(3) of this section.\n(d) Reliance on information. A bank may rely on information as to the capital levels of a correspondent obtained from the correspondent, a bank rating agency, or other party that it reasonably believes to be accurate.\n(e) Definitions. For the purposes of this section:\n(1) Total risk-based capital ratio means the ratio of qualifying total capital to weighted risk assets.\n(2) Tier 1 risk-based capital ratio means the ratio of Tier 1 capital to weighted risk assets.\n(3) Leverage ratio means the ratio of Tier 1 capital to average total consolidated assets, as calculated in accordance with the capital adequacy guidelines of the correspondent's primary federal supervisor.\n(f) Calculation of capital ratios. (1) For a correspondent that is a U.S. depository institution, the ratios shall be calculated in accordance with the capital adequacy guidelines of the correspondent's primary federal supervisor.\n(2) For a correspondent that is a foreign bank organized in a country that has adopted the risk-based framework of the Basel Capital Accord, the ratios shall be calculated in accordance with the capital adequacy guidelines of the appropriate supervisory authority of the country in which the correspondent is chartered.\n(3) For a correspondent that is a foreign bank organized in a country that has not adopted the risk-based framework of the Basel Capital Accord, the ratios shall be calculated in accordance with the provisions of the Basel Capital Accord.",
+      "images": []
+    },
+    {
+      "id": "206.6",
+      "type": "section",
+      "citation": "12 CFR 206.6",
+      "heading": "§ 206.6 Waiver.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-206.6",
+      "source_citation": null,
+      "text": "The Board may waive the application of § 206.4(a) of this part to a bank if the primary Federal supervisor of the bank advises the Board that the bank is not reasonably able to obtain necessary services, including payment-related services and placement of funds, without incurring exposure to a correspondent in excess of the otherwise applicable limit.",
+      "images": []
+    }
+  ]
+}

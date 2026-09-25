@@ -61,7 +61,16 @@ def compute_content_hash(text_: str, metadata: dict[str, Any]) -> str:
     (which document, which item/citation, which position in it)."""
     key_fields = {
         k: metadata.get(k)
-        for k in ("source_url", "chunk_index", "citation", "accession_number", "item")
+        for k in (
+            "source_url",
+            "chunk_index",
+            "citation",
+            "accession_number",
+            "item",
+            "part",
+            "section_id",
+            "doc_type",
+        )
     }
     payload = json.dumps({"text": text_, "key": key_fields}, sort_keys=True, default=str)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()

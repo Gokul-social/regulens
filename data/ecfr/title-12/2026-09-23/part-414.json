@@ -1,0 +1,36 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-414",
+  "title": "PART 414—CONFERENCE AND OTHER FEES",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:23+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "IV",
+      "heading": "CHAPTER IV—EXPORT-IMPORT BANK OF THE UNITED STATES"
+    },
+    "subchapter": null,
+    "part": "414",
+    "citation": "12 CFR Part 414",
+    "authority": "Authority: 12 U.S.C. 635(a)(1), 5 U.S.C. 553.",
+    "source_note": "Source: 72 FR 66043, Nov. 27, 2007, unless otherwise noted.",
+    "section_count": 1,
+    "char_count": 344
+  },
+  "sections": [
+    {
+      "id": "414.1",
+      "type": "section",
+      "citation": "12 CFR 414.1",
+      "heading": "§ 414.1 Collection of conference and other fees.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-414.1",
+      "source_citation": null,
+      "text": "Ex-Im Bank may impose and collect reasonable fees to cover the costs of conferences and seminars sponsored by, and publications provided by Ex-Im Bank. Amounts received under the preceding sentence shall be credited to the fund which initially paid for such activities and shall be offset against the expenses of Ex-Im Bank for such activities.",
+      "images": []
+    }
+  ]
+}

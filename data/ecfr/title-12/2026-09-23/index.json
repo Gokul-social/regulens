@@ -1,0 +1,3130 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-09-23/title-12.xml",
+  "title": "Title 12 CFR - Banks and Banking",
+  "date": "2026-09-23",
+  "filters": {},
+  "retrieved_at": "2026-09-25T15:09:24+00:00",
+  "parts": [
+    {
+      "part": "1",
+      "title": "PART 1—INVESTMENT SECURITIES",
+      "chapter": "I",
+      "section_count": 12,
+      "char_count": 27985,
+      "file": "part-1.json"
+    },
+    {
+      "part": "2",
+      "title": "PART 2—SALES OF CREDIT LIFE INSURANCE",
+      "chapter": "I",
+      "section_count": 5,
+      "char_count": 4349,
+      "file": "part-2.json"
+    },
+    {
+      "part": "3",
+      "title": "PART 3—CAPITAL ADEQUACY STANDARDS",
+      "chapter": "I",
+      "section_count": 87,
+      "char_count": 868051,
+      "file": "part-3.json"
+    },
+    {
+      "part": "4",
+      "title": "PART 4—ORGANIZATION AND FUNCTIONS, AVAILABILITY AND RELEASE OF INFORMATION, CONTRACTING OUTREACH PROGRAM, POST-EMPLOYMENT RESTRICTIONS FOR SENIOR EXAMINERS",
+      "chapter": "I",
+      "section_count": 44,
+      "char_count": 103389,
+      "file": "part-4.json"
+    },
+    {
+      "part": "5",
+      "title": "PART 5—RULES, POLICIES, AND PROCEDURES FOR CORPORATE ACTIVITIES",
+      "chapter": "I",
+      "section_count": 53,
+      "char_count": 486361,
+      "file": "part-5.json"
+    },
+    {
+      "part": "6",
+      "title": "PART 6—PROMPT CORRECTIVE ACTION",
+      "chapter": "I",
+      "section_count": 12,
+      "char_count": 37466,
+      "file": "part-6.json"
+    },
+    {
+      "part": "7",
+      "title": "PART 7—ACTIVITIES AND OPERATIONS",
+      "chapter": "I",
+      "section_count": 69,
+      "char_count": 125788,
+      "file": "part-7.json"
+    },
+    {
+      "part": "8",
+      "title": "PART 8—ASSESSMENT OF FEES",
+      "chapter": "I",
+      "section_count": 5,
+      "char_count": 23247,
+      "file": "part-8.json"
+    },
+    {
+      "part": "9",
+      "title": "PART 9—FIDUCIARY ACTIVITIES OF NATIONAL BANKS",
+      "chapter": "I",
+      "section_count": 21,
+      "char_count": 52375,
+      "file": "part-9.json"
+    },
+    {
+      "part": "10",
+      "title": "PART 10—MUNICIPAL SECURITIES DEALERS",
+      "chapter": "I",
+      "section_count": 2,
+      "char_count": 1842,
+      "file": "part-10.json"
+    },
+    {
+      "part": "11",
+      "title": "PART 11—SECURITIES EXCHANGE ACT DISCLOSURE RULES",
+      "chapter": "I",
+      "section_count": 4,
+      "char_count": 7358,
+      "file": "part-11.json"
+    },
+    {
+      "part": "12",
+      "title": "PART 12—RECORDKEEPING AND CONFIRMATION REQUIREMENTS FOR SECURITIES TRANSACTIONS",
+      "chapter": "I",
+      "section_count": 9,
+      "char_count": 28304,
+      "file": "part-12.json"
+    },
+    {
+      "part": "13",
+      "title": "PART 13—GOVERNMENT SECURITIES SALES PRACTICES",
+      "chapter": "I",
+      "section_count": 6,
+      "char_count": 10243,
+      "file": "part-13.json"
+    },
+    {
+      "part": "14",
+      "title": "PART 14—CONSUMER PROTECTION IN SALES OF INSURANCE",
+      "chapter": "I",
+      "section_count": 7,
+      "char_count": 16408,
+      "file": "part-14.json"
+    },
+    {
+      "part": "16",
+      "title": "PART 16—SECURITIES OFFERING DISCLOSURE RULES",
+      "chapter": "I",
+      "section_count": 19,
+      "char_count": 24989,
+      "file": "part-16.json"
+    },
+    {
+      "part": "19",
+      "title": "PART 19—RULES OF PRACTICE AND PROCEDURE",
+      "chapter": "I",
+      "section_count": 108,
+      "char_count": 458110,
+      "file": "part-19.json"
+    },
+    {
+      "part": "21",
+      "title": "PART 21—MINIMUM SECURITY DEVICES AND PROCEDURES, REPORTS OF SUSPICIOUS ACTIVITIES, AND BANK SECRECY ACT COMPLIANCE PROGRAM",
+      "chapter": "I",
+      "section_count": 6,
+      "char_count": 20008,
+      "file": "part-21.json"
+    },
+    {
+      "part": "22",
+      "title": "PART 22—LOANS IN AREAS HAVING SPECIAL FLOOD HAZARDS",
+      "chapter": "I",
+      "section_count": 12,
+      "char_count": 34757,
+      "file": "part-22.json"
+    },
+    {
+      "part": "23",
+      "title": "PART 23—LEASING",
+      "chapter": "I",
+      "section_count": 12,
+      "char_count": 12392,
+      "file": "part-23.json"
+    },
+    {
+      "part": "24",
+      "title": "PART 24—COMMUNITY AND ECONOMIC DEVELOPMENT ENTITIES, COMMUNITY DEVELOPMENT PROJECTS, AND OTHER PUBLIC WELFARE INVESTMENTS",
+      "chapter": "I",
+      "section_count": 8,
+      "char_count": 14570,
+      "file": "part-24.json"
+    },
+    {
+      "part": "25",
+      "title": "PART 25—COMMUNITY REINVESTMENT ACT AND INTERSTATE DEPOSIT PRODUCTION REGULATIONS",
+      "chapter": "I",
+      "section_count": 38,
+      "char_count": 555534,
+      "file": "part-25.json"
+    },
+    {
+      "part": "26",
+      "title": "PART 26—MANAGEMENT OFFICIAL INTERLOCKS",
+      "chapter": "I",
+      "section_count": 8,
+      "char_count": 15591,
+      "file": "part-26.json"
+    },
+    {
+      "part": "28",
+      "title": "PART 28—INTERNATIONAL BANKING ACTIVITIES",
+      "chapter": "I",
+      "section_count": 27,
+      "char_count": 52228,
+      "file": "part-28.json"
+    },
+    {
+      "part": "30",
+      "title": "PART 30—SAFETY AND SOUNDNESS STANDARDS",
+      "chapter": "I",
+      "section_count": 10,
+      "char_count": 109126,
+      "file": "part-30.json"
+    },
+    {
+      "part": "31",
+      "title": "PART 31—EXTENSIONS OF CREDIT TO INSIDERS AND TRANSACTIONS WITH AFFILIATES",
+      "chapter": "I",
+      "section_count": 5,
+      "char_count": 14474,
+      "file": "part-31.json"
+    },
+    {
+      "part": "32",
+      "title": "PART 32—LENDING LIMITS",
+      "chapter": "I",
+      "section_count": 10,
+      "char_count": 90009,
+      "file": "part-32.json"
+    },
+    {
+      "part": "34",
+      "title": "PART 34—REAL ESTATE LENDING AND APPRAISALS",
+      "chapter": "I",
+      "section_count": 44,
+      "char_count": 141575,
+      "file": "part-34.json"
+    },
+    {
+      "part": "35",
+      "title": "PART 35—DISCLOSURE AND REPORTING OF CRA-RELATED AGREEMENTS",
+      "chapter": "I",
+      "section_count": 11,
+      "char_count": 49605,
+      "file": "part-35.json"
+    },
+    {
+      "part": "37",
+      "title": "PART 37—DEBT CANCELLATION CONTRACTS AND DEBT SUSPENSION AGREEMENTS",
+      "chapter": "I",
+      "section_count": 10,
+      "char_count": 18122,
+      "file": "part-37.json"
+    },
+    {
+      "part": "41",
+      "title": "PART 41—FAIR CREDIT REPORTING",
+      "chapter": "I",
+      "section_count": 5,
+      "char_count": 24484,
+      "file": "part-41.json"
+    },
+    {
+      "part": "43",
+      "title": "PART 43—CREDIT RISK RETENTION",
+      "chapter": "I",
+      "section_count": 22,
+      "char_count": 167410,
+      "file": "part-43.json"
+    },
+    {
+      "part": "44",
+      "title": "PART 44—PROPRIETARY TRADING AND CERTAIN INTERESTS IN AND RELATIONSHIPS WITH COVERED FUNDS",
+      "chapter": "I",
+      "section_count": 17,
+      "char_count": 193229,
+      "file": "part-44.json"
+    },
+    {
+      "part": "45",
+      "title": "PART 45—MARGIN AND CAPITAL REQUIREMENTS FOR COVERED SWAP ENTITIES",
+      "chapter": "I",
+      "section_count": 14,
+      "char_count": 92292,
+      "file": "part-45.json"
+    },
+    {
+      "part": "46",
+      "title": "PART 46—STRESS TESTING",
+      "chapter": "I",
+      "section_count": 8,
+      "char_count": 14180,
+      "file": "part-46.json"
+    },
+    {
+      "part": "47",
+      "title": "PART 47—MANDATORY CONTRACTUAL STAY REQUIREMENTS FOR QUALIFIED FINANCIAL CONTRACTS",
+      "chapter": "I",
+      "section_count": 8,
+      "char_count": 45033,
+      "file": "part-47.json"
+    },
+    {
+      "part": "48",
+      "title": "PART 48—RETAIL FOREIGN EXCHANGE TRANSACTIONS",
+      "chapter": "I",
+      "section_count": 17,
+      "char_count": 54570,
+      "file": "part-48.json"
+    },
+    {
+      "part": "50",
+      "title": "PART 50—LIQUIDITY RISK MEASUREMENT STANDARDS",
+      "chapter": "I",
+      "section_count": 27,
+      "char_count": 172846,
+      "file": "part-50.json"
+    },
+    {
+      "part": "51",
+      "title": "PART 51—RECEIVERSHIPS FOR UNINSURED NATIONAL BANKS",
+      "chapter": "I",
+      "section_count": 9,
+      "char_count": 10255,
+      "file": "part-51.json"
+    },
+    {
+      "part": "52",
+      "title": "PART 52—REGULATORY REPORTING",
+      "chapter": "I",
+      "section_count": 5,
+      "char_count": 3777,
+      "file": "part-52.json"
+    },
+    {
+      "part": "53",
+      "title": "PART 53—COMPUTER-SECURITY INCIDENT NOTIFICATION",
+      "chapter": "I",
+      "section_count": 4,
+      "char_count": 4171,
+      "file": "part-53.json"
+    },
+    {
+      "part": "100",
+      "title": "PART 100—RULES APPLICABLE TO SAVINGS ASSOCIATIONS",
+      "chapter": "I",
+      "section_count": 2,
+      "char_count": 985,
+      "file": "part-100.json"
+    },
+    {
+      "part": "101",
+      "title": "PART 101—COVERED SAVINGS ASSOCIATIONS",
+      "chapter": "I",
+      "section_count": 8,
+      "char_count": 9481,
+      "file": "part-101.json"
+    },
+    {
+      "part": "128",
+      "title": "PART 128—NONDISCRIMINATION REQUIREMENTS",
+      "chapter": "I",
+      "section_count": 11,
+      "char_count": 19271,
+      "file": "part-128.json"
+    },
+    {
+      "part": "141",
+      "title": "PART 141—DEFINITIONS FOR REGULATIONS AFFECTING FEDERAL SAVINGS ASSOCIATIONS",
+      "chapter": "I",
+      "section_count": 11,
+      "char_count": 2929,
+      "file": "part-141.json"
+    },
+    {
+      "part": "143",
+      "title": "PART 143—FEDERAL SAVINGS ASSOCIATIONS—GRANDFATHERED AUTHORITY",
+      "chapter": "I",
+      "section_count": 1,
+      "char_count": 1943,
+      "file": "part-143.json"
+    },
+    {
+      "part": "144",
+      "title": "PART 144—FEDERAL MUTUAL SAVINGS ASSOCIATIONS—COMMUNICATION BETWEEN MEMBERS",
+      "chapter": "I",
+      "section_count": 1,
+      "char_count": 4401,
+      "file": "part-144.json"
+    },
+    {
+      "part": "145",
+      "title": "PART 145—FEDERAL SAVINGS ASSOCIATIONS—OPERATIONS",
+      "chapter": "I",
+      "section_count": 5,
+      "char_count": 4053,
+      "file": "part-145.json"
+    },
+    {
+      "part": "150",
+      "title": "PART 150—FIDUCIARY POWERS OF FEDERAL SAVINGS ASSOCIATIONS",
+      "chapter": "I",
+      "section_count": 58,
+      "char_count": 23828,
+      "file": "part-150.json"
+    },
+    {
+      "part": "151",
+      "title": "PART 151—RECORDKEEPING AND CONFIRMATION REQUIREMENTS FOR SECURITIES TRANSACTIONS",
+      "chapter": "I",
+      "section_count": 14,
+      "char_count": 28346,
+      "file": "part-151.json"
+    },
+    {
+      "part": "155",
+      "title": "PART 155—ELECTRONIC OPERATIONS OF FEDERAL SAVINGS ASSOCIATIONS",
+      "chapter": "I",
+      "section_count": 3,
+      "char_count": 1450,
+      "file": "part-155.json"
+    },
+    {
+      "part": "157",
+      "title": "PART 157—DEPOSITS",
+      "chapter": "I",
+      "section_count": 6,
+      "char_count": 1402,
+      "file": "part-157.json"
+    },
+    {
+      "part": "160",
+      "title": "PART 160—LENDING AND INVESTMENT",
+      "chapter": "I",
+      "section_count": 22,
+      "char_count": 64818,
+      "file": "part-160.json"
+    },
+    {
+      "part": "161",
+      "title": "PART 161—DEFINITIONS FOR REGULATIONS AFFECTING ALL SAVINGS ASSOCIATIONS",
+      "chapter": "I",
+      "section_count": 28,
+      "char_count": 14292,
+      "file": "part-161.json"
+    },
+    {
+      "part": "162",
+      "title": "PART 162—ACCOUNTING AND DISCLOSURE STANDARDS",
+      "chapter": "I",
+      "section_count": 1,
+      "char_count": 251,
+      "file": "part-162.json"
+    },
+    {
+      "part": "163",
+      "title": "PART 163—SAVINGS ASSOCIATIONS—OPERATIONS",
+      "chapter": "I",
+      "section_count": 14,
+      "char_count": 48892,
+      "file": "part-163.json"
+    },
+    {
+      "part": "168",
+      "title": "PART 168—SECURITY PROCEDURES",
+      "chapter": "I",
+      "section_count": 5,
+      "char_count": 4433,
+      "file": "part-168.json"
+    },
+    {
+      "part": "169",
+      "title": "PART 169—PROXIES",
+      "chapter": "I",
+      "section_count": 4,
+      "char_count": 3345,
+      "file": "part-169.json"
+    },
+    {
+      "part": "190",
+      "title": "PART 190—PREEMPTION OF STATE USURY LAWS",
+      "chapter": "I",
+      "section_count": 6,
+      "char_count": 20381,
+      "file": "part-190.json"
+    },
+    {
+      "part": "191",
+      "title": "PART 191—PREEMPTION OF STATE DUE-ON-SALE LAWS",
+      "chapter": "I",
+      "section_count": 6,
+      "char_count": 17173,
+      "file": "part-191.json"
+    },
+    {
+      "part": "192",
+      "title": "PART 192—CONVERSIONS FROM MUTUAL TO STOCK FORM",
+      "chapter": "I",
+      "section_count": 97,
+      "char_count": 109782,
+      "file": "part-192.json"
+    },
+    {
+      "part": "201",
+      "title": "PART 201—EXTENSIONS OF CREDIT BY FEDERAL RESERVE BANKS (REGULATION A)",
+      "chapter": "II",
+      "section_count": 11,
+      "char_count": 49487,
+      "file": "part-201.json"
+    },
+    {
+      "part": "202",
+      "title": "PART 202—EQUAL CREDIT OPPORTUNITY ACT (REGULATION B)",
+      "chapter": "II",
+      "section_count": 22,
+      "char_count": 202549,
+      "file": "part-202.json"
+    },
+    {
+      "part": "204",
+      "title": "PART 204—RESERVE REQUIREMENTS OF DEPOSITORY INSTITUTIONS (REGULATION D)",
+      "chapter": "II",
+      "section_count": 25,
+      "char_count": 136956,
+      "file": "part-204.json"
+    },
+    {
+      "part": "205",
+      "title": "PART 205—ELECTRONIC FUND TRANSFERS (REGULATION E)",
+      "chapter": "II",
+      "section_count": 23,
+      "char_count": 292868,
+      "file": "part-205.json"
+    },
+    {
+      "part": "206",
+      "title": "PART 206—LIMITATIONS ON INTERBANK LIABILITIES (REGULATION F)",
+      "chapter": "II",
+      "section_count": 6,
+      "char_count": 15594,
+      "file": "part-206.json"
+    },
+    {
+      "part": "207",
+      "title": "PART 207—DISCLOSURE AND REPORTING OF CRA-RELATED AGREEMENTS (REGULATION G)",
+      "chapter": "II",
+      "section_count": 11,
+      "char_count": 49619,
+      "file": "part-207.json"
+    },
+    {
+      "part": "208",
+      "title": "PART 208—MEMBERSHIP OF STATE BANKING INSTITUTIONS IN THE FEDERAL RESERVE SYSTEM (REGULATION H)",
+      "chapter": "II",
+      "section_count": 58,
+      "char_count": 293800,
+      "file": "part-208.json"
+    },
+    {
+      "part": "209",
+      "title": "PART 209—FEDERAL RESERVE BANK CAPITAL STOCK (REGULATION I)",
+      "chapter": "II",
+      "section_count": 5,
+      "char_count": 20452,
+      "file": "part-209.json"
+    },
+    {
+      "part": "210",
+      "title": "PART 210—COLLECTION OF CHECKS AND OTHER ITEMS BY FEDERAL RESERVE BANKS AND FUNDS TRANSFERS THROUGH THE FEDWIRE FUNDS SERVICE AND THE FEDNOW SERVICE (REGULATION J)",
+      "chapter": "II",
+      "section_count": 34,
+      "char_count": 227334,
+      "file": "part-210.json"
+    },
+    {
+      "part": "211",
+      "title": "PART 211—INTERNATIONAL BANKING OPERATIONS (REGULATION K)",
+      "chapter": "II",
+      "section_count": 38,
+      "char_count": 191577,
+      "file": "part-211.json"
+    },
+    {
+      "part": "212",
+      "title": "PART 212—MANAGEMENT OFFICIAL INTERLOCKS",
+      "chapter": "II",
+      "section_count": 9,
+      "char_count": 16692,
+      "file": "part-212.json"
+    },
+    {
+      "part": "213",
+      "title": "PART 213—CONSUMER LEASING (REGULATION M)",
+      "chapter": "II",
+      "section_count": 12,
+      "char_count": 94099,
+      "file": "part-213.json"
+    },
+    {
+      "part": "214",
+      "title": "PART 214—RELATIONS WITH FOREIGN BANKS AND BANKERS (REGULATION N)",
+      "chapter": "II",
+      "section_count": 6,
+      "char_count": 6710,
+      "file": "part-214.json"
+    },
+    {
+      "part": "215",
+      "title": "PART 215—LOANS TO EXECUTIVE OFFICERS, DIRECTORS, AND PRINCIPAL SHAREHOLDERS OF MEMBER BANKS (REGULATION O)",
+      "chapter": "II",
+      "section_count": 13,
+      "char_count": 42874,
+      "file": "part-215.json"
+    },
+    {
+      "part": "217",
+      "title": "PART 217—CAPITAL ADEQUACY OF BANK HOLDING COMPANIES, SAVINGS AND LOAN HOLDING COMPANIES, AND STATE MEMBER BANKS (REGULATION Q)",
+      "chapter": "II",
+      "section_count": 92,
+      "char_count": 961486,
+      "file": "part-217.json"
+    },
+    {
+      "part": "218",
+      "title": "PART 218—EXCEPTIONS FOR BANKS FROM THE DEFINITION OF BROKER IN THE SECURITIES EXCHANGE ACT OF 1934 (REGULATION R)",
+      "chapter": "II",
+      "section_count": 15,
+      "char_count": 52347,
+      "file": "part-218.json"
+    },
+    {
+      "part": "219",
+      "title": "PART 219—REIMBURSEMENT FOR PROVIDING FINANCIAL RECORDS; RECORDKEEPING REQUIREMENTS FOR CERTAIN FINANCIAL RECORDS (REGULATION S)",
+      "chapter": "II",
+      "section_count": 10,
+      "char_count": 15843,
+      "file": "part-219.json"
+    },
+    {
+      "part": "220",
+      "title": "PART 220—CREDIT BY BROKERS AND DEALERS (REGULATION T)",
+      "chapter": "II",
+      "section_count": 30,
+      "char_count": 114854,
+      "file": "part-220.json"
+    },
+    {
+      "part": "221",
+      "title": "PART 221—CREDIT BY BANKS AND PERSONS OTHER THAN BROKERS OR DEALERS FOR THE PURPOSE OF PURCHASING OR CARRYING MARGIN STOCK (REGULATION U)",
+      "chapter": "II",
+      "section_count": 32,
+      "char_count": 80851,
+      "file": "part-221.json"
+    },
+    {
+      "part": "222",
+      "title": "PART 222—FAIR CREDIT REPORTING (REGULATION V)",
+      "chapter": "II",
+      "section_count": 34,
+      "char_count": 203998,
+      "file": "part-222.json"
+    },
+    {
+      "part": "223",
+      "title": "PART 223—TRANSACTIONS BETWEEN MEMBER BANKS AND THEIR AFFILIATES (REGULATION W)",
+      "chapter": "II",
+      "section_count": 28,
+      "char_count": 100964,
+      "file": "part-223.json"
+    },
+    {
+      "part": "224",
+      "title": "PART 224—BORROWERS OF SECURITIES CREDIT (REGULATION X)",
+      "chapter": "II",
+      "section_count": 3,
+      "char_count": 3768,
+      "file": "part-224.json"
+    },
+    {
+      "part": "225",
+      "title": "PART 225—BANK HOLDING COMPANIES AND CHANGE IN BANK CONTROL (REGULATION Y)",
+      "chapter": "II",
+      "section_count": 120,
+      "char_count": 828787,
+      "file": "part-225.json"
+    },
+    {
+      "part": "226",
+      "title": "PART 226—TRUTH IN LENDING (REGULATION Z)",
+      "chapter": "II",
+      "section_count": 70,
+      "char_count": 2102969,
+      "file": "part-226.json"
+    },
+    {
+      "part": "228",
+      "title": "PART 228—COMMUNITY REINVESTMENT",
+      "chapter": "II",
+      "section_count": 33,
+      "char_count": 480695,
+      "file": "part-228.json"
+    },
+    {
+      "part": "229",
+      "title": "PART 229—AVAILABILITY OF FUNDS AND COLLECTION OF CHECKS (REGULATION CC)",
+      "chapter": "II",
+      "section_count": 42,
+      "char_count": 633436,
+      "file": "part-229.json"
+    },
+    {
+      "part": "231",
+      "title": "PART 231—NETTING ELIGIBILITY FOR FINANCIAL INSTITUTION (REGULATION EE)",
+      "chapter": "II",
+      "section_count": 3,
+      "char_count": 6064,
+      "file": "part-231.json"
+    },
+    {
+      "part": "232",
+      "title": "PART 232—OBTAINING AND USING MEDICAL INFORMATION IN CONNECTION WITH CREDIT (REGULATION FF)",
+      "chapter": "II",
+      "section_count": 4,
+      "char_count": 20693,
+      "file": "part-232.json"
+    },
+    {
+      "part": "233",
+      "title": "PART 233—PROHIBITION ON FUNDING OF UNLAWFUL INTERNET GAMBLING (REGULATION GG)",
+      "chapter": "II",
+      "section_count": 8,
+      "char_count": 40421,
+      "file": "part-233.json"
+    },
+    {
+      "part": "234",
+      "title": "PART 234—DESIGNATED FINANCIAL MARKET UTILITIES (REGULATION HH)",
+      "chapter": "II",
+      "section_count": 6,
+      "char_count": 54637,
+      "file": "part-234.json"
+    },
+    {
+      "part": "235",
+      "title": "PART 235—DEBIT CARD INTERCHANGE FEES AND ROUTING (REGULATION II)",
+      "chapter": "II",
+      "section_count": 11,
+      "char_count": 94028,
+      "file": "part-235.json"
+    },
+    {
+      "part": "237",
+      "title": "PART 237—SWAPS MARGIN AND SWAPS PUSH-OUT (REGULATION KK)",
+      "chapter": "II",
+      "section_count": 17,
+      "char_count": 101040,
+      "file": "part-237.json"
+    },
+    {
+      "part": "238",
+      "title": "PART 238—SAVINGS AND LOAN HOLDING COMPANIES (REGULATION LL)",
+      "chapter": "II",
+      "section_count": 95,
+      "char_count": 360262,
+      "file": "part-238.json"
+    },
+    {
+      "part": "239",
+      "title": "PART 239—MUTUAL HOLDING COMPANIES (REGULATION MM)",
+      "chapter": "II",
+      "section_count": 51,
+      "char_count": 316115,
+      "file": "part-239.json"
+    },
+    {
+      "part": "240",
+      "title": "PART 240—RETAIL FOREIGN EXCHANGE TRANSACTIONS (REGULATION NN)",
+      "chapter": "II",
+      "section_count": 17,
+      "char_count": 56276,
+      "file": "part-240.json"
+    },
+    {
+      "part": "241",
+      "title": "PART 241—SECURITIES HOLDING COMPANIES (REGULATION OO)",
+      "chapter": "II",
+      "section_count": 3,
+      "char_count": 3921,
+      "file": "part-241.json"
+    },
+    {
+      "part": "242",
+      "title": "PART 242—DEFINITIONS RELATING TO TITLE I OF THE DODD-FRANK ACT (REGULATION PP)",
+      "chapter": "II",
+      "section_count": 5,
+      "char_count": 39280,
+      "file": "part-242.json"
+    },
+    {
+      "part": "243",
+      "title": "PART 243—RESOLUTION PLANS (REGULATION QQ)",
+      "chapter": "II",
+      "section_count": 13,
+      "char_count": 74847,
+      "file": "part-243.json"
+    },
+    {
+      "part": "244",
+      "title": "PART 244—CREDIT RISK RETENTION (REGULATION RR)",
+      "chapter": "II",
+      "section_count": 22,
+      "char_count": 168959,
+      "file": "part-244.json"
+    },
+    {
+      "part": "246",
+      "title": "PART 246—SUPERVISION AND REGULATION ASSESSMENTS OF FEES (REGULATION TT)",
+      "chapter": "II",
+      "section_count": 6,
+      "char_count": 21842,
+      "file": "part-246.json"
+    },
+    {
+      "part": "248",
+      "title": "PART 248—PROPRIETARY TRADING AND CERTAIN INTERESTS IN AND RELATIONSHIPS WITH COVERED FUNDS (REGULATION VV)",
+      "chapter": "II",
+      "section_count": 17,
+      "char_count": 193963,
+      "file": "part-248.json"
+    },
+    {
+      "part": "249",
+      "title": "PART 249—LIQUIDITY RISK MEASUREMENT, STANDARDS, AND MONITORING (REGULATION WW)",
+      "chapter": "II",
+      "section_count": 31,
+      "char_count": 194992,
+      "file": "part-249.json"
+    },
+    {
+      "part": "250",
+      "title": "PART 250—MISCELLANEOUS INTERPRETATIONS",
+      "chapter": "II",
+      "section_count": 29,
+      "char_count": 116872,
+      "file": "part-250.json"
+    },
+    {
+      "part": "251",
+      "title": "PART 251—CONCENTRATION LIMIT (REGULATION XX)",
+      "chapter": "II",
+      "section_count": 6,
+      "char_count": 19806,
+      "file": "part-251.json"
+    },
+    {
+      "part": "252",
+      "title": "PART 252—ENHANCED PRUDENTIAL STANDARDS (REGULATION YY)",
+      "chapter": "II",
+      "section_count": 95,
+      "char_count": 547654,
+      "file": "part-252.json"
+    },
+    {
+      "part": "253",
+      "title": "PART 253—REGULATIONS IMPLEMENTING THE ADJUSTABLE INTEREST RATE (LIBOR) ACT (REGULATION ZZ)",
+      "chapter": "II",
+      "section_count": 8,
+      "char_count": 199028,
+      "file": "part-253.json"
+    },
+    {
+      "part": "261",
+      "title": "PART 261—RULES REGARDING AVAILABILITY OF INFORMATION",
+      "chapter": "II",
+      "section_count": 18,
+      "char_count": 64188,
+      "file": "part-261.json"
+    },
+    {
+      "part": "261a",
+      "title": "PART 261a—RULES REGARDING ACCESS TO PERSONAL INFORMATION UNDER THE PRIVACY ACT 1974",
+      "chapter": "II",
+      "section_count": 12,
+      "char_count": 15418,
+      "file": "part-261a.json"
+    },
+    {
+      "part": "261b",
+      "title": "PART 261b—RULES REGARDING PUBLIC OBSERVATION OF MEETINGS",
+      "chapter": "II",
+      "section_count": 13,
+      "char_count": 19800,
+      "file": "part-261b.json"
+    },
+    {
+      "part": "262",
+      "title": "PART 262—RULES OF PROCEDURE",
+      "chapter": "II",
+      "section_count": 9,
+      "char_count": 39048,
+      "file": "part-262.json"
+    },
+    {
+      "part": "263",
+      "title": "PART 263—RULES OF PRACTICE FOR HEARINGS",
+      "chapter": "II",
+      "section_count": 114,
+      "char_count": 274704,
+      "file": "part-263.json"
+    },
+    {
+      "part": "264",
+      "title": "PART 264—EMPLOYEE RESPONSIBILITIES AND CONDUCT",
+      "chapter": "II",
+      "section_count": 1,
+      "char_count": 346,
+      "file": "part-264.json"
+    },
+    {
+      "part": "264a",
+      "title": "PART 264a—POST-EMPLOYMENT RESTRICTIONS FOR SENIOR EXAMINERS",
+      "chapter": "II",
+      "section_count": 6,
+      "char_count": 7264,
+      "file": "part-264a.json"
+    },
+    {
+      "part": "264b",
+      "title": "PART 264b—RULES REGARDING FOREIGN GIFTS AND DECORATIONS",
+      "chapter": "II",
+      "section_count": 10,
+      "char_count": 9123,
+      "file": "part-264b.json"
+    },
+    {
+      "part": "265",
+      "title": "PART 265—RULES REGARDING DELEGATION OF AUTHORITY",
+      "chapter": "II",
+      "section_count": 14,
+      "char_count": 167849,
+      "file": "part-265.json"
+    },
+    {
+      "part": "266",
+      "title": "PART 266—LIMITATIONS ON ACTIVITIES OF FORMER MEMBERS AND EMPLOYEES OF THE BOARD",
+      "chapter": "II",
+      "section_count": 5,
+      "char_count": 5731,
+      "file": "part-266.json"
+    },
+    {
+      "part": "267",
+      "title": "PART 267—PROCEDURES FOR DEBT COLLECTION",
+      "chapter": "II",
+      "section_count": 6,
+      "char_count": 18831,
+      "file": "part-267.json"
+    },
+    {
+      "part": "268",
+      "title": "PART 268—RULES REGARDING EQUAL OPPORTUNITY",
+      "chapter": "II",
+      "section_count": 46,
+      "char_count": 148759,
+      "file": "part-268.json"
+    },
+    {
+      "part": "269",
+      "title": "PART 269—POLICY ON LABOR RELATIONS FOR THE FEDERAL RESERVE BANKS",
+      "chapter": "II",
+      "section_count": 12,
+      "char_count": 18718,
+      "file": "part-269.json"
+    },
+    {
+      "part": "269a",
+      "title": "PART 269a—DEFINITIONS",
+      "chapter": "II",
+      "section_count": 5,
+      "char_count": 2083,
+      "file": "part-269a.json"
+    },
+    {
+      "part": "269b",
+      "title": "PART 269b—CHARGES OF UNFAIR LABOR PRACTICES",
+      "chapter": "II",
+      "section_count": 33,
+      "char_count": 31304,
+      "file": "part-269b.json"
+    },
+    {
+      "part": "270",
+      "title": "PART 270—OPEN MARKET OPERATIONS OF FEDERAL RESERVE BANKS",
+      "chapter": "II",
+      "section_count": 4,
+      "char_count": 3346,
+      "file": "part-270.json"
+    },
+    {
+      "part": "271",
+      "title": "PART 271—RULES REGARDING AVAILABILITY OF INFORMATION",
+      "chapter": "II",
+      "section_count": 12,
+      "char_count": 36711,
+      "file": "part-271.json"
+    },
+    {
+      "part": "272",
+      "title": "PART 272—RULES OF PROCEDURE",
+      "chapter": "II",
+      "section_count": 5,
+      "char_count": 7454,
+      "file": "part-272.json"
+    },
+    {
+      "part": "281",
+      "title": "PART 281—STATEMENTS OF POLICY",
+      "chapter": "II",
+      "section_count": 1,
+      "char_count": 5881,
+      "file": "part-281.json"
+    },
+    {
+      "part": "302",
+      "title": "PART 302—REGULATIONS GOVERNING BANK SUPERVISION",
+      "chapter": "III",
+      "section_count": 5,
+      "char_count": 9535,
+      "file": "part-302.json"
+    },
+    {
+      "part": "303",
+      "title": "PART 303—FILING PROCEDURES",
+      "chapter": "III",
+      "section_count": 96,
+      "char_count": 204096,
+      "file": "part-303.json"
+    },
+    {
+      "part": "304",
+      "title": "PART 304—FORMS, INSTRUCTIONS, AND REPORTS",
+      "chapter": "III",
+      "section_count": 11,
+      "char_count": 13747,
+      "file": "part-304.json"
+    },
+    {
+      "part": "307",
+      "title": "PART 307—CERTIFICATION OF ASSUMPTION OF DEPOSITS AND NOTIFICATION OF CHANGES OF INSURED STATUS",
+      "chapter": "III",
+      "section_count": 5,
+      "char_count": 7701,
+      "file": "part-307.json"
+    },
+    {
+      "part": "308",
+      "title": "PART 308—RULES OF PRACTICE AND PROCEDURE",
+      "chapter": "III",
+      "section_count": 192,
+      "char_count": 393989,
+      "file": "part-308.json"
+    },
+    {
+      "part": "309",
+      "title": "PART 309—DISCLOSURE OF INFORMATION",
+      "chapter": "III",
+      "section_count": 7,
+      "char_count": 58849,
+      "file": "part-309.json"
+    },
+    {
+      "part": "310",
+      "title": "PART 310—PRIVACY ACT REGULATIONS",
+      "chapter": "III",
+      "section_count": 13,
+      "char_count": 17930,
+      "file": "part-310.json"
+    },
+    {
+      "part": "311",
+      "title": "PART 311—RULES GOVERNING PUBLIC OBSERVATION OF MEETINGS OF THE CORPORATION'S BOARD OF DIRECTORS",
+      "chapter": "III",
+      "section_count": 8,
+      "char_count": 16739,
+      "file": "part-311.json"
+    },
+    {
+      "part": "313",
+      "title": "PART 313—PROCEDURES FOR COLLECTION OF CORPORATE DEBT, CRIMINAL RESTITUTION DEBT, AND CIVIL MONEY PENALTY DEBT",
+      "chapter": "III",
+      "section_count": 74,
+      "char_count": 68324,
+      "file": "part-313.json"
+    },
+    {
+      "part": "314",
+      "title": "PART 314—INDEXING OF SPECIFIED REGULATORY THRESHOLDS",
+      "chapter": "III",
+      "section_count": 1,
+      "char_count": 6647,
+      "file": "part-314.json"
+    },
+    {
+      "part": "323",
+      "title": "PART 323—APPRAISALS",
+      "chapter": "III",
+      "section_count": 17,
+      "char_count": 39458,
+      "file": "part-323.json"
+    },
+    {
+      "part": "324",
+      "title": "PART 324—CAPITAL ADEQUACY OF FDIC-SUPERVISED INSTITUTIONS",
+      "chapter": "III",
+      "section_count": 80,
+      "char_count": 851466,
+      "file": "part-324.json"
+    },
+    {
+      "part": "325",
+      "title": "PART 325—STRESS TESTING",
+      "chapter": "III",
+      "section_count": 7,
+      "char_count": 17875,
+      "file": "part-325.json"
+    },
+    {
+      "part": "326",
+      "title": "PART 326—MINIMUM SECURITY DEVICES AND PROCEDURES AND BANK SECRECY ACT 1 COMPLIANCE",
+      "chapter": "III",
+      "section_count": 6,
+      "char_count": 6240,
+      "file": "part-326.json"
+    },
+    {
+      "part": "327",
+      "title": "PART 327—ASSESSMENTS",
+      "chapter": "III",
+      "section_count": 28,
+      "char_count": 348829,
+      "file": "part-327.json"
+    },
+    {
+      "part": "328",
+      "title": "PART 328—FDIC OFFICIAL SIGNS, ADVERTISEMENT OF MEMBERSHIP, FALSE ADVERTISING, MISREPRESENTATION OF INSURED STATUS, AND MISUSE OF THE FDIC'S NAME OR LOGO",
+      "chapter": "III",
+      "section_count": 19,
+      "char_count": 43731,
+      "file": "part-328.json"
+    },
+    {
+      "part": "329",
+      "title": "PART 329—LIQUIDITY RISK MEASUREMENT STANDARDS",
+      "chapter": "III",
+      "section_count": 27,
+      "char_count": 165017,
+      "file": "part-329.json"
+    },
+    {
+      "part": "330",
+      "title": "PART 330—DEPOSIT INSURANCE COVERAGE",
+      "chapter": "III",
+      "section_count": 15,
+      "char_count": 55055,
+      "file": "part-330.json"
+    },
+    {
+      "part": "331",
+      "title": "PART 331—FEDERAL INTEREST RATE AUTHORITY",
+      "chapter": "III",
+      "section_count": 4,
+      "char_count": 6713,
+      "file": "part-331.json"
+    },
+    {
+      "part": "332",
+      "title": "PART 332—PRIVACY OF CONSUMER FINANCIAL INFORMATION",
+      "chapter": "III",
+      "section_count": 19,
+      "char_count": 81898,
+      "file": "part-332.json"
+    },
+    {
+      "part": "333",
+      "title": "PART 333—EXTENSION OF CORPORATE POWERS",
+      "chapter": "III",
+      "section_count": 5,
+      "char_count": 7443,
+      "file": "part-333.json"
+    },
+    {
+      "part": "334",
+      "title": "PART 334—FAIR CREDIT REPORTING",
+      "chapter": "III",
+      "section_count": 7,
+      "char_count": 27202,
+      "file": "part-334.json"
+    },
+    {
+      "part": "335",
+      "title": "PART 335—SECURITIES OF STATE NONMEMBER BANKS AND STATE SAVINGS ASSOCIATIONS",
+      "chapter": "III",
+      "section_count": 22,
+      "char_count": 27693,
+      "file": "part-335.json"
+    },
+    {
+      "part": "336",
+      "title": "PART 336—FDIC EMPLOYEES",
+      "chapter": "III",
+      "section_count": 13,
+      "char_count": 16884,
+      "file": "part-336.json"
+    },
+    {
+      "part": "337",
+      "title": "PART 337—UNSAFE AND UNSOUND BANKING PRACTICES",
+      "chapter": "III",
+      "section_count": 9,
+      "char_count": 38185,
+      "file": "part-337.json"
+    },
+    {
+      "part": "338",
+      "title": "PART 338—FAIR HOUSING",
+      "chapter": "III",
+      "section_count": 9,
+      "char_count": 9962,
+      "file": "part-338.json"
+    },
+    {
+      "part": "339",
+      "title": "PART 339—LOANS IN AREAS HAVING SPECIAL FLOOD HAZARDS",
+      "chapter": "III",
+      "section_count": 12,
+      "char_count": 33788,
+      "file": "part-339.json"
+    },
+    {
+      "part": "340",
+      "title": "PART 340—RESTRICTIONS ON SALE OF ASSETS OF A FAILED INSTITUTION BY THE FEDERAL DEPOSIT INSURANCE CORPORATION",
+      "chapter": "III",
+      "section_count": 8,
+      "char_count": 11238,
+      "file": "part-340.json"
+    },
+    {
+      "part": "341",
+      "title": "PART 341—REGISTRATION OF SECURITIES TRANSFER AGENTS",
+      "chapter": "III",
+      "section_count": 6,
+      "char_count": 7207,
+      "file": "part-341.json"
+    },
+    {
+      "part": "343",
+      "title": "PART 343—CONSUMER PROTECTION IN SALES OF INSURANCE",
+      "chapter": "III",
+      "section_count": 7,
+      "char_count": 15106,
+      "file": "part-343.json"
+    },
+    {
+      "part": "344",
+      "title": "PART 344—RECORDKEEPING AND CONFIRMATION REQUIREMENTS FOR SECURITIES TRANSACTIONS",
+      "chapter": "III",
+      "section_count": 10,
+      "char_count": 30405,
+      "file": "part-344.json"
+    },
+    {
+      "part": "345",
+      "title": "PART 345—COMMUNITY REINVESTMENT",
+      "chapter": "III",
+      "section_count": 33,
+      "char_count": 475601,
+      "file": "part-345.json"
+    },
+    {
+      "part": "346",
+      "title": "PART 346—DISCLOSURE AND REPORTING OF CRA-RELATED AGREEMENTS",
+      "chapter": "III",
+      "section_count": 11,
+      "char_count": 49605,
+      "file": "part-346.json"
+    },
+    {
+      "part": "347",
+      "title": "PART 347—INTERNATIONAL BANKING",
+      "chapter": "III",
+      "section_count": 43,
+      "char_count": 93476,
+      "file": "part-347.json"
+    },
+    {
+      "part": "348",
+      "title": "PART 348—MANAGEMENT OFFICIAL INTERLOCKS",
+      "chapter": "III",
+      "section_count": 8,
+      "char_count": 17500,
+      "file": "part-348.json"
+    },
+    {
+      "part": "349",
+      "title": "PART 349—DERIVATIVES",
+      "chapter": "III",
+      "section_count": 30,
+      "char_count": 148824,
+      "file": "part-349.json"
+    },
+    {
+      "part": "351",
+      "title": "PART 351—PROPRIETARY TRADING AND CERTAIN INTERESTS IN AND RELATIONSHIPS WITH COVERED FUNDS",
+      "chapter": "III",
+      "section_count": 17,
+      "char_count": 193372,
+      "file": "part-351.json"
+    },
+    {
+      "part": "352",
+      "title": "PART 352—NONDISCRIMINATION ON THE BASIS OF DISABILITY",
+      "chapter": "III",
+      "section_count": 11,
+      "char_count": 14471,
+      "file": "part-352.json"
+    },
+    {
+      "part": "353",
+      "title": "PART 353—SUSPICIOUS ACTIVITY REPORTS",
+      "chapter": "III",
+      "section_count": 3,
+      "char_count": 9371,
+      "file": "part-353.json"
+    },
+    {
+      "part": "354",
+      "title": "PART 354—INDUSTRIAL BANKS",
+      "chapter": "III",
+      "section_count": 6,
+      "char_count": 8633,
+      "file": "part-354.json"
+    },
+    {
+      "part": "357",
+      "title": "PART 357—DETERMINATION OF ECONOMICALLY DEPRESSED REGIONS",
+      "chapter": "III",
+      "section_count": 1,
+      "char_count": 1148,
+      "file": "part-357.json"
+    },
+    {
+      "part": "359",
+      "title": "PART 359—GOLDEN PARACHUTE AND INDEMNIFICATION PAYMENTS",
+      "chapter": "III",
+      "section_count": 8,
+      "char_count": 28554,
+      "file": "part-359.json"
+    },
+    {
+      "part": "360",
+      "title": "PART 360—RESOLUTION AND RECEIVERSHIP RULES",
+      "chapter": "III",
+      "section_count": 19,
+      "char_count": 182209,
+      "file": "part-360.json"
+    },
+    {
+      "part": "361",
+      "title": "PART 361—MINORITY AND WOMEN OUTREACH PROGRAM CONTRACTING",
+      "chapter": "III",
+      "section_count": 6,
+      "char_count": 2846,
+      "file": "part-361.json"
+    },
+    {
+      "part": "362",
+      "title": "PART 362—ACTIVITIES OF INSURED STATE BANKS AND INSURED SAVINGS ASSOCIATIONS",
+      "chapter": "III",
+      "section_count": 18,
+      "char_count": 88451,
+      "file": "part-362.json"
+    },
+    {
+      "part": "363",
+      "title": "PART 363—ANNUAL INDEPENDENT AUDITS AND REPORTING REQUIREMENTS",
+      "chapter": "III",
+      "section_count": 9,
+      "char_count": 129193,
+      "file": "part-363.json"
+    },
+    {
+      "part": "364",
+      "title": "PART 364—STANDARDS FOR SAFETY AND SOUNDNESS",
+      "chapter": "III",
+      "section_count": 4,
+      "char_count": 45026,
+      "file": "part-364.json"
+    },
+    {
+      "part": "365",
+      "title": "PART 365—REAL ESTATE LENDING STANDARDS",
+      "chapter": "III",
+      "section_count": 3,
+      "char_count": 23378,
+      "file": "part-365.json"
+    },
+    {
+      "part": "366",
+      "title": "PART 366—MINIMUM STANDARDS OF INTEGRITY AND FITNESS FOR AN FDIC CONTRACTOR",
+      "chapter": "III",
+      "section_count": 18,
+      "char_count": 13395,
+      "file": "part-366.json"
+    },
+    {
+      "part": "367",
+      "title": "PART 367—SUSPENSION AND EXCLUSION OF CONTRACTOR AND TERMINATION OF CONTRACTS",
+      "chapter": "III",
+      "section_count": 17,
+      "char_count": 32471,
+      "file": "part-367.json"
+    },
+    {
+      "part": "368",
+      "title": "PART 368—GOVERNMENT SECURITIES SALES PRACTICES",
+      "chapter": "III",
+      "section_count": 6,
+      "char_count": 10364,
+      "file": "part-368.json"
+    },
+    {
+      "part": "369",
+      "title": "PART 369—PROHIBITION AGAINST USE OF INTERSTATE BRANCHES PRIMARILY FOR DEPOSIT PRODUCTION",
+      "chapter": "III",
+      "section_count": 5,
+      "char_count": 7364,
+      "file": "part-369.json"
+    },
+    {
+      "part": "370",
+      "title": "PART 370—RECORDKEEPING FOR TIMELY DEPOSIT INSURANCE DETERMINATION",
+      "chapter": "III",
+      "section_count": 13,
+      "char_count": 54249,
+      "file": "part-370.json"
+    },
+    {
+      "part": "371",
+      "title": "PART 371—RECORDKEEPING REQUIREMENTS FOR QUALIFIED FINANCIAL CONTRACTS",
+      "chapter": "III",
+      "section_count": 9,
+      "char_count": 71497,
+      "file": "part-371.json"
+    },
+    {
+      "part": "373",
+      "title": "PART 373—CREDIT RISK RETENTION",
+      "chapter": "III",
+      "section_count": 22,
+      "char_count": 167827,
+      "file": "part-373.json"
+    },
+    {
+      "part": "380",
+      "title": "PART 380—ORDERLY LIQUIDATION AUTHORITY",
+      "chapter": "III",
+      "section_count": 41,
+      "char_count": 146155,
+      "file": "part-380.json"
+    },
+    {
+      "part": "381",
+      "title": "PART 381—RESOLUTION PLANS",
+      "chapter": "III",
+      "section_count": 12,
+      "char_count": 74290,
+      "file": "part-381.json"
+    },
+    {
+      "part": "382",
+      "title": "PART 382—RESTRICTIONS ON QUALIFIED FINANCIAL CONTRACTS",
+      "chapter": "III",
+      "section_count": 6,
+      "char_count": 41153,
+      "file": "part-382.json"
+    },
+    {
+      "part": "390",
+      "title": "PART 390—REGULATIONS TRANSFERRED FROM THE OFFICE OF THRIFT SUPERVISION",
+      "chapter": "III",
+      "section_count": 57,
+      "char_count": 54634,
+      "file": "part-390.json"
+    },
+    {
+      "part": "400",
+      "title": "PART 400—EMPLOYEE FINANCIAL DISCLOSURE AND ETHICAL CONDUCT STANDARDS REGULATIONS",
+      "chapter": "IV",
+      "section_count": 1,
+      "char_count": 344,
+      "file": "part-400.json"
+    },
+    {
+      "part": "403",
+      "title": "PART 403—CLASSIFICATION, DECLASSIFICATION, AND SAFEGUARDING OF NATIONAL SECURITY INFORMATION",
+      "chapter": "IV",
+      "section_count": 11,
+      "char_count": 44019,
+      "file": "part-403.json"
+    },
+    {
+      "part": "404",
+      "title": "PART 404—INFORMATION DISCLOSURE",
+      "chapter": "IV",
+      "section_count": 37,
+      "char_count": 93426,
+      "file": "part-404.json"
+    },
+    {
+      "part": "407",
+      "title": "PART 407—REGULATIONS GOVERNING PUBLIC OBSERVATION OF EXIMBANK MEETINGS",
+      "chapter": "IV",
+      "section_count": 7,
+      "char_count": 14309,
+      "file": "part-407.json"
+    },
+    {
+      "part": "408",
+      "title": "PART 408—PROCEDURES FOR COMPLIANCE WITH THE NATIONAL ENVIRONMENTAL POLICY ACT",
+      "chapter": "IV",
+      "section_count": 7,
+      "char_count": 7336,
+      "file": "part-408.json"
+    },
+    {
+      "part": "410",
+      "title": "PART 410—ENFORCEMENT OF NONDISCRIMINATION ON THE BASIS OF HANDICAP IN PROGRAMS OR ACTIVITIES CONDUCTED BY EXPORT-IMPORT BANK OF THE UNITED STATES",
+      "chapter": "IV",
+      "section_count": 12,
+      "char_count": 20510,
+      "file": "part-410.json"
+    },
+    {
+      "part": "411",
+      "title": "PART 411—NEW RESTRICTIONS ON LOBBYING",
+      "chapter": "IV",
+      "section_count": 15,
+      "char_count": 28879,
+      "file": "part-411.json"
+    },
+    {
+      "part": "412",
+      "title": "PART 412—ACCEPTANCE OF PAYMENT FROM A NON-FEDERAL SOURCE FOR TRAVEL EXPENSES",
+      "chapter": "IV",
+      "section_count": 7,
+      "char_count": 7925,
+      "file": "part-412.json"
+    },
+    {
+      "part": "414",
+      "title": "PART 414—CONFERENCE AND OTHER FEES",
+      "chapter": "IV",
+      "section_count": 1,
+      "char_count": 344,
+      "file": "part-414.json"
+    },
+    {
+      "part": "600",
+      "title": "PART 600—ORGANIZATION AND FUNCTIONS",
+      "chapter": "VI",
+      "section_count": 5,
+      "char_count": 8466,
+      "file": "part-600.json"
+    },
+    {
+      "part": "601",
+      "title": "PART 601—EMPLOYEE RESPONSIBILITIES AND CONDUCT",
+      "chapter": "VI",
+      "section_count": 1,
+      "char_count": 384,
+      "file": "part-601.json"
+    },
+    {
+      "part": "602",
+      "title": "PART 602—RELEASING INFORMATION",
+      "chapter": "VI",
+      "section_count": 25,
+      "char_count": 25805,
+      "file": "part-602.json"
+    },
+    {
+      "part": "603",
+      "title": "PART 603—PRIVACY ACT REGULATIONS",
+      "chapter": "VI",
+      "section_count": 12,
+      "char_count": 12755,
+      "file": "part-603.json"
+    },
+    {
+      "part": "604",
+      "title": "PART 604—FARM CREDIT ADMINISTRATION BOARD MEETINGS",
+      "chapter": "VI",
+      "section_count": 9,
+      "char_count": 10933,
+      "file": "part-604.json"
+    },
+    {
+      "part": "605",
+      "title": "PART 605—INFORMATION",
+      "chapter": "VI",
+      "section_count": 3,
+      "char_count": 8065,
+      "file": "part-605.json"
+    },
+    {
+      "part": "606",
+      "title": "PART 606—ENFORCEMENT OF NONDISCRIMINATION ON THE BASIS OF HANDICAP IN PROGRAMS OR ACTIVITIES CONDUCTED BY THE FARM CREDIT ADMINISTRATION",
+      "chapter": "VI",
+      "section_count": 12,
+      "char_count": 21778,
+      "file": "part-606.json"
+    },
+    {
+      "part": "607",
+      "title": "PART 607—ASSESSMENT AND APPORTIONMENT OF ADMINISTRATIVE EXPENSES",
+      "chapter": "VI",
+      "section_count": 11,
+      "char_count": 17462,
+      "file": "part-607.json"
+    },
+    {
+      "part": "608",
+      "title": "PART 608—COLLECTION OF CLAIMS OWED THE UNITED STATES",
+      "chapter": "VI",
+      "section_count": 32,
+      "char_count": 45989,
+      "file": "part-608.json"
+    },
+    {
+      "part": "609",
+      "title": "PART 609—CYBER RISK MANAGEMENT",
+      "chapter": "VI",
+      "section_count": 5,
+      "char_count": 7975,
+      "file": "part-609.json"
+    },
+    {
+      "part": "610",
+      "title": "PART 610—REGISTRATION OF MORTGAGE LOAN ORIGINATORS",
+      "chapter": "VI",
+      "section_count": 1,
+      "char_count": 235,
+      "file": "part-610.json"
+    },
+    {
+      "part": "611",
+      "title": "PART 611—ORGANIZATION",
+      "chapter": "VI",
+      "section_count": 70,
+      "char_count": 173962,
+      "file": "part-611.json"
+    },
+    {
+      "part": "612",
+      "title": "PART 612—STANDARDS OF CONDUCT AND REFERRAL OF KNOWN OR SUSPECTED CRIMINAL VIOLATIONS",
+      "chapter": "VI",
+      "section_count": 11,
+      "char_count": 40595,
+      "file": "part-612.json"
+    },
+    {
+      "part": "613",
+      "title": "PART 613—ELIGIBILITY AND SCOPE OF FINANCING",
+      "chapter": "VI",
+      "section_count": 8,
+      "char_count": 27378,
+      "file": "part-613.json"
+    },
+    {
+      "part": "614",
+      "title": "PART 614—LOAN POLICIES AND OPERATIONS",
+      "chapter": "VI",
+      "section_count": 82,
+      "char_count": 175905,
+      "file": "part-614.json"
+    },
+    {
+      "part": "615",
+      "title": "PART 615—FUNDING AND FISCAL AFFAIRS, LOAN POLICIES AND OPERATIONS, AND FUNDING OPERATIONS",
+      "chapter": "VI",
+      "section_count": 78,
+      "char_count": 144064,
+      "file": "part-615.json"
+    },
+    {
+      "part": "616",
+      "title": "PART 616—LEASING",
+      "chapter": "VI",
+      "section_count": 9,
+      "char_count": 8332,
+      "file": "part-616.json"
+    },
+    {
+      "part": "617",
+      "title": "PART 617—BORROWER RIGHTS",
+      "chapter": "VI",
+      "section_count": 37,
+      "char_count": 48034,
+      "file": "part-617.json"
+    },
+    {
+      "part": "618",
+      "title": "PART 618—GENERAL PROVISIONS",
+      "chapter": "VI",
+      "section_count": 15,
+      "char_count": 34955,
+      "file": "part-618.json"
+    },
+    {
+      "part": "619",
+      "title": "PART 619—DEFINITIONS",
+      "chapter": "VI",
+      "section_count": 31,
+      "char_count": 6407,
+      "file": "part-619.json"
+    },
+    {
+      "part": "620",
+      "title": "PART 620—DISCLOSURE TO SHAREHOLDERS",
+      "chapter": "VI",
+      "section_count": 14,
+      "char_count": 75715,
+      "file": "part-620.json"
+    },
+    {
+      "part": "621",
+      "title": "PART 621—ACCOUNTING AND REPORTING REQUIREMENTS",
+      "chapter": "VI",
+      "section_count": 17,
+      "char_count": 32438,
+      "file": "part-621.json"
+    },
+    {
+      "part": "622",
+      "title": "PART 622—RULES OF PRACTICE AND PROCEDURE",
+      "chapter": "VI",
+      "section_count": 45,
+      "char_count": 52547,
+      "file": "part-622.json"
+    },
+    {
+      "part": "623",
+      "title": "PART 623—PRACTICE BEFORE THE FARM CREDIT ADMINISTRATION",
+      "chapter": "VI",
+      "section_count": 7,
+      "char_count": 12987,
+      "file": "part-623.json"
+    },
+    {
+      "part": "624",
+      "title": "PART 624—MARGIN AND CAPITAL REQUIREMENTS FOR COVERED SWAP ENTITIES",
+      "chapter": "VI",
+      "section_count": 14,
+      "char_count": 93084,
+      "file": "part-624.json"
+    },
+    {
+      "part": "625",
+      "title": "PART 625—APPLICATION FOR AWARD OF FEES AND OTHER EXPENSES UNDER THE EQUAL ACCESS TO JUSTICE ACT",
+      "chapter": "VI",
+      "section_count": 21,
+      "char_count": 21411,
+      "file": "part-625.json"
+    },
+    {
+      "part": "626",
+      "title": "PART 626—NONDISCRIMINATION IN LENDING",
+      "chapter": "VI",
+      "section_count": 7,
+      "char_count": 9437,
+      "file": "part-626.json"
+    },
+    {
+      "part": "627",
+      "title": "PART 627—TITLE IV CONSERVATORS, RECEIVERS, BRIDGE SYSTEM BANKS, AND VOLUNTARY LIQUIDATIONS",
+      "chapter": "VI",
+      "section_count": 8,
+      "char_count": 12047,
+      "file": "part-627.json"
+    },
+    {
+      "part": "628",
+      "title": "PART 628—CAPITAL ADEQUACY OF SYSTEM INSTITUTIONS",
+      "chapter": "VI",
+      "section_count": 32,
+      "char_count": 229347,
+      "file": "part-628.json"
+    },
+    {
+      "part": "630",
+      "title": "PART 630—DISCLOSURE TO INVESTORS IN SYSTEMWIDE AND CONSOLIDATED BANK DEBT OBLIGATIONS OF THE FARM CREDIT SYSTEM",
+      "chapter": "VI",
+      "section_count": 9,
+      "char_count": 52300,
+      "file": "part-630.json"
+    },
+    {
+      "part": "650",
+      "title": "PART 650—FEDERAL AGRICULTURAL MORTGAGE CORPORATION GENERAL PROVISIONS",
+      "chapter": "VI",
+      "section_count": 23,
+      "char_count": 25285,
+      "file": "part-650.json"
+    },
+    {
+      "part": "651",
+      "title": "PART 651—FEDERAL AGRICULTURAL MORTGAGE CORPORATION GOVERNANCE",
+      "chapter": "VI",
+      "section_count": 5,
+      "char_count": 9480,
+      "file": "part-651.json"
+    },
+    {
+      "part": "652",
+      "title": "PART 652—FEDERAL AGRICULTURAL MORTGAGE CORPORATION FUNDING AND FISCAL AFFAIRS",
+      "chapter": "VI",
+      "section_count": 26,
+      "char_count": 123989,
+      "file": "part-652.json"
+    },
+    {
+      "part": "653",
+      "title": "PART 653—FEDERAL AGRICULTURAL MORTGAGE CORPORATION RISK MANAGEMENT",
+      "chapter": "VI",
+      "section_count": 4,
+      "char_count": 4705,
+      "file": "part-653.json"
+    },
+    {
+      "part": "655",
+      "title": "PART 655—FEDERAL AGRICULTURAL MORTGAGE CORPORATION DISCLOSURE AND REPORTING REQUIREMENTS",
+      "chapter": "VI",
+      "section_count": 5,
+      "char_count": 7033,
+      "file": "part-655.json"
+    },
+    {
+      "part": "700",
+      "title": "PART 700—DEFINITIONS",
+      "chapter": "VII",
+      "section_count": 2,
+      "char_count": 5419,
+      "file": "part-700.json"
+    },
+    {
+      "part": "701",
+      "title": "PART 701—ORGANIZATION AND OPERATION OF FEDERAL CREDIT UNIONS",
+      "chapter": "VII",
+      "section_count": 26,
+      "char_count": 476439,
+      "file": "part-701.json"
+    },
+    {
+      "part": "702",
+      "title": "PART 702—CAPITAL ADEQUACY",
+      "chapter": "VII",
+      "section_count": 52,
+      "char_count": 233743,
+      "file": "part-702.json"
+    },
+    {
+      "part": "703",
+      "title": "PART 703—INVESTMENT AND DEPOSIT ACTIVITIES",
+      "chapter": "VII",
+      "section_count": 29,
+      "char_count": 70302,
+      "file": "part-703.json"
+    },
+    {
+      "part": "704",
+      "title": "PART 704—CORPORATE CREDIT UNIONS",
+      "chapter": "VII",
+      "section_count": 24,
+      "char_count": 233850,
+      "file": "part-704.json"
+    },
+    {
+      "part": "705",
+      "title": "PART 705—COMMUNITY DEVELOPMENT REVOLVING LOAN FUND ACCESS FOR CREDIT UNIONS",
+      "chapter": "VII",
+      "section_count": 10,
+      "char_count": 23443,
+      "file": "part-705.json"
+    },
+    {
+      "part": "707",
+      "title": "PART 707—TRUTH IN SAVINGS",
+      "chapter": "VII",
+      "section_count": 13,
+      "char_count": 265367,
+      "file": "part-707.json"
+    },
+    {
+      "part": "708a",
+      "title": "PART 708a—BANK CONVERSIONS AND MERGERS",
+      "chapter": "VII",
+      "section_count": 25,
+      "char_count": 80195,
+      "file": "part-708a.json"
+    },
+    {
+      "part": "708b",
+      "title": "PART 708b—MERGERS OF INSURED CREDIT UNIONS INTO OTHER CREDIT UNIONS; VOLUNTARY TERMINATION OR CONVERSION OF INSURED STATUS",
+      "chapter": "VII",
+      "section_count": 20,
+      "char_count": 81851,
+      "file": "part-708b.json"
+    },
+    {
+      "part": "709",
+      "title": "PART 709—INVOLUNTARY LIQUIDATION OF FEDERAL CREDIT UNIONS AND ADJUDICATION OF CREDITOR CLAIMS INVOLVING FEDERALLY INSURED CREDIT UNIONS IN LIQUIDATION",
+      "chapter": "VII",
+      "section_count": 13,
+      "char_count": 57774,
+      "file": "part-709.json"
+    },
+    {
+      "part": "710",
+      "title": "PART 710—VOLUNTARY LIQUIDATION",
+      "chapter": "VII",
+      "section_count": 10,
+      "char_count": 9618,
+      "file": "part-710.json"
+    },
+    {
+      "part": "711",
+      "title": "PART 711—MANAGEMENT OFFICIAL INTERLOCKS",
+      "chapter": "VII",
+      "section_count": 8,
+      "char_count": 15101,
+      "file": "part-711.json"
+    },
+    {
+      "part": "712",
+      "title": "PART 712—CREDIT UNION SERVICE ORGANIZATIONS (CUSOs)",
+      "chapter": "VII",
+      "section_count": 9,
+      "char_count": 21682,
+      "file": "part-712.json"
+    },
+    {
+      "part": "713",
+      "title": "PART 713—FIDELITY BOND AND INSURANCE COVERAGE FOR FEDERALLY INSURED CREDIT UNIONS",
+      "chapter": "VII",
+      "section_count": 7,
+      "char_count": 8595,
+      "file": "part-713.json"
+    },
+    {
+      "part": "714",
+      "title": "PART 714—LEASING",
+      "chapter": "VII",
+      "section_count": 9,
+      "char_count": 5859,
+      "file": "part-714.json"
+    },
+    {
+      "part": "715",
+      "title": "PART 715—SUPERVISORY COMMITTEE AUDITS AND VERIFICATIONS",
+      "chapter": "VII",
+      "section_count": 13,
+      "char_count": 26258,
+      "file": "part-715.json"
+    },
+    {
+      "part": "716",
+      "title": "PART 716—PRIVACY OF CONSUMER FINANCIAL INFORMATION",
+      "chapter": "VII",
+      "section_count": 1,
+      "char_count": 184,
+      "file": "part-716.json"
+    },
+    {
+      "part": "717",
+      "title": "PART 717—FAIR CREDIT REPORTING",
+      "chapter": "VII",
+      "section_count": 6,
+      "char_count": 35886,
+      "file": "part-717.json"
+    },
+    {
+      "part": "721",
+      "title": "PART 721—INCIDENTAL POWERS",
+      "chapter": "VII",
+      "section_count": 7,
+      "char_count": 18950,
+      "file": "part-721.json"
+    },
+    {
+      "part": "722",
+      "title": "PART 722—APPRAISALS",
+      "chapter": "VII",
+      "section_count": 10,
+      "char_count": 24245,
+      "file": "part-722.json"
+    },
+    {
+      "part": "723",
+      "title": "PART 723—MEMBER BUSINESS LOANS; COMMERCIAL LENDING",
+      "chapter": "VII",
+      "section_count": 10,
+      "char_count": 34947,
+      "file": "part-723.json"
+    },
+    {
+      "part": "724",
+      "title": "PART 724—TRUSTEES AND CUSTODIANS OF CERTAIN TAX-ADVANTAGED SAVINGS PLANS",
+      "chapter": "VII",
+      "section_count": 3,
+      "char_count": 2753,
+      "file": "part-724.json"
+    },
+    {
+      "part": "725",
+      "title": "PART 725—NATIONAL CREDIT UNION ADMINISTRATION CENTRAL LIQUIDITY FACILITY",
+      "chapter": "VII",
+      "section_count": 14,
+      "char_count": 27665,
+      "file": "part-725.json"
+    },
+    {
+      "part": "740",
+      "title": "PART 740—ACCURACY OF ADVERTISING AND NOTICE OF INSURED STATUS",
+      "chapter": "VII",
+      "section_count": 6,
+      "char_count": 9845,
+      "file": "part-740.json"
+    },
+    {
+      "part": "741",
+      "title": "PART 741—REQUIREMENTS FOR INSURANCE",
+      "chapter": "VII",
+      "section_count": 42,
+      "char_count": 109556,
+      "file": "part-741.json"
+    },
+    {
+      "part": "745",
+      "title": "PART 745—SHARE INSURANCE AND APPENDIX",
+      "chapter": "VII",
+      "section_count": 20,
+      "char_count": 76342,
+      "file": "part-745.json"
+    },
+    {
+      "part": "746",
+      "title": "PART 746—APPEALS PROCEDURES",
+      "chapter": "VII",
+      "section_count": 20,
+      "char_count": 49000,
+      "file": "part-746.json"
+    },
+    {
+      "part": "747",
+      "title": "PART 747—ADMINISTRATIVE ACTIONS, ADJUDICATIVE HEARINGS, RULES OF PRACTICE AND PROCEDURE, AND INVESTIGATIONS",
+      "chapter": "VII",
+      "section_count": 106,
+      "char_count": 173240,
+      "file": "part-747.json"
+    },
+    {
+      "part": "748",
+      "title": "PART 748—SECURITY PROGRAM, SUSPICIOUS TRANSACTIONS, CATASTROPHIC ACTS, CYBER INCIDENTS, AND BANK SECRECY ACT COMPLIANCE",
+      "chapter": "VII",
+      "section_count": 5,
+      "char_count": 41826,
+      "file": "part-748.json"
+    },
+    {
+      "part": "749",
+      "title": "PART 749—VITAL RECORDS PRESERVATION PROGRAM",
+      "chapter": "VII",
+      "section_count": 6,
+      "char_count": 4419,
+      "file": "part-749.json"
+    },
+    {
+      "part": "750",
+      "title": "PART 750—GOLDEN PARACHUTE AND INDEMNIFICATION PAYMENTS",
+      "chapter": "VII",
+      "section_count": 8,
+      "char_count": 24166,
+      "file": "part-750.json"
+    },
+    {
+      "part": "752",
+      "title": "PART 752—CONSENT TO SERVICE OF PERSONS CONVICTED OF, OR WHO HAVE PROGRAM ENTRIES FOR, CERTAIN CRIMINAL OFFENSES",
+      "chapter": "VII",
+      "section_count": 11,
+      "char_count": 24346,
+      "file": "part-752.json"
+    },
+    {
+      "part": "760",
+      "title": "PART 760—LOANS IN AREAS HAVING SPECIAL FLOOD HAZARDS",
+      "chapter": "VII",
+      "section_count": 12,
+      "char_count": 32874,
+      "file": "part-760.json"
+    },
+    {
+      "part": "761",
+      "title": "PART 761—REGISTRATION OF RESIDENTIAL MORTGAGE LOAN ORIGINATORS",
+      "chapter": "VII",
+      "section_count": 1,
+      "char_count": 236,
+      "file": "part-761.json"
+    },
+    {
+      "part": "790",
+      "title": "PART 790—DESCRIPTION OF NCUA; REQUESTS FOR AGENCY ACTION",
+      "chapter": "VII",
+      "section_count": 3,
+      "char_count": 19576,
+      "file": "part-790.json"
+    },
+    {
+      "part": "791",
+      "title": "PART 791—RULES OF NCUA BOARD PROCEDURE; PROMULGATION OF NCUA RULES AND REGULATIONS; PUBLIC OBSERVATION OF NCUA",
+      "chapter": "VII",
+      "section_count": 23,
+      "char_count": 36578,
+      "file": "part-791.json"
+    },
+    {
+      "part": "792",
+      "title": "PART 792—REQUESTS FOR INFORMATION UNDER THE FREEDOM OF INFORMATION ACT AND PRIVACY ACT, AND BY SUBPOENA; SECURITY PROCEDURES FOR CLASSIFIED INFORMATION",
+      "chapter": "VII",
+      "section_count": 62,
+      "char_count": 90838,
+      "file": "part-792.json"
+    },
+    {
+      "part": "793",
+      "title": "PART 793—TORT CLAIMS AGAINST THE GOVERNMENT",
+      "chapter": "VII",
+      "section_count": 10,
+      "char_count": 12741,
+      "file": "part-793.json"
+    },
+    {
+      "part": "794",
+      "title": "PART 794—ENFORCEMENT OF NONDISCRIMINATION ON THE BASIS OF HANDICAP IN PROGRAMS OR ACTIVITIES CONDUCTED BY THE NATIONAL CREDIT UNION ADMINISTRATION",
+      "chapter": "VII",
+      "section_count": 12,
+      "char_count": 22643,
+      "file": "part-794.json"
+    },
+    {
+      "part": "796",
+      "title": "PART 796—POST-EMPLOYMENT RESTRICTIONS FOR CERTAIN NCUA EXAMINERS",
+      "chapter": "VII",
+      "section_count": 6,
+      "char_count": 2932,
+      "file": "part-796.json"
+    },
+    {
+      "part": "797",
+      "title": "PART 797—PROCEDURES FOR DEBT COLLECTION",
+      "chapter": "VII",
+      "section_count": 25,
+      "char_count": 29469,
+      "file": "part-797.json"
+    },
+    {
+      "part": "1001",
+      "title": "PART 1001—FINANCIAL PRODUCTS OR SERVICES",
+      "chapter": "X",
+      "section_count": 2,
+      "char_count": 1277,
+      "file": "part-1001.json"
+    },
+    {
+      "part": "1002",
+      "title": "PART 1002—EQUAL CREDIT OPPORTUNITY ACT (REGULATION B)",
+      "chapter": "X",
+      "section_count": 37,
+      "char_count": 464352,
+      "file": "part-1002.json"
+    },
+    {
+      "part": "1003",
+      "title": "PART 1003—HOME MORTGAGE DISCLOSURE (REGULATION C)",
+      "chapter": "X",
+      "section_count": 9,
+      "char_count": 320246,
+      "file": "part-1003.json"
+    },
+    {
+      "part": "1004",
+      "title": "PART 1004—ALTERNATIVE MORTGAGE TRANSACTION PARITY (REGULATION D)",
+      "chapter": "X",
+      "section_count": 5,
+      "char_count": 17993,
+      "file": "part-1004.json"
+    },
+    {
+      "part": "1005",
+      "title": "PART 1005—ELECTRONIC FUND TRANSFERS (REGULATION E)",
+      "chapter": "X",
+      "section_count": 30,
+      "char_count": 805980,
+      "file": "part-1005.json"
+    },
+    {
+      "part": "1006",
+      "title": "PART 1006—DEBT COLLECTION PRACTICES (REGULATION F)",
+      "chapter": "X",
+      "section_count": 19,
+      "char_count": 212372,
+      "file": "part-1006.json"
+    },
+    {
+      "part": "1007",
+      "title": "PART 1007—S.A.F.E. MORTGAGE LICENSING ACT—FEDERAL REGISTRATION OF RESIDENTIAL MORTGAGE LOAN ORIGINATORS (REGULATION G)",
+      "chapter": "X",
+      "section_count": 6,
+      "char_count": 31238,
+      "file": "part-1007.json"
+    },
+    {
+      "part": "1008",
+      "title": "PART 1008—S.A.F.E. MORTGAGE LICENSING ACT—STATE COMPLIANCE AND BUREAU REGISTRATION SYSTEM (REGULATION H)",
+      "chapter": "X",
+      "section_count": 25,
+      "char_count": 57651,
+      "file": "part-1008.json"
+    },
+    {
+      "part": "1009",
+      "title": "PART 1009—DISCLOSURE REQUIREMENTS FOR DEPOSITORY INSTITUTIONS LACKING FEDERAL DEPOSIT INSURANCE (REGULATION I)",
+      "chapter": "X",
+      "section_count": 7,
+      "char_count": 7490,
+      "file": "part-1009.json"
+    },
+    {
+      "part": "1010",
+      "title": "PART 1010—LAND REGISTRATION (REGULATION J)",
+      "chapter": "X",
+      "section_count": 64,
+      "char_count": 226625,
+      "file": "part-1010.json"
+    },
+    {
+      "part": "1011",
+      "title": "PART 1011—PURCHASERS' REVOCATION RIGHTS, SALES PRACTICES AND STANDARDS (REGULATION K)",
+      "chapter": "X",
+      "section_count": 11,
+      "char_count": 13817,
+      "file": "part-1011.json"
+    },
+    {
+      "part": "1012",
+      "title": "PART 1012—SPECIAL RULES OF PRACTICE (REGULATION L)",
+      "chapter": "X",
+      "section_count": 14,
+      "char_count": 13158,
+      "file": "part-1012.json"
+    },
+    {
+      "part": "1013",
+      "title": "PART 1013—CONSUMER LEASING (REGULATION M)",
+      "chapter": "X",
+      "section_count": 11,
+      "char_count": 92103,
+      "file": "part-1013.json"
+    },
+    {
+      "part": "1014",
+      "title": "PART 1014—MORTGAGE ACTS AND PRACTICES—ADVERTISING (REGULATION N)",
+      "chapter": "X",
+      "section_count": 7,
+      "char_count": 10407,
+      "file": "part-1014.json"
+    },
+    {
+      "part": "1015",
+      "title": "PART 1015—MORTGAGE ASSISTANCE RELIEF SERVICES (REGULATION O)",
+      "chapter": "X",
+      "section_count": 11,
+      "char_count": 24689,
+      "file": "part-1015.json"
+    },
+    {
+      "part": "1016",
+      "title": "PART 1016—PRIVACY OF CONSUMER FINANCIAL INFORMATION (REGULATION P)",
+      "chapter": "X",
+      "section_count": 18,
+      "char_count": 113529,
+      "file": "part-1016.json"
+    },
+    {
+      "part": "1022",
+      "title": "PART 1022—FAIR CREDIT REPORTING (REGULATION V)",
+      "chapter": "X",
+      "section_count": 47,
+      "char_count": 237423,
+      "file": "part-1022.json"
+    },
+    {
+      "part": "1024",
+      "title": "PART 1024—REAL ESTATE SETTLEMENT PROCEDURES ACT (REGULATION X)",
+      "chapter": "X",
+      "section_count": 40,
+      "char_count": 454385,
+      "file": "part-1024.json"
+    },
+    {
+      "part": "1026",
+      "title": "PART 1026—TRUTH IN LENDING (REGULATION Z)",
+      "chapter": "X",
+      "section_count": 74,
+      "char_count": 3678215,
+      "file": "part-1026.json"
+    },
+    {
+      "part": "1030",
+      "title": "PART 1030—TRUTH IN SAVINGS (REGULATION DD)",
+      "chapter": "X",
+      "section_count": 15,
+      "char_count": 135623,
+      "file": "part-1030.json"
+    },
+    {
+      "part": "1033",
+      "title": "PART 1033—PERSONAL FINANCIAL DATA RIGHTS",
+      "chapter": "X",
+      "section_count": 20,
+      "char_count": 60882,
+      "file": "part-1033.json"
+    },
+    {
+      "part": "1041",
+      "title": "PART 1041—PAYDAY, VEHICLE TITLE, AND CERTAIN HIGH-COST INSTALLMENT LOANS",
+      "chapter": "X",
+      "section_count": 12,
+      "char_count": 144731,
+      "file": "part-1041.json"
+    },
+    {
+      "part": "1070",
+      "title": "PART 1070—DISCLOSURE OF RECORDS AND INFORMATION",
+      "chapter": "X",
+      "section_count": 50,
+      "char_count": 121795,
+      "file": "part-1070.json"
+    },
+    {
+      "part": "1071",
+      "title": "PART 1071—RULE IMPLEMENTING EQUAL ACCESS TO JUSTICE ACT",
+      "chapter": "X",
+      "section_count": 21,
+      "char_count": 21902,
+      "file": "part-1071.json"
+    },
+    {
+      "part": "1072",
+      "title": "PART 1072—ENFORCEMENT OF NONDISCRIMINATION ON THE BASIS OF DISABILITY IN PROGRAMS AND ACTIVITIES CONDUCTED BY THE BUREAU OF CONSUMER FINANCIAL PROTECTION",
+      "chapter": "X",
+      "section_count": 12,
+      "char_count": 24271,
+      "file": "part-1072.json"
+    },
+    {
+      "part": "1073",
+      "title": "PART 1073—PROCEDURES FOR BUREAU DEBT COLLECTION",
+      "chapter": "X",
+      "section_count": 27,
+      "char_count": 35246,
+      "file": "part-1073.json"
+    },
+    {
+      "part": "1074",
+      "title": "PART 1074—RULEMAKING AND GUIDANCE",
+      "chapter": "X",
+      "section_count": 3,
+      "char_count": 4347,
+      "file": "part-1074.json"
+    },
+    {
+      "part": "1075",
+      "title": "PART 1075—CONSUMER FINANCIAL CIVIL PENALTY FUND RULE",
+      "chapter": "X",
+      "section_count": 11,
+      "char_count": 18304,
+      "file": "part-1075.json"
+    },
+    {
+      "part": "1076",
+      "title": "PART 1076—CLAIMS AGAINST THE UNITED STATES",
+      "chapter": "X",
+      "section_count": 1,
+      "char_count": 1636,
+      "file": "part-1076.json"
+    },
+    {
+      "part": "1080",
+      "title": "PART 1080—RULES RELATING TO INVESTIGATIONS",
+      "chapter": "X",
+      "section_count": 14,
+      "char_count": 25054,
+      "file": "part-1080.json"
+    },
+    {
+      "part": "1081",
+      "title": "PART 1081—RULES OF PRACTICE FOR ADJUDICATION PROCEEDINGS",
+      "chapter": "X",
+      "section_count": 57,
+      "char_count": 132788,
+      "file": "part-1081.json"
+    },
+    {
+      "part": "1082",
+      "title": "PART 1082—STATE OFFICIAL NOTIFICATION RULES",
+      "chapter": "X",
+      "section_count": 1,
+      "char_count": 7659,
+      "file": "part-1082.json"
+    },
+    {
+      "part": "1083",
+      "title": "PART 1083—CIVIL PENALTY ADJUSTMENTS",
+      "chapter": "X",
+      "section_count": 1,
+      "char_count": 1228,
+      "file": "part-1083.json"
+    },
+    {
+      "part": "1090",
+      "title": "PART 1090—DEFINING LARGER PARTICIPANTS OF CERTAIN CONSUMER FINANCIAL PRODUCT AND SERVICE MARKETS",
+      "chapter": "X",
+      "section_count": 10,
+      "char_count": 34424,
+      "file": "part-1090.json"
+    },
+    {
+      "part": "1091",
+      "title": "PART 1091—PROCEDURES FOR SUPERVISORY DESIGNATION PROCEEDINGS",
+      "chapter": "X",
+      "section_count": 16,
+      "char_count": 32050,
+      "file": "part-1091.json"
+    },
+    {
+      "part": "1101",
+      "title": "PART 1101—DESCRIPTION OF OFFICE, PROCEDURES, PUBLIC INFORMATION",
+      "chapter": "XI",
+      "section_count": 5,
+      "char_count": 31060,
+      "file": "part-1101.json"
+    },
+    {
+      "part": "1102",
+      "title": "PART 1102—APPRAISER REGULATION",
+      "chapter": "XI",
+      "section_count": 55,
+      "char_count": 111835,
+      "file": "part-1102.json"
+    },
+    {
+      "part": "1200",
+      "title": "PART 1200—ORGANIZATION AND FUNCTIONS",
+      "chapter": "XII",
+      "section_count": 4,
+      "char_count": 13203,
+      "file": "part-1200.json"
+    },
+    {
+      "part": "1201",
+      "title": "PART 1201—GENERAL DEFINITIONS APPLYING TO ALL FEDERAL HOUSING FINANCE AGENCY REGULATIONS",
+      "chapter": "XII",
+      "section_count": 1,
+      "char_count": 7195,
+      "file": "part-1201.json"
+    },
+    {
+      "part": "1202",
+      "title": "PART 1202—FREEDOM OF INFORMATION ACT",
+      "chapter": "XII",
+      "section_count": 14,
+      "char_count": 49714,
+      "file": "part-1202.json"
+    },
+    {
+      "part": "1203",
+      "title": "PART 1203—EQUAL ACCESS TO JUSTICE ACT",
+      "chapter": "XII",
+      "section_count": 20,
+      "char_count": 21249,
+      "file": "part-1203.json"
+    },
+    {
+      "part": "1204",
+      "title": "PART 1204—PRIVACY ACT IMPLEMENTATION",
+      "chapter": "XII",
+      "section_count": 11,
+      "char_count": 35108,
+      "file": "part-1204.json"
+    },
+    {
+      "part": "1206",
+      "title": "PART 1206—ASSESSMENTS",
+      "chapter": "XII",
+      "section_count": 8,
+      "char_count": 9250,
+      "file": "part-1206.json"
+    },
+    {
+      "part": "1207",
+      "title": "PART 1207—MINORITY AND WOMEN OUTREACH PROGRAM",
+      "chapter": "XII",
+      "section_count": 4,
+      "char_count": 3474,
+      "file": "part-1207.json"
+    },
+    {
+      "part": "1208",
+      "title": "PART 1208—DEBT COLLECTION",
+      "chapter": "XII",
+      "section_count": 54,
+      "char_count": 74528,
+      "file": "part-1208.json"
+    },
+    {
+      "part": "1209",
+      "title": "PART 1209—RULES OF PRACTICE AND PROCEDURE",
+      "chapter": "XII",
+      "section_count": 58,
+      "char_count": 150808,
+      "file": "part-1209.json"
+    },
+    {
+      "part": "1211",
+      "title": "PART 1211—PROCEDURES",
+      "chapter": "XII",
+      "section_count": 6,
+      "char_count": 8150,
+      "file": "part-1211.json"
+    },
+    {
+      "part": "1212",
+      "title": "PART 1212—POST-EMPLOYMENT RESTRICTION FOR SENIOR EXAMINERS",
+      "chapter": "XII",
+      "section_count": 5,
+      "char_count": 4515,
+      "file": "part-1212.json"
+    },
+    {
+      "part": "1213",
+      "title": "PART 1213—OFFICE OF THE OMBUDSMAN",
+      "chapter": "XII",
+      "section_count": 7,
+      "char_count": 6810,
+      "file": "part-1213.json"
+    },
+    {
+      "part": "1214",
+      "title": "PART 1214—AVAILABILITY OF NON-PUBLIC INFORMATION",
+      "chapter": "XII",
+      "section_count": 4,
+      "char_count": 7899,
+      "file": "part-1214.json"
+    },
+    {
+      "part": "1215",
+      "title": "PART 1215—PRODUCTION OF FHFA RECORDS, INFORMATION, AND EMPLOYEE TESTIMONY IN THIRD-PARTY LEGAL PROCEEDINGS",
+      "chapter": "XII",
+      "section_count": 18,
+      "char_count": 21576,
+      "file": "part-1215.json"
+    },
+    {
+      "part": "1217",
+      "title": "PART 1217—PROGRAM FRAUD CIVIL REMEDIES ACT",
+      "chapter": "XII",
+      "section_count": 10,
+      "char_count": 19017,
+      "file": "part-1217.json"
+    },
+    {
+      "part": "1221",
+      "title": "PART 1221—MARGIN AND CAPITAL REQUIREMENTS FOR COVERED SWAP ENTITIES",
+      "chapter": "XII",
+      "section_count": 14,
+      "char_count": 91881,
+      "file": "part-1221.json"
+    },
+    {
+      "part": "1222",
+      "title": "PART 1222—APPRAISALS",
+      "chapter": "XII",
+      "section_count": 12,
+      "char_count": 24809,
+      "file": "part-1222.json"
+    },
+    {
+      "part": "1223",
+      "title": "PART 1223—MINORITY AND WOMEN INCLUSION",
+      "chapter": "XII",
+      "section_count": 9,
+      "char_count": 30403,
+      "file": "part-1223.json"
+    },
+    {
+      "part": "1225",
+      "title": "PART 1225—MINIMUM CAPITAL—TEMPORARY INCREASE",
+      "chapter": "XII",
+      "section_count": 5,
+      "char_count": 6500,
+      "file": "part-1225.json"
+    },
+    {
+      "part": "1227",
+      "title": "PART 1227—SUSPENDED COUNTERPARTY PROGRAM",
+      "chapter": "XII",
+      "section_count": 10,
+      "char_count": 23169,
+      "file": "part-1227.json"
+    },
+    {
+      "part": "1228",
+      "title": "PART 1228—RESTRICTIONS ON THE ACQUISITION OF, OR TAKING SECURITY INTERESTS IN, MORTGAGES ON PROPERTIES ENCUMBERED BY CERTAIN PRIVATE TRANSFER FEE COVENANTS AND RELATED SECURITIES",
+      "chapter": "XII",
+      "section_count": 4,
+      "char_count": 5244,
+      "file": "part-1228.json"
+    },
+    {
+      "part": "1229",
+      "title": "PART 1229—CAPITAL CLASSIFICATIONS AND PROMPT CORRECTIVE ACTION",
+      "chapter": "XII",
+      "section_count": 13,
+      "char_count": 36158,
+      "file": "part-1229.json"
+    },
+    {
+      "part": "1230",
+      "title": "PART 1230—EXECUTIVE COMPENSATION",
+      "chapter": "XII",
+      "section_count": 5,
+      "char_count": 10397,
+      "file": "part-1230.json"
+    },
+    {
+      "part": "1231",
+      "title": "PART 1231—GOLDEN PARACHUTE AND INDEMNIFICATION PAYMENTS",
+      "chapter": "XII",
+      "section_count": 6,
+      "char_count": 23453,
+      "file": "part-1231.json"
+    },
+    {
+      "part": "1233",
+      "title": "PART 1233—REPORTING OF FRAUDULENT FINANCIAL INSTRUMENTS",
+      "chapter": "XII",
+      "section_count": 6,
+      "char_count": 6697,
+      "file": "part-1233.json"
+    },
+    {
+      "part": "1234",
+      "title": "PART 1234—CREDIT RISK RETENTION",
+      "chapter": "XII",
+      "section_count": 20,
+      "char_count": 148228,
+      "file": "part-1234.json"
+    },
+    {
+      "part": "1235",
+      "title": "PART 1235—RECORD RETENTION FOR REGULATED ENTITIES AND OFFICE OF FINANCE",
+      "chapter": "XII",
+      "section_count": 7,
+      "char_count": 10134,
+      "file": "part-1235.json"
+    },
+    {
+      "part": "1236",
+      "title": "PART 1236—PRUDENTIAL MANAGEMENT AND OPERATIONS STANDARDS",
+      "chapter": "XII",
+      "section_count": 6,
+      "char_count": 45822,
+      "file": "part-1236.json"
+    },
+    {
+      "part": "1237",
+      "title": "PART 1237—CONSERVATORSHIP AND RECEIVERSHIP",
+      "chapter": "XII",
+      "section_count": 13,
+      "char_count": 15108,
+      "file": "part-1237.json"
+    },
+    {
+      "part": "1238",
+      "title": "PART 1238—STRESS TESTING OF REGULATED ENTITIES",
+      "chapter": "XII",
+      "section_count": 8,
+      "char_count": 8511,
+      "file": "part-1238.json"
+    },
+    {
+      "part": "1239",
+      "title": "PART 1239—RESPONSIBILITIES OF BOARDS OF DIRECTORS, CORPORATE PRACTICES, AND CORPORATE GOVERNANCE",
+      "chapter": "XII",
+      "section_count": 15,
+      "char_count": 33350,
+      "file": "part-1239.json"
+    },
+    {
+      "part": "1240",
+      "title": "PART 1240—CAPITAL ADEQUACY OF ENTERPRISES",
+      "chapter": "XII",
+      "section_count": 44,
+      "char_count": 391442,
+      "file": "part-1240.json"
+    },
+    {
+      "part": "1242",
+      "title": "PART 1242—RESOLUTION PLANNING",
+      "chapter": "XII",
+      "section_count": 8,
+      "char_count": 35382,
+      "file": "part-1242.json"
+    },
+    {
+      "part": "1248",
+      "title": "PART 1248—UNIFORM MORTGAGE-BACKED SECURITIES",
+      "chapter": "XII",
+      "section_count": 8,
+      "char_count": 13087,
+      "file": "part-1248.json"
+    },
+    {
+      "part": "1249",
+      "title": "PART 1249—BOOK-ENTRY PROCEDURES",
+      "chapter": "XII",
+      "section_count": 10,
+      "char_count": 14963,
+      "file": "part-1249.json"
+    },
+    {
+      "part": "1250",
+      "title": "PART 1250—FLOOD INSURANCE",
+      "chapter": "XII",
+      "section_count": 3,
+      "char_count": 3296,
+      "file": "part-1250.json"
+    },
+    {
+      "part": "1251",
+      "title": "PART 1251—CONTRIBUTIONS TO THE HOUSING TRUST AND CAPITAL MAGNET FUNDS",
+      "chapter": "XII",
+      "section_count": 4,
+      "char_count": 1449,
+      "file": "part-1251.json"
+    },
+    {
+      "part": "1252",
+      "title": "PART 1252—PORTFOLIO HOLDINGS",
+      "chapter": "XII",
+      "section_count": 2,
+      "char_count": 473,
+      "file": "part-1252.json"
+    },
+    {
+      "part": "1253",
+      "title": "PART 1253—PRIOR APPROVAL FOR ENTERPRISE PRODUCTS",
+      "chapter": "XII",
+      "section_count": 11,
+      "char_count": 21808,
+      "file": "part-1253.json"
+    },
+    {
+      "part": "1254",
+      "title": "PART 1254—VALIDATION AND APPROVAL OF CREDIT SCORE MODELS",
+      "chapter": "XII",
+      "section_count": 11,
+      "char_count": 19924,
+      "file": "part-1254.json"
+    },
+    {
+      "part": "1260",
+      "title": "PART 1260—SHARING OF INFORMATION AMONG FEDERAL HOME LOAN BANKS",
+      "chapter": "XII",
+      "section_count": 5,
+      "char_count": 9088,
+      "file": "part-1260.json"
+    },
+    {
+      "part": "1261",
+      "title": "PART 1261—FEDERAL HOME LOAN BANK DIRECTORS",
+      "chapter": "XII",
+      "section_count": 19,
+      "char_count": 46907,
+      "file": "part-1261.json"
+    },
+    {
+      "part": "1263",
+      "title": "PART 1263—MEMBERS OF THE BANKS",
+      "chapter": "XII",
+      "section_count": 29,
+      "char_count": 79024,
+      "file": "part-1263.json"
+    },
+    {
+      "part": "1264",
+      "title": "PART 1264—FEDERAL HOME LOAN BANK HOUSING ASSOCIATES",
+      "chapter": "XII",
+      "section_count": 6,
+      "char_count": 9985,
+      "file": "part-1264.json"
+    },
+    {
+      "part": "1265",
+      "title": "PART 1265—CORE MISSION ACTIVITIES",
+      "chapter": "XII",
+      "section_count": 3,
+      "char_count": 3959,
+      "file": "part-1265.json"
+    },
+    {
+      "part": "1266",
+      "title": "PART 1266—ADVANCES",
+      "chapter": "XII",
+      "section_count": 16,
+      "char_count": 36946,
+      "file": "part-1266.json"
+    },
+    {
+      "part": "1267",
+      "title": "PART 1267—FEDERAL HOME LOAN BANK INVESTMENTS",
+      "chapter": "XII",
+      "section_count": 4,
+      "char_count": 10113,
+      "file": "part-1267.json"
+    },
+    {
+      "part": "1268",
+      "title": "PART 1268—ACQUIRED MEMBER ASSETS",
+      "chapter": "XII",
+      "section_count": 8,
+      "char_count": 13552,
+      "file": "part-1268.json"
+    },
+    {
+      "part": "1269",
+      "title": "PART 1269—STANDBY LETTERS OF CREDIT",
+      "chapter": "XII",
+      "section_count": 5,
+      "char_count": 7120,
+      "file": "part-1269.json"
+    },
+    {
+      "part": "1270",
+      "title": "PART 1270—LIABILITIES",
+      "chapter": "XII",
+      "section_count": 20,
+      "char_count": 33267,
+      "file": "part-1270.json"
+    },
+    {
+      "part": "1271",
+      "title": "PART 1271—MISCELLANEOUS FEDERAL HOME LOAN BANK OPERATIONS AND AUTHORITIES",
+      "chapter": "XII",
+      "section_count": 28,
+      "char_count": 23007,
+      "file": "part-1271.json"
+    },
+    {
+      "part": "1272",
+      "title": "PART 1272—NEW BUSINESS ACTIVITIES",
+      "chapter": "XII",
+      "section_count": 7,
+      "char_count": 5723,
+      "file": "part-1272.json"
+    },
+    {
+      "part": "1273",
+      "title": "PART 1273—OFFICE OF FINANCE",
+      "chapter": "XII",
+      "section_count": 10,
+      "char_count": 28369,
+      "file": "part-1273.json"
+    },
+    {
+      "part": "1274",
+      "title": "PART 1274—FINANCIAL STATEMENTS OF THE BANKS",
+      "chapter": "XII",
+      "section_count": 3,
+      "char_count": 1929,
+      "file": "part-1274.json"
+    },
+    {
+      "part": "1277",
+      "title": "PART 1277—FEDERAL HOME LOAN BANK CAPITAL REQUIREMENTS, CAPITAL STOCK AND CAPITAL PLANS",
+      "chapter": "XII",
+      "section_count": 18,
+      "char_count": 71635,
+      "file": "part-1277.json"
+    },
+    {
+      "part": "1278",
+      "title": "PART 1278—VOLUNTARY MERGERS OF FEDERAL HOME LOAN BANKS",
+      "chapter": "XII",
+      "section_count": 7,
+      "char_count": 17514,
+      "file": "part-1278.json"
+    },
+    {
+      "part": "1281",
+      "title": "PART 1281—FEDERAL HOME LOAN BANK HOUSING GOALS",
+      "chapter": "XII",
+      "section_count": 8,
+      "char_count": 25486,
+      "file": "part-1281.json"
+    },
+    {
+      "part": "1282",
+      "title": "PART 1282—ENTERPRISE HOUSING GOALS AND MISSION",
+      "chapter": "XII",
+      "section_count": 30,
+      "char_count": 113473,
+      "file": "part-1282.json"
+    },
+    {
+      "part": "1290",
+      "title": "PART 1290—COMMUNITY SUPPORT REQUIREMENTS",
+      "chapter": "XII",
+      "section_count": 8,
+      "char_count": 18954,
+      "file": "part-1290.json"
+    },
+    {
+      "part": "1291",
+      "title": "PART 1291—FEDERAL HOME LOAN BANKS' AFFORDABLE HOUSING PROGRAM",
+      "chapter": "XII",
+      "section_count": 36,
+      "char_count": 109228,
+      "file": "part-1291.json"
+    },
+    {
+      "part": "1292",
+      "title": "PART 1292—COMMUNITY INVESTMENT CASH ADVANCE PROGRAMS",
+      "chapter": "XII",
+      "section_count": 7,
+      "char_count": 15630,
+      "file": "part-1292.json"
+    },
+    {
+      "part": "1301",
+      "title": "PART 1301—FREEDOM OF INFORMATION",
+      "chapter": "XIII",
+      "section_count": 12,
+      "char_count": 55495,
+      "file": "part-1301.json"
+    },
+    {
+      "part": "1310",
+      "title": "PART 1310—AUTHORITY TO REQUIRE SUPERVISION AND REGULATION OF CERTAIN NONBANK FINANCIAL COMPANIES",
+      "chapter": "XIII",
+      "section_count": 11,
+      "char_count": 65270,
+      "file": "part-1310.json"
+    },
+    {
+      "part": "1320",
+      "title": "PART 1320—DESIGNATION OF FINANCIAL MARKET UTILITIES",
+      "chapter": "XIII",
+      "section_count": 10,
+      "char_count": 19365,
+      "file": "part-1320.json"
+    },
+    {
+      "part": "1400",
+      "title": "PART 1400—ORGANIZATION AND FUNCTIONS",
+      "chapter": "XIV",
+      "section_count": 3,
+      "char_count": 983,
+      "file": "part-1400.json"
+    },
+    {
+      "part": "1401",
+      "title": "PART 1401—EMPLOYEE RESPONSIBILITIES AND CONDUCT",
+      "chapter": "XIV",
+      "section_count": 1,
+      "char_count": 412,
+      "file": "part-1401.json"
+    },
+    {
+      "part": "1402",
+      "title": "PART 1402—RELEASING INFORMATION",
+      "chapter": "XIV",
+      "section_count": 14,
+      "char_count": 32296,
+      "file": "part-1402.json"
+    },
+    {
+      "part": "1403",
+      "title": "PART 1403—PRIVACY ACT REGULATIONS",
+      "chapter": "XIV",
+      "section_count": 12,
+      "char_count": 10032,
+      "file": "part-1403.json"
+    },
+    {
+      "part": "1408",
+      "title": "PART 1408—COLLECTION OF CLAIMS OWED THE UNITED STATES",
+      "chapter": "XIV",
+      "section_count": 32,
+      "char_count": 47061,
+      "file": "part-1408.json"
+    },
+    {
+      "part": "1410",
+      "title": "PART 1410—PREMIUMS",
+      "chapter": "XIV",
+      "section_count": 7,
+      "char_count": 13640,
+      "file": "part-1410.json"
+    },
+    {
+      "part": "1411",
+      "title": "PART 1411—RULES OF PRACTICE AND PROCEDURE",
+      "chapter": "XIV",
+      "section_count": 1,
+      "char_count": 269,
+      "file": "part-1411.json"
+    },
+    {
+      "part": "1412",
+      "title": "PART 1412—GOLDEN PARACHUTE AND INDEMNIFICATION PAYMENTS",
+      "chapter": "XIV",
+      "section_count": 8,
+      "char_count": 23089,
+      "file": "part-1412.json"
+    },
+    {
+      "part": "1500",
+      "title": "PART 1500—MERCHANT BANKING INVESTMENTS",
+      "chapter": "XV",
+      "section_count": 8,
+      "char_count": 27799,
+      "file": "part-1500.json"
+    },
+    {
+      "part": "1501",
+      "title": "PART 1501—FINANCIAL SUBSIDIARIES",
+      "chapter": "XV",
+      "section_count": 3,
+      "char_count": 8079,
+      "file": "part-1501.json"
+    },
+    {
+      "part": "1510",
+      "title": "PART 1510—RESOLUTION FUNDING CORPORATION OPERATIONS",
+      "chapter": "XV",
+      "section_count": 8,
+      "char_count": 11882,
+      "file": "part-1510.json"
+    },
+    {
+      "part": "1511",
+      "title": "PART 1511—BOOK-ENTRY PROCEDURE",
+      "chapter": "XV",
+      "section_count": 9,
+      "char_count": 18062,
+      "file": "part-1511.json"
+    },
+    {
+      "part": "1600",
+      "title": "PART 1600—ORGANIZATION AND FUNCTIONS OF THE OFFICE OF FINANCIAL RESEARCH",
+      "chapter": "XVI",
+      "section_count": 1,
+      "char_count": 10341,
+      "file": "part-1600.json"
+    },
+    {
+      "part": "1610",
+      "title": "PART 1610—REGULATORY DATA COLLECTIONS",
+      "chapter": "XVI",
+      "section_count": 5,
+      "char_count": 28596,
+      "file": "part-1610.json"
+    },
+    {
+      "part": "1777",
+      "title": "PART 1777—PROMPT CORRECTIVE ACTION",
+      "chapter": "XVII",
+      "section_count": 15,
+      "char_count": 46858,
+      "file": "part-1777.json"
+    },
+    {
+      "part": "1805",
+      "title": "PART 1805—COMMUNITY DEVELOPMENT FINANCIAL INSTITUTIONS PROGRAM",
+      "chapter": "XVIII",
+      "section_count": 37,
+      "char_count": 67092,
+      "file": "part-1805.json"
+    },
+    {
+      "part": "1806",
+      "title": "PART 1806—BANK ENTERPRISE AWARD PROGRAM",
+      "chapter": "XVIII",
+      "section_count": 20,
+      "char_count": 46759,
+      "file": "part-1806.json"
+    },
+    {
+      "part": "1807",
+      "title": "PART 1807—CAPITAL MAGNET FUND",
+      "chapter": "XVIII",
+      "section_count": 36,
+      "char_count": 68862,
+      "file": "part-1807.json"
+    },
+    {
+      "part": "1808",
+      "title": "PART 1808—COMMUNITY DEVELOPMENT FINANCIAL INSTITUTIONS BOND GUARANTEE PROGRAM",
+      "chapter": "XVIII",
+      "section_count": 55,
+      "char_count": 115205,
+      "file": "part-1808.json"
+    },
+    {
+      "part": "1815",
+      "title": "PART 1815—ENVIRONMENTAL QUALITY",
+      "chapter": "XVIII",
+      "section_count": 16,
+      "char_count": 18617,
+      "file": "part-1815.json"
+    }
+  ]
+}

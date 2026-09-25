@@ -1,0 +1,75 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-1251",
+  "title": "PART 1251—CONTRIBUTIONS TO THE HOUSING TRUST AND CAPITAL MAGNET FUNDS",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:24+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XII",
+      "heading": "CHAPTER XII—FEDERAL HOUSING FINANCE AGENCY"
+    },
+    "subchapter": {
+      "id": "C",
+      "heading": "SUBCHAPTER C—ENTERPRISES"
+    },
+    "part": "1251",
+    "citation": "12 CFR Part 1251",
+    "authority": "Authority: 12 U.S.C. 1452(c), 1718(b), 4511(b), 4513(a), 4514(a), 4526(a), and 4567.",
+    "source_note": "Source: 79 FR 74597, Dec. 16, 2014, unless otherwise noted.",
+    "section_count": 4,
+    "char_count": 1449
+  },
+  "sections": [
+    {
+      "id": "1251.1",
+      "type": "section",
+      "citation": "12 CFR 1251.1",
+      "heading": "§ 1251.1 Purpose.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1251.1",
+      "source_citation": null,
+      "text": "The purpose of this part is to implement a prohibition against an Enterprise redirecting the cost of any allocation to the Housing Trust Fund or the Capital Magnet Fund to originators of mortgages purchased or securitized by an Enterprise.",
+      "images": []
+    },
+    {
+      "id": "1251.2",
+      "type": "section",
+      "citation": "12 CFR 1251.2",
+      "heading": "§ 1251.2 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1251.2",
+      "source_citation": null,
+      "text": "The following definitions apply to the terms used in and related specifically to this part. Definitions of other terms may be found in 12 CFR part 1201, General Definitions Applying to All Federal Housing Finance Agency Regulations:\nCapital Magnet Fund means that Fund established at section 1339(a) of the Safety and Soundness Act, 12 U.S.C. 4569(a).\nHousing Trust Fund means that Fund established by section 1338(a) of the Safety and Soundness Act, 12 U.S.C. 4568(a).",
+      "images": []
+    },
+    {
+      "id": "1251.3",
+      "type": "section",
+      "citation": "12 CFR 1251.3",
+      "heading": "§ 1251.3 Prohibition on pass-through of cost of allocation; enforcement.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1251.3",
+      "source_citation": null,
+      "text": "(a) In general. No Enterprise shall re-direct or pass through the cost of any allocation to the Housing Trust Fund or the Capital Magnet Fund required pursuant to section 1337(a) of the Safety and Soundness Act, 12 U.S.C. 4567(a), through increased charges or fees, or decreased premiums, or in any other manner, to the originators of mortgages purchased or securitized by the Enterprise.\n(b) Enforcement. Compliance by each Enterprise with the foregoing prohibition shall be enforced under subpart 3 of part B of the Safety and Soundness Act, 12 U.S.C. 4581-89.",
+      "images": []
+    },
+    {
+      "id": "1251.4",
+      "type": "section",
+      "citation": "12 CFR 1251.4",
+      "heading": "§ 1251.4 Submission of information.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1251.4",
+      "source_citation": null,
+      "text": "The Director may issue guidance, orders, or notices on compliance with section 1337 and this part by the Enterprises, which may include information submissions by the Enterprises.",
+      "images": []
+    }
+  ]
+}

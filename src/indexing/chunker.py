@@ -123,9 +123,16 @@ def chunk_ecfr_part(
 
     chunks: list[Chunk] = []
     for section in part["sections"]:
+        # Defense-in-depth: eCFR's hierarchy_metadata (source of `citation`)
+        # has been observed missing entirely for a full-title fetch (see
+        # scrapers/ecfr_scraper.py's fallback_hierarchy). The scraper now
+        # backfills it, but fall back here too so a chunk's citation is
+        # never silently null even if a future upstream gap slips through.
+        citation = section.get("citation") or f"{pm['cfr_title']} CFR {section['id']}"
         section_metadata = {
             **base_metadata,
-            "citation": section.get("citation"),
+            "citation": citation,
+            "section_id": section.get("id"),
             "heading": section.get("heading"),
             "subpart": (section.get("subpart") or {}).get("heading"),
             "source_url": section.get("url"),

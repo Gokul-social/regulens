@@ -1,0 +1,63 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-224",
+  "title": "PART 224—BORROWERS OF SECURITIES CREDIT (REGULATION X)",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:23+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "II",
+      "heading": "CHAPTER II—FEDERAL RESERVE SYSTEM"
+    },
+    "subchapter": {
+      "id": "A",
+      "heading": "SUBCHAPTER A—BOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM"
+    },
+    "part": "224",
+    "citation": "12 CFR Part 224",
+    "authority": "Authority: 15 U.S.C. 78g.",
+    "source_note": "Source: Reg. X, 48 FR 56572, Dec. 22, 1983, unless otherwise noted.",
+    "section_count": 3,
+    "char_count": 3768
+  },
+  "sections": [
+    {
+      "id": "224.1",
+      "type": "section",
+      "citation": "12 CFR 224.1",
+      "heading": "§ 224.1 Authority, purpose, and scope.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-224.1",
+      "source_citation": "[Reg. X, 48 FR 56572, Dec. 22, 1983, as amended by Reg. X, 63 FR 2839, Jan. 16, 1998]",
+      "text": "(a) Authority and purpose. Regulation X (this part) is issued by the Board of Governors of the Federal Reserve System (the Board) under the Securities Exchange Act of 1934, as amended (the Act) (15 U.S.C. 78a et seq.). This part implements section 7(f) of the Act (15 U.S.C. 78g(f)), the purpose of which is to require that credit obtained within or outside the United States complies with the limitations of the Board's Margin Regulations T and U (12 CFR parts 220 and 221, respectively).\n(b) Scope and exemptions. The Act and this part apply the Board's margin regulations to United States persons and foreign persons controlled by or acting on behalf of or in conjunction with United States persons (hereinafter borrowers), who obtain credit outside the United States to purchase or carry United States securities, or within the United States to purchase or carry any securities (both types of credit are hereinafter referred to as purpose credit). The following borrowers are exempt from the Act and this part:\n(1) Any borrower who obtains purpose credit within the United States, unless the borrower willfully causes the credit to be extended in contravention of Regulations T or U.\n(2) Any borrower whose permanent residence is outside the United States and who does not obtain or have outstanding, during any calendar year, a total of more than $100,000 in purpose credit obtained outside the United States; and\n(3) Any borrower who is exempt by Order upon terms and conditions set by the Board.",
+      "images": []
+    },
+    {
+      "id": "224.2",
+      "type": "section",
+      "citation": "12 CFR 224.2",
+      "heading": "§ 224.2 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-224.2",
+      "source_citation": "[Reg. X, 48 FR 56572, Dec. 22, 1983, as amended by Reg. X, 63 FR 2839, Jan. 16, 1998]",
+      "text": "The terms used in this part have the meanings given to them in sections 3(a) and 7(f) of the Act, and in Regulations T and U. Section 7(f) of the Act contains the following definitions:\n(a) United States person includes a person which is organized or exists under the laws of any State or, in the case of a natural person, a citizen or resident of the United States; a domestic estate; or a trust in which one or more of the foregoing persons has a cumulative direct or indirect beneficial interest in excess of 50 per centum of the valve of the trust.\n(b) United States security means a security (other than an exempted security) issued by a person incorporated under the laws of any State, or whose principal place of business is within a State.\n(c) Foreign person controlled by a United States person includes any noncorporate entity in which United States persons directly or indirectly have more than a 50 per centum beneficial interest, and any corporation in which one or more United States persons, directly or indirectly, own stock possessing more than 50 per centum of the total combined voting power of all classes of stock entitled to vote, or more than 50 per centum of the total value of shares of all classes of stock.",
+      "images": []
+    },
+    {
+      "id": "224.3",
+      "type": "section",
+      "citation": "12 CFR 224.3",
+      "heading": "§ 224.3 Margin regulations to be applied by nonexempted borrowers.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-224.3",
+      "source_citation": "[Reg. X, 63 FR 2839, Jan. 16, 1998]",
+      "text": "(a) Credit transactions outside the United States. No borrower shall obtain purpose credit from outside the United States unless it conforms to the following margin regulations:\n(1) Regulation T (12 CFR part 220) if the credit is obtained from a foreign branch of a broker-dealer;\n(2) Regulation U (12 CFR part 221), as it applies to banks, if the credit is obtained from a foreign branch of a bank, except for the requirement of a purpose statement (12 CFR 221.3(c)(1)(i) and (c)(2)(i)); and\n(3) Regulation U (12 CFR part 221), as it applies to nonbank lenders, if the credit is obtained from any other lender outside the United States, except for the requirement of a purpose statement (12 CFR 221.3(c)(1)(ii) and (c)(2)(ii)).\n(b) Credit transactions within the United States. Any borrower who willfully causes credit to be extended in contravention of Regulations T and U (12 CFR parts 220 and 221), and who, therefore, is not exempted by § 224.1(b)(1), must conform the credit to the margin regulation that applies to the lender.",
+      "images": []
+    }
+  ]
+}

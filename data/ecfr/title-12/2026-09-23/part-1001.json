@@ -1,0 +1,48 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-1001",
+  "title": "PART 1001—FINANCIAL PRODUCTS OR SERVICES",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:24+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "X",
+      "heading": "CHAPTER X—CONSUMER FINANCIAL PROTECTION BUREAU"
+    },
+    "subchapter": null,
+    "part": "1001",
+    "citation": "12 CFR Part 1001",
+    "authority": "Authority: 12 U.S.C. 5481(15)(A)(xi); and 12 U.S.C. 5512(b)(1).",
+    "source_note": "Source: 80 FR 37526, June 30, 2015, unless otherwise noted.",
+    "section_count": 2,
+    "char_count": 1277
+  },
+  "sections": [
+    {
+      "id": "1001.1",
+      "type": "section",
+      "citation": "12 CFR 1001.1",
+      "heading": "§ 1001.1 Authority and purpose.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1001.1",
+      "source_citation": null,
+      "text": "Under 12 U.S.C. 5481(15)(A)(xi), the Bureau is authorized to define certain financial products or services for purposes of title X of the Dodd-Frank Act, Public Law 111-203, 124 Stat. 1376 (2010) (Title X) in addition to those defined in 12 U.S.C. 5481(15)(A)(i)-(x). The purpose of this part is to implement that authority.",
+      "images": []
+    },
+    {
+      "id": "1001.2",
+      "type": "section",
+      "citation": "12 CFR 1001.2",
+      "heading": "§ 1001.2 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1001.2",
+      "source_citation": "[80 FR 37526, June 30, 2015, as amended at 89 FR 90989, Nov. 18, 2024]",
+      "text": "Except as otherwise provided in Title X, in addition to the definitions set forth in 12 U.S.C. 5481(15)(A)(i)-(x), the term “financial product or service” means, for purposes of Title X:\n(a) Extending or brokering leases of an automobile, as automobile is defined by 12 CFR 1090.108(a), where the lease:\n(1) Qualifies as a full-payout lease and a net lease, as provided by 12 CFR 23.3(a), and has an initial term of not less than 90 days, as provided by 12 CFR 23.11; and\n(2) Is not a financial product or service under 12 U.S.C. 5481(15)(A)(ii).\n(b) Providing financial data processing products or services by any technological means, including processing, storing, aggregating, or transmitting financial or banking data, alone or in connection with another product or service, where the financial data processing is not offered or provided by a person who, by operation of 12 U.S.C. 5481(15)(A)(vii)(I) or (II), is not a covered person.\n(c) [Reserved]",
+      "images": []
+    }
+  ]
+}

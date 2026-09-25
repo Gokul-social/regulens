@@ -1,0 +1,75 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-653",
+  "title": "PART 653—FEDERAL AGRICULTURAL MORTGAGE CORPORATION RISK MANAGEMENT",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:23+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "VI",
+      "heading": "CHAPTER VI—FARM CREDIT ADMINISTRATION"
+    },
+    "subchapter": {
+      "id": "B",
+      "heading": "SUBCHAPTER B—FARM CREDIT SYSTEM"
+    },
+    "part": "653",
+    "citation": "12 CFR Part 653",
+    "authority": "Authority: Secs. 8.3, 8.4, 8.6, 8.8, and 8.10 of Pub. L. 92-181, 85 Stat. 583 (12 U.S.C. 2279aa-3, 2279aa-4, 2279aa-6, 2279aa-8, and 2279aa-10).",
+    "source_note": "Source: 81 FR 49154, July 27, 2016, unless otherwise noted.",
+    "section_count": 4,
+    "char_count": 4705
+  },
+  "sections": [
+    {
+      "id": "653.1",
+      "type": "section",
+      "citation": "12 CFR 653.1",
+      "heading": "§ 653.1 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-653.1",
+      "source_citation": null,
+      "text": "The following definitions apply to this part:\nCorporation means the Federal Agricultural Mortgage Corporation and its affiliates.\nFCA means the Farm Credit Administration, an independent Federal agency of the executive branch.\nOSMO means the FCA Office of Secondary Market Oversight, which is responsible for the general supervision of the safe and sound exercise of the Corporation's powers, functions, and duties and compliance with laws and regulations.",
+      "images": []
+    },
+    {
+      "id": "653.2",
+      "type": "section",
+      "citation": "12 CFR 653.2",
+      "heading": "§ 653.2 General.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-653.2",
+      "source_citation": null,
+      "text": "The Corporation's board of directors must approve the overall risk-appetite of the Corporation and regularly monitor internal controls to provide reasonable assurance that risk-taking activities are conducted in a safe and sound manner.",
+      "images": []
+    },
+    {
+      "id": "653.3",
+      "type": "section",
+      "citation": "12 CFR 653.3",
+      "heading": "§ 653.3 Risk management.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-653.3",
+      "source_citation": null,
+      "text": "(a) Risk management program. The Corporation's board of directors must establish, maintain, and periodically update an enterprise-wide risk management program addressing how the Corporation's activities are exercised in a safe and sound manner. The implementation of the risk management program may reside with senior management. The risk management program at a minimum must:\n(1) Periodically assess and document the Corporation's risk profile.\n(2) Align the Corporation's risk profile with the board-approved risk appetite and the Corporation's operational planning strategies and objectives.\n(3) Specify management's authority to carry out risk management responsibilities.\n(4) Integrate risk management and control objectives into management goals and compensation structures.\n(5) Comply with all applicable FCA regulations and policies.\n(b) Risk committee. The Corporation's board-level risk committee assists the full board of directors in the oversight of the enterprise-wide risk management program of the Corporation.\n(1) The risk committee must have at least one member with an understanding of risk management commensurate with the Corporation's capital structure, risk profile, complexity, activities, size, and other appropriate risk-related factors.\n(2) The responsibilities of the risk committee include, but are not limited to:\n(i) Periodically assessing management's implementation of the enterprise-wide risk management program;\n(ii) Recommending changes to the risk management program to keep the program commensurate with the Corporation's capital structure, risk appetite, complexity, activities, size, and other appropriate risk-related factors; and\n(iii) Receiving and reviewing regular reports directly from personnel responsible for implementing the Corporation's risk management program.\n(c) Management of risk. The Corporation must have a risk officer, however styled, who is responsible for implementing and maintaining the enterprise-wide risk management practices of the Corporation. The risk officer must have risk management experience commensurate with the Corporation's capital structure, risk appetite, complexity, activities, and size. The responsibilities of the risk officer include, but are not limited to:\n(1) Identifying and monitoring compliance with risk limits, exposures, and controls;\n(2) Implementing risk management policies, procedures, and risk controls;\n(3) Developing appropriate processes and systems for identifying and reporting risks, including emerging risks;\n(4) Reporting on risk management issues, emerging risks, and compliance concerns; and\n(5) Making recommendations on adjustments to the risk management policies, procedures, and risk controls of the Corporation.",
+      "images": []
+    },
+    {
+      "id": "653.4",
+      "type": "section",
+      "citation": "12 CFR 653.4",
+      "heading": "§ 653.4 Internal controls.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-653.4",
+      "source_citation": null,
+      "text": "(a) The Corporation's board of directors must adopt an internal controls policy that provides adequate directions for, and identifies expectations in, establishing effective safety and soundness control over, and accountability for, the Corporation's operations, programs, and resources.\n(b) The internal controls system must address:\n(1) The efficiency and effectiveness of the Corporation's activities;\n(2) Safeguarding the assets of the Corporation;\n(3) Evaluating the reliability, completeness, and timely reporting of financial and management information;\n(4) Compliance with applicable laws, regulations, regulatory directives, and the policies of the Corporation's board of directors and senior management;\n(5) The appropriate segregation of duties among the Corporation personnel so that personnel are not assigned conflicting responsibilities; and\n(6) The completeness and quality of information provided to the Corporation's board of directors.\n(c) The Corporation is responsible for establishing and implementing an effective system to identify internal controls weaknesses and taking action to correct detected weaknesses. The Corporation must document:\n(1) The process used to identify weaknesses,\n(2) Any found weaknesses, and\n(3) How identified weaknesses were addressed.",
+      "images": []
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-1320",
+  "title": "PART 1320—DESIGNATION OF FINANCIAL MARKET UTILITIES",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:24+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XIII",
+      "heading": "CHAPTER XIII—FINANCIAL STABILITY OVERSIGHT COUNCIL"
+    },
+    "subchapter": null,
+    "part": "1320",
+    "citation": "12 CFR Part 1320",
+    "authority": "Authority: 12 U.S.C. 5321; 12 U.S.C. 5322; 12 U.S.C. 5463; 12 U.S.C. 5468; 12 U.S.C. 5469",
+    "source_note": "Source: 76 FR 44773, July 27, 2011, unless otherwise noted.",
+    "section_count": 10,
+    "char_count": 19365
+  },
+  "sections": [
+    {
+      "id": "1320.1",
+      "type": "section",
+      "citation": "12 CFR 1320.1",
+      "heading": "§ 1320.1 Authority and purpose.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.1",
+      "source_citation": null,
+      "text": "(a) Authority. This part is issued by the Financial Stability Oversight Council under sections 111, 112, 804, 809, and 810 of the Dodd-Frank Wall Street Reform and Consumer Protection Act (“Dodd-Frank Act”) (12 U.S.C. 5321, 5322, 5463, 5468, and 5469).\n(b) Purpose. The purpose of this part is to set forth the standards and procedures governing the Council's designation of a financial market utility that the Council determines is, or is likely to become, systemically important.",
+      "images": []
+    },
+    {
+      "id": "1320.2",
+      "type": "section",
+      "citation": "12 CFR 1320.2",
+      "heading": "§ 1320.2 Definitions.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.2",
+      "source_citation": null,
+      "text": "The terms used in this part have the following meanings:\nAppropriate Federal banking agency. The term “appropriate Federal banking agency” has the same meaning as in section 3(q) of the Federal Deposit Insurance Act (12 U.S.C. 1813(q)), as amended.\nBoard of Governors. The term “Board of Governors” means the Board of Governors of the Federal Reserve System.\nCouncil. The term “Council” means the Financial Stability Oversight Council.\nDesignated clearing entity. The term “designated clearing entity” means a designated financial market utility that is a derivatives clearing organization registered under section 5b of the Commodity Exchange Act (7 U.S.C. 7a-1) or a clearing agency registered with the Securities and Exchange Commission under section 17A of the Securities Exchange Act of 1934 (15 U.S.C. 78q-1).\nDesignated financial market utility. The term “designated financial market utility” means a financial market utility that the Council has designated as systemically important under § 1320.13.\nFinancial institution. The term “financial institution”—\n(1) Means—\n(i) A depository institution as defined in section 3 of the Federal Deposit Insurance Act (12 U.S.C. 1813);\n(ii) A branch or agency of a foreign bank, as defined in section 1(b) of the International Banking Act of 1978 (12 U.S.C. 3101);\n(iii) An organization operating under section 25 or 25A of the Federal Reserve Act (12 U.S.C. 601-604a and 611 through 631);\n(iv) A credit union, as defined in section 101 of the Federal Credit Union Act (12 U.S.C. 1752);\n(v) A broker or dealer, as defined in section 3 of the Securities Exchange Act of 1934 (15 U.S.C. 78c);\n(vi) An investment company, as defined in section 3 of the Investment Company Act of 1940 (15 U.S.C. 80a-3);\n(vii) An insurance company, as defined in section 2 of the Investment Company Act of 1940 (15 U.S.C. 80a-2);\n(viii) An investment adviser, as defined in section 202 of the Investment Advisers Act of 1940 (15 U.S.C. 80b-2);\n(ix) A futures commission merchant, commodity trading advisor, or commodity pool operator, as defined in section 1a of the Commodity Exchange Act (7 U.S.C. 1a); and\n(x) Any company engaged in activities that are financial in nature or incidental to a financial activity, as described in section 4 of the Bank Holding Company Act of 1956 (12 U.S.C. 1843(k)).\n(2) Does not include designated contract markets, registered futures associations, swap data repositories, and swap execution facilities registered under the Commodity Exchange Act (7 U.S.C. 1 et seq.), or national securities exchanges, national securities associations, alternative trading systems, securities information processors solely with respect to the activities of the entity as a securities information processor, security-based swap data repositories, and swap execution facilities registered under the Securities Exchange Act of 1934 (15 U.S.C. 78a et seq.), or designated clearing entities, provided that the exclusions in this paragraph apply only with respect to the activities that require the entity to be so registered.\nFinancial market utility. The term “financial market utility”—\n(1) Means any person that manages or operates a multilateral system for the purpose of transferring, clearing, or settling payments, securities, or other financial transactions among financial institutions or between financial institutions and the person; and\n(2) Does not include—\n(i) Designated contract markets, registered futures associations, swap data repositories, and swap execution facilities registered under the Commodity Exchange Act (7 U.S.C. 1 et seq.), or national securities exchanges, national securities associations, alternative trading systems, security-based swap data repositories, and swap data execution facilities registered under the Securities Exchange Act of 1934 (15 U.S.C. 78a et seq.), solely by reason of their providing facilities for comparison of data respecting the terms of settlement of securities or futures transactions effected on such exchange or by means of any electronic system operated or controlled by such entities, provided that the exclusions in this clause apply only with respect to the activities that require the entity to be so registered; and\n(ii) Any broker, dealer, transfer agent, or investment company, or any futures commission merchant, introducing broker, commodity trading advisor, or commodity pool operator, solely by reason of functions performed by such institution as part of brokerage, dealing, transfer agency, or investment company activities, or solely by reason of acting on behalf of a financial market utility or a participant therein in connection with the furnishing by the financial market utility of services to its participants or the use of services of the financial market utility by its participants, provided that services performed by such institution do not constitute critical risk management or processing functions of the financial market utility.\nHearing date. The term “hearing date” means the later of—\n(1) The date on which the Council receives all of the written materials timely submitted by the financial market utility for a hearing that is conducted without oral testimony; or\n(2) The final date on which the Council convenes for the financial market utility to present oral testimony.\nPayment, clearing, or settlement activity.\n(1) The term “payment, clearing, or settlement activity” means an activity carried out by 1 or more financial institutions to facilitate the completion of financial transactions, but shall not include any offer or sale of a security under the Securities Act of 1933 (15 U.S.C. 77a et seq.), or any quotation, order entry, negotiation, or other pre-trade activity or execution activity.\n(2) For purposes of paragraph (1) of this definition, the term “financial transaction” includes—\n(i) Funds transfers;\n(ii) Securities contracts;\n(iii) Contracts of sale of a commodity for future delivery;\n(iv) Forward contracts;\n(v) Repurchase agreements;\n(vi) Swaps;\n(vii) Security-based swaps;\n(viii) Swap agreements;\n(ix) Security-based swap agreements;\n(x) Foreign exchange contracts;\n(xi) Financial derivatives contracts; and\n(xii) Any similar transaction that the Council determines to be a financial transaction for purposes of this part.\n(3) When conducted with respect to a financial transaction, payment, clearing, and settlement activities may include—\n(i) The calculation and communication of unsettled financial transactions between counterparties;\n(ii) The netting of transactions;\n(iii) Provision and maintenance of trade, contract, or instrument information;\n(iv) The management of risks and activities associated with continuing financial transactions;\n(v) Transmittal and storage of payment instructions;\n(vi) The movement of funds;\n(vii) The final settlement of financial transactions; and\n(viii) Other similar functions that the Council may determine.\n(4) Payment, clearing, and settlement activities shall not include public reporting of swap transactions under section 727 or 763(i) of the Dodd-Frank Act.\nSupervisory Agency. (1) The term “Supervisory Agency” means the Federal agency that—\n(i) Has primary jurisdiction over a designated financial market utility under Federal banking, securities, or commodity futures laws as follows—\n(A) The Securities and Exchange Commission, with respect to a designated financial market utility that is a clearing agency registered with the Securities and Exchange Commission;\n(B) The Commodity Futures Trading Commission, with respect to a designated financial market utility that is a derivatives clearing organization registered with the Commodity Futures Trading Commission;\n(C) The appropriate Federal banking agency, with respect to a designated financial market utility that is an institution described in section 3(q) of the Federal Deposit Insurance Act;\n(D) The Board of Governors, with respect to a designated financial market utility that is otherwise not subject to the jurisdiction of any agency listed in paragraphs (1)(i), (ii), and (iii) of this definition; or\n(ii) Would have primary jurisdiction over a financial market utility if the financial market utility were a designated financial market utility under paragraph (1) of this definition.\n(2) If a financial market utility is subject to the jurisdictional supervision of more than one agency listed in paragraph (1) of this definition, then such agencies should agree on one agency to act as the Supervisory Agency, and if such agencies cannot agree on which agency has primary jurisdiction, the Council shall decide which is the Supervisory Agency for purposes of this part.\nSystemically important and systemic importance. The terms “systemically important” and “systemic importance” mean a situation where the failure of or a disruption to the functioning of a financial market utility could create, or increase, the risk of significant liquidity or credit problems spreading among financial institutions or markets and thereby threaten the stability of the financial system of the United States.",
+      "images": []
+    },
+    {
+      "id": "1320.10",
+      "type": "section",
+      "citation": "12 CFR 1320.10",
+      "heading": "§ 1320.10 Factors for consideration in designations.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Consultations, Determinations and Hearings"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.10",
+      "source_citation": null,
+      "text": "In making any proposed or final determination with respect to whether a financial market utility is, or is likely to become, systemically important under this part, the Council shall take into consideration:\n(a) The aggregate monetary value of transactions processed by the financial market utility, including without limitation—\n(1) The number of transactions processed, cleared or settled;\n(2) The value of transactions processed, cleared or settled; and\n(3) The value of other financial flows.\n(b) The aggregate exposure of the financial market utility to its counterparties, including without limitation—\n(1) Credit exposures, which includes but is not limited to potential future exposures; and\n(2) Liquidity exposures.\n(c) The relationship, interdependencies, or other interactions of the financial market utility with other financial market utilities or payment, clearing, or settlement activities, including without limitation interactions with different types of participants in those utilities or activities.\n(d) The effect that the failure of or a disruption to the financial market utility would have on critical markets, financial institutions, or the broader financial system, including without limitation—\n(1) Role of the financial market utility in the market served;\n(2) Availability of substitutes;\n(3) Concentration of participants;\n(4) Concentration by product type;\n(5) Degree of tiering; and\n(6) Potential impact or spillover in the event of a failure or disruption.\n(e) Any other factors that the Council deems appropriate.",
+      "images": []
+    },
+    {
+      "id": "1320.11",
+      "type": "section",
+      "citation": "12 CFR 1320.11",
+      "heading": "§ 1320.11 Consultation with financial market utility.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Consultations, Determinations and Hearings"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.11",
+      "source_citation": null,
+      "text": "Before providing a financial market utility notice of a proposed determination under § 1320.12, the Council shall provide the financial market utility with—\n(a) Written notice that the Council is considering whether to make a proposed determination with respect to the financial market utility under § 1320.13; and\n(b) An opportunity to submit written materials to the Council, within such time as the Council determines to be appropriate, concerning—\n(1) Whether the financial market utility is systemically important taking into consideration the factors set out in § 1320.10; and\n(2) Proposed changes by the financial market utility that could—\n(i) Reduce or increase the inherent systemic risk the financial market utility poses and the need for designation under § 1320.13; or\n(ii) Reduce or increase the appropriateness of rescission under § 1320.13.\n(3) The Council shall consider any written materials timely submitted by the financial market utility under this section before making a proposed determination under section 1320.13.",
+      "images": []
+    },
+    {
+      "id": "1320.12",
+      "type": "section",
+      "citation": "12 CFR 1320.12",
+      "heading": "§ 1320.12 Advance notice of proposed determination.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Consultations, Determinations and Hearings"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.12",
+      "source_citation": null,
+      "text": "(a) Notice of proposed determination and opportunity for hearing. Before making any final determination on designation or rescission under § 1320.13, the Council shall propose a determination and provide the financial market utility with advance notice of the proposed determination, and proposed findings of fact supporting that determination. A proposed determination shall be made by a vote of the Council in the manner described in § 1320.13(c).\n(b) Request for hearing. Within 30 calendar days from the date of any provision of notice of the proposed determination of the Council, the financial market utility may request, in writing, an opportunity for a written or oral hearing before the Council to demonstrate that the proposed designation or rescission of designation is not supported by substantial evidence.\n(c) Written submissions. Upon receipt of a timely request, the Council shall fix a time, not more than 30 calendar days after receipt of the request, unless extended by the Council at the request of the financial market utility, and place at which the financial market utility may appear, personally or through counsel, to submit written materials, or, at the sole discretion of the Council, oral testimony and oral argument.",
+      "images": []
+    },
+    {
+      "id": "1320.13",
+      "type": "section",
+      "citation": "12 CFR 1320.13",
+      "heading": "§ 1320.13 Council determination regarding systemic importance.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Consultations, Determinations and Hearings"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.13",
+      "source_citation": null,
+      "text": "(a) Designation determination. The Council shall designate a financial market utility if the Council determines that the financial market utility is, or is likely to become, systemically important.\n(b) Rescission determination. The Council shall rescind a designation of systemic importance for a designated financial market utility if the Council determines that the financial market utility no longer meets the standards for systemic importance.\n(c) Vote required. Any determination under paragraph (a) or (b) of this section and any proposed determination under § 1320.12 shall—\n(1) Be made by the Council and must not be delegated by the Council; and\n(2) Require the vote of not fewer than two-thirds of the members of the Council then serving, including the affirmative vote of the Chairperson of the Council.\n(d) Consultations. Before making any determination under paragraph (a) or (b) of this section or any proposed determination under § 1320.12, the Council shall consult with the relevant Supervisory Agency and the Board of Governors.",
+      "images": []
+    },
+    {
+      "id": "1320.14",
+      "type": "section",
+      "citation": "12 CFR 1320.14",
+      "heading": "§ 1320.14 Emergency exception.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Consultations, Determinations and Hearings"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.14",
+      "source_citation": null,
+      "text": "(a) Emergency exception. Notwithstanding §§ 1320.11 and 1320.12, the Council may waive or modify any or all of the notice, hearing, and other requirements of §§ 1320.11 and 1320.12 with respect to a financial market utility if—\n(1) The Council determines that the waiver or modification is necessary to prevent or mitigate an immediate threat to the financial system posed by the financial market utility; and\n(2) The Council provides notice of the waiver or modification, and an explanation of the basis for the waiver or modification, to the financial market utility concerned, as soon as practicable, but not later than 24 hours after the waiver or modification.\n(b) Vote required. Any determination by the Council under paragraph (a) to waive or modify any of the requirements of §§ 1320.11 and 1320.12 shall—\n(1) Be made by the Council; and\n(2) Require the affirmative vote of not fewer than two-thirds of members then serving, including the affirmative vote of the Chairperson of Council.\n(c) Request for hearing. Within 10 calendar days from the date of any provision of notice of waiver or modification of the Council, the financial market utility may request, in writing, an opportunity for a written or oral hearing before the Council to demonstrate that the basis for the waiver or modification is not supported by substantial evidence.\n(d) Written submissions. Upon receipt of a timely request, the Council shall fix a time, not more than 30 calendar days after receipt of the request, and place at which the financial market utility may appear, personally or through counsel, to submit written materials, or, at the sole discretion of the Counsel, oral testimony and oral argument.\n(e) Notification of hearing determination. If a financial market utility makes a timely request for a hearing under paragraph (c) of this section, the Council shall, not later than 30 calendar days after the hearing date, notify the financial market utility of the determination of the Council, which shall include a statement of the basis for the determination of the Council.",
+      "images": []
+    },
+    {
+      "id": "1320.15",
+      "type": "section",
+      "citation": "12 CFR 1320.15",
+      "heading": "§ 1320.15 Notification of final determination regarding systemic importance.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Consultations, Determinations and Hearings"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.15",
+      "source_citation": null,
+      "text": "(a) Notification of final determination after a hearing. Within 60 calendar days of the hearing date, the Council shall provide to the financial market utility written notification of the final determination of the Council under § 1320.13, which shall include findings of fact upon which the determination of the Council is based.\n(b) Notification of final determination if no hearing. If the Council does not receive a timely request for a hearing under § 1320.12, the Council shall provide the financial market utility written notification of the final determination of the Council under § 1320.13 not later than 30 calendar days after the expiration of the date by which a financial market utility could have requested a hearing.",
+      "images": []
+    },
+    {
+      "id": "1320.16",
+      "type": "section",
+      "citation": "12 CFR 1320.16",
+      "heading": "§ 1320.16 Extension of time periods.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Consultations, Determinations and Hearings"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.16",
+      "source_citation": null,
+      "text": "The Council may extend any time period established in § 1320.12, § 1320.14, or § 1320.15 as the Council determines to be necessary or appropriate.",
+      "images": []
+    },
+    {
+      "id": "1320.20",
+      "type": "section",
+      "citation": "12 CFR 1320.20",
+      "heading": "§ 1320.20 Council information collection and coordination.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Information Collection"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1320.20",
+      "source_citation": null,
+      "text": "(a) Information collection to assess systemic importance. The Council may require any financial market utility to submit such information to the Council as the Council may require for the sole purpose of assessing whether the financial market utility is systemically important.\n(b) Prerequisites to information collection. Before requiring any financial market utility to submit information to the Council under paragraph (a) of this section, the Council shall—\n(1) Determine that it has reasonable cause to believe that the financial market utility is, or is likely to become, systemically important, considering the standards set out in § 1320.10; or\n(2) Determine that it has reasonable cause to believe that the designated financial market utility is no longer, or is no longer likely to become, systemically important, considering the standards set out in § 1320.10; and\n(3) Coordinate with the Supervisory Agency for the financial market utility to determine if the information is available from, or may be obtained by, the Supervisory Agency in the form, format, or detail required by the Council.\n(c) Timing of response from the appropriate Supervisory Agency. If the information, reports, records, or data requested by the Council under paragraph (b)(3) of this section are not provided in full by the Supervisory Agency in less than 15 calendar days after the date on which the material is requested, the Council may request the information directly from the financial market utility with notice to the Supervisory Agency.\n(d) Notice to financial market utility of information collection requirement. In requiring a financial market utility to submit information to the Council, the Council shall provide to the financial market utility the following—\n(1) Written notice that the Council is considering whether to make a proposed determination under § 1320.12; and\n(2) A description of the basis for the Council's belief under paragraphs (b)(1) or (b)(2) of this section.",
+      "images": []
+    }
+  ]
+}

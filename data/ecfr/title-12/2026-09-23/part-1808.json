@@ -1,0 +1,849 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-1808",
+  "title": "PART 1808—COMMUNITY DEVELOPMENT FINANCIAL INSTITUTIONS BOND GUARANTEE PROGRAM",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:24+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XVIII",
+      "heading": "CHAPTER XVIII—COMMUNITY DEVELOPMENT FINANCIAL INSTITUTIONS FUND, DEPARTMENT OF THE TREASURY"
+    },
+    "subchapter": null,
+    "part": "1808",
+    "citation": "12 CFR Part 1808",
+    "authority": "Authority: The Small Business Jobs Act of 2010, Pub. L. 111-240, §§ 1134 and 1703; 12 U.S.C. 4713a.",
+    "source_note": "Source: 78 FR 8310, Feb. 5, 2013, unless otherwise noted.",
+    "section_count": 55,
+    "char_count": 115205
+  },
+  "sections": [
+    {
+      "id": "1808.100",
+      "type": "section",
+      "citation": "12 CFR 1808.100",
+      "heading": "§ 1808.100 Purpose.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General Provisions"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.100",
+      "source_citation": null,
+      "text": "The purpose of the Community Development Financial Institutions (CDFI) Bond Guarantee Program is to support CDFI lending by providing Guarantees for Bonds issued as part of a Bond Issue for Eligible Community or Economic Development Purposes, as authorized by sections 1134 and 1703 of the Small Business Jobs Act of 2010 (Pub. L. 111-240; 12 U.S.C. 4713a).",
+      "images": []
+    },
+    {
+      "id": "1808.101",
+      "type": "section",
+      "citation": "12 CFR 1808.101",
+      "heading": "§ 1808.101 Summary.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General Provisions"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.101",
+      "source_citation": null,
+      "text": "This section provides a summary overview of certain key provisions of the interim rule, the detailed requirements of which are set forth in subsequent subparts.\n(a) Guarantee. Through the CDFI Bond Guarantee Program, the Guarantor will provide a Guarantee for Bonds issued by Qualified Issuers as part of a Bond Issue.\n(b) Bonds. Pursuant to the Act at 12 U.S.C. 4713a(e), a Bond Issue shall comprise Bonds having a minimum aggregate principal amount of $100,000,000 and a maximum aggregate principal amount of $1,000,000,000. The principal amount of each Bond (or series of Bonds) shall not be less than $10,000,000. A Bond Rate for each advance of funds under a Bond will be established by the Bond Purchaser as of the date of the respective advance, as provided in the Bond.\n(c) Bond Loans to Eligible CDFIs. The Qualified Issuer will use Bond Proceeds to make Bond Loans to Eligible CDFIs for Eligible Purposes, as those terms are defined in section 1808.102. The CDFI Fund will evaluate each Eligible CDFI using standard Bond Loan Requirements to assess their creditworthiness and capacity to receive a Bond Loan. Each Eligible CDFI may borrow a Bond Loan in an amount that is at least $10,000,000. The Bond Loan Rate shall be the same as the Bond Rate on the particular advance of funds under the Bond that funds the Bond Loan. The aggregate of the principal amounts of the Bond Loans must not exceed the maximum principal amount of the corresponding Bond Issue. The Qualified Issuer must execute Bond Loan documents for 100 percent of the principal amount of each Bond on the Bond Issue Date. Bond Loan proceeds may not be drawn down from the Qualified Issuer until the Eligible CDFI has an immediate use for the Bond Loan proceeds. Five percent, or such other amount that is determined by the CDFI Fund in its sole discretion, of Bond Loan proceeds may be used by an Eligible CDFI to capitalize Loan Loss Reserves.\n(d) Secondary Loans to Secondary Borrowers. If the Eligible CDFI uses Bond Loan proceeds to make Secondary Loans, the Eligible CDFI must execute Secondary Loan documents (in the form of promissory notes) with Secondary Borrowers as follows:\n(1) Not later than 12 months after the Bond Issue Date, Secondary Loan documents representing at least 50 percent of such Eligible CDFI's Bond Loan proceeds allocated for Secondary Loans; and\n(2) Not later than 24 months after the Bond Issue Date, Secondary Loan documents representing 100 percent of such Eligible CDFI's Bond Loan proceeds allocated for Secondary Loans (excluding any amounts used for payment of Bond Issuance Fees pursuant to section 1808.304(b)).\n(e) Terms and conditions. Bonds, Bond Loans and Secondary Loans shall have terms and conditions as set forth in Subpart F of this interim rule including at a minimum, that:\n(1) Each Bond shall be a nonrecourse obligation of the Qualified Issuer, payable solely from amounts available pursuant to the Bond Documents. Each promissory note evidencing a Bond Loan shall be a general recourse obligation of the Eligible CDFI and secured by a first lien on collateral. Each Secondary Loan shall be secured by a first lien on collateral and payable solely from amounts available pursuant to the Secondary Loan documents;\n(2) The maturity date of a Bond shall not be later than 30 years after the Bond Issue Date. The maturity date of Bond Loans and Secondary Loans may be earlier than, but may not be later than, the maturity date of the corresponding Bond;\n(3) The Bonds shall be purchased by the Bond Purchaser on terms and conditions that are satisfactory to the Bond Purchaser, the Guarantor, and the CDFI Fund (under specific requirements set forth in § 1808.302 and the Bond Documents); and\n(4) The Guarantor shall guarantee payments on Bonds issued as part of a Bond Issue in such forms and on such terms and conditions and subject to such covenants, representations, warranties and requirements (including requirements for audits) as set forth in this interim rule in Subpart F. These requirements may be expanded upon through the program's Notice of Guarantee Availability, the Bond Documents, and the Bond Loan documents. The Qualified Issuer shall enter into the applicable Bond Documents to evidence its acceptance of the terms and conditions of the Guarantee.",
+      "images": []
+    },
+    {
+      "id": "1808.102",
+      "type": "section",
+      "citation": "12 CFR 1808.102",
+      "heading": "§ 1808.102 Definitions.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General Provisions"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.102",
+      "source_citation": null,
+      "text": "For purposes of this part, capitalized terms used herein and not defined elsewhere are defined as follows:\n(a) Act means the Small Business Jobs Act of 2010, Pub. L. 111-240, sections 1134 and 1703, 12 U.S.C. 4713a;\n(b) Affiliate means any entity that Controls, is Controlled by, or is under common Control with, another entity. Control is defined as:\n(1) Ownership, control or power to vote 25 percent or more of the outstanding shares of any class of Voting Securities (as that term is defined in 12 CFR 1805.104(mm)) of any legal entity, directly or indirectly or acting through one or more other persons; or\n(2) Control in any manner over the election of a majority of the directors, trustees, or general partners (or individuals exercising similar functions) of any legal entity; or\n(3) The power to exercise, directly or indirectly, a controlling influence, as determined by the CDFI Fund, over the management, credit decisions, investment decisions, or policies of any legal entity;\n(c) Agency Administrative Fee means a fee in an amount equal to 10 basis points (0.1 percent) of the amount of the unpaid principal of the Bond Issue, payable annually to the CDFI Fund by a Qualified Issuer;\n(d) Agreement to Guarantee means the written agreement between the Guarantor and the Qualified Issuer which sets forth the terms and conditions on which the Guarantor will provide the Guarantee;\n(e) Appropriate Federal Banking Agency has the same meaning as in section 3 of the Federal Deposit Insurance Act, 12 U.S.C. 1813(q), and includes, with respect to an Insured Credit Union (as such term is defined in 12 CFR 1805.104(bb)), the National Credit Union Administration;\n(f) Appropriate State Agency means an agency or instrumentality of a State that regulates and/or insures the member accounts of a State-Insured Credit Union (as such term is defined in 12 CFR 1805.104(e));\n(g) Bond means a security in the form of a draw-down bond or note issued by the Qualified Issuer, with each advance of funds thereunder bearing interest at an applicable Bond Rate established by the Bond Purchaser in accordance with section 1808.300 of this part, and sold to the Bond Purchaser, the proceeds of which will be used for Eligible Purposes, and which benefit from a Guarantee;\n(h) Bond Documents mean, for each Bond, the respective Bond, Bond Trust Indenture, Agreement to Guarantee, Bond purchase agreement, and all other instruments and documentation pertaining to the issuance of the Bond;\n(i) Bond Issuance Fees mean amounts paid by an Eligible CDFI for reasonable and appropriate expenses, administrative costs, and fees for services incurred in connection with the issuance of the Bond (but not including the Agency Administrative Fee) and the making of the Bond Loan;\n(j) Bond Issue means at least $100,000,000, and no more than $1,000,000,000, in aggregate principal amount of Bonds secured by a single Guarantee; each Bond (or series of Bonds) in the Bond Issue being in the minimum principal amount of at least $10,000,000;\n(k) Bond Issue Date means the date on which the Bond is deemed to be issued or originated;\n(l) Bond Loan means a loan of Bond Proceeds by a Qualified Issuer to an Eligible CDFI. A Bond Loan must be in an initial principal amount that is not less than $10,000,000, and Bond Loan proceeds must be used for Eligible Purposes;\n(m) Bond Loan Payment Default Rate means, in the event of a Bond Loan payment default, the applicable interest rate on any overdue amount from its due date to the date of actual payment and shall be calculated in the same manner as a late charge rate is calculated in the underlying Bond;\n(n) Bond Loan Rate means the rate of interest for each advance of funds under a Bond Loan, which shall be the same as the Bond Rate;\n(o) Bond Loan Requirements means the credit criteria, established by the CDFI Fund, for assessing the creditworthiness and capacity of each Eligible CDFI applicant to receive a Bond Loan;\n(p) Bond Proceeds means the funds that are advanced by the Bond Purchaser to the Qualified Issuer under a Bond;\n(q) Bond Purchaser (or Bondholder) means the Federal Financing Bank, the body corporate and instrumentality of the Federal Government created by the Federal Financing Bank Act of 1973 (12 U.S.C. 2281 et seq.);\n(r) Bond Rate means the rate of interest for each advance of funds under a Bond;\n(s) Bond Trust Indenture means the agreement between the Qualified Issuer and the Master Servicer/Trustee that sets forth the rights, duties, responsibilities and remedies of the Qualified Issuer and Master Servicer/Trustee with respect to the Bonds, to include responsibilities regarding the management of the collateral, the management of the funds and accounts, the repayment and redemption of the Bonds, and the circumstances and processes surrounding any default;\n(t) Capital Distribution Plan means the component of the Guarantee Application that demonstrates the Qualified Issuer's comprehensive plan for lending, disbursing, servicing, and monitoring each Bond Loan and that meets the requirements of § 1808.401 of this interim rule and such other requirements as may be designated in the applicable Notice of Guarantee Availability. The Capital Distribution Plan includes, among other components (specified in § 1808.401 of this interim rule), a Statement of Proposed Sources and Uses of Funds, and shall include one or more Secondary Capital Distribution Plans;\n(u) CDFI Bond Guarantee Program (or Program) means the program of providing Guarantees for Bonds issued as part of a Bond Issue by Qualified Issuers to make Bond Loans to Eligible CDFIs for Eligible Purposes, as authorized by subsections 1134 and 1703 of the Act (12 U.S.C. 4713a), and implemented under this part;\n(v) Certified Community Development Financial Institution (or Certified CDFI) means a financing entity that has a primary mission of promoting community development and that has been certified by the CDFI Fund as meeting the eligibility requirements set forth in 12 CFR 1805.201;\n(w) Community Development Financial Institutions Fund (or CDFI Fund) means the Community Development Financial Institutions Fund, a wholly owned government corporation within the U.S. Department of the Treasury, established under the Riegle Community Development Banking and Financial Institutions Act of 1994 (12 U.S.C. 4701 et seq.), as amended;\n(x) Credit Enhancement means such instrument or document proffered by an Eligible CDFI to enhance the credit quality of a Bond and/or Bond Loan. Credit Enhancements may include, but are not limited to, pledges of financial resources and lines and letters of credit issued by: an Eligible CDFI; an Affiliate; a regulated financial institution; a foundation; or another entity. The Risk-Share Pool is not a form of Credit Enhancement;\n(y) Department Opinion means an internal opinion by the CDFI Fund regarding compliance by the Qualified Issuer with the requirements for approval of a Guarantee;\n(z) Designated Bonding Authority (or DBA) means a Qualified Issuer selected by the CDFI Fund to issue Bonds on behalf of certain Eligible CDFIs and make Bond Loans to such Eligible CDFIs, pursuant to this interim rule;\n(aa) Eligible Community Development Financial Institution (or Eligible CDFI) means a Certified CDFI that has submitted an application to a Qualified Issuer for a Bond Loan, has been deemed creditworthy based on the Bond Loan Requirements, and has received a Bond Loan;\n(bb) Eligible Community or Economic Development Purpose (or Eligible Purpose) means the allowable uses of Bond Proceeds and Bond Loan proceeds, which includes financing or Refinancing for community or economic development purposes described in 12 U.S.C. 4707(b), including but not limited to community or economic development purposes in Low-Income Areas or Underserved Rural Areas, as deemed eligible by the CDFI Fund in its sole discretion; Bond Issuance Fees in an amount not to exceed one percent of Bond Loan proceeds; and capitalization of Loan Loss Reserves in an amount that is up to five percent of the par amount of the Bond Loan, or such other amount that is determined by the CDFI Fund in its sole discretion;\n(cc) Guarantee means the guarantee by the Guarantor, pursuant to an Agreement to Guarantee, of the repayment of 100 percent of the Verifiable Losses of Principal, Interest, and Call Premium, if any, on the corresponding Bonds issued as part of a Bond Issue; each Guarantee shall be for a Bond Issue of at least $100,000,000, plus the related interest and call premiums;\n(dd) Guarantee Application means the application document that a Qualified Issuer submits in order to apply for a Guarantee;\n(ee) Guarantor means the Secretary of the Treasury or the Secretary's designee;\n(ff) Investment Area means a geographic area meeting the requirements of 12 CFR 1805.201(b)(3)(ii);\n(gg) Loan Loss Reserves means the use of Bond Loan proceeds (secured by a Principal Loss Collateral Provision) for a set aside in the form of cash reserves that serve as a safeguard to protect the Eligible CDFI against future losses for any loans for community or economic development purposes described in 12 U.S.C. 4707 (b), including community or economic development purposes in Low-Income Areas or Underserved Rural Areas, within the Eligible CDFI's portfolio;\n(hh) Low-Income means an income, adjusted for family size, of not more than: (1) for Metropolitan Areas, 80 percent of the area median family income; and (2) for non-Metropolitan Areas, the greater of: (1) 80 percent of the area median family income; or (2) 80 percent of the Statewide non-Metropolitan Area median family income;\n(ii) Low-Income Area means a census tract or block numbering area in which the median income does not exceed 80 percent of the median income for the area in which such census tract or block numbering area is located. With respect to a census tract or block numbering area located within a Metropolitan Area, the median family income shall be at or below 80 percent of the Metropolitan Area median family income or the national Metropolitan Area median family income, whichever is greater. In the case of a census tract or block numbering area located outside of a Metropolitan Area, the median family income shall be at or below 80 percent of the statewide non-Metropolitan Area median family income or the national non-Metropolitan Area median family income, whichever is greater;\n(jj) Master Servicer/Trustee means a third party trust company or financial institution that is in the business of administering facilities similar to the Bonds and Bond Loans, has been deemed acceptable by the CDFI Fund, and whose duties include, among others, exercising fiduciary powers to enforce the terms of Bonds and Bond Loans pursuant to the Bond Trust Indenture entered into by and between the Master Servicer/Trustee and the Qualified Issuer, overseeing the activities of Servicers, and facilitating Bond principal and interest payments to the Bond Purchaser;\n(kk) Metropolitan Area means an area that contains an urban core based statistical area of 50,000 or more population and is designated as such by the Office of Management and Budget pursuant to 44 U.S.C. 3504(e), 31 U.S.C. 1104(d) and Executive Order 10253 (3 CFR, 1949-1953 Comp., p. 758), as amended;\n(ll) Notice of Guarantee Availability (or NOGA) means the notice, published by the CDFI Fund, that announces to all interested parties the opportunity to submit Qualified Issuer Applications and Guarantee Applications pursuant sections 1808.400 and 1808.401 of this interim rule;\n(mm) Principal Loss Collateral Provision means a cash or cash equivalent guarantee or facility provided in lieu of pledged collateral set forth in the Bond Documents and Bond Loan documents;\n(nn) Program Administrator means the Qualified Issuer, or an entity designated by the Qualified Issuer and approved by the CDFI Fund, that performs certain administrative duties related to application preparation, compliance monitoring, and reporting, as well as other duties set forth under section 1808.606 of this interim rule;\n(oo) Qualified Issuer means a Certified CDFI, or any entity designated by a Certified CDFI to issue Bonds on its behalf, that meets the qualification requirements set forth in section 1808.200 of this interim rule, and that has been approved as such by the CDFI Fund pursuant to review and evaluation of the Qualified Issuer Application;\n(pp) Qualified Issuer Application means the application document that a Certified CDFI (or any entity designated by a Certified CDFI to issue Bonds on its behalf) submits to the CDFI Fund in order to be approved as a Qualified Issuer prior to, or simultaneously with, a Guarantee Application;\n(qq) Qualified Secondary Loan Receivable means payment receivables from the Secondary Loan(s) relating to the corresponding Bond Loan;\n(rr) Refinance (or Refinancing) means the use of Bond Proceeds to refinance an Eligible CDFI's or Secondary Borrower's existing loan, which must have been used for an Eligible Purpose;\n(ss) Relending Fund means the fund maintained by the Master Servicer/Trustee to allow an Eligible CDFI to relend Secondary Loan repayments for Eligible Purposes, not to exceed 10 percent of the principal amount outstanding of the Bonds, minus the Risk Share Pool; the Relending Fund will include a Relending Account for each Bond Issue; and each Relending Account will include a Relending Subaccount for each Bond Loan;\n(tt) Risk-Share Pool means an account maintained by the Master Servicer/Trustee throughout the term of a Guarantee to cover losses before the Guarantee is exercised; the Risk-Share Pool is capitalized by pro rata payments equal to three percent of the amount disbursed on the Bonds from all Eligible CDFIs within a Bond Issue; payments must be funded at each disbursement under the Bond and associated Bond Loan; amounts in the Risk-Share Pool will not be returned to the Eligible CDFIs until maturity of all of the Bonds, and termination of all Bond Loans, within a Bond Issue;\n(uu) Secondary Borrower means an entity that has made application to the Eligible CDFI for a Secondary Loan, been deemed creditworthy by the Eligible CDFI, meets the criteria set forth in the applicable Secondary Loan Requirements to receive a Secondary Loan, and has received a Secondary Loan;\n(vv) Secondary Capital Distribution Plan means the component of the Capital Distribution Plan that pertains to the making of Secondary Loans, demonstrates the Eligible CDFI's comprehensive plan for lending, disbursing, servicing and monitoring Secondary Loans, includes a description of how the proposed Secondary Loan will meet Eligible Purposes and meets such other the requirements as may be designated in the applicable Notice of Guarantee Availability;\n(ww) Secondary Loan means the use of Bond Loan proceeds by an Eligible CDFI to finance or Refinance a loan to a Secondary Borrower for Eligible Purposes, which meets the applicable Secondary Loan Requirements;\n(xx) Secondary Loan Requirements mean the minimum required criteria used by each Eligible CDFI (in addition to the Eligible CDFI's underwriting criteria) to evaluate a request by a Secondary Borrower applicant for a Secondary Loan. The Secondary Loan Requirements will be established by the CDFI Fund and incorporated into the Bond Loan documents;\n(yy) Servicer means the Qualified Issuer, or an entity designated by the Qualified Issuer and approved by the CDFI Fund, to perform various Bond Loan servicing duties, as set forth in this part;\n(zz) Special Servicer means the Master Servicer/Trustee, or an entity designated by the Master Servicer/Trustee and approved by the CDFI Fund, that performs certain administrative duties related to the restructuring of Bond Loans that are in or about to enter into an event of default as well as other duties set forth under section 1808.606(d) of this interim rule;\n(aaa) State means any of the States of the United States, the District of Columbia, the Commonwealth of Puerto Rico, the Commonwealth of the Northern Mariana Island, Guam, the Virgin Islands, American Samoa, the Trust Territory of the Pacific Islands, and any other territory of the United States;\n(bbb) Statement of Proposed Sources and Uses of Funds means the component of the Guarantee Application that describes the proposed uses of Bond Proceeds and the proposed sources of funds to repay principal and interest on the Bonds and the Bond Loans;\n(ccc) Targeted Population means individuals or an identifiable group of individuals who are Low-Income persons or lack adequate access to Financial Products or Financial Services and meet the requirements of 12 CFR 1805.201(b)(3)(iii);\n(ddd) Trust Estate means the Bond Loan agreement and promissory notes evidencing the Bond Loan, all funds and accounts related to the Bonds and held by the Master Servicer/Trustee pursuant to the Bond Trust Indenture including, but not limited to, the Revenue Accounts and the Relending Accounts (as such terms are defined in subsection 1808.606(f)), and any additional collateral pledged directly by the Eligible CDFI;\n(eee) Underserved Rural Area means an area that has significant unmet needs for loans, Equity Investments, or Financial Services (as those terms are defined in 12 CFR 1805.104) and is not contained within either a Consolidated Metropolitan Statistical Areas (CMSA) or Primary Metropolitan Statistical Areas (PMSA), as such areas are defined in OMB Bulletin No. 99-04 (Revised Statistical Definitions of Metropolitan Areas (MAs) and Guidance on Uses of MA Definitions); and\n(fff) Verifiable Losses of Principal, Interest, and Call Premium means any portion of required debt payments related to or arising out of a Bond and Bond Loan, or the enforcement of either of them, that the Qualified Issuer is unable satisfy.",
+      "images": []
+    },
+    {
+      "id": "1808.103",
+      "type": "section",
+      "citation": "12 CFR 1808.103",
+      "heading": "§ 1808.103 Participant not instrumentality.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General Provisions"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.103",
+      "source_citation": null,
+      "text": "No participant in the CDFI Bond Guarantee Program shall be deemed to be an agency, department, or instrumentality of the United States.",
+      "images": []
+    },
+    {
+      "id": "1808.104",
+      "type": "section",
+      "citation": "12 CFR 1808.104",
+      "heading": "§ 1808.104 Deviations.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General Provisions"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.104",
+      "source_citation": null,
+      "text": "To the extent that such requirements are not specified by statute, the Secretary of the Treasury in consultation with the Office of Management and Budget, may authorize deviations on an individual or general basis from the requirements of this interim rule upon a finding that such deviation is essential to program objectives, and the special circumstances stated in the proposal make such deviation clearly in the best interest of the Federal Government. All proposals must be in writing and supported by a statement of the facts and the grounds forming the basis of the deviation. For deviations of general applicability, after a determination is made by the Secretary of the Treasury based on the deviation proposal, the CDFI Fund must publish notification of granted deviations in the Federal Register. Any deviation that was not captured in the original credit subsidy cost estimate will require either additional fees, or discretionary appropriations to cover the cost.",
+      "images": []
+    },
+    {
+      "id": "1808.105",
+      "type": "section",
+      "citation": "12 CFR 1808.105",
+      "heading": "§ 1808.105 Relationship to other CDFI Fund programs.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General Provisions"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.105",
+      "source_citation": null,
+      "text": "Award funds received under any other CDFI Fund program cannot be used by any participant, including Qualified Issuers, Eligible CDFIs and Secondary Borrowers, to pay principal, interest, fees, administrative costs, or issuance costs (including Bond Issuance Fees) related to the CDFI Bond Guarantee Program, or to fund the Risk-Share Pool.",
+      "images": []
+    },
+    {
+      "id": "1808.106",
+      "type": "section",
+      "citation": "12 CFR 1808.106",
+      "heading": "§ 1808.106 OMB control number.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—General Provisions"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.106",
+      "source_citation": null,
+      "text": "The collection of information requirements in this part are subject to the review of the Office of Management and Budget (OMB).",
+      "images": []
+    },
+    {
+      "id": "1808.200",
+      "type": "section",
+      "citation": "12 CFR 1808.200",
+      "heading": "§ 1808.200 Qualified Issuers.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Eligibility"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.200",
+      "source_citation": null,
+      "text": "(a) Requirements and qualifications. An applicant shall be deemed a Qualified Issuer if it is determined, in writing by the CDFI Fund, to meet the following criteria:\n(1) The applicant must be a Certified CDFI, or an entity designated by a Certified CDFI to issue Bonds on its behalf;\n(2) The applicant must have appropriate expertise, capacity, and experience, or otherwise be qualified to issue Bonds for Eligible Purposes;\n(3) The applicant must have appropriate expertise, capacity, and experience, or otherwise be qualified to make Bond Loans for Eligible Purposes;\n(4) The applicant must have appropriate expertise, capacity, and experience to serve or have identified qualified entities that will serve as its Program Administrator and Servicer; and\n(5) The applicant must meet such other criteria as may be required by the CDFI Fund pursuant to this interim rule and the applicable Notice of Guarantee Availability.\n(b) Approval. The designation of an applicant as a Qualified Issuer does not ensure that the Guarantor will approve a Guarantee Application or issue a Guarantee. In order for the Guarantor to approve a Qualified Issuer's Guarantee Application, the Qualified Issuer must meet all applicable Guarantee Application requirements including, but not limited to, creditworthiness and other requirements.\n(c) Qualified Issuer responsibilities. The responsibilities of a Qualified Issuer shall include, but are not limited to:\n(1) Preparing and submitting the Guarantee Application on behalf of Eligible CDFI applicants that designated it to serve as Qualified Issuer, including providing any additional information needed for review by the CDFI Fund;\n(2) During the CDFI Fund's review and evaluation of the Guarantee Application, serving as primary point of contact between the CDFI Fund and the Eligible CDFI applicants that designated the Qualified Issuer to serve on their behalf;\n(3) Issuing the Bond for purchase by the Bond Purchaser;\n(4) Making Bond Loans to Eligible CDFIs, ensuring that 100 percent of Bond Proceeds are used to make Bond Loans;\n(5) Charging interest on the Bond Loans as set forth in this interim rule and Bond Loan documents, and providing for such a schedule of repayment of Bond Loans as will, upon the timely repayment of the Bond Loans, provide adequate and timely funds for the payment of principal and interest on the Bonds;\n(6) During the duration of the Bonds and the Bond Loans, serving as primary point of contact between the CDFI Fund and Eligible CDFIs;\n(7) Overseeing the work of, or serving in the capacity of, the Program Administrator and Servicer;\n(8) Enforcing the terms and requirements of the Bond Trust Indenture including, but not limited to: ensuring the repayment of Bond Loans in a timely manner pursuant to the terms of Bond Loan documents; assigning delinquent Bond Loans to the Guarantor upon demand by the CDFI Fund or the Guarantor; and ensuring that the Master Servicer/Trustee establishes and maintains the Risk-Share Pool throughout the term of the Guarantee;\n(9) Reviewing collateral and Credit Enhancement requirements for each Bond Loan and providing information on such collateral and Credit Enhancement, as requested, to the CDFI Fund;\n(10) Making payment of the Agency Administrative Fee to the CDFI Fund;\n(11) Submitting all required reports and additional documentation (including reconciling financial data and Capital Distribution Plan updates, as necessary); and\n(12) Such other duties and responsibilities as the CDFI Fund, the Guarantor, or the Bondholder may require.\n(d) Bond Issuance Fees. The Qualified Issuer may charge Bond Issuance Fees and all fees reasonable and necessary for administering and servicing the Bonds or the Bond Loans, post issuance, to Eligible CDFIs.\n(e) Restriction. A Qualified Issuer may not receive a Bond Loan under any Bond Issuance for which it serves as a Qualified Issuer.",
+      "images": []
+    },
+    {
+      "id": "1808.201",
+      "type": "section",
+      "citation": "12 CFR 1808.201",
+      "heading": "§ 1808.201 Designated Bonding Authority.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Eligibility"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.201",
+      "source_citation": null,
+      "text": "(a) General. In its sole discretion, the CDFI Fund may solicit Qualified Issuer Applications from entities proposing to serve as the Designated Bonding Authority (DBA). The CDFI Bond Guarantee Program shall only have one DBA at any given time. In order to be selected to serve as the DBA, the entity must meet all qualifications of a Qualified Issuer set forth in section 1808.200 of this interim rule; additional qualifications may be set forth in the applicable NOGA as determined by the CDFI Fund.\n(b) Selection. The DBA will serve as a CDFI Fund-selected Qualified Issuer and designated Qualified Issuer for Eligible CDFIs that do not elect to designate another Qualified Issuer. The DBA will prepare and submit a Guarantee Application on behalf of such Eligible CDFI applicants, in accordance with such criteria set forth in this interim rule, the applicable Notice of Guarantee Availability and the Qualified Issuer Application.",
+      "images": []
+    },
+    {
+      "id": "1808.202",
+      "type": "section",
+      "citation": "12 CFR 1808.202",
+      "heading": "§ 1808.202 Eligible CDFIs.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Eligibility"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.202",
+      "source_citation": null,
+      "text": "Each Eligible CDFI applicant seeking a Bond Loan must meet the following criteria:\n(a) Be certified by the CDFI Fund as meeting the eligibility requirements set forth in 12 CFR 1805.201;\n(b) Have the appropriate expertise, capacity, and experience, or otherwise be qualified to use the proceeds of Bond Loans for Eligible Purposes; and\n(c) Meet such other criteria and requirements set forth in the applicable Notice of Guarantee Availability, the Guarantee Application, the Bond Loan Requirements, related Bond and Bond Loan documents, and such other requirements of the CDFI Fund.",
+      "images": []
+    },
+    {
+      "id": "1808.300",
+      "type": "section",
+      "citation": "12 CFR 1808.300",
+      "heading": "§ 1808.300 Interest rates.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.300",
+      "source_citation": null,
+      "text": "(a) Interest rates. (1) A Bond Rate will be established by the Bond Purchaser as of the date of the respective advance of funds, as provided in the Bond. The Bond Rate for each advance of funds must be fixed and consistent with Federal credit policies outlined in OMB Circular A-129. The FFB, as Bond Purchaser, will set rates to the borrower pursuant to section 6(b) of the Federal Financing Bank Act (12 U.S.C. 2285(b)) and the FFB Lending Policy. This rate will be indexed to the appropriate Treasury rate based on the Treasury yield curve and include a spread to be determined by the Bond Purchaser; variable Bond Rates are not permitted.\n(2) Interest on each advance of funds under a Bond shall be computed as provided in the Bond.\n(3) A principal and interest payment schedule will be determined and provided to the Qualified Issuer for each advance of funds under a Bond, based on the Bond Rate established for the respective advance. The final principal and interest payment schedule for amounts due under a Bond will be the aggregation of the individual principal and interest payment schedules for all advances of funds under the Bond.\n(4) The Bond Loan Rate shall be the same as the Bond Rate on the particular advance of funds under the Bond that funds the Bond Loan.\n(5) The rate of interest for each Secondary Loan shall be established by the Eligible CDFI in accordance with subsection 1808.307(c), and may be subject to limitations specified in the applicable NOGA.\n(b) Bond Loan payment default interest rate. In the event of a payment default on a Bond Loan, the Eligible CDFI shall pay interest on any overdue amount from its due date to the date of actual payment at the Bond Loan Payment Default Rate. The Bond Loan Payment Default Rate shall be calculated in the same manner as a late charge is calculated under the underlying Bond.",
+      "images": []
+    },
+    {
+      "id": "1808.301",
+      "type": "section",
+      "citation": "12 CFR 1808.301",
+      "heading": "§ 1808.301 Eligible uses of Bond Proceeds.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.301",
+      "source_citation": null,
+      "text": "Bond Proceeds must be used by a Qualified Issuer to finance Bond Loans or Refinance loans to Eligible CDFIs for Eligible Purposes as defined in section 1808.102 of this interim rule. A Qualified Issuer that is also a Certified CDFI may not finance a Bond Loan to itself or refinance its own loan. One hundred percent of the principal amount of each Bond must be used to make Bond Loans. As a Bond Loan is repaid, such repaid Bond Loan proceeds in excess of those required for debt service payments on the Bond must be used to repay the Bond or held in the Relending Account and used for additional Secondary Loans, to the extent authorized under § 1808.308.",
+      "images": []
+    },
+    {
+      "id": "1808.302",
+      "type": "section",
+      "citation": "12 CFR 1808.302",
+      "heading": "§ 1808.302 Bond terms and conditions.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.302",
+      "source_citation": null,
+      "text": "(a) Maturity date. As required by 12 U.S.C. 4713a(e)(1)(D), the maturity date of a Bond shall not be later than 30 years after the Bond Issue Date. The maturity date for any advance of funds under a Bond shall not be later than the maturity date of the Bond.\n(b) Nonrecourse obligation. Each Bond shall be a nonrecourse obligation of the Qualified Issuer, payable solely from amounts available pursuant to the Bond Documents.\n(c) Terms. The Bonds may contain only terms that are consistent with the lending policies and terms of the Bond Purchaser.\n(d) No subordination. The Bonds or Bond Loans may not be subordinated to any new or existing liability and effective subordination of the Bonds or Bond Loans to tax-exempt obligations will render the Guarantee void, in accordance with OMB Circular No. A-129 (Policies for Federal Credit Programs and Non-Tax Receivables) and applicable provisions of the Internal Revenue Code.\n(e) Other limitations. The CDFI Fund may impose other limitations as appropriate to administer the CDFI Bond Guarantee Program including, but not limited to, requiring Qualified Issuers to obtain Credit Enhancement to safeguard against the risk of default.\n(f) Terms for Bond issuance and disbursement of Bond Proceeds. (1) The Qualified Issuer must execute Bond Loan documents for 100 percent of the principal amount of each Bond on the Bond Issue Date. There will be an annual assessment to determine whether the Qualified Issuer is subject to the repayment provision established in 12 U.S.C. 4713a(c)(4). Terms and conditions for the annual assessment will be set forth in the applicable Notice of Guarantee Availability.\n(2) Disbursements of Bond Proceeds to the Qualified Issuer shall be made pursuant to an advance request process established by the Bond Purchaser and the CDFI Fund under which the Qualified Issuer shall request an advance of funds under a Bond.\n(g) Amortization of Bond. The principal amount of each advance of funds under a Bond shall amortize in level debt service payments of principal and interest, which payments shall be due either quarterly or semi-annually, as determined by the Qualified Issuer and the Bond Purchaser, and which shall begin on the first principal payment date specified in the Bond, as determined by the Qualified Issuer and the Bond Purchaser. Prior to the first principal payment date, interest accrued shall be due on the payment dates specified in the Bond, as determined by the Qualified Issuer and the Bond Purchaser.\n(h) Optional prepayment of Bonds. All or a portion of any advance of funds under a Bond, or the Bond in its entirety, may be prepaid by the Qualified Issuer at any time. Any partial prepayment of an advance shall be in an amount equal to at least $100,000 of principal. Each partial prepayment of an advance of funds under a Bond shall be applied in the manner set forth in the Bond. Any partial or full prepayment of an advance of funds under a Bond shall be subject to the payment of a prepayment price, as provided in the Bond Documents.\n(i) Mandatory prepayment of Bonds. (1) Any Bond shall be subject to mandatory prepayment if Bond Loans or Secondary Loans are not made in a timely manner, as follows:\n(i) On the Calculation Date (as defined in subsection 1808.308(e)) of each year, any amount retained in the Relending Subaccount that exceeds the Relending Subaccount Maximum (as defined in subsection 1808.308(d)) by $100,000 or more shall be applied to prepay Bonds on the next succeeding payment date.\n(ii) Any amounts derived from the liquidation of collateral from the Bond Loan and/or Secondary Loan in connection with the exercise by the Guarantor, the Qualified Issuer or the Bondholder of remedies upon default of the Bond Loan shall be applied, immediately upon liquidation, in the following order (inclusive of reasonable fees and expenses associated therewith):\n(A) To the repayment of any amounts drawn under the Guarantee;\n(B) To the prepayment of Bonds, in a like amount;\n(C) To the replenishment of any funds drawn from the Risk-Share Pool Fund; and\n(D) To the Eligible CDFI for application in accordance with the Secondary Loan documents.\n(2) When an amount is required to be applied as a mandatory prepayment of Bonds, the Qualified Issuer may select which advances of funds under a Bond are to be prepaid. Any amount applied as a partial prepayment of an advance under a Bond shall be applied as provided in the Bond. Any partial or full prepayment of an advance of funds under a Bond shall be subject to the payment of a prepayment price, as provided in the Bond Documents.",
+      "images": []
+    },
+    {
+      "id": "1808.303",
+      "type": "section",
+      "citation": "12 CFR 1808.303",
+      "heading": "§ 1808.303 Risk-Share Pool.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.303",
+      "source_citation": null,
+      "text": "The Master Servicer/Trustee, on behalf of the Qualified Issuer and for the benefit of the Bondholder, shall establish a Risk-Share Pool that is funded at each disbursement of the Bond Loan proceeds by payment from each Eligible CDFI in accordance with 12 U.S.C. 4713a(d). The Risk-Share Pool must remain in place throughout the term of the Guarantee. Amounts in the Risk Share Pool Fund will not be returned to Eligible CDFIs until maturity of all of the Bonds, and termination of all of the Bond Loans, within a Bond Issue.\n(a) At each disbursement of the Bond Loan proceeds, each Eligible CDFI shall deposit an amount that is equal to three percent of the disbursement, for a total of three percent of the guaranteed amount outstanding of the Bond, from monies other than Bond Loan proceeds, into the applicable subaccount of the Risk-Share Pool Fund. Such monies shall remain in said account throughout the term of the Bond.\n(b) Any interest on a Bond Loan in excess of the Bond Loan Rate derived by the Qualified Issuer during any period during which the Bond Loan Payment Default Rate applies shall also be deposited in the Risk-Share Pool Fund.\n(c) The Risk-Share Pool Fund shall be applied by the Master Servicer/Trustee to payments of debt service on the Bond Issue in the event that the Eligible CDFI defaults in the corresponding payment of debt service on the Bond Loan. The defaulted Eligible CDFI's deposit shall be applied first to any such payment of debt service. After depletion of the defaulted Eligible CDFI's deposit, each remaining Eligible CDFI's deposit shall be applied prorata to any such payment of debt service. Monies on deposit in the Risk-Share Pool Fund shall be applied to such payments and shall be depleted in full prior to any draw on the Guarantee.\n(d) Eligible CDFIs (excluding the Eligible CDFI in default and responsible for a draw) shall not be required to replenish the Risk-Share Pool Fund in the event of a draw.\n(e) The Risk Share Pool deposit shall be sufficient collateral to secure any draw on Bond Loan proceeds related to the costs of issuance pursuant to 1808.304(b).\n(f) In the event of a payment default on the Bond Loan by an Eligible CDFI, the Qualified Issuer shall notify the CDFI Fund and request permission to draw from the Risk-Share Pool to cover any default of principal and interest payments due to the Bond Purchaser.\n(g) Amounts in the Risk Share Pool Fund will not be returned to Eligible CDFIs until maturity of all of the Bonds, and termination of all of the Bond Loans, within a Bond Issue. Upon maturity of all of the Bonds, and termination of the Bond Loans, within a Bond Issue, the pro rata amount of each Eligible CDFI's payments in the Risk-Share Pool shall be returned to each Eligible CDFI; provided however, that such Eligible CDFI has properly replenished any draws on the Risk-Share Pool attributed to nonpayment of its Bond Loan and the corresponding Bond.",
+      "images": []
+    },
+    {
+      "id": "1808.304",
+      "type": "section",
+      "citation": "12 CFR 1808.304",
+      "heading": "§ 1808.304 Eligible uses of Bond Loan proceeds.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.304",
+      "source_citation": null,
+      "text": "(a) Eligible uses. Bond Loan proceeds shall be only used for Eligible Purposes, to prefund one monthly installment of Bond Loan payments, and to pay Bond Issuance Fees. As a Bond Loan is repaid, such repaid Bond Loan proceeds must be held in the Relending Account and used for additional Secondary Loans, to the extent authorized under § 1808.308.\n(b) Bond Issuance Fees. (1) Amounts not to exceed one percent of Bond Loan proceeds may be applied to pay Bond Issuance Fees. Bond Loan proceeds that are used to pay Bond Issuance Fees shall be applied in the following order of priority:\n(i) To pay reasonable transaction fees and expenses of the Qualified Issuer, its advisors and consultants, related to the Bond issuance (but not including any salaries or administrative costs of the Qualified Issuer unrelated to the Bond issuance);\n(ii) To pay reasonable transaction fees and expenses of the Master Servicer/Trustee, its advisors and consultants, related to the Bond issuance; and\n(iii) To pay reasonable transaction fees and expenses of the Eligible CDFI, its advisors and consultants, related to the making of the Bond Loan.\n(2) Any fees and expenses arising out of each transaction which, in the aggregate, exceed the one percent limit on Bond Issuance Fees payable from Bond Loan proceeds must be paid by the Eligible CDFI from monies other than Bond Loan proceeds.\n(c) Prefunding of Bond Loan payments. Bond Loan proceeds may be used to prefund one monthly installment of Bond Loan payments.",
+      "images": []
+    },
+    {
+      "id": "1808.305",
+      "type": "section",
+      "citation": "12 CFR 1808.305",
+      "heading": "§ 1808.305 Bond Loan terms and conditions.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.305",
+      "source_citation": null,
+      "text": "(a) Maturity date. The maturity date of a Bond Loan shall not be later than 30 years after the Bond Issue Date. The maturity date of Bond Loans may be earlier than, but may not be later than, the maturity date of the corresponding Bond.\n(b) Bond Loan general recourse obligation; Collateral. (1) The Bond Loan shall be a general recourse obligation of the Eligible CDFI.\n(2) The Bond Loan shall be further secured by a first lien of the Master Servicer/Trustee, on behalf of the Bondholder, on:\n(i) The Trust Estate;\n(ii) Qualified Secondary Loan Receivables; and\n(iii) Either:\n(A) An assignment of the Secondary Loan collateral (other than a Principal Loss Collateral Provision) from the Eligible CDFI to the Master Servicer/Trustee; or\n(B) Provision of a Principal Loss Collateral Provision for the benefit of the Master Servicer/Trustee, in accordance with the Bond Loan Requirements and the Secondary Loan Requirements, as applicable.\n(3) The CDFI Fund may, in its sole discretion, approve alternative forms of Bond Loan collateral.\n(4) A parity first lien on pledged collateral may be accepted, in the sole discretion of the CDFI Fund.\n(5) If any collateral becomes non-performing during the term of the Bond Loan, the Guarantor may require the applicable Eligible CDFI to substitute other collateral that is of equal quality to the initial collateral, when performing, acceptable to the Guarantor in its sole discretion.\n(6) An Eligible CDFI's parent organization, Affiliate, or an entity that is related to the Eligible CDFI through its management structure, may assume limited recourse obligation for the Bond Loan if it provides Credit Enhancement and/or pledges financial resources or such other financial support or risk mitigation that would enhance the Eligible CDFI's creditworthiness and its ability to repay the Bond Loan, thereby decreasing the risk underlying the Guarantee.\n(c) Disbursement of Bond Loan proceeds. (1) Bond Loans shall be draw-down loans. Disbursements of Bond Loan proceeds to the Eligible CDFI shall be made pursuant to a requisition process established by the Bond Purchaser and the CDFI Fund, which shall include a process by which the Qualified Issuer shall request an advance from the Bondholder under the Bond and a process by which the Eligible CDFI shall request disbursement from the Qualified Issuer.\n(2) Each requisition shall be accompanied by invoices and certifications by the Eligible CDFI (and the Secondary Borrower, if applicable) as to expenditure of proceeds for Eligible Purposes.\n(3) No Bond Loan proceeds may be disbursed later than 60 months after the Bond Issue Date. Any Bond Loan proceeds not disbursed will have been forfeited by the Eligible CDFI.\n(4) Disbursements to capitalize the Eligible CDFI's Loan Loss Reserves shall be made pursuant to a requisition process established by the Qualified Issuer and the CDFI Fund.\n(d) Amortization of Bond Loan. Each Bond Loan shall amortize in the same manner as the corresponding Bond; provided that principal and/or interest on each Bond Loan shall be payable to the Qualified Issuer in monthly installments based on the required quarterly or semi-annual installments, as applicable, due on the corresponding Bond; provided further, that each Eligible CDFI shall prefund one monthly payment installment not later than the thirtieth day prior to the first payment date of the corresponding Bond so that on the thirtieth day prior to such Bond payment date, the Eligible CDFI shall have paid in full all amounts due on the Bond payment date.\n(e) Optional prepayment of Bond Loan. The Bond Loan shall be subject to prepayment, in whole or in part, at the option of the Eligible CDFI in accordance with the optional prepayment provisions of the corresponding Bond (including the required prepayment minimums of $100,000) and shall be subject to the payment of a prepayment price, as determined by the Bondholder in accordance with the corresponding Bond.\n(f) Mandatory prepayment of Bond Loan. The Bond Loan shall be subject to mandatory prepayment by the Eligible CDFI in accordance with the mandatory prepayment provisions of the corresponding Bond.",
+      "images": []
+    },
+    {
+      "id": "1808.306",
+      "type": "section",
+      "citation": "12 CFR 1808.306",
+      "heading": "§ 1808.306 Conditions precedent to Bond and Bond Loan.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.306",
+      "source_citation": null,
+      "text": "The ability of the Qualified Issuer to issue a Bond and make a Bond Loan shall be subject to the satisfaction of the following conditions precedent:\n(a) Evidence satisfactory to the Qualified Issuer that the Eligible CDFI will comply with the terms and conditions of the Bond Loan documents, including repayment of the Bond Loan;\n(b) Evidence satisfactory to the Qualified Issuer, the Guarantor, and the CDFI Fund that the Eligible CDFI has the authority to enter into the Bond Loan, has secured the Credit Enhancement, if any, demonstrated a reasonable prospect of repayment of the Bond Loan, and pledged the collateral (including executed security documents, UCC-1 financing statements or mortgages, as applicable);\n(c) A Guarantee Application that has been approved by the Guarantor;\n(d) A satisfactory credit review by the CDFI Fund and in compliance with the Bond Loan Requirements, including submission of complete and accurate Guarantee Application materials, submitted in a timely manner, demonstrating the Eligible CDFI's ability to repay the Bond Loan;\n(e) Opinions of legal counsel to the Qualified Issuer and the Eligible CDFI;\n(f) Executed Bond Loan documents;\n(g) Organizational documents of the Eligible CDFI;\n(h) Certifications by the Qualified Issuer and Eligible CDFIs that Bond Proceeds and Bond Loan proceeds will not be used for lobbying by recipients of Federal loans or guarantees;\n(i) A statement that no default, event of default, or due and unsatisfied liability has occurred and is continuing with respect to any obligations of the Qualified Issuer and each Eligible CDFI to the CDFI Fund, the Guarantor, the Bond Purchaser, the U.S. Internal Revenue Service, or any other agency, authority or instrumentality of the Federal Government; and\n(j) Any other conditions precedent set forth in the Bond Loan documents, including documentation that any credit enhancements have been secured by the Eligible CDFI.",
+      "images": []
+    },
+    {
+      "id": "1808.307",
+      "type": "section",
+      "citation": "12 CFR 1808.307",
+      "heading": "§ 1808.307 Secondary Loan Eligible Purposes; Terms and conditions.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.307",
+      "source_citation": null,
+      "text": "(a) Eligible Purposes. Eligible CDFIs must make Secondary Loans for Eligible Purposes. Secondary Loan proceeds may not be used to capitalize loan loss reserves.\n(b) Making Secondary Loans. (1) If the Eligible CDFI uses Bond Loan proceeds to make Secondary Loans, the Eligible CDFI must execute Secondary Loan documents (in the form of promissory notes) with Secondary Borrowers as follows:\n(i) Not later than 12 months after the Bond Issue Date, Secondary Loan documents representing at least 50 percent of the Eligible CDFIs' Bond Loan proceeds allocated for Secondary Loans; and\n(ii) Not later than 24 months after the Bond Issue Date, Secondary Loan documents representing 100 percent of the Eligible CDFIs' Bond Loan proceeds allocated for Secondary Loans (excluding any amounts used for payment of Bond Issuance Fees pursuant to section 1808.304(b)).\n(2) In the event that the Eligible CDFI does not comply with the foregoing requirements of paragraphs (b)(1)(i) and (ii) of this section, the available Bond Loan proceeds at the end of the applicable period shall be reduced by an amount equal to the difference between the amount required by paragraphs (b)(1)(i) and (ii) minus the amount previously committed to the Secondary Loans in the applicable period. Consistent with the corresponding Bond Loan, the Secondary Loans shall be drawn down by the Secondary Borrowers upon demonstration of an Eligible Purpose.\n(c) Secondary Loan interest rate. The rate of interest with respect to each Secondary Loan shall be determined by each Eligible CDFI in accordance with the following limitations:\n(1) With respect to each Secondary Loan, the Eligible CDFI will be required to propose to the CDFI Fund:\n(i) A minimum and maximum spread over the corresponding Bond Loan Rate which will represent the standard minimum and maximum interest rate (Minimum Secondary Loan Rate and Maximum Secondary Loan Rate, respectively); and\n(ii) A maximum spread over the Maximum Secondary Loan Rate in event of a Secondary Loan default (Maximum Secondary Loan Default Spread).\n(2) The CDFI Fund reserves the right to evaluate, approve, modify, or disapprove the proposed Minimum Secondary Loan Rate, Maximum Secondary Loan Rate, and Maximum Secondary Loan Default Spread before approving any Guarantee Application.\n(d) Secondary Loan default rate. The Eligible CDFI may charge a default rate on the Secondary Loan so long as such rate does not exceed the Maximum Secondary Rate, plus the Maximum Secondary Loan Default Spread.\n(e) Secondary Loan maturity. The maturity date with respect to the Secondary Loan shall be in accordance with the requirements of the applicable Secondary Loan Requirements. The maturity date of Secondary Loans may be earlier than, but may not be later than, the maturity date of the corresponding Bond.\n(f) Secondary Loan collateral. (1) The Secondary Loan shall be payable from amounts made available pursuant to the Secondary Loan documents, and secured by:\n(i) A first lien of the Eligible CDFI on pledged collateral in an amount that is consistent with the loan-to-value ratio requirements set forth in the Secondary Loan Requirements; or\n(ii) A Principal Loss Collateral Provision for the benefit of the Master Servicer/Trustee, in accordance with the Bond Loan Requirements and the Secondary Loan Requirements, as applicable.\n(2) Qualified Secondary Loan Receivables may be used as collateral; provided however, that such collateral is secured by a first lien on the Secondary Loan collateral in accordance with the Bond Loan Requirements and the Secondary Loan Requirements, as applicable.\n(3) A parity first lien on pledged collateral may be accepted, in the sole discretion of the CDFI Fund.\n(g) Commitments for Secondary Loans. Each proposed Secondary Loan shall be approved by the credit committee of the Eligible CDFI or its equivalent, in accordance with the applicable Secondary Loan Requirements and the Eligible CDFI's own underwriting requirements.\n(h) Disbursement of Secondary Loan proceeds. (1) Consistent with the corresponding Bond Loan, Secondary Loans shall be draw-down loans. Disbursements of Secondary Loan proceeds to the Secondary Borrower shall be made pursuant to a requisition process established by the Qualified Issuer and the CDFI Fund and shall mirror the requirements for the disbursement of Bond Proceeds.\n(2) Each requisition shall be accompanied by invoices and certifications by the Secondary Borrower as to expenditure of proceeds for Eligible Purposes. The Eligible CDFI must also attest that the Secondary Loan conforms to the requirements set forth in the applicable Secondary Loan Requirements. In the case of Refinancings, the Eligible CDFI must also attest that the original loan was used for an Eligible Purpose.\n(3) Secondary Loan proceeds shall be disbursed in accordance with the applicable Secondary Loan Requirements which shall set forth, among other requirements, that Secondary Loan disbursements shall be made in accordance with commercially reasonable standards and timeframes for disbursement based on the nature of the Eligible Purposes. The Secondary Loan Requirements shall also specify what constitutes a commercially reasonable timeframe for disbursement in connection with specific types of Eligible Purposes. Notwithstanding the foregoing, each Eligible CDFI shall propose a timeframe for disbursement in connection with each Secondary Loan, which timeframe shall be subject to the requirements set forth in the Secondary Loan Requirements.\n(i) Amortization of Secondary Loans. Secondary Loans shall amortize as determined by the Eligible CDFI; provided that Secondary Loan amortization installments shall conform to the requirements of the applicable Secondary Loan Requirements.\n(j) Prepayment of Secondary Loans. Secondary Loans shall be subject to prepayment as determined by the Eligible CDFI; provided that the Secondary Loan documents may provide for modification of Secondary Loan terms (so long as such modification does not affect the corresponding Bond or Bond Loan) and shall provide for mandatory prepayment of the Secondary Loan from liquidation of collateral upon the exercise of default remedies by the Eligible CDFI, the Qualified Issuer or the Guarantor as required by the Bond, the Bond Loan documents, or the Agreement to Guarantee, as applicable.\n(k) Repayment of Secondary Loans. As Secondary Loans are repaid, the Eligible CDFI may, through the Relending Fund, Refinance and substitute as collateral for the Bond Loan other loan(s) for Eligible Purposes that meet the required Secondary Loan Requirements, provided that the Eligible CDFI makes Bond Loan payments as required. If the outstanding principal balance of the Bond Loan exceeds the outstanding principal balance of the Bond Loan in use for the Eligible Purposes, the Eligible CDFI shall repay the difference, which shall be deposited in the Relending Account, and credited to the corresponding Relending Subaccount.",
+      "images": []
+    },
+    {
+      "id": "1808.308",
+      "type": "section",
+      "citation": "12 CFR 1808.308",
+      "heading": "§ 1808.308 Relending Fund; Relending Account.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.308",
+      "source_citation": null,
+      "text": "(a) General. As Bond Loans are repaid, such amounts in excess of those required for debt service payments on the Bonds may be held in the Relending Account and used for additional Secondary Loans, to the extent authorized in this section.\n(b) Application of funds to Secondary Loans. Amounts on deposit in the Relending Account shall be applied by the Eligible CDFI to make additional Secondary Loans, the term of which shall not exceed the maturity of the Bond.\n(c) Requirements of Secondary Loans from Relending Account. Secondary Loans made from the Relending Account shall meet all the requirements of the Secondary Loan Requirements, and conform to the following additional conditions:\n(1) The Qualified Issuer has received and approved a Bond Loan commitment request submitted by the Eligible CDFI;\n(2) No material event has occurred and is continuing or is threatened at the Eligible CDFI level or Qualified Issuer level that adversely affects the Eligible CDFI, the Bond or the Bond Loan;\n(3) No Eligible CDFI event of default has occurred and is continuing with respect to the Bond Loan;\n(4) No Qualified Issuer event of default has occurred and is continuing with respect to the Bond;\n(5) There exists no unreplenished draw on the Risk-Share Pool Fund by the Eligible CDFI;\n(6) The maturity of Secondary Loans made from the Relending Fund shall not extend beyond the maturity date of the corresponding Bond; and\n(7) Any other conditions set forth in this interim rule, the applicable Notice of Guarantee Availability, the Secondary Loan Requirements or the Bond Loan documents.\n(d) Relending Subaccounts. The balance of each subaccount of the Relending Fund (each a Relending Subaccount) shall not equal more than 10 percent of the principal amount outstanding of the Bond Loan, minus the prorata share of the Risk-Share Pool, as of the Calculation Date (the Relending Subaccount Maximum).\n(e) Notification Date. For purposes of this section, Notification Date means the date on which the Master Servicer/Trustee notifies the Eligible CDFI that the balance in the applicable Relending Subaccount exceeds the applicable Relending Subaccount Maximum. Calculation Date means, following the Notification Date, the earlier of:\n(1) The date on which the balance in such Relending Subaccount becomes less than or equal to the applicable Relending Subaccount Maximum, or\n(2) Six months following the Notification Date.\n(f) Mandatory redemption. Any amounts retained in the Relending Subaccount that exceeds the Relending Subaccount Maximum by $100,000 or more as of the applicable Calculation Date shall be transferred to the Redemption Account of the Debt Service Fund (as defined in § 1808.606(f)) to effectuate a mandatory redemption of the corresponding Bond in accordance with the terms of the Bond Trust Indenture. The determination of the actual amount on deposit on any Calculation Date shall exclude amounts then obligated pursuant to any executed promissory notes, whether then disbursed or undisbursed.",
+      "images": []
+    },
+    {
+      "id": "1808.309",
+      "type": "section",
+      "citation": "12 CFR 1808.309",
+      "heading": "§ 1808.309 Restrictions on uses of Bond Proceeds and Bond Loan proceeds.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Interest Rates; Terms and Conditions of Bonds, Bond Loans, and Secondary Loans"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.309",
+      "source_citation": null,
+      "text": "Pursuant to 12 U.S.C. 47123a(c)(5), Bond Loan proceeds shall not be used for:\n(a) Political activities;\n(b) Lobbying, whether directly or through other parties;\n(c) Outreach;\n(d) Counseling services;\n(e) Travel expenses;\n(f) For the salaries or administrative costs of the Qualified Issuer or any recipients of Bond Proceeds, other than those costs covered by Bond Issuance Fees;\n(g) To fund the Risk-Share Pool;\n(h) To pay fees other than Bond Issuance Fees; or\n(i) Any other use as may be specified in the applicable Notice of Guarantee Availability.",
+      "images": []
+    },
+    {
+      "id": "1808.400",
+      "type": "section",
+      "citation": "12 CFR 1808.400",
+      "heading": "§ 1808.400 Notice of Guarantee Availability.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Applications for Guarantee and Qualified Issuer"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.400",
+      "source_citation": null,
+      "text": "Interested parties will be invited to submit Qualified Issuer Applications and Guarantee Applications in accordance with this interim rule and the applicable Notice of Guarantee Availability. The NOGA will set forth application and eligibility requirements for an entity that wishes to be designated as a Qualified Issuer (including, in the CDFI Fund's sole discretion, the Designated Bonding Authority) and a Qualified Issuer that wishes to be approved to receive a Guarantee. The NOGA may also contain eligibility requirements, application procedures, and additional terms and conditions for entities wishing to serve as Servicers, Program Administrators, and other roles as may be determined by the CDFI Fund. The NOGA will advise interested parties on how to apply and will establish criteria, deadlines, and other Qualified Issuer and Guarantee Application requirements, including specifying any additional terms and conditions, limitations, special rules, procedures, and restrictions for a given application period.",
+      "images": []
+    },
+    {
+      "id": "1808.401",
+      "type": "section",
+      "citation": "12 CFR 1808.401",
+      "heading": "§ 1808.401 Application requirements.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Applications for Guarantee and Qualified Issuer"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.401",
+      "source_citation": null,
+      "text": "(a) Qualified Issuer Application. A Qualified Issuer applicant shall provide all required information in its Qualified Issuer Application to establish that it meets all criteria for designation as a Qualified Issuer and can carry out all Qualified Issuer responsibilities and requirements including, but not limited to, information that demonstrates that the applicant has the appropriate expertise, capacity, and experience and is qualified to make, administer and service Bond Loans for Eligible Purposes. After receipt of a Qualified Issuer Application, the CDFI Fund may request additional information and clarifying or technical information on the materials submitted as part of the Qualified Issuer Application. The CDFI Fund will provide the template for the Qualified Issuer Application.\n(b) Guarantee Application. (1) A Qualified Issuer shall provide all required information in its Guarantee Application to establish that it meets all criteria set forth in this interim rule to receive a Guarantee and can carry out all Guarantee requirements including, but not limited to, information that demonstrates that the Qualified Issuer has the appropriate expertise, capacity, and experience and is qualified to make, administer and service Bond Loans for Eligible Purposes. The Guarantee Application shall include a Capital Distribution Plan and a Secondary Capital Distribution Plan for each potential Eligible CDFI, as well as any other requirements set forth in the applicable Notice of Guarantee Availability or as may be required by the CDFI Fund in its sole discretion for the evaluation and selection of Guarantee applicants. After receipt of a Guarantee Application, the CDFI Fund may request additional information and clarifying or technical information on the materials submitted as part of the Guarantee Application. The CDFI Fund will provide the template for the Guarantee Application.\n(2) The Capital Distribution Plan shall include, but not be limited to, the following information:\n(i) Statement of Proposed Sources and Uses of Funds;\n(ii) For the Qualified Issuer and each Certified CDFI seeking a Bond Loan, an organizational capacity statement, a plan that describes how the proposed Bond Loan will meet Eligible Purposes, and a description of Credit Enhancement, if any;\n(iii) A Secondary Capital Distribution Plan, if applicable; and\n(iv) Assurances and certifications that not less than 100 percent of the principal amount of Bonds will be used to make Bond Loans for Eligible Purposes beginning on the Bond Issue Date, and that Secondary Loans shall be made as set forth in subsection 1808.307(b).",
+      "images": []
+    },
+    {
+      "id": "1808.500",
+      "type": "section",
+      "citation": "12 CFR 1808.500",
+      "heading": "§ 1808.500 Evaluation of Qualified Issuer Applications.",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Evaluation and Selection"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.500",
+      "source_citation": null,
+      "text": "(a) General. Each Qualified Issuer Application will be evaluated by the CDFI Fund and, if acceptable, the applicant will be designated as a Qualified Issuer, at the sole discretion of the CDFI Fund. The Qualified Issuer Application review and evaluation process will be based on established standard operating procedures, which may include interviews of applicants and/or site visits to applicants conducted by the CDFI Fund. Through the application review process, the CDFI Fund will evaluate Qualified Issuer applicants on a merit basis and in a fair and consistent manner. Each Qualified Issuer applicant will be reviewed on its ability to successfully implement the activities proposed in its Qualified Issuer Application and carry out the responsibilities of a Qualified Issuer over the life of the Bond. The CDFI Fund will periodically reevaluate the Qualified Issuer over the life of the Bond to ensure it meets the performance standards over the life of the facilities.\n(b) Eligibility and completeness. A Qualified Issuer applicant will not be eligible to be designated as a Qualified Issuer if it fails to meet the eligibility requirements described in § 1808.200 of this part and the applicable NOGA, or if it has not submitted complete and timely Qualified Issuer Application materials. The CDFI Fund reserves the right to request additional information from the Qualified Issuer applicant, as the CDFI Fund deems appropriate.\n(c) Substantive review. When evaluating Qualified Issuer Applications and selecting applicants to be designated as Qualified Issuers, the CDFI Fund will apply the criteria set forth in the Act at 12 U.S.C. 4713a(a)(8), this interim rule, and the applicable NOGA including, but not limited to, the following evaluation factors:\n(1) The extent to which the Qualified Issuer Application demonstrates that the applicant possesses the appropriate expertise, capacity and experience, or other qualifications to manage the Bond Issue on the terms and conditions set forth in this interim rule and the applicable NOGA;\n(2) The expertise and experience of its Program Administrator and Servicers;\n(3) The Qualified Issuer applicant's demonstrated performance of financially sound business practices relative to the industry norm for bond issuers, as evidenced by reports of Appropriate Federal Banking Agencies, Appropriate State Agencies, and/or auditors;\n(4) Information that demonstrates the applicant, its Program Administrator and Servicers have the appropriate expertise, capacity, and experience or otherwise be qualified to originate, underwrite, service and monitor loan portfolios that serve Eligible Purposes and are targeted toward Low-Income and Underserved Rural Areas; and\n(5) Such other criteria that the CDFI Fund deems appropriate for purposes of evaluating the merits of a Qualified Issuer Application.",
+      "images": []
+    },
+    {
+      "id": "1808.501",
+      "type": "section",
+      "citation": "12 CFR 1808.501",
+      "heading": "§ 1808.501 Evaluation of Guarantee Applications.",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Evaluation and Selection"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.501",
+      "source_citation": null,
+      "text": "(a) General. After being designated as a Qualified Issuer, the Qualified Issuer may submit a Guarantee Application, seeking authority to issue Bonds and receive a Guarantee on the proposed Bond Issue. A successful Guarantee Application must:\n(1) Demonstrate that the Qualified Issuer and the proposed Eligible CDFIs have a feasible plan to successfully repay the Bond (including principal, interest, and call premium) and Bond Loans according to their respective terms, to the satisfaction of the CDFI Fund; and\n(2) Meet any other requirements deemed appropriate by the CDFI Fund and the Guarantor.\n(b) Eligibility and completeness. A Qualified Issuer will not be eligible to receive a Guarantee if it fails to meet the eligibility requirements set forth in § 1808.200 of this part and the applicable NOGA, or if it has not submitted complete and timely Guarantee Application materials. The CDFI Fund reserves the right to request additional information from the Qualified Issuer, or to reject a Guarantee Application as the CDFI Fund may deem appropriate.\n(c) Substantive review. In evaluating Guarantee Applications and selecting a Qualified Issuer to receive a Guarantee, the CDFI Fund and the Guarantor will apply the criteria set forth in this interim rule and the applicable NOGA including, but not limited to, the following evaluation factors:\n(1) The extent to which the Guarantee Application proposes strategies that demonstrate the Qualified Issuer's ability to implement the Capital Distribution Plan;\n(2) The adequacy of proposed risk mitigation provisions designed to protect the financial interests of the Federal Government based on information that includes, but is not limited to: the amount and quality of any Credit Enhancements; the amount and quality of any other financial resources to be pledged or risk mitigation to be provided by an Affiliate to the Eligible CDFI through its management structure, that will assume limited obligation for the Bond Loan and enhance the Eligible CDFI's creditworthiness and its ability to repay the Bond Loan; and the provision for an orderly retirement of principal;\n(3) The extent to which the Guarantee Application demonstrates that the Qualified Issuer possesses the appropriate expertise, capacity and experience, or other qualifications to manage the Bond Issue on the terms and conditions set forth in this interim rule and the applicable NOGA;\n(4) The Qualified Issuer's demonstrated performance of financially sound business practices relative to the industry norm for bond issuers, as evidenced by financial audits and reports of Appropriate Federal Banking Agencies, Appropriate State Agencies, independent regulators, or auditors;\n(5) Information that demonstrates that the Qualified Issuer has the appropriate expertise, capacity, and experience or is otherwise qualified to make, service and monitor Bond Loans;\n(6) The extent to which the proposed Bond Loans are likely to serve Low-Income Areas or Underserved Rural Areas; and\n(7) Such other criteria that the CDFI Fund and the Guarantor deem appropriate for purposes of evaluating the merits of a Guarantee Application.",
+      "images": []
+    },
+    {
+      "id": "1808.502",
+      "type": "section",
+      "citation": "12 CFR 1808.502",
+      "heading": "§ 1808.502 Evaluation of Designated Bonding Authority Applications.",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Evaluation and Selection"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.502",
+      "source_citation": null,
+      "text": "In addition to the evaluation criteria for Qualified Issuers set forth above, DBA applicants must demonstrate the existence of resources to perform functions of the DBA as set forth in section 1808.201 and meet any other criteria set forth in the applicable NOGA and that may be required by the CDFI Fund.",
+      "images": []
+    },
+    {
+      "id": "1808.503",
+      "type": "section",
+      "citation": "12 CFR 1808.503",
+      "heading": "§ 1808.503 Consultation with Appropriate Regulatory Agencies.",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Evaluation and Selection"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.503",
+      "source_citation": null,
+      "text": "In the case of any CDFI Bond Guarantee Program applicant that is a Federally regulated financial institution (or an Affiliate thereof), the CDFI Fund may consult with the Appropriate Federal Banking Agency or Appropriate State Agency prior to designating the applicant as a Qualified Issuer, Servicer, Master Servicer/Trustee, Program Administrator or other role, making a final Guarantee commitment, issuing a Guarantee, and/or entering into an Agreement to Guarantee. The CDFI Fund also reserves the right, in its sole discretion, to consult with the Appropriate Federal Banking Agency and Appropriate State Agency with respect to any Eligible CDFI that is proposed to receive a Bond Loan or any Secondary Borrower that is proposed to receive a Secondary Loan.",
+      "images": []
+    },
+    {
+      "id": "1808.504",
+      "type": "section",
+      "citation": "12 CFR 1808.504",
+      "heading": "§ 1808.504 Selection of Qualified Issuers; Approval for Guarantee.",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Evaluation and Selection"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.504",
+      "source_citation": null,
+      "text": "(a) General. Designation of an applicant as a Qualified Issuer shall be based on the foregoing evaluation criteria and processes, and any other requirements or processes that may be set forth in the applicable NOGA. An applicant may simultaneously apply for Qualified Issuer designation and a Guarantee; however, the entity must be designated as a Qualified Issuer before being selected to receive a Guarantee.\n(b) The Guarantor will determine whether a Qualified Issuer will be authorized to issue Bonds and receive a Guarantee based on the foregoing evaluation criteria and processes, and any other requirements or processes set forth in the applicable NOGA.\n(1) Not later than 30 days after receipt of a complete Guarantee Application (or 30 days after designation as a Qualified Issuer, if submitting simultaneous applications) by a Qualified Issuer, the CDFI Fund shall provide an internal Department Opinion regarding compliance by the Qualified Issuer with the requirements of the CDFI Bond Guarantee Program.\n(2) The Guarantor shall approve or deny a Guarantee Application no later than 90 days after receipt of a complete Guarantee Application, and all other required information by the CDFI Fund or the Guarantor with respect to a request for such Guarantee.\n(c) The Guarantor may limit the number of Guarantees made per year or Guarantee Applications accepted to ensure that a sufficient examination of Guarantee Applications is conducted.\n(d) The CDFI Fund shall notify the Qualified Issuer in writing of the Guarantor's approval or disapproval of a Guarantee Application.\n(e) The Guarantor reserves the sole discretion to approve a Guarantee Application for a Guarantee amount that is less than that which is requested.\n(f) In the event that there are material changes after submission of a Guarantee Application (including, but not limited to, a revision of the Capital Distribution Plan or a change in the Certified CDFIs that are proposed for receiving Bond Loans) prior to or after the designation as a Qualified Issuer or approval of a Guarantee Application or Guarantee, the Qualified Issuer or Guarantee applicant must notify the CDFI Fund of such material changes information in a timely and complete manner. The Guarantor will evaluate such material changes, along with the Guarantee Application, to approve or deny the Guarantee Application and/or determine whether to modify the terms and conditions of the Guarantee.",
+      "images": []
+    },
+    {
+      "id": "1808.600",
+      "type": "section",
+      "citation": "12 CFR 1808.600",
+      "heading": "§ 1808.600 Full faith and credit and incontestability of Guarantee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.600",
+      "source_citation": null,
+      "text": "The full faith and credit of the Federal Government is pledged to the payment of all Bonds issued as part of a Bond Issue with respect to Verifiable Losses of Principal, Interest, and Call Premium. An executed Guarantee shall be conclusive evidence that: the Guarantee has been properly authorized; the underlying Bond qualified for such Guarantee; and, but for fraud or material misrepresentation, such Guarantee will be presumed to be legally valid, binding, and enforceable.",
+      "images": []
+    },
+    {
+      "id": "1808.601",
+      "type": "section",
+      "citation": "12 CFR 1808.601",
+      "heading": "§ 1808.601 Assignment and transfer of Guarantee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.601",
+      "source_citation": null,
+      "text": "The Guarantee shall be fully assignable and transferrable to the capital markets, on terms and conditions that are consistent with comparable bonds guaranteed by the Federal Government and satisfactory to the Guarantor and the CDFI Fund.",
+      "images": []
+    },
+    {
+      "id": "1808.602",
+      "type": "section",
+      "citation": "12 CFR 1808.602",
+      "heading": "§ 1808.602 Offer of Guarantee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.602",
+      "source_citation": null,
+      "text": "Upon approval of the Guarantee Application, the Qualified Issuer will receive from the Guarantor an offer of Guarantee that will set forth certain required terms and conditions to be fulfilled prior to issuance of the Guarantee.",
+      "images": []
+    },
+    {
+      "id": "1808.603",
+      "type": "section",
+      "citation": "12 CFR 1808.603",
+      "heading": "§ 1808.603 Issuance of Guarantee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.603",
+      "source_citation": null,
+      "text": "(a) Conditions precedent. The commitment of the Guarantor to issue a Guarantee shall be subject to conditions precedent that are usual and customary for financings of this type or otherwise deemed appropriate by the Guarantor including, but not limited to, the following:\n(1) The conditions precedent to the Bond Issue and the making of the Bond Loan have been satisfied, including a credit review that indicates a reasonable prospect of repayment as demonstrated by the CDFI Fund's analysis of the cash flow and collateral provisions of the Eligible CDFI;\n(2) The Qualified Issuer shall have submitted to the CDFI Fund a complete Guarantee Application, containing all required information relating to the Bond and the Bond Loan, as required by the Guarantor;\n(3) There have been no material changes to the Bond and Bond Loan documents from the forms thereof approved by the Guarantor and the CDFI Fund;\n(4) The Bond Purchaser and the Qualified Issuer shall have executed a Bond Purchase Agreement; and\n(5) Such additional information or documents as may be required by the CDFI Fund, the Guarantor, or the Bond Purchaser.\n(b) Rescission of approval. The Guarantor, in its sole discretion, may rescind its approval of a Guarantee Application if:\n(1) The Guarantor or the CDFI Fund determines that the Qualified Issuer cannot, or is unwilling to, provide adequate documentation and proof of compliance with paragraph (a) of this section within the time provided for in the offer of Guarantee, or\n(2) The Guarantor or the CDFI Fund determines, in its sole discretion, that the Qualified Issuer no longer meets applicable CDFI Bond Guarantee Program criteria and requirements.",
+      "images": []
+    },
+    {
+      "id": "1808.604",
+      "type": "section",
+      "citation": "12 CFR 1808.604",
+      "heading": "§ 1808.604 Agreement to Guarantee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.604",
+      "source_citation": null,
+      "text": "(a) General. The Qualified Issuer must enter into an Agreement to Guarantee that sets forth the terms and conditions on which the Guarantor will provide the Guarantee of the Bonds issued as part of a Bond Issue.\n(b) Terms and conditions. The terms and conditions of the Agreement to Guarantee may include, but are not limited to, the following:\n(1) The form and amount of Guarantee;\n(2) Any prohibited amendments of Bond Documents or limitations on transfer of the Guarantee;\n(3) Terms and conditions of the Risk-Share Pool and any Credit Enhancement that may be required by the CDFI Fund and the Guarantor;\n(4) Provisions regarding the Agency Administrative Fee;\n(5) Representations and warranties of the Qualified Issuer;\n(6) Pledged security;\n(7) Financial covenants;\n(8) Events of default and remedies;\n(9) Assignment of Bond Loans to the Guarantor;\n(10) Guarantor payment does not discharge Qualified Issuer; subrogation;\n(11) Undertakings for the benefit of the Bondholder including: notices, registration, prohibited amendments, prohibited transfers, and indemnification;\n(12) Governing law;\n(13) Terms and conditions of Bond Loans;\n(14) Prohibition against subordination; and\n(15) Such other matters as the Guarantor or the CDFI Fund may deem necessary or appropriate.\n(c) Access to funds. In the event that the Qualified Issuer does not execute Bond Loan agreements for 100 percent of the Bond principal on the Bond Issue Date, the Qualified Issuer will have no further access to the amount of funds for which Bond Loan agreements were not executed.",
+      "images": []
+    },
+    {
+      "id": "1808.605",
+      "type": "section",
+      "citation": "12 CFR 1808.605",
+      "heading": "§ 1808.605 Agency Administrative Fee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.605",
+      "source_citation": null,
+      "text": "The Qualified Issuer shall pay the CDFI Fund annually a fee equal to 10 basis points (0.1 percent) of the amount of the unpaid principal of the Bond(s). The initial Agency Administrative Fee must be paid in full as a condition to closing any Agreement to Guarantee, no later than the effective date of the Agreement to Guarantee.",
+      "images": []
+    },
+    {
+      "id": "1808.606",
+      "type": "section",
+      "citation": "12 CFR 1808.606",
+      "heading": "§ 1808.606 Program Administrator; Servicer; Master Servicer/Trustee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.606",
+      "source_citation": null,
+      "text": "(a) General. Bond Loans shall be overseen by qualified Program Administrators, Servicers, and a Master Servicer/Trustee. For purposes of maximizing efficiencies and minimizing costs, Program Administrator and Servicer duties may be consolidated and performed by Qualified Issuers.\n(b) Program Administrator— (1) Duties. The duties of a Program Administrator, which may be performed by the Qualified Issuer, shall include, but not be limited to:\n(i) Approving and qualifying Eligible CDFI applications for participation in the Guarantee Application;\n(ii) Bond and Bond Loan packaging;\n(iii) Reviewing and approving Secondary Loan commitments from Eligible CDFIs for funds from the Bondholder or the Relending Account based on the Secondary Loan Requirements;\n(iv) Compliance monitoring of Bond Loans and Secondary Loans;\n(v) Preparing and submitting reports required by this interim rule; and\n(vi) All other duties and related services that are customarily expected of a Program Administrator, and as may be required by the CDFI Fund or the Guarantor.\n(2) Selection. There shall be one Program Administrator for each Bond Issue. The Qualified Issuer applicant shall provide, in its Qualified Issuer Application, information on its proposed Program Administrator that demonstrates the appropriate expertise, capacity and experience, as well as any additional information that may be required to meet the criteria set forth in the applicable Notice of Guarantee Availability, including, but not limited to, information on the entity's management and organization, loan administration, and financial capability.\n(3) Fees and expenses. The Program Administrator's administrative fees and expenses shall be paid by the Eligible CDFI in accordance with applicable financing documents.\n(c) Servicer— (1) Duties. The duties of a Servicer, which may be performed by the Qualified Issuer, shall include, but not be limited to:\n(i) Billing and collecting Bond Loan payments from Eligible CDFIs;\n(ii) Initiating collection activities on past-due Bond Loans;\n(iii) Transferring Bond Loan payments to the respective funds and accounts managed by the Master Servicer/Trustee;\n(iv) Bond Loan administration and servicing;\n(v) Systematic and timely reporting of Bond Loan performance through remittance and servicing reports, and providing such reports as may be required by this interim rule;\n(vi) Proper measurement of annual outstanding Bond Loan requirements; and\n(vii) All other duties and related services that are customarily expected of Servicers, and as may be required by the CDFI Fund or the Guarantor.\n(2) Selection. There shall be one Servicer for each Bond Issue. Each Qualified Issuer applicant shall provide, in its Qualified Issuer Application, information on its proposed Servicer that demonstrates the appropriate expertise, capacity and experience, as well as any additional information that as may be required to meet the criteria set forth in the applicable Notice of Guarantee Availability including, but not limited to, information on the entity's management and organization, loan servicing, and financial capability.\n(3) Fees and expenses. The Servicer's administrative fees and expenses for each Bond Issue shall be paid by the associated Eligible CDFIs in accordance with applicable financing documents.\n(d) Special Servicer— (1) Duties. The duties of the Special Servicer shall be performed by the Master Servicer/Trustee and shall include, but not be limited to:\n(i) Negotiating the restructuring of Bond Loans that are in or about to enter into an event of Default;\n(ii) Initiating foreclosure action and appointing a receiver; and\n(iii) Enforcing deficiency judgments.\n(2) Evaluation.The Master Servicer/Trustee applicant shall provide, in its Master Servicer/Trustee application, information on its proposed Special Servicer capabilities and experience. These capabilities may be performed by the Master Servicer/Trustee or an entity designated by the Master Servicer/Trustee. The CDFI Fund shall evaluate the Master Servicer/Trustee applicant's or its designee's ability to perform the duties of Special Servicer based on the capacity and experience in the following areas:\n(i) Restructuring, recovery, and foreclosure of loans that are similar to Bond Loans;\n(ii) Financial strength and capacity;\n(iii) Managing regional or national intake, processing, or servicing operational systems and infrastructure of loans that are similar to Bond Loans;\n(iv) Managing regional or national originator communication systems and infrastructure;\n(v) Developing and implementing training and other risk management strategies on a regional or national basis;\n(vi) Compliance monitoring and reporting; and\n(vii) Such other criteria that may be required by the CDFI Fund.\n(3) Fees and expenses. The Bond Trust Indenture will outline the Special Servicer's administrative fees and expenses; these fees shall be paid by the Eligible CDFI in accordance with the Bond Trust Indenture and related documents.\n(e) Master Servicer/Trustee— (1) Duties. The duties of the Master Servicer/Trustee shall include, but not be limited to:\n(i) The fiduciary power to enforce the terms of Bonds and the Bond Loans pursuant to the Bond Trust Indenture;\n(ii) Establishing and managing the funds and accounts set forth in this interim rule;\n(iii) Providing such reports as required;\n(iv) Overseeing the activities of Servicers and managing loan administration;\n(v) Servicing and monitoring of Bond Issues with respect to repayment obligations to the Bondholder and the terms of the Agreement to Guarantee;\n(vi) Tracking the movement of funds between the accounts of the Master Servicer/Trustee and all Servicers;\n(vii) Ensuring orderly receipt of the monthly remittance and servicing reports of the Servicers;\n(viii) Monitoring collection and foreclosure actions;\n(ix) Aggregating the reporting and distribution of funds to the Qualified Issuer, CDFI Fund, and the Bondholder, as necessary;\n(x) Removing and replacing Servicers, as necessary;\n(xi) Performing systematic and timely reporting of Bond Loan performance compiled from Servicers' reports, and providing such reports as required in this interim rule;\n(xii) Ensuring proper distribution of funds to Eligible CDFIs, servicing the Bonds, and repayment to the Bondholder; and\n(xiii) All other duties and related services that are customarily expected of a Master Servicer/Trustee, and as may be required by the CDFI Fund.\n(2) Selection. There shall be one Master Servicer/Trustee for the CDFI Bond Guarantee Program. The CDFI Fund shall solicit applications and make a selection of a Master Servicer/Trustee based on the capacity and experience of the applicant in the areas set forth in paragraph (a)(1) of this section and in the following paragraphs (a)(2)(i) through (vi):\n(i) Administration, servicing, and monitoring of loans that are similar to Bond Loans;\n(ii) Financial strength and capacity;\n(ii) Managing regional or national intake, processing, or servicing operational systems and infrastructure of loans that are similar to Bond Loans;\n(iii) Managing regional or national originator communication systems and infrastructure;\n(iv) Developing and implementing training and other risk management strategies on a regional or national basis;\n(v) Compliance monitoring and reporting; and\n(vi) Such other criteria that may be required by the CDFI Fund.\n(3) Fees and expenses. The Master Servicer/Trustee's administrative fees and expenses shall be paid by the Eligible CDFI in accordance with the Bond Trust Indenture and related documents.\n(f) Funds and accounts. The following funds shall be established by the Master Servicer/Trustee at the time of execution of the Bond Trust Indenture, on behalf of the Qualified Issuer and for the benefit of the Bondholder. On the Bond Issue Date, separate accounts shall be established therein for each Bond and, furthermore, within each account there shall be established a subaccount for each Bond Loan on the date of the closing of each Bond Loan:\n(1) The Project Fund, and therein a Project Account for each Bond: All disbursements of Bond Proceeds from the Bondholder pursuant to the requisition processes shall be deposited in the applicable Project Account or Subaccount, and the Master Servicer/Trustee shall disburse advances with respect to the Bond Loan to the Eligible CDFI therefrom;\n(2) The Revenue Fund, and therein a Revenue Account for each Bond: All payments of debt service or prepayments on the Bond Loan pursuant to the Bond Loan documents, other payments by the Eligible CDFI pursuant to the Bond Loan documents, and any investment income derived from the corresponding accounts or subaccounts in the Debt Service Fund shall be deposited in the accounts and subaccounts of the Revenue Fund;\n(3) The Debt Service Fund, and therein an Interest Account, a Principal Account and a Redemption Account for each Bond: Not later than 30 days prior to a Bond payment date, the Master Servicer/Trustee shall make the following transfers from the applicable account or subaccount of the Revenue Fund:\n(i) All scheduled payments (amortization installments or at maturity) of principal received from the Eligible CDFI on the Bond Loan shall be transferred to the Principal Account or Subaccount;\n(ii) All scheduled payments (amortization installments or at maturity) of interest received from the Eligible CDFI on the Bond Loan shall be transferred to the Interest Account or Subaccount; and\n(iii) All prepayments of principal, interest and premium, if any, received from the Eligible CDFI on the Bond Loan shall be transferred to the Redemption Account or Subaccount;\n(4) The Administrative Fees Fund, and therein an Administrative Fees Account for each Bond: All fees necessary for administering and servicing the Bond or the Bond Loan (including the Agency Administrative Fee and Bond Issuance Fees), payable by the Eligible CDFI pursuant to the Bond Loan documents, shall be deposited in the applicable account or subaccount of the Administrative Fees Fund and, thereafter, shall be disbursed by the Master Servicer/Trustee to the subject recipient in accordance with the terms of each such payment;\n(5) The Risk-Share Pool Fund, and therein a Risk-Share Pool Account for each Bond, in accordance with § 1808.303 of this part;\n(6) The Relending Fund, and therein a Relending Account for each Bond, in accordance with § 1808.308 of this part; and\n(7) Such other funds and accounts as may be required by the CDFI Fund and the Qualified Issuer in connection with a Bond Issue, Bond or Bond Loan.\n(g) Other funds and accounts. The Master Servicer/Trustee shall be permitted to establish such other funds and accounts as deemed necessary to administer the requirements of the Bond Trust Indenture. Each account shall be designated by the name of the applicable Bond and each subaccount shall be designated by the name of the applicable Bond Loan.\n(h) No commingling of funds. No commingling of monies shall be permitted between accounts or subaccounts.\n(i) Permitted investments. Monies on deposit in the Revenue Fund, the Debt Service Fund, the Risk-Share Pool Fund, the Relending Fund, if invested, shall be invested in U.S. Treasury securities with maturities that do not exceed the dates on which monies will be required for anticipated purposes and may be sold to the extent funds are needed sooner than anticipated. All interest shall be credited to the relevant account in the relevant fund.\nEditorial Note:\nAt 78 FR 8310, Feb. 5, 2013, part 1808 was added with two paragraphs (e)(2)(ii) in § 1808.606.",
+      "images": []
+    },
+    {
+      "id": "1808.607",
+      "type": "section",
+      "citation": "12 CFR 1808.607",
+      "heading": "§ 1808.607 Representations and warranties of Qualified Issuer with respect to Guarantee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.607",
+      "source_citation": null,
+      "text": "The Qualified Issuer shall represent and warrant to the Guarantor, at the execution of any Agreement to Guarantee to which it is a party and thereafter at the closing of any Bond Loan and the issuance of any Bond, the following:\n(a) The Qualified Issuer is duly organized, validly existing and in good standing in its State of organization with the power and authority to enter into the agreements and consummate the transactions thereby contemplated;\n(b) The information contained in the Qualified Issuer Application is true and correct;\n(c) The Bonds, when executed, are and will be duly authorized, executed, valid, binding and enforceable obligations of the Qualified Issuer;\n(d) Except as disclosed to the Guarantor, no claim or litigation is pending or threatened which would materially adversely affect the Qualified Issuer's ability to consummate the transactions contemplated by the Agreement to Guarantee, the Bond, or the Bond Loan;\n(e) The consummation of the transactions contemplated by the Agreement to Guarantee, the Bond, and the Bond Loan will not conflict with or constitute an event of default under any law or agreement to which the Qualified Issuer is subject;\n(f) No authorization, approval or consent of a governmental authority is necessary on the part of the Qualified Issuer to consummate the transactions contemplated by the Bond or the Bond Loan which has not been obtained;\n(g) No funds from any other CDFI Fund program are being used to pay principal, interest, fees, administrative costs, or issuance costs (including Bond Issuance Fees) related to the CDFI Bond Guarantee Program, or to fund the Risk-Share Pool; and\n(h) Any other representation or warranty deemed appropriate by the Guarantor, the CDFI Fund or the Bond Purchaser.",
+      "images": []
+    },
+    {
+      "id": "1808.608",
+      "type": "section",
+      "citation": "12 CFR 1808.608",
+      "heading": "§ 1808.608 Representations and warranties of Eligible CDFI with respect to each Bond Loan.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.608",
+      "source_citation": null,
+      "text": "The Eligible CDFI shall represent and warrant to the Qualified Issuer, at the execution of each set of Bond Loan documents and, thereafter, until repayment in full of such Bond Loan, the following:\n(a) The performance by the Eligible CDFI under the Bond Loan documents is duly authorized, does not require consent or approval of any governmental authority not already obtained, does not constitute a default of any law or agreement to which the Eligible CDFI is subject, will not result in the imposition of any lien (other than pursuant to the Bond Loan), and constitutes a valid, binding and enforceable obligation of the Eligible CDFI;\n(b) The information provided by the Eligible CDFI fairly represents the financial position (in conformity with generally accepted accounting principles), experience and capacity of the Eligible CDFI, and there have been no material adverse changes in the Eligible CDFI's financial condition since the date of such financial information;\n(c) No claim or litigation is pending or threatened which would materially adversely affect the Eligible CDFI's ability to consummate the transactions contemplated by the Bond Loan, or repay the Bond Loan;\n(d) No event of default or other material event which could become an event of default has occurred and is continuing;\n(e) The Eligible CDFI has filed all Federal, State and local tax returns required and paid all liabilities in connection therewith;\n(f) The Eligible CDFI has good and marketable title to the collateral;\n(g) The Bond Loan will be applied to Eligible Purposes;\n(h) The information provided in the Guarantee Application is true and accurate;\n(i) No default, event of default or due and unsatisfied liability has occurred and is continuing with respect to any obligations of the Eligible CDFI to the Guarantor, the CDFI Fund, the Bond Purchaser, the U. S. Internal Revenue Service, or any other agency, authority or instrumentality of the Federal Government;\n(j) No funds from any other CDFI Fund program are being used to pay principal, interest, fees, administrative costs, or issuance costs (including Bond Issuance Fees) related to the CDFI Bond Guarantee Program, or to fund the Risk-Share Pool; and\n(k) Any other representations and warranties set forth in the Bond Loan documents.",
+      "images": []
+    },
+    {
+      "id": "1808.609",
+      "type": "section",
+      "citation": "12 CFR 1808.609",
+      "heading": "§ 1808.609 Representations and warranties of Secondary Borrower.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.609",
+      "source_citation": null,
+      "text": "Each Secondary Borrower shall make identical representations and warranties as the Eligible CDFI and shall make specific representations and warranties with respect to the collateral and the project that is proposed to be financed by the Secondary Loan, upon which the Eligible CDFI, the Qualified Issuer, the Bondholder, the Guarantor, and the CDFI Fund may rely. These representation and warranties shall be to the satisfaction of the Guarantor and the CDFI Fund.",
+      "images": []
+    },
+    {
+      "id": "1808.610",
+      "type": "section",
+      "citation": "12 CFR 1808.610",
+      "heading": "§ 1808.610 Covenants of Qualified Issuer with respect to Guarantee.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.610",
+      "source_citation": null,
+      "text": "The Qualified Issuer shall covenant in the Agreement to Guarantee that it will:\n(a) Furnish to the CDFI Fund, at the Qualified Issuer's expense, all annual and periodic financial reporting as described in § 1808.619 of this part;\n(b) Maintain books and records related to each Bond Loan, the collateral and the project that is to be financed by Bond Proceeds, and allow inspection thereof;\n(c) Preserve its corporate existence and Certified CDFI status, if applicable;\n(d) Comply with all laws to which it is subject;\n(e) Maintain its solvency;\n(f) To the extent it assigns any of its obligations under the agreement to an Affiliate, guarantee performance of such obligations;\n(g) Allow audits and investigations by the CDFI Fund, the Treasury Inspector General, the Comptroller General, or such other Federal Government offices as may be designated by the Guarantor or the CDFI Fund;\n(h) Provide such reports as required in § 1808.619 of this part;\n(i) Make, execute and deliver such instruments as the Guarantor or the CDFI Fund may reasonably request;\n(j) Sign and certify as true and correct all Bond Documents and Bond Loan documents;\n(k) Not amend or modify any agreement related to the Bond without the consent of the Bondholder, the Guarantor, or the CDFI Fund, as applicable;\n(l) Comply with the terms and conditions of the Agreement to Guarantee, the Bond Trust Indenture, and the Bond and Bond Loan documents;\n(m) Immediately notify the Guarantor and the CDFI Fund of any material change or event that affects any representation, warranty or covenant of the Guarantee, Bond or Bond Loan documents;\n(n) Pay and discharge all Federal, State and local taxes; andand\n(o) Comply with all other covenants set forth in the Bond Documents and Bond Loan documents.",
+      "images": []
+    },
+    {
+      "id": "1808.611",
+      "type": "section",
+      "citation": "12 CFR 1808.611",
+      "heading": "§ 1808.611 Covenants of Eligible CDFI with respect to Bond and each Bond Loan.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.611",
+      "source_citation": null,
+      "text": "The Eligible CDFI shall covenant in the Bond Loan agreement that it will:\n(a) Furnish to the Qualified Issuer, at the Eligible CDFI's expense, certain annual and periodic financial and performance reporting;\n(b) Maintain books and records related to the Bond Loan and Secondary Loans, the collateral and the project that is to be financed by Bond Loan proceeds, and allow inspection thereof;\n(c) Preserve its corporate existence and Certified CDFI status;\n(d) Comply with all laws to which it is subject;\n(e) Maintain insurance, as required by the Qualified Issuer, against such risks as would customarily be maintained by commercially reasonable companies in a similar line of business;\n(f) Pay and discharge all Federal, State and local taxes;\n(g) Ensure proper use of proceeds of the Bond Loan;\n(h) Pay all required administrative expenses;\n(i) Indemnify the Guarantor, the CDFI Fund, the Qualified Issuer and the Master Servicer/Trustee and their Affiliates;\n(j) Collaterally assign all rights, title, and interest in and to Secondary Loan collateral to the Master Servicer/Trustee;\n(k) Maintain the collateral;\n(l) Enforce the covenants against the Secondary Borrowers;\n(m) Be bound, to the extent applicable, to provisions of the Bond Trust Indenture;\n(n) Periodically, as directed by the CDFI Fund, furnish certain information designed to measure the impacts of the Bond Loan and the CDFI Bond Guarantee Program;\n(o) Periodically, as directed by the CDFI Fund, furnish to the Qualified Issuer and/or the CDFI Fund updates to the Capital Distribution Plan; and\n(p) Comply with all other representations and warranties set forth in the Bond Loan documents.",
+      "images": []
+    },
+    {
+      "id": "1808.612",
+      "type": "section",
+      "citation": "12 CFR 1808.612",
+      "heading": "§ 1808.612 Specific financial covenants of Eligible CDFI.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.612",
+      "source_citation": null,
+      "text": "The Eligible CDFI shall covenant in Bond Loan documents that it will comply with specific financial requirements as required by the Guarantor and the CDFI Fund. Such financial requirements will be determined based upon the quantity and the character of the existing loan facilities of the Eligible CDFI, among other factors. The specific financial covenants may include, but are not limited to, one or more of the following measures: consolidated net asset ratio; consolidated unrestricted net asset ratio; and minimum available liquidity (or, in the case of Eligible CDFIs that are regulated financial institutions, such ratios and information as may be required by the applicable Appropriate Federal Banking Agency or Appropriate State Agency). The specific financial requirements shall be measured based upon such Eligible CDFI's financial statements prepared in accordance with generally accepted accounting principles and consistent with historically applied accounting policies and practices.",
+      "images": []
+    },
+    {
+      "id": "1808.613",
+      "type": "section",
+      "citation": "12 CFR 1808.613",
+      "heading": "§ 1808.613 Negative covenants of Eligible CDFI.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.613",
+      "source_citation": null,
+      "text": "The Eligible CDFI will covenant in Bond Loan documents that it will comply with certain negative covenants, as required by the CDFI Fund including, but not limited to, that it will:\n(a) Not incur or issue additional long-term or short-term debt to the extent that the incurrence of such additional debt would violate the specific financial covenants of such Eligible CDFI under the Bond Loan; and\n(b) Not permit liens on all or any part of the Bond Loan collateral, except as permitted pursuant to the Bond Loan documents, and only then to the extent consistent with the applicable laws and regulations governing the Bond Loan and as approved by the CDFI Fund.",
+      "images": []
+    },
+    {
+      "id": "1808.614",
+      "type": "section",
+      "citation": "12 CFR 1808.614",
+      "heading": "§ 1808.614 Covenants of Secondary Borrower with respect to Secondary Loan.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.614",
+      "source_citation": null,
+      "text": "In addition to making specific representations and warranties with respect to the collateral and the project being financed by the Secondary Loan proceeds, each Secondary Borrower shall covenant in the Secondary Loan agreement that it will:\n(a) Periodically, as directed by the Eligible CDFI, furnish to the Eligible CDFI certain annual and periodic financial and performance reporting;\n(b) Maintain books and records related to the Secondary Loan, the collateral and the project that is to be financed by Bond Loan proceeds, and allow inspection thereof;\n(c) Preserve its corporate existence, as applicable;\n(d) Comply with all laws to which it is subject;\n(e) Maintain insurance, as directed by the Eligible CDFI, against such risks as would customarily be maintained by commercially reasonable companies in a similar line of business;\n(f) Pay and discharge all Federal, State and local taxes;\n(g) Ensure proper use of proceeds of the Secondary Loan;\n(h) Maintain the collateral;\n(i) Periodically, as directed by the Eligible CDFI, furnish to the Eligible CDFI certain information designed to measure the impacts of the Bond Loan and the CDFI Bond Guarantee Program; and\n(j) Comply with all other representations and warranties set forth in the Secondary Loan documents.",
+      "images": []
+    },
+    {
+      "id": "1808.615",
+      "type": "section",
+      "citation": "12 CFR 1808.615",
+      "heading": "§ 1808.615 Negative covenants of Secondary Borrower.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.615",
+      "source_citation": null,
+      "text": "Any additional debt of the Secondary Borrower shall be in accordance with the requirements set forth in the applicable Secondary Loan Requirements and the Secondary Loan agreement, and may include, but shall not be limited to, that:\n(a) The Secondary Borrower will not incur or issue additional long-term or short-term debt payable from and having a lien on all or a portion of the Secondary Loan collateral that is\n(1) Equally and ratably secured; or\n(2) Superior or senior to the lien thereon of the Secondary Loan as more specifically set forth in the Secondary Loan agreement; and\n(b) So long as no event of default has occurred and is continuing, the Secondary Borrower may, subject to the approval of the Eligible CDFI, incur or issue at any time additional debt payable from and having a lien on all or a portion of the Secondary Loan collateral that is subordinate or junior to the lien thereon of the Secondary Loan and enter into subordinate credit facility agreements, provided that no events of default have occurred and are continuing under the Secondary Loan documents or any parity senior loan documents and that such debt meets the requirements set forth in paragraph (a) of this section.",
+      "images": []
+    },
+    {
+      "id": "1808.616",
+      "type": "section",
+      "citation": "12 CFR 1808.616",
+      "heading": "§ 1808.616 Events of default and remedies with respect to Bonds.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.616",
+      "source_citation": null,
+      "text": "(a) Events of default. An event of default with respect to any Bond shall include, but not be limited to:\n(1) Nonpayment of interest or the Agency Administrative Fee when due and payable;\n(2) Nonpayment of principal or prepayment price when due and payable;\n(3) The use of Bond Proceeds for any purpose other than an Eligible Purpose; and\n(4) Any other events of default set forth in the Bond or the Bond Trust Indenture.\n(b) Default of other Bonds. An event of default under one Bond shall not constitute an event of default under another Bond.\n(c) Remedies. Pursuant to the Agreement to Guarantee and the Bond Trust Indenture, remedies upon an event of default shall include, but not be limited to, the following:\n(1) Declaring the entire amount of unpaid principal and interest on the applicable Bond immediately due and payable; and\n(2) Exercising all remedies available under the applicable Agreement to Guarantee and the Bond Trust Indenture.\n(d) Notice and comment. Prior to imposing any remedies pursuant to this section or the Agreement to Guarantee, the Guarantor shall, to the maximum extent practicable, provide the Qualified Issuer with written notice of the proposed sanction and an opportunity to comment. Nothing in this section, however, shall provide a Qualified Issuer the right to any formal or informal hearing or comparable proceeding not otherwise required by law.",
+      "images": []
+    },
+    {
+      "id": "1808.617",
+      "type": "section",
+      "citation": "12 CFR 1808.617",
+      "heading": "§ 1808.617 Events of default and remedies with respect to Bond Loans.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.617",
+      "source_citation": null,
+      "text": "(a) Events of default. The following shall constitute an event of default with respect to each Bond Loan:\n(1) Nonpayment of interest when due and payable;\n(2) Nonpayment of principal or prepayment price when due and payable;\n(3) Failure of the Eligible CDFI to perform any condition or covenant under any Bond Loan document;\n(4) Any representation or warranty of the Eligible CDFI made in connection with the Guarantee Application or the Bond Loan is false or incorrect in any material respect;\n(5) Principal or interest on any indebtedness of the Eligible CDFI or any subsidiary of the Eligible CDFI in excess of $100,000 is not paid when due (subject to a cure period);\n(6) The holder of any junior or parity lien on collateral institutes a proceeding to enforce a lien on the collateral;\n(7) The Eligible CDFI files bankruptcy or consents to the appointment of a receiver or trustee for itself or the collateral;\n(8) Any money judgment is filed against the Eligible CDFI and remains unvacated for a period of 60 days from filing;\n(9) The use of Bond Loan proceeds for any purpose other than an Eligible Purpose; or\n(10) Any other events of default set forth in the Bond Loan documents.\n(b) Remedies. Remedies of the Qualified Issuer upon an event of default include, but are not limited to, the following:\n(1) Declaring the entire amount of unpaid principal and interest on the applicable Bond Loan immediately due and payable;\n(2) Applying for appointment of a receiver or trustee for the collateral;\n(3) At the direction of the Guarantor, terminating the Bond Loan agreement, declaring the entire amount of unpaid principal and interest on the applicable Bond Loan immediately due and payable; and\n(4) Exercising all remedies available under the applicable Bond Loan agreement, including declaring the Bond Loan Payment Default Rate in effect.\n(c) Enforcement rights. The Guarantor reserves all rights to enforce remedies upon an event of default.",
+      "images": []
+    },
+    {
+      "id": "1808.618",
+      "type": "section",
+      "citation": "12 CFR 1808.618",
+      "heading": "§ 1808.618 Events of default and remedies with respect to Secondary Loans.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.618",
+      "source_citation": null,
+      "text": "(a) Events of default. The following shall constitute an event of default with respect to each Secondary Loan:\n(1) Nonpayment of interest when due and payable;\n(2) Nonpayment of principal when due and payable;\n(3) Failure of the Secondary Borrower to perform any condition or covenant under any Secondary Loan document;\n(4) Any representation or warranty of the Secondary Borrower made in connection with the Secondary Loan application or the Secondary Loan documents is false or incorrect in any material respect;\n(5) Principal or interest on any indebtedness of the Secondary Borrower or any subsidiary of the Secondary Borrower in excess of $100,000 is not paid when due (subject to a cure period);\n(6) The holder of any junior or parity lien on collateral institutes a proceeding to enforce a lien on the collateral;\n(7) The Secondary Borrower files bankruptcy or consents to the appointment of a receiver or trustee for itself or the collateral;\n(8) Any money judgment is filed against the Secondary Borrower and remains unvacated for a period of 60 days from filing; or\n(9) Any other events of default set forth in the Secondary Loan documents.\n(b) Remedies. The Qualified Issuer and the Guarantor will reserve certain rights to enforce (or direct enforcement of) remedies upon an event of default under the Secondary Loan documents.",
+      "images": []
+    },
+    {
+      "id": "1808.619",
+      "type": "section",
+      "citation": "12 CFR 1808.619",
+      "heading": "§ 1808.619 Reporting requirements.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.619",
+      "source_citation": null,
+      "text": "The Bond Documents and Bond Loan documents shall specify such monitoring and financial reporting requirements as deemed appropriate by the CDFI Fund including, but not limited to the following:\n(a) Data—General. As long as the Bonds remain outstanding, a Qualified Issuer shall provide such reports and shall maintain such records as may be prescribed by the CDFI Fund that are necessary to:\n(1) Disclose the manner in which Bond Proceeds are used, including providing documentation to demonstrate proceeds of the Bond Loans were used for Eligible Purposes;\n(2) Demonstrate compliance with the requirements of this part and the Bond Documents;\n(3) Evaluate the impact of the CDFI Bond Guarantee Program;\n(4) Ensure the Qualified Issuer meets the performance standards over the life of the facilities; and\n(5) Accomplish such other purposes that the CDFI Fund may deem appropriate.\n(b) Customer profiles. The Qualified Issuer shall require each Eligible CDFI to compile such data on the gender, race, ethnicity, national origin, or other information on individuals and entities that utilize its products and services as the CDFI Fund shall prescribe and as is permissible under applicable law. In general, such data will be used to determine whether residents of Investment Area(s) or members of Targeted Population(s) are adequately served and to evaluate the impact of the CDFI Bond Guarantee Program.\n(c) Audits; Access to records. (1) The CDFI Fund may, if it deems appropriate, audit Qualified Issuers, Eligible CDFIs, Program Administrators, Servicers, and/or the Master Servicer/Trustee, or provide for or require an audit, at least annually. Portfolio management and loan monitoring will also employ risk-based, on-site verification of the Eligible CDFI's lending activities to Secondary Borrowers and compliance with the terms in Secondary Lending Requirements.\n(2) Qualified Issuers, Eligible CDFIs, Program Administrators, Servicers, the Master Servicer/Trustee, as applicable, must submit such financial and activity reports, records, statements, and documents at such times, in such forms, and accompanied by such reporting data, as required by the CDFI Fund to ensure compliance with the requirements of this interim rule and to evaluate the impact of the CDFI Bond Guarantee Program.\n(3) The Federal Government, including the U.S. Department of the Treasury, the Comptroller General, and their duly authorized representatives, shall have full and free access to such entities' offices and facilities and all books, documents, records, and financial statements relating to the Guarantee and may copy such documents as they deem appropriate\n(4) The CDFI Fund, if it deems appropriate, may prescribe audit and access to record requirements for Eligible CDFIs and Secondary Borrowers.\n(d) Retention of records. Qualified Issuers, Eligible CDFIs, Program Administrators, the Master Servicer/Trustee, and Servicers shall comply with all record retention requirements as set forth in OMB Circular A-110 (as applicable).\n(e) Data collection and reporting. Qualified Issuers, Eligible CDFIs, the Program Administrator, the Master Servicer/Trustee, and Servicers, as applicable, shall submit to the CDFI Fund, monthly, quarterly, and annually, as specified in the Bond Documents, and as long as the Bond shall remain outstanding, such information and documentation that will permit the CDFI Fund to review compliance with the Capital Distribution Plan and the terms and conditions of the Bond Documents, and to perform adequate portfolio management and loan monitoring. The information and documentation may include, but not be limited to, the following:\n(1) Financial statements, including but not limited to:\n(i) Annual financial statements for the Qualified Issuer and each Eligible CDFI that have been audited in conformity with generally accepted auditing principles; and\n(ii) With respect to any nonprofit Qualified Issuer and any Eligible CDFI that is required to have its financial statements audited pursuant to OMB Circular A-133 Audits of States, Local Governments and Non-Profit Organizations, annual A-133 audited financial statements. Non-profit Qualified Issuers and Eligible CDFIs that are not required to have financial statements audited pursuant to OMB Circular A-133 must submit to the CDFI Fund a statement signed by the Qualified Issuer or Eligible CDFI's authorized representative or certified public accountant, asserting that a single audit pursuant OMB Circular A-133 is not required;\n(2) Pro forma projection of the Qualified Issuer's and Eligible CDFI's respective balance sheet, income statement, and statement of cash flows over the ensuing five years, or such other time period as specified by the CDFI Fund;\n(3) Such institution-level and transaction-level reports as may be required by the CDFI Fund;\n(4) Information necessary to measure the financial condition of the Eligible CDFI. This includes, but is not limited to, measuring solvency by collecting data on fixed charge coverage, capital adequacy, debt coverage, and measuring liquidity by collecting data on core financial ratios, including current ratios, quick ratios, working capital, and operating liquidity ratio. This will also include credit reporting, financial statement analysis, trend analysis of financial conditions, market valuation, loan performance (30/60/90 payment history) of Bond Loans and Secondary Loans, valuation and eligibility of Secondary Loan collateral, and management and organization changes;\n(5) Information necessary to assess Program impact performance and outcome measures, including information necessary to evaluate the credit-worthiness of loan applicants; and\n(6) Other such information and reports as may be requested by the CDFI Fund.\n(f) Qualified Issuer reports. Qualified Issuers are responsible for the timely and complete submission of all required information and reports, even if all or a portion of the documents actually are completed by the Eligible CDFI. The CDFI Fund reserves the right to contact the Qualified Issuer or Eligible CDFI and require that additional information and documentation be provided.\n(g) Regulator information. The CDFI Fund's review of a regulated Qualified Issuer's or regulated Eligible CDFI's performance or compliance with the Bond Documents may also include information provided by the Appropriate Federal Banking Agency or Appropriate State Agency, as the case may be.\n(h) Public inspection. The CDFI Fund shall make reports described in this section available for public inspection after deleting any materials necessary to protect privacy or proprietary interests pursuant to all applicable laws and regulations.\n(i) Availability of referenced publications. The publications referenced in this section are available as follows:\n(1) OMB Circulars may be obtained from the Office of Administration, Publications Office, 725 17th Street NW., Room 2200, New Executive Office Building, Washington, DC 20503 or on the Internet (http://www.whitehouse.gov/omb/grants_circulars/); and\n(2) Government Accountability Office materials may be obtained from GAO Distribution, 700 4th Street NW., Suite 1100, Washington, DC 20548.",
+      "images": []
+    },
+    {
+      "id": "1808.620",
+      "type": "section",
+      "citation": "12 CFR 1808.620",
+      "heading": "§ 1808.620 Investments in Guaranteed Bonds ineligible for Community Reinvestment Act Purposes.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.620",
+      "source_citation": null,
+      "text": "Notwithstanding any other provision of law, any investment by a financial institution in Bonds shall not be taken into account in assessing the record of such institution for purposes of the Community Reinvestment Act of 1977 (12 U.S.C. 2901). Other forms of participation by financial institutions in CDFI Bond Guarantee Program transactions may be eligible for inclusion in Community Reinvestment Act records to the extent permitted by the Appropriate Federal Banking Agency.",
+      "images": []
+    },
+    {
+      "id": "1808.621",
+      "type": "section",
+      "citation": "12 CFR 1808.621",
+      "heading": "§ 1808.621 Conflict of interest requirements.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.621",
+      "source_citation": null,
+      "text": "(a) Provision of Bond Loans or Secondary Loans to Affiliates. (1) A Qualified Issuer or Eligible CDFI that is not regulated by an Appropriate Federal Banking Agency or Appropriate State Agency may not use any Bond Proceeds or Bond Loan proceeds to make any Bond Loans or Secondary Loans available to an Affiliate unless it meets the following restrictions:\n(i) The loan must be provided pursuant to standard underwriting procedures, terms and conditions;\n(ii) The Affiliate receiving the loan shall not participate in any way in the decision-making regarding such loan;\n(iii) The board of directors or other governing body of the lender shall approve the extension of the loan; and\n(iv) The loan must be provided in accordance with a policy regarding credit to Affiliates that has been approved in advance by the CDFI Fund.\n(2) A Qualified Issuer or Eligible CDFI that is an Insured CDFI, a Depository Institution Holding Company or a State-Insured Credit Union (as such terms are defined in 12 CFR 1805.104) shall comply with the restrictions on insider activities and any comparable restrictions established by its Appropriate Federal Banking Agency or Appropriate State Agency, as applicable.\n(b) Standards of conduct. Qualified Issuers, Eligible CDFIs, Program Administrators, the Master Servicer, and Servicers shall maintain a code or standards of conduct acceptable to the CDFI Fund that govern the performance of employees engaged in the awarding and administration of any loan. No employee of a Qualified Issuer, Eligible CDFI, Program Administrators, the Master Servicer, and Servicer shall solicit or accept gratuities, favors or anything of monetary value from any actual or potential borrowers for such loans. Such policies shall provide for disciplinary actions to be applied for violation of the standards by employees.",
+      "images": []
+    },
+    {
+      "id": "1808.622",
+      "type": "section",
+      "citation": "12 CFR 1808.622",
+      "heading": "§ 1808.622 Compliance with government requirements.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.622",
+      "source_citation": null,
+      "text": "In carrying out its responsibilities pursuant to any agreements associated with the CDFI Bond Guarantee Program, all Qualified Issuers, Eligible CDFIs, Program Administrators, Servicers, and the Master Servicer/Trustee shall comply with all applicable Federal, State, and local laws, regulations, and ordinances, OMB Circulars, and Executive Orders, including restrictions on lending to entities with delinquent Federal debt.",
+      "images": []
+    },
+    {
+      "id": "1808.623",
+      "type": "section",
+      "citation": "12 CFR 1808.623",
+      "heading": "§ 1808.623 Lobbying restrictions.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.623",
+      "source_citation": null,
+      "text": "No fees or funds made available under this part may be expended by a party to pay any person to influence or attempt to influence any agency, elected official, officer or employee of a State or local government in connection with the making, award, extension, continuation, renewal, amendment, or modification of any State or local government contract, grant, loan or cooperative agreement as such terms are defined in 31 U.S.C. 1352.",
+      "images": []
+    },
+    {
+      "id": "1808.624",
+      "type": "section",
+      "citation": "12 CFR 1808.624",
+      "heading": "§ 1808.624 Criminal provisions.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.624",
+      "source_citation": null,
+      "text": "The criminal provisions of 18 U.S.C. 657 regarding embezzlement or misappropriation of funds are applicable to all CDFI Bond Guarantee Program participants and insiders.",
+      "images": []
+    },
+    {
+      "id": "1808.625",
+      "type": "section",
+      "citation": "12 CFR 1808.625",
+      "heading": "§ 1808.625 CDFI Fund deemed not to control.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.625",
+      "source_citation": null,
+      "text": "The CDFI Fund shall not be deemed to control a CDFI Bond Guarantee Program participant by reason of any Guarantee provided under the Act for the purpose of any applicable law.",
+      "images": []
+    },
+    {
+      "id": "1808.626",
+      "type": "section",
+      "citation": "12 CFR 1808.626",
+      "heading": "§ 1808.626 Limitation on liability.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.626",
+      "source_citation": null,
+      "text": "The liability of the Federal Government arising out of any fees or funds obtained by a CDFI Bond Guarantee Program participant in accordance with this interim rule shall be limited to the amount of the fees or funds obtained by the CDFI Bond Guarantee Program participant. The Federal Government shall be exempt from any assessments and other liabilities that may be imposed on controlling or principal shareholders by any Federal law or the law of any State. Nothing in this section shall affect the application of any Federal tax law.",
+      "images": []
+    },
+    {
+      "id": "1808.627",
+      "type": "section",
+      "citation": "12 CFR 1808.627",
+      "heading": "§ 1808.627 Fraud, waste and abuse.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Terms and Conditions of Guarantee"
+      },
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-1808.627",
+      "source_citation": null,
+      "text": "Any person who becomes aware of the existence or apparent existence of fraud, waste or abuse of any Guarantee, Bond, Bond Loan or Secondary Loan provided under this interim rule must report such incidents to the Office of Inspector General of the U.S. Department of the Treasury.",
+      "images": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": "https://www.ecfr.gov/on/2026-09-23/title-12/part-100",
+  "title": "PART 100—RULES APPLICABLE TO SAVINGS ASSOCIATIONS",
+  "date": "2026-09-23",
+  "retrieved_at": "2026-09-25T15:09:22+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "I",
+      "heading": "CHAPTER I—COMPTROLLER OF THE CURRENCY, DEPARTMENT OF THE TREASURY"
+    },
+    "subchapter": null,
+    "part": "100",
+    "citation": "12 CFR Part 100",
+    "authority": "Authority: 12 U.S.C. 1462a, 1463, 5412(b)(2)(B), 5414(b)(2).",
+    "source_note": "Source: 76 FR 48956, Aug. 9, 2011, unless otherwise noted.",
+    "section_count": 2,
+    "char_count": 985
+  },
+  "sections": [
+    {
+      "id": "100.1",
+      "type": "section",
+      "citation": "12 CFR 100.1",
+      "heading": "§ 100.1 Certain regulations superseded.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-100.1",
+      "source_citation": "[76 FR 48956, Aug. 9, 2011, as amended at 80 FR 28479, May 18, 2015]",
+      "text": "Effective on July 21, 2011, section 312(b)(2)(B) of the Dodd-Frank Wall Street Reform and Consumer Protection Act (Pub. L. 111-203, 124 Stat. 1376 (2010)) (12 U.S.C. 5412(b)(2)(B)) transferred rulemaking authority of the Office of Thrift Supervision (OTS) relating to all savings associations, both state and Federal to the OCC. The regulations set forth in parts 1 through 197 of this chapter I applying to Federal savings associations and state savings associations, as those terms are defined in section 3(b) of the Federal Deposit Insurance Act (12 U.S.C. 1813(b)), supersede corresponding regulations set forth in parts 500 through 591 of chapter V of the Code of Federal Regulations that were applicable to such entities prior to July 21, 2011.",
+      "images": []
+    },
+    {
+      "id": "100.2",
+      "type": "section",
+      "citation": "12 CFR 100.2",
+      "heading": "§ 100.2 Waiver authority.",
+      "subpart": null,
+      "subject_group": null,
+      "url": "https://www.ecfr.gov/on/2026-09-23/title-12/section-100.2",
+      "source_citation": "[76 FR 48956, Aug. 9, 2011, as amended at 80 FR 28479, May 18, 2015]",
+      "text": "The Comptroller of the Currency may, for good cause and to the extent permitted by statute, waive the applicability of any provision of parts 1 through 197 of this chapter I, as applicable, with respect to Federal savings associations.",
+      "images": []
+    }
+  ]
+}
