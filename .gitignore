@@ -1,6 +1,13 @@
 .venv/
 .venv311/
 .venv-eval/
+# The three patterns above (trailing slash) only match real directories, not
+# symlinks-to-directories — in the sdd worktree these venvs are symlinks
+# back to the main checkout (see setup notes in the plan's ledger). These
+# unslashed variants match the symlinks too.
+.venv
+.venv311
+.venv-eval
 __pycache__/
 *.pyc
 .pytest_cache/
