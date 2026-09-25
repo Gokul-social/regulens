@@ -24,7 +24,7 @@ from langchain_core.embeddings import Embeddings
 from sqlalchemy import Engine, create_engine, text
 
 from src.common.models import Chunk, EmbeddedChunk, IngestStats
-from src.common.utils import batched, to_vector_literal
+from src.common.utils import batched, latest_ecfr_snapshot_dirs, to_vector_literal
 from src.config import get_settings
 from src.indexing.chunker import chunk_ecfr_part, chunk_sec_filing
 
@@ -139,9 +139,10 @@ def ingest_directory(
     for filing_path in sorted((data_dir / "sec").glob("*/*.json")):
         filing = json.loads(filing_path.read_text())
         chunks.extend(chunk_sec_filing(filing))
-    for part_path in sorted((data_dir / "ecfr").glob("title-*/*/part-*.json")):
-        part = json.loads(part_path.read_text())
-        chunks.extend(chunk_ecfr_part(part))
+    for snapshot_dir in latest_ecfr_snapshot_dirs(data_dir):
+        for part_path in sorted(snapshot_dir.glob("part-*.json")):
+            part = json.loads(part_path.read_text())
+            chunks.extend(chunk_ecfr_part(part))
 
     log.info("Chunked %d documents into %d chunks", 0, len(chunks))
     total = IngestStats()
@@ -156,6 +157,13 @@ def ingest_directory(
             len(batch), batch_stats.inserted, batch_stats.updated, len(batch_stats.errors),
         )
     return total
+
+
+def exit_code_for(stats: IngestStats) -> int:
+    """Non-zero whenever *any* row failed, even if others in the same run
+    succeeded -- a partial-batch failure is still a failure for anything
+    (e.g. CI) that only checks the process exit code, not the log output."""
+    return 1 if stats.errors else 0
 
 
 def main() -> int:
@@ -177,7 +185,7 @@ def main() -> int:
     )
     stats = ingest_directory(args.data_dir, engine, embeddings)
     log.info("Done: %d inserted, %d updated, %d errors", stats.inserted, stats.updated, len(stats.errors))
-    return 1 if stats.errors and not (stats.inserted or stats.updated) else 0
+    return exit_code_for(stats)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,11 @@
+import json
+from pathlib import Path
+
 import pytest
 from sqlalchemy import text
 
 from src.common.models import Chunk
-from src.indexing.indexer import compute_content_hash, embed_chunks, ensure_schema, upsert_chunks
+from src.indexing.indexer import compute_content_hash, embed_chunks, ensure_schema, ingest_directory, upsert_chunks
 from tests.conftest import requires_postgres
 from tests.fakes import FakeEmbeddings
 
@@ -65,3 +68,51 @@ def test_upsert_chunks_populates_tsv_for_keyword_search(pg_engine):
             text("SELECT id FROM documents WHERE tsv @@ websearch_to_tsquery('english', 'adverse action')")
         ).fetchone()
     assert row is not None
+
+
+def _make_ecfr_part(part_id: str, section_id: str, text_: str) -> dict:
+    return {
+        "source": "eCFR (Electronic Code of Federal Regulations)",
+        "source_url": f"https://www.ecfr.gov/on/2026-09-23/title-12/part-{part_id}",
+        "title": f"PART {part_id}",
+        "date": "2026-09-23",
+        "metadata": {"cfr_title": 12, "part": part_id, "authority": None},
+        "sections": [
+            {
+                "id": section_id,
+                "citation": f"12 CFR {section_id}",
+                "heading": f"§ {section_id}",
+                "subpart": None,
+                "url": f"https://www.ecfr.gov/on/2026-09-23/title-12/section-{section_id}",
+                "source_citation": None,
+                "text": text_,
+            }
+        ],
+    }
+
+
+def test_ingest_directory_only_ingests_the_latest_ecfr_snapshot(tmp_path: Path, pg_engine):
+    # Two superseded (older) dated snapshots for title-12, plus the current one.
+    old_dir = tmp_path / "ecfr" / "title-12" / "2026-09-01"
+    old_dir.mkdir(parents=True)
+    (old_dir / "part-1002.json").write_text(
+        json.dumps(_make_ecfr_part("1002", "1002.1", "This is the STALE superseded text."))
+    )
+
+    new_dir = tmp_path / "ecfr" / "title-12" / "2026-09-23"
+    new_dir.mkdir(parents=True)
+    (new_dir / "part-1002.json").write_text(
+        json.dumps(_make_ecfr_part("1002", "1002.1", "This is the CURRENT text."))
+    )
+    (tmp_path / "sec").mkdir(parents=True)
+
+    stats = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+
+    assert stats.errors == []
+    assert stats.inserted == 1  # only the latest snapshot's one section, not both
+
+    with pg_engine.connect() as conn:
+        rows = conn.execute(text("SELECT content FROM documents")).scalars().all()
+    assert len(rows) == 1
+    assert "CURRENT" in rows[0]
+    assert "STALE" not in rows[0]

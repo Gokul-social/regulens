@@ -5,6 +5,7 @@ never pulls in itertools/typing machinery unrelated to it."""
 from __future__ import annotations
 
 from itertools import islice
+from pathlib import Path
 from typing import Iterable, Iterator, Sequence, TypeVar
 
 T = TypeVar("T")
@@ -25,3 +26,15 @@ def to_vector_literal(vector: Sequence[float]) -> str:
     vector type adapter.
     """
     return "[" + ",".join(f"{v:.8f}" for v in vector) + "]"
+
+
+def latest_ecfr_snapshot_dirs(data_dir: Path) -> list[Path]:
+    """One directory per eCFR title: only its most recent scrape date, so
+    ingesting after a re-scrape doesn't re-process every superseded
+    snapshot that's ever accumulated on disk."""
+    dirs: list[Path] = []
+    for title_dir in sorted((data_dir / "ecfr").glob("title-*")):
+        date_dirs = sorted(d for d in title_dir.iterdir() if d.is_dir())
+        if date_dirs:
+            dirs.append(date_dirs[-1])
+    return dirs

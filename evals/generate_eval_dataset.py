@@ -18,6 +18,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from pydantic import BaseModel
 
 from src.common.models import Chunk, derive_citation
+from src.common.utils import latest_ecfr_snapshot_dirs
 from src.indexing.chunker import chunk_ecfr_part, chunk_sec_filing
 
 log = logging.getLogger("generate_eval_dataset")
@@ -49,8 +50,9 @@ def load_all_chunks(data_dir: Path) -> list[Chunk]:
     chunks: list[Chunk] = []
     for filing_path in sorted((data_dir / "sec").glob("*/*.json")):
         chunks.extend(chunk_sec_filing(json.loads(filing_path.read_text())))
-    for part_path in sorted((data_dir / "ecfr").glob("title-*/*/part-*.json")):
-        chunks.extend(chunk_ecfr_part(json.loads(part_path.read_text())))
+    for snapshot_dir in latest_ecfr_snapshot_dirs(data_dir):
+        for part_path in sorted(snapshot_dir.glob("part-*.json")):
+            chunks.extend(chunk_ecfr_part(json.loads(part_path.read_text())))
     return chunks
 
 
