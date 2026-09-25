@@ -1,0 +1,150 @@
+from dataclasses import dataclass
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import text
+
+from src.api.main import AppDependencies, create_app
+from src.common.models import RankedResult, SearchResult
+from src.config import Settings
+from tests.fakes import FakeChatModel, FakeEmbeddings
+
+
+class _FakeEngineConnection:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def execute(self, *args, **kwargs):
+        return None
+
+
+@dataclass
+class _FakeEngine:
+    healthy: bool = True
+
+    def connect(self):
+        if not self.healthy:
+            raise ConnectionError("db down")
+        return _FakeEngineConnection()
+
+
+class _FakeReranker:
+    def __init__(self, results: list[RankedResult] | None = None):
+        self._results = results
+
+    def rerank(self, query, candidates, *, top_n=5):
+        if self._results is not None:
+            return self._results
+        return [
+            RankedResult(id=c.id, content=c.content, metadata=c.metadata, relevance_score=1.0, citation=c.id)
+            for c in candidates[:top_n]
+        ]
+
+
+def _make_client(*, engine_healthy=True, hybrid_results=None, reranked=None, llm=None) -> TestClient:
+    import src.api.main as main_module
+
+    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None):
+        return hybrid_results if hybrid_results is not None else []
+
+    main_module.hybrid_search = fake_hybrid_search  # patched for this test module
+
+    deps = AppDependencies(
+        engine=_FakeEngine(healthy=engine_healthy),
+        embeddings=FakeEmbeddings(),
+        llm=llm or FakeChatModel(canned_response="Regulation B requires written notice."),
+        reranker=_FakeReranker(results=reranked),
+        settings=Settings(),
+    )
+    app = create_app(deps)
+    return TestClient(app)
+
+
+def test_health_reports_ok_when_db_and_embeddings_are_fine():
+    with _make_client() as client:
+        response = client.get("/health")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ok"
+    assert body["database"] is True
+    assert body["embeddings"] is True
+
+
+def test_health_reports_degraded_when_db_is_down():
+    with _make_client(engine_healthy=False) as client:
+        response = client.get("/health")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "degraded"
+    assert body["database"] is False
+
+
+def test_health_reports_degraded_when_embeddings_call_fails():
+    import src.api.main as main_module
+
+    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None):
+        return []
+
+    main_module.hybrid_search = fake_hybrid_search
+
+    class _RaisingEmbeddings(FakeEmbeddings):
+        def embed_query(self, text):
+            raise RuntimeError("Gemini embeddings call failed")
+
+    deps = AppDependencies(
+        engine=_FakeEngine(healthy=True),
+        embeddings=_RaisingEmbeddings(),
+        llm=FakeChatModel(),
+        reranker=_FakeReranker(),
+        settings=Settings(),
+    )
+    with TestClient(create_app(deps)) as client:
+        response = client.get("/health")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "degraded"
+    assert body["embeddings"] is False
+
+
+def test_query_returns_answer_with_sources_and_latency():
+    candidate = SearchResult(id="12 CFR 1002.9", content="Notice within 30 days.", metadata={"citation": "12 CFR 1002.9"}, score=0.9, rank=1)
+    ranked = [RankedResult(id="12 CFR 1002.9", content="Notice within 30 days.", metadata={"citation": "12 CFR 1002.9"}, relevance_score=0.95, citation="12 CFR 1002.9")]
+
+    with _make_client(hybrid_results=[candidate], reranked=ranked) as client:
+        response = client.post("/query", json={"question": "When must an adverse action notice be sent?"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["answer"] == "Regulation B requires written notice."
+    assert body["sources"][0]["citation"] == "12 CFR 1002.9"
+    assert body["latency_seconds"] >= 0
+
+
+def test_query_rejects_empty_question():
+    with _make_client() as client:
+        response = client.post("/query", json={"question": ""})
+    assert response.status_code == 422
+
+
+def test_query_returns_503_when_generation_fails():
+    def raising_llm(*args, **kwargs):
+        raise RuntimeError("Gemini call failed")
+
+    llm = FakeChatModel()
+    # FakeChatModel is a pydantic model with extra="ignore" (inherited from
+    # BaseChatModel), so plain `llm.invoke = raising_llm` raises
+    # `ValueError: "FakeChatModel" object has no field "invoke"` under
+    # pydantic 2.13 / langchain-core 1.6 (the versions pinned in
+    # requirements.txt). object.__setattr__ bypasses pydantic's __setattr__
+    # to install the instance override directly, which is what this test
+    # needs to simulate a downstream failure.
+    object.__setattr__(llm, "invoke", raising_llm)
+
+    with _make_client(llm=llm) as client:
+        response = client.post("/query", json={"question": "What is Regulation B?"})
+
+    assert response.status_code == 503
+    assert "detail" in response.json()
