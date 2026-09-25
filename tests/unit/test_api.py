@@ -148,3 +148,33 @@ def test_query_returns_503_when_generation_fails():
 
     assert response.status_code == 503
     assert "detail" in response.json()
+
+
+def test_build_real_dependencies_survives_a_missing_api_key(monkeypatch):
+    # Reproduces a real production incident: without GOOGLE_API_KEY,
+    # GoogleGenerativeAIEmbeddings/ChatGoogleGenerativeAI's constructors
+    # raise a pydantic ValidationError immediately (no network call needed
+    # to fail this way). Confirmed against a real Docker container: an
+    # earlier version of _build_real_dependencies let that exception
+    # escape `lifespan`, crashing the whole ASGI app before /health ever
+    # ran ("Application startup failed. Exiting.", connection refused).
+    # Reranker construction is monkeypatched to fail too (a real model
+    # load is unrelated to this test and belongs to Task 5's own
+    # integration test) so this stays a fast, network-free unit test.
+    # monkeypatch restores both patched attributes automatically at
+    # teardown, so this can't leak into a later test.
+    import src.api.main as main_module
+
+    monkeypatch.setattr(main_module, "get_settings", lambda: Settings(google_api_key=None))
+
+    def raising_reranker(*args, **kwargs):
+        raise RuntimeError("model download failed")
+
+    monkeypatch.setattr(main_module, "CrossEncoderReranker", raising_reranker)
+
+    deps = main_module._build_real_dependencies()  # must not raise
+
+    assert deps.embeddings is None
+    assert deps.llm is None
+    assert deps.reranker is None
+    assert deps.engine is not None  # create_engine is lazy; never fails here

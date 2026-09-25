@@ -12,6 +12,7 @@ actually starts (uvicorn, or a TestClient used as a context manager).
 
 from __future__ import annotations
 
+import logging
 import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -29,29 +30,74 @@ from src.config import Settings, get_settings
 from src.retrieval.hybrid_search import build_metadata_filter, hybrid_search
 from src.retrieval.reranker import CrossEncoderReranker, Reranker
 
+log = logging.getLogger("api.main")
+
 
 @dataclass
 class AppDependencies:
     engine: Engine
-    embeddings: Embeddings
-    llm: BaseChatModel
-    reranker: Reranker
+    embeddings: Embeddings | None
+    llm: BaseChatModel | None
+    reranker: Reranker | None
     settings: Settings
 
 
 def _build_real_dependencies() -> AppDependencies:
+    """Construct real dependencies for a live process (uvicorn, or a
+    container). Each Gemini-backed client's constructor validates eagerly —
+    an empty/invalid GOOGLE_API_KEY raises immediately, before the process
+    ever reaches a request handler. Left uncaught, that exception escapes
+    `lifespan` and crashes ASGI startup entirely: the whole container exits
+    before `/health` gets a chance to report the graceful "degraded" state
+    it was built for (confirmed against a real container without
+    GOOGLE_API_KEY: `Application startup failed. Exiting.`, connection
+    refused on `/health`). So each risky construction is caught here
+    individually, storing None on failure — `/health`'s and `/query`'s
+    existing try/except blocks already handle a None client correctly
+    (calling a method on None raises AttributeError, which they already
+    catch), so no other code changes are needed.
+    """
     from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 
     settings = get_settings()
-    return AppDependencies(
-        engine=create_engine(settings.database_url),
-        embeddings=GoogleGenerativeAIEmbeddings(
+    engine = create_engine(settings.database_url)  # lazy — never raises here
+
+    embeddings: Embeddings | None
+    try:
+        embeddings = GoogleGenerativeAIEmbeddings(
             model=settings.embedding_model, google_api_key=settings.google_api_key
-        ),
-        llm=ChatGoogleGenerativeAI(model=settings.chat_model, google_api_key=settings.google_api_key),
-        reranker=CrossEncoderReranker(model_name=settings.reranker_model),
-        settings=settings,
-    )
+        )
+    except Exception:
+        log.warning(
+            "Could not construct GoogleGenerativeAIEmbeddings (missing/invalid "
+            "GOOGLE_API_KEY?); /health will report embeddings as degraded",
+            exc_info=True,
+        )
+        embeddings = None
+
+    llm: BaseChatModel | None
+    try:
+        llm = ChatGoogleGenerativeAI(model=settings.chat_model, google_api_key=settings.google_api_key)
+    except Exception:
+        log.warning(
+            "Could not construct ChatGoogleGenerativeAI (missing/invalid "
+            "GOOGLE_API_KEY?); /query will 503 until this is fixed",
+            exc_info=True,
+        )
+        llm = None
+
+    reranker: Reranker | None
+    try:
+        reranker = CrossEncoderReranker(model_name=settings.reranker_model)
+    except Exception:
+        log.warning(
+            "Could not construct CrossEncoderReranker (model download failed?); "
+            "/query will 503 until this is fixed",
+            exc_info=True,
+        )
+        reranker = None
+
+    return AppDependencies(engine=engine, embeddings=embeddings, llm=llm, reranker=reranker, settings=settings)
 
 
 def create_app(deps: AppDependencies | None = None) -> FastAPI:
