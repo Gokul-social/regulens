@@ -128,6 +128,7 @@ def test_chunk_ecfr_part_recursively_splits_an_oversized_section_on_clause_bound
 def test_every_chunk_from_real_scraped_data_respects_target_chars():
     target = 3000
     oversized: list[str] = []
+    ecfr_chunk_sizes: list[int] = []
 
     for path in sorted((DATA_DIR / "sec").glob("*/*.json"))[:5]:
         filing = json.loads(path.read_text())
@@ -140,7 +141,18 @@ def test_every_chunk_from_real_scraped_data_respects_target_chars():
         for path in sorted(ecfr_dates[-1].glob("part-*.json"))[:20]:
             part = json.loads(path.read_text())
             for chunk in chunk_ecfr_part(part, target_chars=target):
+                ecfr_chunk_sizes.append(len(chunk.text))
                 if len(chunk.text) > target:
                     oversized.append(f"{path.name}:{chunk.metadata['chunk_index']}")
 
     assert oversized == [], f"{len(oversized)} chunks exceeded {target} chars: {oversized[:10]}"
+
+    # Verify eCFR chunk-size distribution is reasonable (no regression to small-clause problem).
+    # Median should be ~half of target_chars to avoid pathological fragmentation.
+    if ecfr_chunk_sizes:
+        sorted_sizes = sorted(ecfr_chunk_sizes)
+        median_size = sorted_sizes[len(sorted_sizes) // 2]
+        assert median_size >= 1500, (
+            f"eCFR median chunk size {median_size} is too small; "
+            f"suggests clause-boundary splitting without remerge regression"
+        )

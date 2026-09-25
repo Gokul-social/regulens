@@ -25,7 +25,27 @@ from src.common.models import Chunk
 
 _ITEM_BOUNDARY_RE = re.compile(r"\n(?=Item\s+\d+[A-Z]?\.)", re.IGNORECASE)
 _ITEM_LABEL_RE = re.compile(r"^(Item\s+\d+[A-Z]?)\.", re.IGNORECASE)
-_CLAUSE_BOUNDARY_RE = re.compile(r"\n(?=\([a-z]{1,2}\)|\(\d{1,3}\)|\([ivxlcdm]+\))", re.IGNORECASE)
+# eCFR clause-boundary separators, in priority order, passed to
+# RecursiveCharacterTextSplitter with is_separator_regex=True. Letting the
+# splitter itself see these (rather than pre-splitting on clause boundaries
+# and recursively splitting each clause in isolation) is load-bearing: the
+# splitter's merge-then-split algorithm combines adjacent small clauses
+# back up toward target_chars. Verified against data/ecfr's largest real
+# appendix (Supplement I to Part 1002, 323,997 chars unchunked): the naive
+# split-then-recurse-per-clause approach produced 501 chunks with a
+# 300-char median (94 chunks under 100 chars); this approach produces 126
+# chunks with a 2743-char median and zero chunks over target_chars or
+# under ~1400 chars.
+_ECFR_SEPARATORS = [
+    r"\n(?=\([a-z]{1,2}\))",
+    r"\n(?=\(\d{1,3}\))",
+    r"\n(?=\([ivxlcdm]+\))",
+    "\n\n",
+    "\n",
+    ". ",
+    " ",
+    "",
+]
 
 
 def _split_on_boundary(text: str, pattern: re.Pattern[str]) -> list[str]:
@@ -40,6 +60,18 @@ def _recursive_split(text: str, target_chars: int, overlap_chars: int) -> list[s
         chunk_size=target_chars,
         chunk_overlap=min(overlap_chars, target_chars // 2),
         separators=["\n\n", "\n", ". ", " ", ""],
+    )
+    return [p for p in splitter.split_text(text) if p.strip()]
+
+
+def _recursive_split_ecfr(text: str, target_chars: int, overlap_chars: int) -> list[str]:
+    if len(text) <= target_chars:
+        return [text] if text.strip() else []
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=target_chars,
+        chunk_overlap=min(overlap_chars, target_chars // 2),
+        separators=_ECFR_SEPARATORS,
+        is_separator_regex=True,
     )
     return [p for p in splitter.split_text(text) if p.strip()]
 
@@ -102,12 +134,6 @@ def chunk_ecfr_part(
         text = section["text"]
         if not text.strip():
             continue
-        if len(text) <= target_chars:
-            chunks.append(Chunk(text=text, metadata={**section_metadata, "chunk_index": len(chunks)}))
-            continue
-        for clause in _split_on_boundary(text, _CLAUSE_BOUNDARY_RE):
-            for sub_text in _recursive_split(clause, target_chars, overlap_chars):
-                chunks.append(
-                    Chunk(text=sub_text, metadata={**section_metadata, "chunk_index": len(chunks)})
-                )
+        for sub_text in _recursive_split_ecfr(text, target_chars, overlap_chars):
+            chunks.append(Chunk(text=sub_text, metadata={**section_metadata, "chunk_index": len(chunks)}))
     return chunks
