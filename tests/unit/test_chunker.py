@@ -63,6 +63,26 @@ def test_chunk_sec_filing_splits_on_item_boundaries_and_preserves_metadata():
     assert [c.metadata["chunk_index"] for c in chunks] == list(range(len(chunks)))
 
 
+def test_chunk_sec_filing_preserves_sub_item_numbers_like_8k_item_2_02():
+    # Real 8-K item headers (verified against data/sec/.../8-K_*.json) have no
+    # period directly after the decimal sub-item number -- the period that
+    # follows "2.02"/"9.01" is part of the number itself, e.g.
+    # "Item 2.02 Results of Operations and Financial Condition".
+    text = (
+        "Item 2.02 Results of Operations and Financial Condition\n"
+        "On October 30, 2025, the Company issued a press release.\n"
+        "Item 9.01 Financial Statements and Exhibits\n"
+        "See Exhibit 99.1.\n"
+    )
+    chunks = chunk_sec_filing(_make_sec_filing(text))
+
+    items_seen = {c.metadata["item"] for c in chunks}
+    assert items_seen == {"Item 2.02", "Item 9.01"}
+    # The old regex truncated "Item 2.02" to "Item 2" -- guard against that regression.
+    assert "Item 2" not in items_seen
+    assert "Item 9" not in items_seen
+
+
 def test_chunk_sec_filing_recursively_splits_an_oversized_item():
     long_paragraph = ("The Company faces risks related to competition. " * 300).strip()
     text = f"Item 1A. Risk Factors\n{long_paragraph}\n"

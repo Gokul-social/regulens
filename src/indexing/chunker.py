@@ -23,8 +23,19 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from src.common.models import Chunk
 
-_ITEM_BOUNDARY_RE = re.compile(r"\n(?=Item\s+\d+[A-Z]?\.)", re.IGNORECASE)
-_ITEM_LABEL_RE = re.compile(r"^(Item\s+\d+[A-Z]?)\.", re.IGNORECASE)
+# SEC item labels appear in two real shapes: 10-K/10-Q style with a bare
+# trailing period ("Item 1A.", "Item 7."), and 8-K style with a decimal
+# sub-item where the period is part of the number itself and nothing
+# follows it ("Item 2.02 Results of Operations...", "Item 9.01 Financial
+# Statements..." -- no period directly after "2.02"/"9.01"). A regex that
+# always required a literal trailing period truncated the 8-K case to
+# "Item 2"/"Item 9" (matching only the decimal point inside the sub-item
+# number). Requiring a following period OR whitespace/end-of-string
+# (instead of always a period) handles both real shapes; verified against
+# the real 8-K filings in data/sec.
+_ITEM_TOKEN = r"Item\s+\d+(?:\.\d+)?[A-Z]?\.?(?=[\s.]|$)"
+_ITEM_BOUNDARY_RE = re.compile(rf"\n(?={_ITEM_TOKEN})", re.IGNORECASE)
+_ITEM_LABEL_RE = re.compile(rf"^(Item\s+\d+(?:\.\d+)?[A-Z]?)\.?(?=[\s.]|$)", re.IGNORECASE)
 # eCFR clause-boundary separators, in priority order, passed to
 # RecursiveCharacterTextSplitter with is_separator_regex=True. Letting the
 # splitter itself see these (rather than pre-splitting on clause boundaries
