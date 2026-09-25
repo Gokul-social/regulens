@@ -13,6 +13,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
+# This service only ever does CPU inference (no GPU on Cloud Run), but
+# sentence-transformers pulls in torch's default (CUDA-enabled) wheel,
+# which alone is several GB. Install the CPU-only wheel first so pip's
+# resolver is satisfied before requirements.txt asks for torch transitively.
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Pre-download the cross-encoder so it's baked into the image layer instead
