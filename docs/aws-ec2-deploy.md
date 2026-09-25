@@ -21,9 +21,20 @@ In the EC2 console → **Launch instance**:
   - SSH (22) from **My IP** (not `0.0.0.0/0` — no reason to expose SSH to the whole internet)
   - Custom TCP (8080) from **Anywhere** (or your own IP if you don't need public access yet)
 - **Storage:** the default (usually 8–30GB gp3) is fine; free tier covers up to 30GB.
-- **Advanced details → User data:** paste the contents of [`deploy/ec2-user-data.sh`](../deploy/ec2-user-data.sh) verbatim. This runs automatically on first boot — installs Docker, the Compose plugin, and a 2GB swap file. Takes 1-2 minutes after the instance shows "running."
+- **Advanced details → User data:** paste the contents of [`deploy/ec2-user-data.sh`](../deploy/ec2-user-data.sh) verbatim. This runs automatically on first boot — installs Docker, the Compose and Buildx plugins, and a 2GB swap file. Takes 1-2 minutes after the instance shows "running."
 
 Launch it, then note its **public IPv4 address**.
+
+**Verify the security group actually saved both rules before doing anything
+else** — this is the single most common snag: the launch wizard's rule form
+can silently not persist a rule if you don't explicitly confirm it. Instance
+page → **Security** tab → click the security group name → **Inbound rules**
+tab → confirm you see two rows, one for port 22 and one for port 8080. If
+you only see one (or the port-22 row's source is a specific IP address
+rather than "My IP" and your IP has since changed — home/mobile IPs
+routinely change), click **Edit inbound rules**, fix it, and click **Save
+rules**. Skipping this check means discovering it later as `ssh`/`curl`
+hanging with "Operation timed out" instead of a clear error.
 
 ## 2. Get the code and secrets onto the instance
 

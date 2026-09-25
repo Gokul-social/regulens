@@ -12,16 +12,36 @@ set -euo pipefail
 exec > >(tee /var/log/regulens-bootstrap.log) 2>&1
 echo "=== ReguLens EC2 bootstrap: $(date -u) ==="
 
-# --- Docker + Compose plugin -------------------------------------------------
+# --- Docker + Compose + Buildx plugins ---------------------------------------
+# Amazon Linux 2023's own `docker` package is bare — it ships neither the
+# Compose nor the Buildx CLI plugin, so `docker compose build` fails with
+# "compose build requires buildx 0.17.0 or later" until this is installed
+# too. (Confirmed the hard way: an earlier version of this script installed
+# Compose but not Buildx, and the very first real deploy hit exactly this.)
 dnf update -y
 dnf install -y docker
 systemctl enable --now docker
 usermod -aG docker ec2-user
 
 mkdir -p /usr/local/lib/docker/cli-plugins
+
 curl -fsSL "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-$(uname -m)" \
   -o /usr/local/lib/docker/cli-plugins/docker-compose
 chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+
+# Buildx's release assets embed the version in the filename (unlike
+# Compose's, which don't), so there's no version-less "latest" URL to
+# curl directly — resolve the real tag first, same as `docker compose
+# version` would need if you were doing this by hand.
+BX_ARCH="$(uname -m)"
+case "$BX_ARCH" in
+  x86_64) BX_ARCH="amd64" ;;
+  aarch64) BX_ARCH="arm64" ;;
+esac
+BX_VERSION=$(curl -fsSL https://api.github.com/repos/docker/buildx/releases/latest | grep '"tag_name"' | cut -d '"' -f4)
+curl -fsSL "https://github.com/docker/buildx/releases/download/${BX_VERSION}/buildx-${BX_VERSION}.linux-${BX_ARCH}" \
+  -o /usr/local/lib/docker/cli-plugins/docker-buildx
+chmod +x /usr/local/lib/docker/cli-plugins/docker-buildx
 
 # --- Swap (see scripts/setup_ec2_swap.sh in the repo for the standalone,
 # re-runnable version with more explanation; inlined here since this
@@ -41,4 +61,5 @@ echo "=== Bootstrap done. Memory/swap: ==="
 free -h
 echo "=== Docker: $(docker --version) ==="
 echo "=== Compose: $(docker compose version) ==="
+echo "=== Buildx: $(docker buildx version) ==="
 echo "Next: SSH in as ec2-user and follow docs/aws-ec2-deploy.md to deploy the app."
