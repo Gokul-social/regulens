@@ -1,0 +1,14 @@
+.venv/
+.venv311/
+.venv-eval/
+data/
+docs/
+tests/
+evals/eval_dataset.jsonl
+evals/run_outputs.jsonl
+evals/benchmark_results.json
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+.env
