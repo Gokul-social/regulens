@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: regulens-postgres
+    environment:
+      POSTGRES_USER: regulens
+      POSTGRES_PASSWORD: regulens
+      POSTGRES_DB: regulens
+    ports:
+      - "5433:5432"
+    volumes:
+      - regulens_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U regulens -d regulens"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  regulens_pg_data:
