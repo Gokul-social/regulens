@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: regulens-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: regulens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: regulens
+    volumes:
+      - regulens_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U regulens -d regulens"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # No host port published: only the api service (on the same Docker
+    # network) talks to Postgres. Keeping 5432 off the host is one less
+    # thing to lock down in the EC2 security group.
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: regulens-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://regulens:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/regulens
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:?Set GOOGLE_API_KEY in .env}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-models/text-embedding-004}
+      CHAT_MODEL: ${CHAT_MODEL:-gemini-2.5-flash}
+      RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-base}
+      PORT: "8080"
+      # A t3.micro/t2.micro has 1 vCPU; letting torch spin up its default
+      # thread pool (one per detected core, but it also over-allocates on
+      # some builds) adds contention and memory pressure for no benefit
+      # here. Pin it to 1 thread.
+      OMP_NUM_THREADS: "1"
+      TORCH_NUM_THREADS: "1"
+    ports:
+      - "8080:8080"
+
+volumes:
+  regulens_pg_data:
