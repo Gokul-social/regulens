@@ -1912,7 +1912,13 @@ def test_query_returns_503_when_generation_fails():
         raise RuntimeError("Gemini call failed")
 
     llm = FakeChatModel()
-    llm.invoke = raising_llm  # simulate a downstream failure
+    # FakeChatModel is a pydantic BaseModel; plain attribute assignment
+    # (`llm.invoke = raising_llm`) raises ValueError under pydantic 2.x's
+    # default setattr validation, since `invoke` isn't a declared field.
+    # object.__setattr__ bypasses that validation to install the override
+    # directly on the instance, which normal attribute lookup then finds
+    # ahead of the class's bound method.
+    object.__setattr__(llm, "invoke", raising_llm)  # simulate a downstream failure
 
     with _make_client(llm=llm) as client:
         response = client.post("/query", json={"question": "What is Regulation B?"})
