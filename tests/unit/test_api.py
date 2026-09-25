@@ -47,7 +47,7 @@ class _FakeReranker:
 def _make_client(*, engine_healthy=True, hybrid_results=None, reranked=None, llm=None) -> TestClient:
     import src.api.main as main_module
 
-    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None):
+    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, company=None):
         return hybrid_results if hybrid_results is not None else []
 
     main_module.hybrid_search = fake_hybrid_search  # patched for this test module
@@ -85,7 +85,7 @@ def test_health_reports_degraded_when_db_is_down():
 def test_health_reports_degraded_when_embeddings_call_fails():
     import src.api.main as main_module
 
-    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None):
+    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, company=None):
         return []
 
     main_module.hybrid_search = fake_hybrid_search

@@ -133,7 +133,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
     def query(payload: QueryRequest, request: Request) -> QueryResponse:
         current: AppDependencies = request.app.state.deps
         start = time.perf_counter()
-        filters = build_metadata_filter(payload.filter_source, payload.filter_company) or None
+        filters = build_metadata_filter(payload.filter_source) or None
 
         try:
             candidates: list[SearchResult] = hybrid_search(
@@ -143,6 +143,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
                 top_k=current.settings.vector_top_k,
                 top_n=current.settings.fusion_top_n,
                 filters=filters,
+                company=payload.filter_company,
             )
             ranked: list[RankedResult] = current.reranker.rerank(
                 payload.question, candidates, top_n=current.settings.final_top_n
