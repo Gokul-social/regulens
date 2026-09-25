@@ -1,0 +1,45 @@
+"""Compliance-constrained prompt and generation over reranked results.
+
+The system prompt is deliberately strict: cite exact legal sections or SEC
+items for every claim, and say so explicitly rather than guess when the
+retrieved context doesn't answer the question (see Review Focus in the
+plan this implements).
+"""
+
+from __future__ import annotations
+
+from typing import Sequence
+
+from langchain_core.language_models.chat_models import BaseChatModel
+
+from src.common.models import RankedResult
+
+SYSTEM_PROMPT = (
+    "You are a compliance research assistant. Answer strictly based on the provided "
+    "statutory and filing context below. Cite the exact legal section (for example, "
+    "'12 CFR § 1005.15') or SEC filing item (for example, 'Item 1A') that supports each "
+    "claim. If the provided context does not contain the answer, explicitly state that "
+    "regulatory context is missing for this question — do not answer from general "
+    "knowledge and do not guess."
+)
+
+
+def build_context(results: Sequence[RankedResult]) -> str:
+    if not results:
+        return "No regulatory context was retrieved for this question."
+    blocks = [f"[{r.citation}] (relevance {r.relevance_score:.3f})\n{r.content}" for r in results]
+    return "\n\n---\n\n".join(blocks)
+
+
+def build_messages(question: str, context: str) -> list[tuple[str, str]]:
+    return [
+        ("system", SYSTEM_PROMPT),
+        ("human", f"Context:\n{context}\n\nQuestion: {question}"),
+    ]
+
+
+def generate_answer(llm: BaseChatModel, question: str, results: Sequence[RankedResult]) -> str:
+    context = build_context(results)
+    messages = build_messages(question, context)
+    response = llm.invoke(messages)
+    return response.content if hasattr(response, "content") else str(response)
