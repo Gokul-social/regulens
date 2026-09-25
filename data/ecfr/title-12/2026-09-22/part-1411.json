@@ -1,0 +1,39 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 1411—RULES OF PRACTICE AND PROCEDURE",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:27+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XIV",
+      "heading": "CHAPTER XIV—FARM CREDIT SYSTEM INSURANCE CORPORATION"
+    },
+    "subchapter": null,
+    "part": "1411",
+    "citation": "12 CFR Part 1411",
+    "authority": "Authority: 12 U.S.C. 2277a-7(10), 2277a-14(c) and (d); 28 U.S.C. 2461 note.",
+    "source_note": null,
+    "section_count": 1,
+    "char_count": 269
+  },
+  "sections": [
+    {
+      "id": "1411.1",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1411.1 Inflation adjustment of civil money penalties for failure to file a certified statement, pay any premium required or obtain approval before employment of persons convicted of criminal offenses.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—Rules and Procedures for Assessment and Collection of Civil Money Penalties"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[90 FR 2922, Jan. 14, 2025]",
+      "text": "In accordance with the Federal Civil Penalties Inflation Adjustment Act of 1990, as amended, a civil money penalty imposed pursuant to section 5.65(c) or (d) of the Farm Credit Act of 1971, as amended, shall not exceed $264 per day for each day the violation continues.",
+      "images": []
+    }
+  ]
+}

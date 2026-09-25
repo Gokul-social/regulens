@@ -1,0 +1,39 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 716—PRIVACY OF CONSUMER FINANCIAL INFORMATION",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:26+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "VII",
+      "heading": "CHAPTER VII—NATIONAL CREDIT UNION ADMINISTRATION"
+    },
+    "subchapter": {
+      "id": "A",
+      "heading": "SUBCHAPTER A—REGULATIONS AFFECTING CREDIT UNIONS"
+    },
+    "part": "716",
+    "citation": "12 CFR Part 716",
+    "authority": "Authority: 15 U.S.C. 6801 et seq., 12 U.S.C. 1751 et seq.",
+    "source_note": "Source: 78 FR 32545, May 31, 2013, unless otherwise noted.",
+    "section_count": 1,
+    "char_count": 184
+  },
+  "sections": [
+    {
+      "id": "716.1",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 716.1 Cross reference.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "The rules formerly at 12 CFR part 716 have been republished by the Consumer Financial Protection Bureau at 12 CFR part 1016, “Privacy of Consumer Financial Information (Regulation P)”.",
+      "images": []
+    }
+  ]
+}

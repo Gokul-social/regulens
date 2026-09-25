@@ -1,0 +1,39 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 601—EMPLOYEE RESPONSIBILITIES AND CONDUCT",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:26+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "VI",
+      "heading": "CHAPTER VI—FARM CREDIT ADMINISTRATION"
+    },
+    "subchapter": {
+      "id": "A",
+      "heading": "SUBCHAPTER A—ADMINISTRATIVE PROVISIONS"
+    },
+    "part": "601",
+    "citation": "12 CFR Part 601",
+    "authority": "Authority: 5 U.S.C. 7301; 12 U.S.C. 2243, 2252.",
+    "source_note": null,
+    "section_count": 1,
+    "char_count": 384
+  },
+  "sections": [
+    {
+      "id": "601.100",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 601.100 Cross-references to employee ethical conduct standards and financial disclosure regulations.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[60 FR 30782, June 12, 1995]",
+      "text": "Board members, officers, and other employees of the Farm Credit Administration are subject to the Standards of Ethical Conduct for Employees of the Executive Branch at 5 CFR part 2635, the Farm Credit Administration regulation at 5 CFR part 4101, which supplements the Executive Branch-wide Standards, and the executive branch-wide financial disclosure regulations at 5 CFR part 2634.",
+      "images": []
+    }
+  ]
+}

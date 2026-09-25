@@ -1,0 +1,990 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 150—FIDUCIARY POWERS OF FEDERAL SAVINGS ASSOCIATIONS",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:25+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "I",
+      "heading": "CHAPTER I—COMPTROLLER OF THE CURRENCY, DEPARTMENT OF THE TREASURY"
+    },
+    "subchapter": null,
+    "part": "150",
+    "citation": "12 CFR Part 150",
+    "authority": "Authority: 12 U.S.C. 1462a, 1463, 1464, 5412(b)(2)(B).",
+    "source_note": "Source: 76 FR 49003, Aug. 9, 2011, unless otherwise noted.",
+    "section_count": 58,
+    "char_count": 23828
+  },
+  "sections": [
+    {
+      "id": "150.10",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.10 What regulations govern the fiduciary operations of Federal savings associations?",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "A Federal savings association (“you”) must conduct its fiduciary operations in accordance with 12 U.S.C. 1464(n) and this part.",
+      "images": []
+    },
+    {
+      "id": "150.20",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.20 What are fiduciary powers?",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Fiduciary powers are the authority that the OCC permits you to exercise under 12 U.S.C. 1464(n).",
+      "images": []
+    },
+    {
+      "id": "150.30",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.30 What fiduciary capacities does this part cover?",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "You are subject to this part if you act in a fiduciary capacity, except as described in subpart E of this part. You act in a fiduciary capacity when you act in any of the following capacities:\n(a) Trustee.\n(b) Executor.\n(c) Administrator.\n(d) Registrar of stocks and bonds.\n(e) Transfer agent.\n(f) Assignee.\n(g) Receiver.\n(h) Guardian or conservator of the estate of a minor, an incompetent person, an absent person, or a person over whose estate a court has taken jurisdiction, other than under bankruptcy or insolvency laws.\n(i) A fiduciary in a relationship established under a state law that is substantially similar to the Uniform Gifts to Minors Act or the Uniform Transfers to Minors Act as published by the American Law Institute.\n(j) Investment adviser, if you receive a fee for your investment advice.\n(k) Any capacity in which you have investment discretion on behalf of another.\n(l) Any other similar capacity that the OCC may authorize under 12 U.S.C. 1464(n).",
+      "images": []
+    },
+    {
+      "id": "150.40",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.40 When do I have investment discretion?",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General. You have investment discretion when you have, with respect to a fiduciary account, the sole or shared authority to determine what securities or other assets to purchase or sell on behalf of that account. It does not matter whether you have exercised this authority.\n(b) Delegations. You retain investment discretion if you delegate investment discretion to another. You also have investment discretion if you receive delegated authority to exercise investment discretion from another.",
+      "images": []
+    },
+    {
+      "id": "150.50",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.50 What is a fiduciary account?",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "A fiduciary account is an account that you administer acting in a fiduciary capacity.",
+      "images": []
+    },
+    {
+      "id": "150.60",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.60 What other definitions apply to this part?",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Activities ancillary to your fiduciary business include advertising, marketing, or soliciting fiduciary business, contacting existing or potential customers, answering questions and providing information to customers related to their accounts, acting as liaison between you and your customer (for example, forwarding requests for distribution, changes in investment objectives, forms, or funds received from the customer), and inspecting or maintaining custody of fiduciary assets or holding title to real property. This list is illustrative and not comprehensive. Other activities may also be “ancillary activities” for purposes of this definition.\nAffiliate has the same meaning as in 12 U.S.C. 221a(b). For purposes of this part, substitute the term “Federal savings association” for the term “member bank” whenever it appears in 12 U.S.C. 221a(b).\nApplicable law means the law of a state or other jurisdiction governing your fiduciary relationships, any Federal law governing those relationships, the terms of the instrument governing a fiduciary relationship, and any court order pertaining to the relationship.\nFiduciary activities include accepting a fiduciary appointment, executing fiduciary-related documents, providing investment advice for a fee regarding fiduciary assets, or making discretionary decisions regarding investment or distribution of assets.\nFiduciary officers and employees means the officers and employees of a Federal savings association to whom the board of directors or its designee has assigned functions involving the exercise of the association's fiduciary powers.",
+      "images": []
+    },
+    {
+      "id": "150.70",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.70 Must I obtain OCC approval or file a notice before I exercise fiduciary powers?",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—Obtaining Fiduciary Powers"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[80 FR 28480, May 18, 2015]",
+      "text": "Except for fiduciary activities subject solely to subpart E, you should refer to 12 CFR 5.26 to determine if you must obtain OCC approval or file a notice with the OCC before you exercise fiduciary powers. A Federal savings association may not exercise fiduciary powers unless it obtains prior approval from the OCC to the extent required under 12 CFR 5.26.",
+      "images": []
+    },
+    {
+      "id": "150.130",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.130 How may I conduct multi-state operations?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[76 FR 49003, Aug. 9, 2011, as amended at 80 FR 28480, May 18, 2015]",
+      "text": "(a) Conducting fiduciary activities in more than one state. You may conduct fiduciary activities in any state, subject to the application and notice requirements in § 5.26 of this chapter.\n(b) Serving customers in more than one state. When you conduct fiduciary activities in a state:\n(1) You may market your fiduciary services to, and act as a fiduciary for, customers located in any state, may act as a fiduciary for relationships that include property located in other states, and may act as a testamentary trustee for a testator located in other states.\n(2) You may establish or utilize an office in any state to perform activities that are ancillary to your fiduciary business.",
+      "images": []
+    },
+    {
+      "id": "150.135",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.135 How do I determine which state's laws apply to my operations?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) The state laws that apply to you by virtue of 12 U.S.C. 1464(n) are the laws of the states in which you conduct fiduciary activities. For each individual state, you may conduct fiduciary activities in the capacity of trustee, executor, administrator, guardian, or in any other fiduciary capacity the state permits for its state banks, trust companies, or other corporations that compete with Federal savings associations in the state.\n(b) For each fiduciary relationship, the state referred to in 12 U.S.C. 1464(n) is the state in which you conduct fiduciary activities for that relationship.",
+      "images": []
+    },
+    {
+      "id": "150.136",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.136 To what extent do state laws apply to my fiduciary operations?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Application of state law. To enhance safety and soundness and to enable Federal savings associations to conduct their fiduciary activities in accordance with the best practices of thrift institutions in the United States (by efficiently delivering fiduciary services to the public free from undue regulatory duplication and burden), the OCC intends to give Federal savings associations maximum flexibility to exercise their fiduciary powers in accordance with a uniform scheme of Federal regulation. Accordingly, Federal savings associations may exercise fiduciary powers as authorized under Federal law, including this part, without regard to state laws that purport to regulate or otherwise affect their fiduciary activities, except to the extent provided in 12 U.S.C. 1464(n) (state laws regarding scope of fiduciary powers, access to examination reports regarding trust activities, deposits of securities, oaths and affidavits, and capital) or in paragraph (c) of this section. For purposes of this section, “state law” includes any state statute, regulation, ruling, order, or judicial decision.\n(b) Illustrative examples. Examples of state laws that are preempted by the HOLA and this section include those regarding:\n(1) Registration and licensing;\n(2) Recordkeeping;\n(3) Advertising and marketing;\n(4) The ability of a Federal savings association conducting fiduciary activities to maintain an action or proceeding in state court; and\n(5) Fiduciary-related fees.\n(c) State laws that are not preempted. State laws of the following types are not preempted to the extent that they only incidentally affect the fiduciary operations of Federal savings associations or are otherwise consistent with the purposes of paragraph (a) of this section:\n(1) Contract and commercial law;\n(2) Real property law;\n(3) Tort law;\n(4) Criminal law;\n(5) Probate law; and\n(6) Any other law that the OCC, upon review, finds:\n(i) Furthers a vital state interest; and\n(ii) Either has only an incidental effect on fiduciary operations or is not otherwise contrary to the purposes expressed in paragraph (a) of this section.",
+      "images": []
+    },
+    {
+      "id": "150.140",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.140 Must I adopt and follow written policies and procedures in exercising fiduciary powers?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "You must adopt and follow written policies and procedures adequate to maintain your fiduciary activities in compliance with applicable law. Among other relevant matters, the policies and procedures should address, where appropriate, the following areas:\n(a) Your brokerage placement practices.\n(b) Your methods for ensuring that your fiduciary officers and employees do not use material inside information in connection with any decision or recommendation to purchase or sell any security.\n(c) Your methods for preventing self-dealing and conflicts of interest.\n(d) Your selection and retention of legal counsel who is ready and available to advise you and your fiduciary officers and employees on fiduciary matters.\n(e) Your investment of funds held as fiduciary, including short-term investments and the treatment of fiduciary funds awaiting investment or distribution.",
+      "images": []
+    },
+    {
+      "id": "150.150",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.150 Who is responsible for the exercise of fiduciary powers?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRae0dfa87fe7ddde",
+        "heading": "Fiduciary Personnel and Facilities"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "The exercise of your fiduciary powers must be managed by or under the direction of your board of directors. In discharging its responsibilities, the board may assign any function related to the exercise of fiduciary powers to any director, officer, employee, or committee of directors, officers, or employees.",
+      "images": []
+    },
+    {
+      "id": "150.160",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.160 What personnel and facilities may I use to perform fiduciary services?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRae0dfa87fe7ddde",
+        "heading": "Fiduciary Personnel and Facilities"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You may use your qualified personnel and facilities or an affiliate's qualified personnel and facilities to perform services related to the exercise of fiduciary powers.",
+      "images": []
+    },
+    {
+      "id": "150.170",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.170 May my other departments or affiliates use fiduciary personnel and facilities to perform other services?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRae0dfa87fe7ddde",
+        "heading": "Fiduciary Personnel and Facilities"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "Your other departments or affiliates may use fiduciary officers, employees, and facilities to perform services unrelated to the exercise of fiduciary powers, to the extent not prohibited by applicable law.",
+      "images": []
+    },
+    {
+      "id": "150.180",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.180 May I perform fiduciary services for, or purchase fiduciary services from, another association or entity?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRae0dfa87fe7ddde",
+        "heading": "Fiduciary Personnel and Facilities"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You may perform services related to the exercise of fiduciary powers for another association or other entity under a written agreement. You may also purchase services related to the exercise of fiduciary powers from another association or other entity under a written agreement.",
+      "images": []
+    },
+    {
+      "id": "150.190",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.190 Must fiduciary officers and employees be bonded?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRae0dfa87fe7ddde",
+        "heading": "Fiduciary Personnel and Facilities"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You must obtain an adequate bond for all fiduciary officers and employees.",
+      "images": []
+    },
+    {
+      "id": "150.200",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.200 Must I review a prospective account before I accept it?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRf06397a81d65dac",
+        "heading": "Review of a Fiduciary Account"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "Before accepting a prospective fiduciary account, you must review it to determine whether you can properly administer the account.",
+      "images": []
+    },
+    {
+      "id": "150.210",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.210 Must I conduct another review of an account after I accept it?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRf06397a81d65dac",
+        "heading": "Review of a Fiduciary Account"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "After you accept a fiduciary account for which you have investment discretion, you must conduct a prompt review of all assets of the account to evaluate whether they are appropriate, individually and collectively, for the account.",
+      "images": []
+    },
+    {
+      "id": "150.220",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.220 Are any other account reviews required?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRf06397a81d65dac",
+        "heading": "Review of a Fiduciary Account"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "At least once every calendar year, you must conduct a review of all assets of each fiduciary account for which you have investment discretion. In this review, you must evaluate whether the assets are appropriate, individually and collectively, for the account.",
+      "images": []
+    },
+    {
+      "id": "150.230",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.230 Who must maintain custody or control of assets in a fiduciary account?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR6963a607d34ed4a",
+        "heading": "Custody and Control of Assets"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You must place assets of fiduciary accounts in the joint custody or control of not fewer than two fiduciary officers or employees designated for that purpose by the board of directors.",
+      "images": []
+    },
+    {
+      "id": "150.240",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.240 May I hold investments of a fiduciary account off-premises?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR6963a607d34ed4a",
+        "heading": "Custody and Control of Assets"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You may hold the investments of a fiduciary account off-premises, if this practice is consistent with applicable law, and you maintain adequate safeguards and controls.",
+      "images": []
+    },
+    {
+      "id": "150.245",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.245 When is a fiduciary not required to maintain custody or control of fiduciary assets?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR6963a607d34ed4a",
+        "heading": "Custody and Control of Assets"
+      },
+      "url": null,
+      "source_citation": "[82 FR 8109, Jan. 23, 2017]",
+      "text": "If you are deemed a fiduciary based solely on your capacity as investment advisor, as that capacity is defined in § 9.101(a) of this chapter, and have no other fiduciary capacity as enumerated in § 150.30, you are not required to maintain custody or control of fiduciary assets as set forth in § 150.220 or § 150.240.",
+      "images": []
+    },
+    {
+      "id": "150.250",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.250 Must I keep fiduciary assets separate from other assets?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR6963a607d34ed4a",
+        "heading": "Custody and Control of Assets"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You must keep the assets of fiduciary accounts separate from your other assets. You must also keep the assets of each fiduciary account separate from all other accounts, or you must identify the investments as the property of a particular account, except as provided in § 150.260.",
+      "images": []
+    },
+    {
+      "id": "150.260",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.260 How may I invest funds of a fiduciary account?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRed83ac9b249975c",
+        "heading": "Investing Funds of a Fiduciary Account"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General. You must invest funds of a fiduciary account in a manner consistent with applicable law.\n(b) Collective investment funds. (1) You may invest funds of a fiduciary account in a collective investment fund, including a collective investment fund that you have established. In establishing and administering such funds, you must comply with 12 CFR 9.18.\n(2) If you must file a document with the OCC under 12 CFR 9.18, the OCC may review such documents for compliance with this part and other laws and regulations.\n(3) “Bank” and “national bank” as used in 12 CFR 9.18 shall be deemed to include a Federal savings association.",
+      "images": []
+    },
+    {
+      "id": "150.290",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.290 What must I do with fiduciary funds awaiting investment or distribution?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR36248847049300f",
+        "heading": "Funds Awaiting Investment or Distribution"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "If you have investment discretion or discretion over distributions for a fiduciary account which contains funds awaiting investment or distribution, you must ensure that those funds do not remain uninvested and undistributed any longer than is reasonable for the proper management of the account and consistent with applicable law. You also must obtain a rate of return for those funds that is consistent with applicable law.",
+      "images": []
+    },
+    {
+      "id": "150.300",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.300 Where may I deposit fiduciary funds awaiting investment or distribution?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR36248847049300f",
+        "heading": "Funds Awaiting Investment or Distribution"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Self deposits. You may deposit funds of a fiduciary account that are awaiting investment or distribution in your other departments, unless prohibited by applicable law.\n(b) Affiliate deposits. You may also deposit funds of a fiduciary account that are awaiting investment or distribution with an affiliated insured depository institution, unless prohibited by applicable law.",
+      "images": []
+    },
+    {
+      "id": "150.310",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.310 What if the FDIC does not insure the deposits?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR36248847049300f",
+        "heading": "Funds Awaiting Investment or Distribution"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "If the FDIC does not insure the entire amount of a self deposit, you must set aside collateral as security. If the FDIC does not insure the entire amount of an affiliate deposit, you or your affiliate must set aside collateral as security. The market value of the collateral must at all times equal or exceed the amount of the uninsured fiduciary funds. You must place the collateral under the control of appropriate fiduciary officers and employees.",
+      "images": []
+    },
+    {
+      "id": "150.320",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.320 What is acceptable collateral for uninsured deposits?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR36248847049300f",
+        "heading": "Funds Awaiting Investment or Distribution"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "Any of the following is acceptable collateral for self deposits or affiliate deposits under § 150.310:\n(a) Direct obligations of the United States, or other obligations fully guaranteed by the United States as to principal and interest.\n(b) Readily marketable securities of the classes in which state-chartered corporate fiduciaries are permitted to invest fiduciary funds under applicable state law.\n(c) Other readily marketable securities as the OCC may determine.\n(d) Surety bonds, to the extent they provide adequate security, unless prohibited by applicable law.\n(e) Any other assets that qualify under applicable state law as appropriate security for deposits of fiduciary funds.",
+      "images": []
+    },
+    {
+      "id": "150.330",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.330 Are there investments in which I may not invest funds of a fiduciary account?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR94a937f1713d9ed",
+        "heading": "Restrictions on Self Dealing"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You may not invest funds of a fiduciary account for which you have investment discretion in the following assets, unless authorized by applicable law:\n(a) The stock or obligations of, or assets acquired from, you or any of your directors, officers, or employees.\n(b) The stock or obligations of, or assets acquired from, your affiliates or any of their directors, officers, or employees.\n(c) The stock or obligations of, or assets acquired from, other individuals or organizations if you have an interest in the individual or organization that might affect the exercise of your best judgment.",
+      "images": []
+    },
+    {
+      "id": "150.340",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.340 May I exercise rights to purchase additional stock or fractional shares of my stock or obligations or the stock or obligations of my affiliates?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR94a937f1713d9ed",
+        "heading": "Restrictions on Self Dealing"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "If the retention of investments in your stock or obligations or the stock or obligations of an affiliate in fiduciary accounts is consistent with applicable law, you may do either of the following:\n(a) Exercise rights to purchase additional stock (or securities convertible into additional stock) when these rights are offered pro rata to stockholders.\n(b) Purchase fractional shares to complement fractional shares acquired through the exercise of rights or through the receipt of a stock dividend resulting in fractional share holdings.",
+      "images": []
+    },
+    {
+      "id": "150.350",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.350 May I lend, sell, or transfer assets of a fiduciary account if I have an interest in the transaction?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR94a937f1713d9ed",
+        "heading": "Restrictions on Self Dealing"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General restriction. Except as provided in paragraph (b) of this section, you may not lend, sell, or otherwise transfer assets of a fiduciary account for which you have investment discretion to yourself or any of your directors, officers, or employees; to your affiliates or any of their directors, officers, or employees; or to other individuals or organizations with whom you have an interest that might affect the exercise of your best judgment.\n(b) Exceptions—(1) Funds for which you have investment discretion. You may lend, sell or otherwise transfer assets of a fiduciary account for which you have investment discretion to yourself or any of your directors, officers, or employees; to your affiliates or any of their directors, officers, or employees; or to other individuals or organizations with whom you have an interest that might affect the exercise of your best judgment, if you meet one of the following conditions:\n(i) The transaction is authorized by applicable law.\n(ii) Legal counsel advises you in writing that you have incurred, in your fiduciary capacity, a contingent or potential liability. Upon the sale or transfer of assets, you must reimburse the fiduciary account in cash in an amount equal to the greater of book or market value of the assets.\n(iii) The transaction is permitted under 12 CFR 9.18(b)(8)(iii) for defaulted fixed-income investments.\n(iv) The OCC requires you to do so.\n(2) Funds held as trustee. You may make loans of funds held in trust to any of your directors, officers, or employees if the funds are held in an employee benefit plan and the loan is made in accordance with the exemptions found at section 408 of the Employee Retirement Income Security Act of 1974 (29 U.S.C. 1108).",
+      "images": []
+    },
+    {
+      "id": "150.360",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.360 May I make a loan to a fiduciary account that is secured by an interest in the assets of the account?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR94a937f1713d9ed",
+        "heading": "Restrictions on Self Dealing"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You may make a loan to a fiduciary account that is secured by an interest in the assets of the account, if the transaction is fair to the account and is not prohibited by applicable law.",
+      "images": []
+    },
+    {
+      "id": "150.370",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.370 May I sell assets or lend money between fiduciary accounts?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR94a937f1713d9ed",
+        "heading": "Restrictions on Self Dealing"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You may sell assets or lend money between fiduciary accounts, if the transaction is fair to both accounts and is not prohibited by applicable law.",
+      "images": []
+    },
+    {
+      "id": "150.380",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.380 May I earn compensation for acting in a fiduciary capacity?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRa74f22dc9379369",
+        "heading": "Compensation, Gifts, and Bequests"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "If the amount of your compensation for acting in a fiduciary capacity is not set or governed by applicable law, you may charge a reasonable fee for your services.",
+      "images": []
+    },
+    {
+      "id": "150.390",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.390 May my officer or employee retain compensation for acting as a co-fiduciary?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRa74f22dc9379369",
+        "heading": "Compensation, Gifts, and Bequests"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You may not permit your officers or employees to retain any compensation for acting as a co-fiduciary with you in the administration of a fiduciary account, except with the specific approval of your board of directors.",
+      "images": []
+    },
+    {
+      "id": "150.400",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.400 May my fiduciary officer or employee accept a gift or bequest?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFRa74f22dc9379369",
+        "heading": "Compensation, Gifts, and Bequests"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You may not permit any fiduciary officer or employee to accept a bequest or gift of fiduciary assets, unless the bequest or gift is directed or made by a relative of the officer or employee or is specifically approved by your board of directors.",
+      "images": []
+    },
+    {
+      "id": "150.410",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.410 What records must I keep?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR852b06d415edf60",
+        "heading": "Recordkeeping Requirements"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You must keep adequate records for all fiduciary accounts. For example, you must keep documents on the establishment and termination of each fiduciary account.",
+      "images": []
+    },
+    {
+      "id": "150.420",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.420 How long must I keep these records?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR852b06d415edf60",
+        "heading": "Recordkeeping Requirements"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You must keep fiduciary records for three years after the termination of the account or the termination of any litigation relating to the account, whichever is later.",
+      "images": []
+    },
+    {
+      "id": "150.430",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.430 Must I keep fiduciary records separate and distinct from other records?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR852b06d415edf60",
+        "heading": "Recordkeeping Requirements"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "You must keep fiduciary records separate and distinct from your other records.",
+      "images": []
+    },
+    {
+      "id": "150.440",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.440 When do I have to audit my fiduciary activities?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR876c879f02c0717",
+        "heading": "Audit Requirements"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Annual audit. If you do not use a continuous audit system described in paragraph (b) of this section, then you must arrange for a suitable audit of all significant fiduciary activities at least once during each calendar year.\n(b) Continuous audit. Instead of an annual audit, you may adopt a continuous audit system. Under a continuous audit system, you must arrange for a discrete audit of each significant fiduciary activity (i.e., on an activity-by-activity basis) at an interval commensurate with the nature and risk of that activity. Some fiduciary activities may receive audits at intervals greater or less than one year, as appropriate.",
+      "images": []
+    },
+    {
+      "id": "150.450",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.450 What standards govern the conduct of the audit?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR876c879f02c0717",
+        "heading": "Audit Requirements"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "Auditors must follow generally accepted standards for attestation engagements and other standards established by the OCC. An audit must ascertain whether your internal control policies and procedures provide reasonable assurance of three things:\n(a) You are administering fiduciary activities in accordance with applicable law.\n(b) You are properly safeguarding fiduciary assets.\n(c) You are accurately recording transactions in appropriate accounts in a timely manner.",
+      "images": []
+    },
+    {
+      "id": "150.460",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.460 Who may conduct an audit?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR876c879f02c0717",
+        "heading": "Audit Requirements"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "Internal auditors, external auditors, or other qualified persons who are responsible only to the board of directors, may conduct an audit.",
+      "images": []
+    },
+    {
+      "id": "150.470",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.470 Who directs the conduct of the audit?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR876c879f02c0717",
+        "heading": "Audit Requirements"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "Your fiduciary audit committee directs the conduct of the audit. Your fiduciary audit committee may consist of a committee of your directors or an audit committee of an affiliate. There are two restrictions on who may serve on the committee:\n(a) Your officers and officers of an affiliate who participate significantly in administering your fiduciary activities may not serve on the audit committee.\n(b) A majority of the members of the audit committee may not serve on any committee to which the board of directors has delegated power to manage and control your fiduciary activities.",
+      "images": []
+    },
+    {
+      "id": "150.480",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.480 How do I report the results of the audit?",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Exercising Fiduciary Powers"
+      },
+      "subject_group": {
+        "id": "ECFR876c879f02c0717",
+        "heading": "Audit Requirements"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Annual audit. If you conduct an annual audit, you must note the results of the audit (including significant actions taken as a result of the audit) in the minutes of the board of directors.\n(b) Continuous audit. If you adopt a continuous audit system, you must note the results of all discrete audits conducted since the last audit report (including significant actions taken as a result of the audits) in the minutes of the board of directors at least once during each calendar year.",
+      "images": []
+    },
+    {
+      "id": "150.490",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.490 When must I deposit securities with state authorities?",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Depositing Securities With State Authorities"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "You must deposit securities with a state's authorities or, if applicable, a Federal Home Loan Bank under § 150.510, if you meet all of the following:\n(a) You are located in the state.\n(b) You act as a private or court-appointed trustee.\n(c) The law of the state requires corporations acting in a fiduciary capacity to deposit securities with state authorities for the protection of private or court trusts.",
+      "images": []
+    },
+    {
+      "id": "150.500",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.500 How much must I deposit if I administer fiduciary assets in more than one state?",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Depositing Securities With State Authorities"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "If you administer fiduciary assets in more than one state, you must compute the amount of deposit required for each state on the basis of fiduciary assets that you administer primarily from offices located in that state.",
+      "images": []
+    },
+    {
+      "id": "150.510",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.510 What must I do if state authorities refuse my deposit?",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Depositing Securities With State Authorities"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "If state authorities refuse to accept your deposit under § 150.490, you must deposit the securities with the Federal Home Loan Bank of which you are a member. The Federal Home Loan Bank will hold the securities for the protection of private or court trusts to the same extent as if the securities had been deposited with state authorities.",
+      "images": []
+    },
+    {
+      "id": "150.520",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.520 What happens if I am placed in receivership or voluntary liquidation?",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Terminating Fiduciary Activities Receivership or Liquidation"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "If the OCC appoints a conservator or receiver, or if you place yourself in voluntary liquidation, the receiver, conservator, or liquidating agent must promptly close or transfer all fiduciary accounts to a substitute fiduciary, in accordance with OCC instructions and the orders of the court having jurisdiction.",
+      "images": []
+    },
+    {
+      "id": "150.530",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.530 How do I surrender fiduciary powers?",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Terminating Fiduciary Activities Receivership or Liquidation"
+      },
+      "subject_group": {
+        "id": "ECFR62ccb882ad7cfae",
+        "heading": "Surrender of Fiduciary Powers"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "If you want to surrender your fiduciary powers, you must file a certified copy of a resolution of your board of directors evidencing that intent. You must file the resolution with the appropriate OCC licensing office.",
+      "images": []
+    },
+    {
+      "id": "150.540",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.540 When will the OCC terminate my fiduciary powers?",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Terminating Fiduciary Activities Receivership or Liquidation"
+      },
+      "subject_group": {
+        "id": "ECFR62ccb882ad7cfae",
+        "heading": "Surrender of Fiduciary Powers"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "If, after appropriate investigation, the OCC is satisfied that you have been discharged from all fiduciary duties, the appropriate OCC licensing office will issue a written notice indicating that you are no longer authorized to exercise fiduciary powers.",
+      "images": []
+    },
+    {
+      "id": "150.550",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.550 May I recover my deposit from state authorities?",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Terminating Fiduciary Activities Receivership or Liquidation"
+      },
+      "subject_group": {
+        "id": "ECFR62ccb882ad7cfae",
+        "heading": "Surrender of Fiduciary Powers"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "Upon issuance of the OCC written notice under § 150.540, you may recover any securities deposited with state authorities, or a Federal Home Loan Bank, under subpart C of this part.",
+      "images": []
+    },
+    {
+      "id": "150.560",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.560 When may the OCC revoke my fiduciary powers?",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Terminating Fiduciary Activities Receivership or Liquidation"
+      },
+      "subject_group": {
+        "id": "ECFR20cca7a4ae588dd",
+        "heading": "Revocation of Fiduciary Powers"
+      },
+      "url": null,
+      "source_citation": null,
+      "text": "The OCC may revoke your fiduciary powers if it determines that you have done any of the following:\n(a) Exercised those fiduciary powers unlawfully or unsoundly.\n(b) Failed to exercise those fiduciary powers for five consecutive years.\n(c) Otherwise failed to follow the requirements of this part.",
+      "images": []
+    },
+    {
+      "id": "150.570",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.570 What procedures govern the revocation?",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Terminating Fiduciary Activities Receivership or Liquidation"
+      },
+      "subject_group": {
+        "id": "ECFR20cca7a4ae588dd",
+        "heading": "Revocation of Fiduciary Powers"
+      },
+      "url": null,
+      "source_citation": "[76 FR 49003, Aug. 9, 2011, as amended at 88 FR 89908, Dec. 28, 2023]",
+      "text": "The procedures for revocation of fiduciary powers are set forth in 12 U.S.C. 1464(n)(10). The OCC will conduct the hearing required under 12 U.S.C. 1464(n)(10)(B) under part 19 of this chapter.",
+      "images": []
+    },
+    {
+      "id": "150.580",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.580 When may I conduct fiduciary activities without obtaining OCC approval?",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Activities Exempt From This Part"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Subject to the requirements of this subpart E, you do not need OCC approval under subpart B if you conduct fiduciary activities in the following fiduciary capacities:\n(a) Trustee of a trust created or organized in the United States and forming part of a stock bonus, pension, or profit-sharing plan qualifying for specific tax treatment under section 401(d) of the Internal Revenue Code of 1954 (26 U.S.C. 401(d)).\n(b) Trustee or custodian of a Individual Retirement Account within the meaning of section 408(a) of the Internal Revenue Code of 1954 (26 U.S.C. 408(a)).",
+      "images": []
+    },
+    {
+      "id": "150.590",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.590 What standards must I observe when acting in exempt fiduciary capacities?",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Activities Exempt From This Part"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "You must observe principles of sound fiduciary administration, including those related to recordkeeping and segregation of assets.",
+      "images": []
+    },
+    {
+      "id": "150.600",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.600 How may funds be invested when I act in an exempt fiduciary capacity?",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Activities Exempt From This Part"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "If you act in an exempt fiduciary capacity under § 150.580, the funds of the fiduciary account may be invested only in the following:\n(a) Your accounts, deposits, obligations, or securities.\n(b) Other assets as the customer may direct, provided you do not exercise any investment discretion and do not directly or indirectly provide any investment advice for the fiduciary account.",
+      "images": []
+    },
+    {
+      "id": "150.610",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.610 What disclosures must I make when acting in exempt fiduciary capacities?",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Activities Exempt From This Part"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) If you act in an exempt fiduciary capacity under § 150.580 and fiduciary investments are not limited to accounts or deposits insured by the FDIC, you must include the following language in bold type on the first page of any contract documents:\n(b) Funds invested pursuant to this agreement are not insured by the FDIC merely because the trustee or custodian is a Federal savings association the accounts of which are covered by such insurance. Only investments in the accounts of a Federal savings association are insured by the FDIC, subject to its rules and regulations.",
+      "images": []
+    },
+    {
+      "id": "150.620",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 150.620 May I receive compensation for acting in exempt fiduciary capacities?",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Activities Exempt From This Part"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "You may receive reasonable compensation.",
+      "images": []
+    }
+  ]
+}

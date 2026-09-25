@@ -1,0 +1,15 @@
+.venv/
+.venv311/
+.venv-eval/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/raw/
+.DS_Store
+evals/eval_dataset.jsonl
+evals/run_outputs.jsonl
+evals/benchmark_results.json
+evals/benchmark_results.md
+.worktrees/
+.superpowers/

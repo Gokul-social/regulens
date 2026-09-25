@@ -1,0 +1,87 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 369—PROHIBITION AGAINST USE OF INTERSTATE BRANCHES PRIMARILY FOR DEPOSIT PRODUCTION",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:26+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "III",
+      "heading": "CHAPTER III—FEDERAL DEPOSIT INSURANCE CORPORATION"
+    },
+    "subchapter": {
+      "id": "B",
+      "heading": "SUBCHAPTER B—REGULATIONS AND STATEMENTS OF GENERAL POLICY"
+    },
+    "part": "369",
+    "citation": "12 CFR Part 369",
+    "authority": "Authority: 12 U.S.C. 1819 (Tenth) and 1835a.",
+    "source_note": "Source: 62 FR 47737, Sept. 10, 1997, unless otherwise noted.",
+    "section_count": 5,
+    "char_count": 7364
+  },
+  "sections": [
+    {
+      "id": "369.1",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 369.1 Purpose and scope.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Purpose. The purpose of this part is to implement section 109 (12 U.S.C. 1835a) of the Riegle-Neal Interstate Banking and Branching Efficiency Act of 1994 (Interstate Act).\n(b) Scope. (1) This part applies to any State nonmember bank that has operated a covered interstate branch for a period of at least one year.\n(2) This part describes the requirements imposed under 12 U.S.C. 1835a, which requires the appropriate Federal banking agencies (the FDIC, the Office of the Comptroller of the Currency, and the Board of Governors of the Federal Reserve System) to prescribe uniform rules that prohibit a bank from using any authority to engage in interstate branching pursuant to the Interstate Act, or any amendment made by the Interstate Act to any other provision of law, primarily for the purpose of deposit production.",
+      "images": []
+    },
+    {
+      "id": "369.2",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 369.2 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[62 FR 47737, Sept. 10, 1997, as amended at 67 FR 38848, June 6, 2002]",
+      "text": "For purposes of this part, the following definitions apply:\n(a) Bank means, unless the context indicates otherwise:\n(1) A State nonmember bank; and\n(2) A foreign bank as that term is defined in 12 U.S.C. 3101(7) and 12 CFR 346.1(a).\n(b) Covered interstate branch means:\n(1) Any branch of a State nonmember bank, and any insured branch of a foreign bank licensed by a State, that:\n(i) Is established or acquired outside the bank's home State pursuant to the interstate branching authority granted by the Interstate Act or by any amendment made by the Interstate Act to any other provision of law; or\n(ii) Could not have been established or acquired outside of the bank's home State but for the establishment or acquisition of a branch described in paragraph (b)(1)(i) of this section; and\n(2) Any bank or branch of a bank controlled by an out-of-State bank holding company.\n(c) Home State means:\n(1) With respect to a State bank, the State that chartered the bank;\n(2) With respect to a national bank, the State in which the main office of the bank is located;\n(3) With respect to a bank holding company, the State in which the total deposits of all banking subsidiaries of such company are the largest on the later of:\n(i) July 1, 1966; or\n(ii) The date on which the company becomes a bank holding company under the Bank Holding Company Act;\n(4) With respect to a foreign bank:\n(i) For purposes of determining whether a U.S. branch of a foreign bank is a covered interstate branch, the home State of the foreign bank as determined in accordance with 12 U.S.C. 3103(c) and 12 CFR 347.202(j); and\n(ii) For purposes of determining whether a branch of a U.S. bank controlled by a foreign bank is a covered interstate branch, the State in which the total deposits of all banking subsidiaries of such foreign bank are the largest on the later of:\n(A) July 1, 1966; or\n(B) The date on which the foreign bank becomes a bank holding company under the Bank Holding Company Act.\n(d) Host State means a State in which a covered interstate branch is established or acquired.\n(e) Host state loan-to-deposit ratio generally means, with respect to a particular host state, the ratio of total loans in the host state relative to total deposits from the host state for all banks (including institutions covered under the definition of “bank” in 12 U.S.C. 1813(a)(1)) that have that state as their home state, as determined and updated periodically by the appropriate Federal banking agencies and made available to the public.\n(f) Out-of-State bank holding company means, with respect to any State, a bank holding company whose home State is another State.\n(g) State means state as that term is defined in 12 U.S.C. 1813(a)(3).\n(h) Statewide loan-to-deposit ratio means, with respect to a bank, the ratio of the bank's loans to its deposits in a state in which the bank has one or more covered interstate branches, as determined by the FDIC.",
+      "images": []
+    },
+    {
+      "id": "369.3",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 369.3 Loan-to-deposit ratio screen.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[62 FR 47737, Sept. 10, 1997, as amended at 67 FR 38848, June 6, 2002]",
+      "text": "(a) Application of screen. Beginning no earlier than one year after a covered interstate branch is acquired or established, the FDIC will consider whether the bank's statewide loan-to-deposit ratio is less than 50 percent of the relevant host State loan-to-deposit ratio.\n(b) Results of screen. (1) If the FDIC determines that the bank's statewide loan-to-deposit ratio is 50 percent or more of the host state loan-to-deposit ratio, no further consideration under this part is required.\n(2) If the FDIC determines that the bank's statewide loan-to-deposit ratio is less than 50 percent of the host state loan-to-deposit ratio, or if reasonably available data are insufficient to calculate the bank's statewide loan-to-deposit ratio, the FDIC will make a credit needs determination for the bank as provided in § 369.4.",
+      "images": []
+    },
+    {
+      "id": "369.4",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 369.4 Credit needs determination.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) In general. The FDIC will review the loan portfolio of the bank and determine whether the bank is reasonably helping to meet the credit needs of the communities in the host state that are served by the bank.\n(b) Guidelines. The FDIC will use the following considerations as guidelines when making the determination pursuant to paragraph (a) of this section:\n(1) Whether covered interstate branches were formerly part of a failed or failing depository institution;\n(2) Whether covered interstate branches were acquired under circumstances where there was a low loan-to-deposit ratio because of the nature of the acquired institution's business or loan portfolio;\n(3) Whether covered interstate branches have a high concentration of commercial or credit card lending, trust services, or other specialized activities, including the extent to which the covered interstate branches accept deposits in the host state;\n(4) The Community Reinvestment Act (CRA) ratings received by the bank, if any, under 12 U.S.C. 2901 et seq.;\n(5) Economic conditions, including the level of loan demand, within the communities served by the covered interstate branches;\n(6) The safe and sound operation and condition of the bank; and\n(7) The FDIC's Community Reinvestment regulations (12 CFR Part 345) and interpretations of those regulations.",
+      "images": []
+    },
+    {
+      "id": "369.5",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 369.5 Sanctions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) In general. If the FDIC determines that a bank is not reasonably helping to meet the credit needs of the communities served by the bank in the host state, and that the bank's statewide loan-to-deposit ratio is less than 50 percent of the host state loan-to-deposit ratio, the FDIC:\n(1) May order that a bank's covered interstate branch or branches be closed unless the bank provides reasonable assurances to the satisfaction of the FDIC, after an opportunity for public comment, that the bank has an acceptable plan under which the bank will reasonably help to meet the credit needs of the communities served by the bank in the host state; and\n(2) Will not permit the bank to open a new branch in the host state that would be considered to be a covered interstate branch unless the bank provides reasonable assurances to the satisfaction of the FDIC, after an opportunity for public comment, that the bank will reasonably help to meet the credit needs of the community that the new branch will serve.\n(b) Notice prior to closure of a covered interstate branch. Before exercising the FDIC's authority to order the bank to close a covered interstate branch, the FDIC will issue to the bank a notice of the FDIC's intent to order the closure and will schedule a hearing within 60 days of issuing the notice.\n(c) Hearing. The FDIC will conduct a hearing scheduled under paragraph (b) of this section in accordance with the provisions of 12 U.S.C. 1818(h) and 12 CFR part 308.",
+      "images": []
+    }
+  ]
+}

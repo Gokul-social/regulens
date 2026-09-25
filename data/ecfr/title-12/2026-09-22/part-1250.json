@@ -1,0 +1,63 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 1250—FLOOD INSURANCE",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:27+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XII",
+      "heading": "CHAPTER XII—FEDERAL HOUSING FINANCE AGENCY"
+    },
+    "subchapter": {
+      "id": "C",
+      "heading": "SUBCHAPTER C—ENTERPRISES"
+    },
+    "part": "1250",
+    "citation": "12 CFR Part 1250",
+    "authority": "Authority: 12 U.S.C. 4521(a)(4) and 4526; 28 U.S.C. 2461 note; 42 U.S.C. 4001 note; 42 U.S.C. 4012a(f)(3), (4), (5), (8), (9), and (10).",
+    "source_note": "Source: 74 FR 2349, Jan. 15, 2009, unless otherwise noted.",
+    "section_count": 3,
+    "char_count": 3296
+  },
+  "sections": [
+    {
+      "id": "1250.1",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1250.1 Purpose.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "The purpose of this part is to set forth the responsibilities of the Federal National Mortgage Association and the Federal Home Loan Mortgage Corporation (collectively, Enterprises) under the Flood Disaster Protection Act of 1973 (FDPA), as amended (42 U.S.C. 4002 et seq.) and the procedures to be used by the Federal Housing Finance Agency (FHFA) in any proceeding to assess civil money penalties against an Enterprise.",
+      "images": []
+    },
+    {
+      "id": "1250.2",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1250.2 Procedural requirements.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Procedures. An Enterprise shall implement procedures reasonably designed to ensure for any loan that is secured by improved real estate or a mobile home located in an area that has been identified, at the time of the origination of the loan or at any time during the term of the loan, by the Director of the Federal Emergency Management Agency as an area having special flood hazards and in which flood insurance is available under the National Flood Insurance Act of 1968 (42 U.S.C. 4001 et seq.), as amended and purchased by the Enterprise, the building or mobile home and any personal property securing the loan is covered for the term of the loan by flood insurance in an amount at least equal to the lesser of the outstanding principal balance of the loan or the maximum limit of coverage made available with respect to the particular type of property under the National Flood Insurance Act of 1968, as amended.\n(b) Applicability. (1) Paragraph (a) of this section shall apply only with respect to any loan made, increased, extended, or renewed after September 22, 1995.\n(2) Paragraph (a) of this section shall not apply to any loan having an original outstanding balance of $5,000 or less and a repayment term of one year or less.",
+      "images": []
+    },
+    {
+      "id": "1250.3",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1250.3 Civil money penalties.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[74 FR 2349, Jan. 15, 2009, as amended at 81 FR 8642, Feb. 22, 2016; 81 FR 43031, July 1, 2016; 83 FR 43968, Aug. 29, 2018; 84 FR 9704, Mar. 18, 2019; 85 FR 4905, Jan. 28, 2020; 86 FR 7496, Jan. 29, 2021; 87 FR 1662, Jan. 12, 2022; 87 FR 14770, Mar. 16, 2022; 87 FR 80025, Dec. 29, 2022; 89 FR 3333, Jan. 18, 2024;90 FR 4609, Jan. 16, 2025]",
+      "text": "(a) In general. If an Enterprise is determined by the Director of FHFA, or his or her designee, to have a pattern or practice of purchasing loans in violation of the procedures established pursuant to § 1250.2, the Director of FHFA, or his or her designee, may assess civil money penalties against such Enterprise in such amount or amounts as deemed to be appropriate under paragraph (c) of this section.\n(b) Notice and hearing. A civil money penalty under this section may be assessed only after notice and an opportunity for a hearing on the record has been provided to the Enterprise.\n(c) Amount. The maximum civil money penalty amount is $691 for each violation that occurs before January 15, 2025, with total penalties not to exceed $199,251. For violations that occur on or after January 15, 2025, the civil money penalty under this section may not exceed $709 for each violation, with total penalties assessed under this section against an Enterprise during any calendar year not to exceed $204,428.\n(d) Deposit of penalties. Any penalties under this section shall be paid into the National Flood Mitigation Fund in accordance with section 1367 of the National Flood Insurance Act of 1968 (42 U.S.C. 4104d.), as amended.\n(e) Additional penalties. Any penalty under this section shall be in addition to, and shall not preclude, any civil remedy, or criminal penalty otherwise available.\n(f) Statute of limitations. No civil money penalty may be imposed under this section after the expiration of the four-year period beginning on the date of the occurrence of the violation for which the penalty is authorized under this section.",
+      "images": []
+    }
+  ]
+}

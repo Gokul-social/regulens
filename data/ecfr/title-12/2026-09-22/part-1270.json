@@ -1,0 +1,327 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 1270—LIABILITIES",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:27+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XII",
+      "heading": "CHAPTER XII—FEDERAL HOUSING FINANCE AGENCY"
+    },
+    "subchapter": {
+      "id": "D",
+      "heading": "SUBCHAPTER D—FEDERAL HOME LOAN BANKS"
+    },
+    "part": "1270",
+    "citation": "12 CFR Part 1270",
+    "authority": "Authority: 12 U.S.C. 1431, 1432, 1435, 4511, 4512, 4513, and 4526.",
+    "source_note": "Source: 76 FR 18369, Apr. 4, 2011, unless otherwise noted.",
+    "section_count": 20,
+    "char_count": 33267
+  },
+  "sections": [
+    {
+      "id": "1270.1",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.1 Definitions.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—Definitions"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[76 FR 18369, Apr. 4, 2011, as amended at 78 FR 2324, Jan. 11, 2013; 78 FR 67009, Nov. 8, 2013]",
+      "text": "As used in this part, unless the context otherwise requires or indicates:\nAdverse Claim means a claim that a claimant has a property interest in a Book-entry consolidated obligation and that it is a violation of the rights of the claimant for another Person to hold, transfer, or deal with the Security.\nBook-entry consolidated obligation means a consolidated obligation maintained in the book-entry system of the Federal Reserve Banks.\nConsolidated obligation means any bond, debenture or note on which the Banks are jointly and severally liable and which was issued under section 11 of the Bank Act (12 U.S.C. 1431) and in accordance with any implementing regulations, whether or not such instrument was originally issued jointly by the Banks or by the Federal Housing Finance Board on behalf of the Banks.\nDeposits in banks or trust companies means:\n(1) A deposit in another Bank;\n(2) A demand account in a Federal Reserve Bank;\n(3) A deposit in, or a sale of Federal funds to:\n(i) An insured depository institution, as defined in section 2(9)(A) of the Bank Act (12 U.S.C. 1422(9)(A)), that is designated by a Bank's board of directors;\n(ii) A trust company that is a member of the Federal Reserve System or insured by the FDIC, and is designated by a Bank's board of directors; or\n(iii) A U.S. branch or agency of a foreign bank, as defined in the International Banking Act of 1978, as amended (12 U.S.C. 3101 et seq.), that is subject to the supervision of the Federal Reserve Board, and is designated by a Bank's board of directors.\nEntitlement Holder means a Person or a Bank to whose account an interest in a Book-entry consolidated obligation is credited on the records of a Securities Intermediary.\nFederal Reserve Bank means a Federal Reserve Bank or branch, acting as fiscal agent for the Office of Finance, unless otherwise indicated.\nFederal Reserve Bank Operating Circular means the publication issued by each Federal Reserve Bank that sets forth the terms and conditions under which the Federal Reserve Bank maintains Book-entry Securities accounts and transfers Book-entry Securities.\nFederal Reserve Board means the Board of Governors of the Federal Reserve System.\nFunds account means a reserve and/or clearing account at a Federal Reserve Bank to which debits or credits are posted for transfers against payment, Book-entry Securities transaction fees, or principal and interest payments.\nNon-complying Bank means a Bank that has failed to provide the liquidity certification as required under § 1270.10(b)(1).\nOffice of Finance means the Office of Finance, a joint office of the Banks established under part 1273 of this chapter and referenced in the Bank Act and the Safety and Soundness Act, including the Office of Finance acting as agent of the Banks in all matters relating to the issuance of Book-entry consolidated obligations and in the performance of all other necessary and proper functions relating to Book-entry consolidated obligations, including the payment of principal and interest due thereon.\nParticipant means a Person or a Bank that maintains a Participant's Securities Account with a Federal Reserve Bank.\nParticipant's Securities Account means an account in the name of a Participant at a Federal Reserve Bank to which Book-entry consolidated obligations held for a Participant are or may be credited.\nPerson means and includes an individual, corporation, company, governmental entity, association, firm, partnership, trust, estate, representative, and any other similar organization, but does not mean or include a Bank, the Director, FHFA, the Office of Finance, the United States, or a Federal Reserve Bank.\nRepurchase agreement means an agreement in which a Bank sells securities and simultaneously agrees to repurchase those securities or similar securities at an agreed upon price, with or without a stated time for repurchase.\nRevised Article 8 means Uniform Commercial Code, Revised Article 8, Investment Securities (with Conforming and Miscellaneous Amendments to Articles 1, 3, 4, 5, 9, and 10) 1994 Official Text. Copies of this publication are available from the Executive Office of the American Law Institute, 4025 Chestnut Street, Philadelphia, PA 19104, and the National Conference of Commissioners on Uniform State Laws, 676 North St. Clair Street, Suite 1700, Chicago, IL 60611.\nSBIC means a small business investment company formed pursuant to section 301 of the Small Business Investment Act (15 U.S.C. 681).\nSecurities Intermediary means:\n(1) A Person that is registered as a “clearing agency” under the Federal securities laws; a Federal Reserve Bank; any other person that provides clearance or settlement services with respect to a Book-entry consolidated obligation that would require it to register as a clearing agency under the Federal securities laws but for an exclusion or exemption from the registration requirement, if its activities as a clearing corporation, including promulgation of rules, are subject to regulation by a Federal or State governmental authority; or (2) A Person (other than an individual, unless such individual is registered as a broker or dealer under the Federal securities laws), including a bank or broker, that in the ordinary course of its business maintains securities accounts for others and is acting in that capacity.\nSecurity Entitlement means the rights and property interest of an Entitlement Holder with respect to a Book-entry consolidated obligation.\nTransfer Message means an instruction of a Participant to a Federal Reserve Bank to effect a transfer of a Book-entry consolidated obligation, as set forth in Federal Reserve Bank Operating Circulars.",
+      "images": []
+    },
+    {
+      "id": "1270.2",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.2 Authorized liabilities.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Sources of Funds"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "As a source of funds for business operations, each Bank is authorized to incur liabilities by:\n(a) Accepting proceeds from the issuance of consolidated obligations issued in accordance with this part;\n(b) Accepting time or demand deposits from members, other Banks or instrumentalities of the United States, and cash accounts from associates or members pursuant to §§ 1266.17(b)(2)(i)(B), 1266.17(d) and 1269.4(a)(1) of this chapter, or § 1270.3 of this part, or from other institutions for which the Bank is providing correspondent services pursuant to section 11(e) of the Bank Act (12 U.S.C. 1431(e));\n(c) Purchasing Federal funds; and\n(d) Entering into repurchase agreements.",
+      "images": []
+    },
+    {
+      "id": "1270.3",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.3 Deposits from members.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Sources of Funds"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Banks may accept demand and time deposits from members, reserving the right to require notice of intention to withdraw any part of time deposits. Rates of interest paid on all deposits shall be set by the Bank's board of directors (or, between regular meetings thereof, by a committee of directors selected by the board) or by the Bank President, if so authorized by the board. Unless otherwise specified by the board, a Bank President may delegate to any officer or employee of the Bank any authority he possesses under this section.\n(b) Each Bank shall at all times have at least an amount equal to the current deposits received from its members invested in:\n(1) Obligations of the United States;\n(2) Deposits in banks or trust companies; or\n(3) Advances with a remaining maturity not to exceed five years that are made to members in conformity with part 1266 of this chapter.",
+      "images": []
+    },
+    {
+      "id": "1270.4",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.4 Issuance of consolidated obligations.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[76 FR 18369, Apr. 4, 2011, as amended at 78 FR 67009, Nov. 8, 2013]",
+      "text": "(a) Consolidated obligations issued by the Banks—(1) Subject to the provisions of this part and such other rules, regulations, terms, and conditions as the Director may prescribe, the Banks may issue joint debt under section 11(c) of the Bank Act (12 U.S.C. 1431(c)), which shall be consolidated obligations, on which the Banks shall be jointly and severally liable in accordance with § 1270.10 of this part.\n(2) Consolidated obligations shall be issued only through the Office of Finance, as agent of the Banks pursuant to this part and part 1273 of this chapter.\n(3) All consolidated obligations shall be issued in pari passu.\n(b) Negative pledge requirement. Each Bank shall at all times maintain assets described in paragraphs (b)(1) through (b)(5) of this section free from any lien or pledge, in an amount at least equal to a pro rata share of the total amount of currently outstanding consolidated obligations and equal to such Bank's participation in all such consolidated obligations outstanding, provided that any assets that are subject to a lien or pledge for the benefit of the holders of any issue of consolidated obligations shall be treated as if they were assets free from any lien or pledge for purposes of compliance with this paragraph (b). Eligible assets are:\n(1) Cash;\n(2) Obligations of or fully guaranteed by the United States;\n(3) Secured advances;\n(4) Mortgages as to which one or more Banks have any guaranty or insurance, or commitment therefor, by the United States or any agency thereof; and\n(5) Investments described in section 16(a) of the Bank Act (12 U.S.C. 1436(a)).",
+      "images": []
+    },
+    {
+      "id": "1270.5",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.5 Bank operations.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[78 FR 67009. Nov. 8, 2013]",
+      "text": "The Banks, individually and collectively, shall operate in such manner and take any actions necessary, including without limitation reducing leverage, to ensure that consolidated obligations maintain a high level of acceptance by financial markets and are generally perceived by investors as presenting a low level of credit risk.",
+      "images": []
+    },
+    {
+      "id": "1270.6",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.6 Transactions in consolidated obligations.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "The general regulations of the Department of the Treasury now or hereafter in force governing transactions in United States securities, except 31 CFR part 357 regarding book-entry procedure, are hereby incorporated into this subpart C of this part, so far as applicable and as necessarily modified to relate to consolidated obligations, as the regulations of FHFA for similar transactions on consolidated obligations. The book-entry procedure for consolidated obligations is contained in subpart D of this part.",
+      "images": []
+    },
+    {
+      "id": "1270.7",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.7 Lost, stolen, destroyed, mutilated or defaced consolidated obligations.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "United States statutes and regulations of the Department of the Treasury now or hereafter in force governing relief on account of the loss, theft, destruction, mutilation or defacement of United States securities, so far as applicable and as necessarily modified to relate to consolidated obligations, are hereby adopted as the regulations of FHFA for the issuance of substitute consolidated obligations or the payment of lost, stolen, destroyed, mutilated or defaced consolidated obligations.",
+      "images": []
+    },
+    {
+      "id": "1270.8",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.8 Administrative provision.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "The Secretary of the Treasury or the Acting Secretary of the Treasury is hereby authorized and empowered, as the agent of FHFA and the Banks, to administer §§ 1270.6 and 1270.7, and to delegate such authority at their discretion to other officers, employees, and agents of the Department of the Treasury. Any such regulations may be waived on behalf of FHFA and the Banks by the Secretary of the Treasury, the Acting Secretary of the Treasury, or by an officer of the Department of the Treasury authorized to waive similar regulations with respect to United States securities, but only in any particular case in which a similar regulation with respect to United States securities would be waived. The terms “securities” and “bonds” as used in this section shall, unless the context otherwise requires, include and apply to coupons and interim certificates.",
+      "images": []
+    },
+    {
+      "id": "1270.9",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.9 Conditions for issuance of consolidated obligations.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[76 FR 18369, Apr. 4, 2011, as amended at 81 FR 76298, Nov. 2, 2016]",
+      "text": "(a) The Office of Finance board of directors shall authorize the offering for current and forward settlement (up to 12 months) or the reopening of consolidated obligations, as necessary, and authorize the maturities, rates of interest, terms and conditions thereof, subject to the provisions of 31 U.S.C. 9108.\n(b) Consolidated obligations may be offered for sale only to the extent that Banks are committed to take the proceeds.\n(c) Consolidated obligations shall not be purchased by any Bank as part of an initial issuance whether such consolidated obligation is purchased directly from the Office of Finance or indirectly from an underwriter.\n(d) If the Banks issue consolidated obligations denominated in a currency other than U.S. Dollars or linked to equity or commodity prices, then any Bank accepting proceeds from those consolidated obligations shall meet the following requirements with regard to such consolidated obligations:\n(1) The relevant foreign exchange, equity price or commodity price risks associated with the consolidated obligation must be hedged in accordance with § 1267.4 of this chapter;\n(2) If there is a default on the part of a counterparty to a contract hedging the foreign exchange, equity or commodity price risk associated with a consolidated obligation, the Bank shall enter into a replacement contract in a timely manner and as soon as market conditions permit.",
+      "images": []
+    },
+    {
+      "id": "1270.10",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.10 Joint and several liability.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) In general—(1) Each and every Bank, individually and collectively, has an obligation to make full and timely payment of all principal and interest on consolidated obligations when due.\n(2) Each and every Bank, individually and collectively, shall ensure that the timely payment of principal and interest on all consolidated obligations is given priority over, and is paid in full in advance of, any payment to or redemption of shares from any shareholder.\n(3) The provisions of this part shall not limit, restrict or otherwise diminish, in any manner, the joint and several liability of all of the Banks on any consolidated obligation.\n(b) Certification and reporting—(1) Before the end of each calendar quarter, and before declaring or paying any dividend for that quarter, the President of each Bank shall certify in writing to FHFA that, based on known current facts and financial information, the Bank will remain in compliance with the liquidity requirements set forth in section 11(g) of the Act (12 U.S.C. 1431(g)), and any regulations (as the same may be amended, modified or replaced), and will remain capable of making full and timely payment of all of its current obligations, including direct obligations, coming due during the next quarter.\n(2) A Bank shall immediately provide written notice to FHFA if at any time the Bank:\n(i) Is unable to provide the certification required by paragraph (b)(1) of this section;\n(ii) Projects at any time that it will fail to comply with statutory or regulatory liquidity requirements, or will be unable to timely and fully meet all of its current obligations, including direct obligations, due during the quarter;\n(iii) Actually fails to comply with statutory or regulatory liquidity requirements or to timely and fully meet all of its current obligations, including direct obligations, due during the quarter; or\n(iv) Negotiates to enter or enters into an agreement with one or more other Banks to obtain financial assistance to meet its current obligations, including direct obligations, due during the quarter; the notice of which shall be accompanied by a copy of the agreement, which shall be subject to the approval of FHFA.\n(c) Consolidated obligation payment plans—(1) A Bank promptly shall file a consolidated obligation payment plan for FHFA approval:\n(i) If the Bank becomes a non-complying Bank as a result of failing to provide the certification required in paragraph (b)(1) of this section;\n(ii) If the Bank becomes a non-complying Bank as a result of being required to provide the notice required pursuant to paragraph (b)(2) of this section, except in the event that a failure to make a principal or interest payment on a consolidated obligation when due was caused solely by a temporary interruption in the Bank's debt servicing operations resulting from an external event such as a natural disaster or a power failure; or\n(iii) If FHFA determines that the Bank will cease to be in compliance with the statutory or regulatory liquidity requirements, or will lack the capacity to timely and fully meet all of its current obligations, including direct obligations, due during the quarter.\n(2) A consolidated obligation payment plan shall specify the measures the non-complying Bank will undertake to make full and timely payments of all of its current obligations, including direct obligations, due during the applicable quarter.\n(3) A non-complying Bank may continue to incur and pay normal operating expenses incurred in the regular course of business (including salaries, benefits, or costs of office space, equipment and related expenses), but shall not incur or pay any extraordinary expenses, or declare, or pay dividends, or redeem any capital stock, until such time as FHFA has approved the Bank's consolidated obligation payment plan or inter-Bank assistance agreement, or ordered another remedy, and all of the non-complying Bank's direct obligations have been paid.\n(d) FHFA payment orders; Obligation to reimburse—(1) FHFA, in its discretion and notwithstanding any other provision in this section, may at any time order any Bank to make any principal or interest payment due on any consolidated obligation.\n(2) To the extent that a Bank makes any payment on any consolidated obligation on behalf of another Bank, the paying Bank shall be entitled to reimbursement from the non-complying Bank, which shall have a corresponding obligation to reimburse the Bank providing assistance, to the extent of such payment and other associated costs (including interest to be determined by FHFA).\n(e) Adjustment of equities—(1) Any non-complying Bank shall apply its assets to fulfill its direct obligations.\n(2) If a Bank is required to meet, or otherwise meets, the direct obligations of another Bank due to a temporary interruption in the latter Bank's debt servicing operations (e.g., in the event of a natural disaster or power failure), the assisting Bank shall have the same right to reimbursement set forth in paragraph (d)(2) of this section.\n(3) If FHFA determines that the assets of a non-complying Bank are insufficient to satisfy all of its direct obligations as set forth in paragraph (e)(1) of this section, then FHFA may allocate the outstanding liability among the remaining Banks on a pro rata basis in proportion to each Bank's participation in all consolidated obligations outstanding as of the end of the most recent month for which FHFA has data, or otherwise as FHFA may prescribe.\n(f) Reservation of authority. Nothing in this section shall affect the Director's authority to adjust equities between the Banks in a manner different than the manner described in paragraph (e) of this section, or to take enforcement or other action against any Bank pursuant to the Director's authority under the Safety and Soundness Act or the Bank Act, or otherwise to supervise the Banks and ensure that they are operated in a safe and sound manner.\n(g) No rights created—(1) Nothing in this part shall create or be deemed to create any rights in any third party.\n(2) Payments made by a Bank toward the direct obligations of another Bank are made for the sole purpose of discharging the joint and several liability of the Banks on consolidated obligations.\n(3) Compliance, or the failure to comply, with any provision in this section shall not be deemed a default under the terms and conditions of the consolidated obligations.",
+      "images": []
+    },
+    {
+      "id": "1270.11",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.11 Savings clause.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Any agreements or other instruments entered into in connection with the issuance of consolidated obligations prior to the amendments made to this part shall continue in effect with respect to all consolidated obligations issued under the authority of section 11 of the Bank Act (12 U.S.C. 1431) and pursuant to this part. References to consolidated obligations in such agreements and instruments shall be deemed to refer to all joint and several obligations of the Banks.",
+      "images": []
+    },
+    {
+      "id": "1270.12",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.12 Law governing rights and obligations of Banks, FHFA, Office of Finance, United States and Federal Reserve Banks; rights of any Person against Banks, FHFA, Office of Finance, United States and Federal Reserve Banks.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Except as provided in paragraph (b) of this section, the rights and obligations of the Banks, FHFA, the Director, the Office of Finance, the United States and the Federal Reserve Banks with respect to: A Book-entry consolidated obligation or Security Entitlement and the operation of the Book-entry system, as it applies to consolidated obligations; and the rights of any Person, including a Participant, against the Banks, FHFA, the Director, the Office of Finance, the United States and the Federal Reserve Banks with respect to: A Book-entry consolidated obligation or Security Entitlement and the operation of the Book-entry system, as it applies to consolidated obligations; are governed solely by regulations of FHFA, including the regulations of this part 1270, the applicable offering notice, applicable procedures established by the Office of Finance, and Federal Reserve Bank Operating Circulars.\n(b) A security interest in a Security Entitlement that is in favor of a Federal Reserve Bank from a Participant and that is not recorded on the books of a Federal Reserve Bank pursuant to § 1270.14(c)(1), is governed by the law (not including the conflict-of-law rules) of the jurisdiction where the head office of the Federal Reserve Bank maintaining the Participant's Securities Account is located. A security interest in a Security Entitlement that is in favor of a Federal Reserve Bank from a Person that is not a Participant, and that is not recorded on the books of a Federal Reserve Bank pursuant to § 1270.14(c)(1), is governed by the law determined in the manner specified in § 1270.13.\n(c) If the jurisdiction specified in the first sentence of paragraph (b) of this section is a State that has not adopted Revised Article 8, then the law specified in the first sentence of paragraph (b) of this section shall be the law of that State as though Revised Article 8 had been adopted by that State.",
+      "images": []
+    },
+    {
+      "id": "1270.13",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.13 Law governing other interests.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) To the extent not inconsistent with this part 1270, the law (not including the conflict-of-law rules) of a Securities Intermediary's jurisdiction governs:\n(1) The acquisition of a Security Entitlement from the Securities Intermediary;\n(2) The rights and duties of the Securities Intermediary and Entitlement Holder arising out of a Security Entitlement;\n(3) Whether the Securities Intermediary owes any duties to an adverse claimant to a Security Entitlement;\n(4) Whether an Adverse Claim can be asserted against a Person who acquires a Security Entitlement from the Securities Intermediary or a Person who purchases a Security Entitlement or interest therein from an Entitlement Holder; and\n(5) Except as otherwise provided in paragraph (c) of this section, the perfection, effect of perfection or non-perfection, and priority of a security interest in a Security Entitlement.\n(b) The following rules determine a “Securities Intermediary's jurisdiction” for purposes of this section:\n(1) If an agreement between the Securities Intermediary and its Entitlement Holder specifies that it is governed by the law of a particular jurisdiction, that jurisdiction is the Securities Intermediary's jurisdiction.\n(2) If an agreement between the Securities Intermediary and its Entitlement Holder does not specify the governing law as provided in paragraph (b)(1) of this section, but expressly specifies that the securities account is maintained at an office in a particular jurisdiction, that jurisdiction is the Securities Intermediary's jurisdiction.\n(3) If an agreement between the Securities Intermediary and its Entitlement Holder does not specify a jurisdiction as provided in paragraphs (b)(1) or (b)(2) of this section, the Securities Intermediary's jurisdiction is the jurisdiction in which is located the office identified in an account statement as the office serving the Entitlement Holder's account.\n(4) If an agreement between the Securities Intermediary and its Entitlement Holder does not specify a jurisdiction as provided in paragraphs (b)(1) or (b)(2) of this section and an account statement does not identify an office serving the Entitlement Holder's account as provided in paragraph (b)(3) of this section, the Securities Intermediary's jurisdiction is the jurisdiction in which is located the chief executive office of the Securities Intermediary.\n(c) Notwithstanding the general rule in paragraph (a)(5) of this section, the law (but not the conflict-of-law rules) of the jurisdiction in which the Person creating a security interest is located governs whether and how the security interest may be perfected automatically or by filing a financing statement.\n(d) If the jurisdiction specified in paragraph (b) of this section is a State that has not adopted Revised Article 8, then the law for the matters specified in paragraph (a) of this section shall be the law of that State as though Revised Article 8 had been adopted by that State. For purposes of the application of the matters specified in paragraph (a) of this section, the Federal Reserve Bank maintaining the Securities Account is a clearing corporation, and the Participant's interest in a Bank Book-entry Security is a Security Entitlement.",
+      "images": []
+    },
+    {
+      "id": "1270.14",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.14 Creation of Participant's Security Entitlement; security interests.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) A Participant's Security Entitlement is created when a Federal Reserve Bank indicates by book entry that a Book-entry consolidated obligation has been credited to a Participant's Securities Account.\n(b) A security interest in a Security Entitlement of a Participant in favor of the United States to secure deposits of public money, including, without limitation, deposits to the Treasury tax and loan accounts, or other security interest in favor of the United States that is required by Federal statute, regulation, or agreement, and that is marked on the books of a Federal Reserve Bank is thereby effected and perfected, and has priority over any other interest in the Securities. Where a security interest in favor of the United States in a Security Entitlement of a Participant is marked on the books of a Federal Reserve Bank, such Federal Reserve Bank may rely, and is protected in relying, exclusively on the order of an authorized representative of the United States directing the transfer of the Security. For purposes of this paragraph (b), an “authorized representative of the United States” is the official designated in the applicable regulations or agreement to which a Federal Reserve Bank is a party, governing the security interest.\n(c)(1) The Banks, FHFA, the Director, the Office of Finance, the United States and the Federal Reserve Banks have no obligation to agree to act on behalf of any Person or to recognize the interest of any transferee of a security interest or other limited interest in a Security Entitlement in favor of any Person except to the extent of any specific requirement of Federal law or regulation or to the extent set forth in any specific agreement with the Federal Reserve Bank on whose books the interest of the Participant is recorded. To the extent required by such law or regulation or set forth in an agreement with a Federal Reserve Bank, or the Federal Reserve Bank Operating Circular, a security interest in a Security Entitlement that is in favor of a Federal Reserve Bank or a Person may be created and perfected by a Federal Reserve Bank marking its books to record the security interest. Except as provided in paragraph (b) of this section, a security interest in a Security Entitlement marked on the books of a Federal Reserve Bank shall have priority over any other interest in the Securities.\n(2) In addition to the method provided in paragraph (c)(1) of this section, a security interest in a Security Entitlement, including a security interest in favor of a Federal Reserve Bank, may be perfected by any method by which a security interest may be perfected under applicable law as described in § 1270.12(b) or § 1270.13. The perfection, effect of perfection or non-perfection, and priority of a security interest are governed by that applicable law. A security interest in favor of a Federal Reserve Bank shall be treated as a security interest in favor of a clearing corporation in all respects under that law, including with respect to the effect of perfection and priority of the security interest. A Federal Reserve Bank Operating Circular shall be treated as a rule adopted by a clearing corporation for such purposes.",
+      "images": []
+    },
+    {
+      "id": "1270.15",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.15 Obligations of the Banks and the Office of Finance; no Adverse Claims.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Except in the case of a security interest in favor of the United States or a Federal Reserve Bank or otherwise as provided in § 1270.14(c)(1), for the purposes of this part 1270, the Banks, the Office of Finance and the Federal Reserve Banks shall treat the Participant to whose Securities Account an interest in a Book-entry consolidated obligations has been credited as the person exclusively entitled to issue a Transfer Message, to receive interest and other payments with respect thereof and otherwise to exercise all the rights and powers with respect to the Security, notwithstanding any information or notice to the contrary. Neither the Banks, FHFA, the Director, the Office of Finance, the United States, nor the Federal Reserve Banks are liable to a Person asserting or having an Adverse Claim to a Security Entitlement or to Book-entry consolidated obligations in a Participant's Securities Account, including any such claim arising as a result of the transfer or disposition of a Book-entry consolidated obligation by a Federal Reserve Bank pursuant to a Transfer Message that the Federal Reserve Bank reasonably believes to be genuine.\n(b) The obligation of the Banks and the Office of Finance to make payments of interest and principal with respect to Book-entry consolidated obligations is discharged at the time payment in the appropriate amount is made as follows:\n(1) Interest on Book-entry consolidated obligations is either credited by a Federal Reserve Bank to a Funds Account maintained at the Federal Reserve Bank or otherwise paid as directed by the Participant.\n(2) Book-entry consolidated obligations are paid, either at maturity or upon redemption, in accordance with their terms by a Federal Reserve Bank withdrawing the securities from the Participant's Securities Account in which they are maintained and by either crediting the amount of the proceeds, including both principal and interest, where applicable, to a Funds Account at the Federal Reserve Bank or otherwise paying such principal and interest as directed by the Participant. No action by the Participant is required in connection with the payment of a Book-entry consolidated obligation, unless otherwise expressly required.",
+      "images": []
+    },
+    {
+      "id": "1270.16",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.16 Authority of Federal Reserve Banks.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Each Federal Reserve Bank is hereby authorized as fiscal agent of the Office of Finance: To perform functions with respect to the issuance of Book-entry consolidated obligations, in accordance with the terms of the applicable offering notice and with procedures established by the Office of Finance; to service and maintain Book-entry consolidated obligations in accounts established for such purposes; to make payments of principal, interest and redemption premium (if any), as directed by the Office of Finance; to effect transfer of Book-entry consolidated obligations between Participants' Securities Accounts as directed by the Participants; and to perform such other duties as fiscal agent as may be requested by the Office of Finance.\n(b) Each Federal Reserve Bank may issue Operating Circulars not inconsistent with this part 1270, governing the details of its handling of Book-entry consolidated obligations, Security Entitlements, and the operation of the Book-entry system under this part 1270.",
+      "images": []
+    },
+    {
+      "id": "1270.17",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.17 Liability of Banks, FHFA, Office of Finance and Federal Reserve Banks.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "The Banks, FHFA, the Director, the Office of Finance and the Federal Reserve Banks may rely on the information provided in a tender, transaction request form, other transaction documentation, or Transfer Message, and are not required to verify the information. Neither the Banks, FHFA, the Director, the Office of Finance, the United States, nor the Federal Reserve Banks shall be liable for any action taken in accordance with the information set out in a tender, transaction request form, other transaction documentation, or Transfer Message, or evidence submitted in support thereof.",
+      "images": []
+    },
+    {
+      "id": "1270.18",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.18 Additional requirements; notice of attachment for Book-entry consolidated obligations.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Additional requirements. In any case or any class of cases arising under the regulations in this part 1270, the Office of Finance may require such additional evidence and a bond of indemnity, with or without surety, as may in its judgment, or in the judgment of the Banks or FHFA, be necessary for the protection of the interests of the Banks, FHFA, the Office of Finance or the United States.\n(b) Notice of attachment. The interest of a debtor in a Security Entitlement may be reached by a creditor only by legal process upon the Securities Intermediary with whom the debtor's securities account is maintained, except where a Security Entitlement is maintained in the name of a secured party, in which case the debtor's interest may be reached by legal process upon the secured party. The regulations in this part 1270 do not purport to establish whether a Federal Reserve Bank is required to honor an order or other notice of attachment in any particular case or class of cases.",
+      "images": []
+    },
+    {
+      "id": "1270.19",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.19 Reference to certain Department of Treasury commentary and determinations.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Notwithstanding provisions in § 1270.6 regarding Department of Treasury regulations set forth in 31 CFR part 357:\n(a) The Department of Treasury TRADES Commentary (31 CFR part 357, appendix B) addressing the Department of Treasury regulations governing book-entry procedure for Treasury Securities is hereby referenced, so far as applicable and as necessarily modified to relate to Book-entry consolidated obligations, as an interpretive aid to this subpart D of this part.\n(b) Determinations of the Department of Treasury regarding whether a State shall be considered to have adopted Revised Article 8 for purposes of 31 CFR part 357, as published in the Federal Register or otherwise, shall also apply to this subpart D of this part.",
+      "images": []
+    },
+    {
+      "id": "1270.20",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1270.20 Consolidated obligations are not obligations of the United States or guaranteed by the United States.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Book-Entry Procedure for Consolidated Obligations"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Consolidated obligations are not obligations of the United States and are not guaranteed by the United States.",
+      "images": []
+    }
+  ]
+}

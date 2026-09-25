@@ -1,0 +1,897 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 1209—RULES OF PRACTICE AND PROCEDURE",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:27+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "XII",
+      "heading": "CHAPTER XII—FEDERAL HOUSING FINANCE AGENCY"
+    },
+    "subchapter": {
+      "id": "A",
+      "heading": "SUBCHAPTER A—ORGANIZATION AND OPERATIONS"
+    },
+    "part": "1209",
+    "citation": "12 CFR Part 1209",
+    "authority": "Authority: 5 U.S.C. 554, 556, 557, and 701 et seq.; 12 U.S.C. 1430c(d); 12 U.S.C. 4501, 4502, 4503, 4511, 4513, 4513b, 4517, 4526, 4566(c)(1) and (c)(7), 4581-4588, 4631-4641; and 28 U.S.C. 2461 note.",
+    "source_note": "Source: 76 FR 53607, Aug. 26, 2011, unless otherwise noted.",
+    "section_count": 58,
+    "char_count": 150808
+  },
+  "sections": [
+    {
+      "id": "1209.1",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.1 Scope.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—Scope and Authority"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[76 FR 53607, Aug. 26, 2011, as amended at 78 FR 37103, June 20, 2013; 90 FR 59965, Dec. 23, 2025]",
+      "text": "(a) Authority. This part sets forth the Rules of Practice and Procedure for hearings on the record in administrative enforcement proceedings in accordance with the Federal Housing Enterprises Financial Safety and Soundness Act of 1992, title XIII of the Housing and Community Development Act of 1992, Public Law 102-550, sections 1301 et seq., codified at 12 U.S.C. 4501 et seq., as amended (the “Safety and Soundness Act”), as stated in § 1209.4 of this part. 1\n1 As used in this part, the “Safety and Soundness Act” means the Federal Housing Enterprise Financial Safety and Soundness Act of 1992, as amended. See § 1209.3. The Safety and Soundness Act was amended by the Housing and Economic Recovery Act of 2008, Public Law No. 110-289, sections 1101 et seq., 122 Stat. 2654 (July 30, 2008) (HERA). Specifically, sections 1151 through 1158 of HERA amended sections 1371 through 1379D of the Safety and Soundness Act, (codified at 12 U.S.C. 4631 through 4641) (hereafter, “Enforcement Proceedings”).\n(b) Enforcement Proceedings. Subpart B of this part (Enforcement Proceedings Under sections 1371 through 1379D of the Safety and Soundness Act) sets forth the statutory authority for enforcement proceedings under sections 1371 through 1379D of the Safety and Soundness Act (12 U.S.C. 4631 through 4641) (Enforcement Proceedings).\n(c) Rules of Practice and Procedure. Subpart C of this part (Rules of Practice and Procedure) prescribes the general rules of practice and procedure applicable to adjudicatory proceedings that the Director is required by statute to conduct on the record after opportunity for a hearing under the Administrative Procedure Act, 5 U.S.C. 554, 556, and 557, under the following statutory provisions:\n(1) Enforcement proceedings under sections 1371 through 1379D of the Safety and Soundness Act, as amended (12 U.S.C. 4631 through 4641);\n(2) Removal, prohibition, and civil money penalty proceedings for violations of post-employment restrictions imposed by applicable law;\n(3) Proceedings under section 102 of the Flood Disaster Protection Act of 1973, as amended (42 U.S.C. 4012a) to assess civil money penalties; and\n(4) Enforcement proceedings under sections 1341 through 1348 of the Safety and Soundness Act, as amended (12 U.S.C. 4581 through 4588), and section 10C of the Federal Home Loan Bank Act, as amended (12 U.S.C. 1430c), except where the Rules of Practice and Procedure in subpart C are inconsistent with such statutory provisions or with part 1281 or 1282 of this title, in which case the statutory or regulatory provisions shall apply.\n(d) Representation and conduct. Subpart D of this part (Parties and Representational Practice before the Federal Housing Finance Agency; Standards of Conduct) sets out the rules of representation and conduct that shall govern any appearance by any person, party, or representative of any person or party, before a presiding officer, the Director of FHFA, or a designated representative of the Director or FHFA staff, in any proceeding or matter pending before the Director.\n(e) Civil money penalty inflation adjustments. Subpart E of this part (Civil Money Penalty Inflation Adjustments) sets out the requirements for the periodic adjustment of maximum civil money penalty amounts under the Federal Civil Penalties Inflation Adjustment Act of 1990, as amended (Inflation Adjustment Act) on a recurring four-year cycle. 2\n2 Public Law 101-410, 104 Stat. 890, as amended by the Debt Collection Improvement Act of 1996, Public Law 104-134, title III, sec. 31001(s)(1), Apr. 26, 1996, 110 Stat. 1321-373; Public Law 105-362, title XIII, sec. 1301(a), Nov. 10, 1998, 112 Stat. 3293 (28 U.S.C. 2461 note).\n(f) Informal proceedings. Subpart F of this part (Suspension or Removal of an Entity-Affiliated Party Charged with Felony) sets out the scope and procedures for the suspension or removal of an entity-affiliated party charged with a felony under section 1377(h) of the Safety and Soundness Act (12 U.S.C. 4636a(h)), which provides for an informal hearing before the Director.",
+      "images": []
+    },
+    {
+      "id": "1209.2",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.2 Rules of construction.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—Scope and Authority"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "For purposes of this part:\n(a) Any term in the singular includes the plural and the plural includes the singular, if such use would be appropriate;\n(b) Any use of a masculine, feminine, or neuter gender encompasses all three, if such use would be appropriate; and\n(c) Unless the context requires otherwise, a party's representative of record, if any, on behalf of that party, may take any action required to be taken by the party.",
+      "images": []
+    },
+    {
+      "id": "1209.3",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.3 Definitions.",
+      "subpart": {
+        "id": "A",
+        "heading": "Subpart A—Scope and Authority"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "For purposes of this part, unless explicitly stated to the contrary:\nAdjudicatory proceeding means a proceeding conducted pursuant to these rules, on the record, and leading to the formulation of a final order other than a regulation.\nAgency has the meaning defined in section 1303(2) of the Safety and Soundness Act (12 U.S.C. 4502(2)).\nAssociated with the regulated entity means, for purposes of section 1379 of the Safety and Soundness Act (12 U.S.C. 4637), any direct or indirect involvement or participation in the conduct of operations or business affairs of a regulated entity, including engaging in activities related to the operations or management of, providing advice or services to, consulting or contracting with, serving as agent for, or in any other way affecting the operations or business affairs of a regulated entity—with or without regard to—any direct or indirect payment, promise to make payment, or receipt of any compensation or thing of value, such as money, notes, stock, stock options, or other securities, or other benefit or remuneration of any kind, by or on behalf of the regulated entity, except any payment made pursuant to a retirement plan or deferred compensation plan, which is determined by the Director to be permissible under section 1318(e) of the Safety and Soundness Act (12 U.S.C. 4518(e)), or by reason of the death or disability of the party, in the form and manner commonly paid or provided to retirees of the regulated entity, unless such payment, compensation, or such benefit is promised or provided to or for the benefit of said party for the provision of services or other benefit to the regulated entity.\nAuthorizing statutes has the meaning defined in section 1303(3) of the Safety and Soundness Act (12 U.S.C. 4502(3)).\nBank Act means the Federal Home Loan Bank Act, as amended (12 U.S.C. 1421 et seq.).\nBoard or Board of Directors means the board of directors of any Enterprise or Federal Home Loan Bank (Bank), as provided for in the respective authorizing statutes.\nDecisional employee means any member of the Director's or the presiding officer's staff who has not engaged in an investigative or prosecutorial role in a proceeding and who may assist the Director or the presiding officer, respectively, in preparing orders, recommended decisions, decisions, and other documents under subpart C of this part.\nDirector has the meaning defined in section 1303(9) of the Safety and Soundness Act (12 U.S.C. 4502(9)); except, as the context requires in this part, “director” may refer to a member of the Board of Directors or any Board committee of an Enterprise, a Federal Home Loan Bank, or the Office of Finance.\nEnterprise has the meaning defined in section 1303(10) of the Safety and Soundness Act (12 U.S.C. 4502(10)).\nEntity-affiliated party has the meaning defined in section 1303(11) of the Safety and Soundness Act (12 U.S.C. 4502(11)), and may include an executive officer, any director, or management of the Office of Finance, as applicable under relevant provisions of the Safety and Soundness Act or FHFA regulations.\nExecutive officer has the meaning defined in section 1303(12) of the Safety and Soundness Act (12 U.S.C. 4502(12)), and may include an executive officer of the Office of Finance, as applicable under relevant provisions of the Safety and Soundness Act or FHFA regulations.\nFHFA means the Federal Housing Finance Agency as defined in section 1303(2) of the Safety and Soundness Act (12 U.S.C. 4502(2)).\nNotice of charges means the charging document served by FHFA to commence an enforcement proceeding under this part for the issuance of a cease and desist order; removal, suspension, or prohibition order; or an order to assess a civil money penalty, under 12 U.S.C. 4631 through 4641 and § 1209.23. A “notice of charges,” as used or referred to as such in this part, is not an “effective notice” under section 1375(a) of the Safety and Soundness Act (12 U.S.C. 4635(a)).\nOffice of Finance has the meaning defined in section 1303(19) of the Safety and Soundness Act (12 U.S.C. 4502(19)).\nParty means any person named as a respondent in any notice of charges, or FHFA, as the context requires in this part.\nPerson means an individual, sole proprietor, partnership, corporation, unincorporated association, trust, joint venture, pool, syndicate, organization, regulated entity, entity-affiliated party, or other entity.\nPresiding officer means an administrative law judge or any other person appointed by or at the request of the Director under applicable law to conduct an adjudicatory proceeding under this part.\nRegulated entity has the meaning defined in section 1303(20) of the Safety and Soundness Act (12 U.S.C. 4502(20)).\nRepresentative of record means an individual who is authorized to represent a person or is representing himself and who has filed a notice of appearance and otherwise has complied with the requirements under § 1209.72. FHFA's representative of record may be referred to as FHFA counsel of record, agency counsel or enforcement counsel.\nRespondent means any party that is the subject of a notice of charges under this part.\nSafety and Soundness Act means title XIII of the Housing and Community Development Act of 1992, Public Law 102-550, known as the Federal Housing Enterprises Financial Safety and Soundness Act of 1992, as amended (12 U.S.C. 4501 et seq.)\nViolation has the meaning defined in section 1303(25) of the Safety and Soundness Act (12 U.S.C. 4502(25)).",
+      "images": []
+    },
+    {
+      "id": "1209.4",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.4 Scope and authority.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Enforcement Proceedings Under Sections 1371 Through 1379D of the Safety and Soundness Act"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "The rules of practice and procedure set forth in Subpart C (Rules of Practice and Procedure) of this part shall be applicable to any hearing on the record conducted by FHFA in accordance with sections 1371 through 1379D of the Safety and Soundness Act (12 U.S.C. 4631 through 4641), as follows:\n(a) Cease-and-desist proceedings under sections 1371 and 1373 of the Safety and Soundness Act, (12 U.S.C. 4631, 4633);\n(b) Civil money penalty assessment proceedings under sections 1373 and 1376 of the Safety and Soundness Act, (12 U.S.C. 4633, 4636); and\n(c) Removal and prohibition proceedings under sections 1373 and 1377 of the Safety and Soundness Act, (12 U.S.C. 4633, 4636a), except removal proceedings under section 1377(h) of the Safety and Soundness Act, (12 U.S.C. 4636a(h)).",
+      "images": []
+    },
+    {
+      "id": "1209.5",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.5 Cease and desist proceedings.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Enforcement Proceedings Under Sections 1371 Through 1379D of the Safety and Soundness Act"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Cease and desist proceedings—(1) Authority—(i) In general. As prescribed by section 1371(a) of the Safety and Soundness Act (12 U.S.C. 4631(a)), if in the opinion of the Director, a regulated entity or any entity-affiliated party is engaging or has engaged, or the Director has reasonable cause to believe that the regulated entity or any entity-affiliated party is about to engage, in an unsafe or unsound practice in conducting the business of the regulated entity or the Office of Finance, or is violating or has violated, or the Director has reasonable cause to believe is about to violate, a law, rule, regulation, or order, or any condition imposed in writing by the Director in connection with the granting of any application or other request by the regulated entity or the Office of Finance or any written agreement entered into with the Director, the Director may issue and serve upon the regulated entity or entity-affiliated party a notice of charges (as described in § 1209.23) to institute cease and desist proceedings, except with regard to the enforcement of any housing goal that must be addressed under sections 1341 and 1345 of the Safety and Soundness Act (12 U.S.C. 4581, 4585).\n(ii) Hearing on the record. In accordance with section 1373 of the Safety and Soundness Act (12 U.S.C. 4633), a hearing on the record shall be held in the District of Columbia. Subpart C of this part shall govern the hearing procedures.\n(iii) Consent to order. Unless the party served with a notice of charges shall appear at the hearing personally or through an authorized representative of record, the party shall be deemed to have consented to the issuance of the cease and desist order.\n(2) Unsatisfactory rating. In accordance with section 1371(b) of the Safety and Soundness Act (12 U.S.C. 4631(b)), if a regulated entity receives, in its most recent report of examination, a less-than-satisfactory rating for asset quality, management, earnings, or liquidity, the Director may deem the regulated entity to be engaging in an unsafe or unsound practice within the meaning of section 1371(a) of the Safety and Soundness Act (12 U.S.C. 4631(a)), if any such deficiency has not been corrected.\n(3) Order. As provided by section 1371(c)(2) of the Safety and Soundness Act (12 U.S.C. 4631(c)(2)), if the Director finds on the record made at a hearing in accordance with section 1373 of the Safety and Soundness Act (12 U.S.C. 4633) that any practice or violation specified in the notice of charges has been established (or the regulated entity or entity-affiliated party consents pursuant to section 1373(a)(4) of the Safety and Soundness Act (12 U.S.C. 4633(a)(4)), the Director may issue and serve upon the regulated entity, executive officer, director, or entity-affiliated party, an order (as set forth in § 1209.55) requiring such party to cease and desist from any such practice or violation and to take affirmative action to correct or remedy the conditions resulting from any such practice or violation.\n(b) Affirmative action to correct conditions resulting from violations or activities. The authority to issue a cease and desist order or a temporary cease and desist order requiring a regulated entity, executive officer, director, or entity-affiliated party to take affirmative action to correct or remedy any condition resulting from any practice or violation with respect to which such cease and desist order or temporary cease and desist order is set forth in section 1371(a), (c)(2), and (d) of the Safety and Soundness Act (12 U.S.C. 4631(a), (c)(2), and (d)), and includes the authority to:\n(1) Require the regulated entity or entity-affiliated party to make restitution, or to provide reimbursement, indemnification, or guarantee against loss, if—\n(i) Such entity or party or finance facility was unjustly enriched in connection with such practice or violation, or\n(ii) The violation or practice involved a reckless disregard for the law or any applicable regulations, or prior order of the Director;\n(2) Require the regulated entity to seek restitution, or to obtain reimbursement, indemnification, or guarantee against loss; as\n(3) Restrict asset or liability growth of the regulated entity;\n(4) Require the regulated entity to obtain new capital;\n(5) Require the regulated entity to dispose of any loan or asset involved;\n(6) Require the regulated entity to rescind agreements or contracts;\n(7) Require the regulated entity to employ qualified officers or employees (who may be subject to approval by the Director at the direction of the Director); and\n(8) Require the regulated entity to take such other action, as the Director determines appropriate, including limiting activities.\n(c) Authority to limit activities. As provided by section 1371(e) of the Safety and Soundness Act (12 U.S.C. 4631(e)), the authority of the Director to issue a cease and desist order under section 1371 of the Safety and Soundness Act (12 U.S.C. 4631) or a temporary cease and desist order under section 1372 of the Safety and Soundness Act (12 U.S.C. 4632), includes the authority to place limitations on the activities or functions of the regulated entity or entity-affiliated party or any executive officer or director of the regulated entity or entity-affiliated party.\n(d) Effective date of order; judicial review—(1) Effective date. The effective date of an order is as set forth in section 1371(f) of the Safety and Soundness Act (12 U.S.C. 4631(f)).\n(2) Judicial review. Judicial review is governed by section 1374 of the Safety and Soundness Act (12 U.S.C. 4634).",
+      "images": []
+    },
+    {
+      "id": "1209.6",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.6 Temporary cease and desist orders.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Enforcement Proceedings Under Sections 1371 Through 1379D of the Safety and Soundness Act"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Temporary cease and desist orders—(1) Grounds for issuance. The grounds for issuance of a temporary cease and desist order are set forth in section 1372(a) of the Safety and Soundness Act (12 U.S.C. 4632(a)). In accordance with section 1372(a) of the Safety and Soundness Act (12 U.S.C. 4632(a)), the Director may:\n(i) Issue a temporary order requiring that regulated entity or entity-affiliated party to cease and desist from any violation or practice specified in the notice of charges; and\n(ii) Require that regulated entity or entity-affiliated party to take affirmative action to prevent or remedy any insolvency, dissipation, condition, or prejudice, pending completion of the proceedings.\n(2) Additional requirements. As provided by section 1372(a)(2) of the Safety and Soundness Act (12 U.S.C. 4632(a)(2)), an order issued under section 1372(a)(1) of the Safety and Soundness Act (12 U.S.C. 4632(a)(1)) may include any requirement authorized under section 1371(d) of the Safety and Soundness Act (12 U.S.C. 4631(d)).\n(b) Effective date of temporary order. The effective date of a temporary order is as provided by section 1372(b) of the Safety and Soundness Act (12 U.S.C. 4632(b)). And, unless set aside, limited, or suspended by a court in proceedings pursuant to the judicial review provisions of section 1372(d) of the Safety and Soundness Act (12 U.S.C. 4632(d)), shall remain in effect and enforceable pending the completion of the proceedings pursuant to such notice of charges, and shall remain effective until the Director dismisses the charges specified in the notice or until superseded by a cease-and-desist order issued pursuant to section 1371 of the Safety and Soundness Act (12 U.S.C. 4631).\n(c) Incomplete or inaccurate records—(1) Temporary order. As provided by section 1372(c) of the Safety and Soundness Act (12 U.S.C. 4632(c)), if a notice of charges served under section 1371(a) or (b) of the Safety and Soundness Act (12 U.S.C. 4631(a), (b)), specifies on the basis of particular facts and circumstances that the books and records of the regulated entity served are so incomplete or inaccurate that the Director is unable, through the normal supervisory process, to determine the financial condition of the regulated entity or the details or the purpose of any transaction or transactions that may have a material effect on the financial condition of that regulated entity, the Director may issue a temporary order requiring:\n(i) The cessation of any activity or practice that gave rise, whether in whole or in part, to the incomplete or inaccurate state of the books or records; or\n(ii) Affirmative action to restore the books or records to a complete and accurate state.\n(2) Effective period. Any temporary order issued under section 1372(c)(1) of the Safety and Soundness Act (12 U.S.C. 4632(c)(1)) shall become effective upon service, and remain in effect and enforceable unless set aside, limited, or suspended in accordance with section 1372(d) of the Safety and Soundness Act (12 U.S.C. 4632(d)), as provided by section 1372(c)(2) of the Safety and Soundness Act (12 U.S.C. 4632(c)(2)).\n(d) Judicial review. Section 1372(d) of the Safety and Soundness Act (12 U.S.C. 4632(d)), authorizes a regulated entity, executive officer, director, or entity-affiliated party that has been served with a temporary order pursuant to section 1372(a) or (b) of the Safety and Soundness Act (12 U.S.C. 4632(a), (b)) to apply to the United States District Court for the District of Columbia within 10 days after service of the temporary order for an injunction setting aside, limiting, or suspending the enforcement, operation, or effectiveness of the temporary order, pending the completion of the administrative enforcement proceeding. The district court has jurisdiction to issue such injunction.\n(e) Enforcement of temporary order. As provided by section 1372(e) of the Safety and Soundness Act (12 U.S.C. 4632(e)), in the case of any violation, threatened violation, or failure to obey a temporary order issued pursuant to this section, the Director may bring an action in the United States District Court for the District of Columbia for an injunction to enforce a temporary order, and the district court is to issue such injunction upon a finding made in accordance with section 1372(e) of the Safety and Soundness Act (12 U.S.C. 4632(e)).",
+      "images": []
+    },
+    {
+      "id": "1209.7",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.7 Civil money penalties.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Enforcement Proceedings Under Sections 1371 Through 1379D of the Safety and Soundness Act"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Civil money penalty proceedings—(1) In general. Section 1376 of the Safety and Soundness Act (12 U.S.C. 4636) governs the imposition of civil money penalties. Upon written notice, which shall conform to the requirements of § 1209.23 of this part, and a hearing on the record to be conducted in accordance with subpart C of this part, the Director may impose a civil money penalty on any regulated entity or any entity-affiliated party as provided by section 1376 of the Safety and Soundness Act for any violation, practice, or breach addressed under sections 1371, 1372, or 1376 of the Safety and Soundness Act (12 U.S.C. 4631, 4632, 4636), except with regard to the enforcement of housing goals that are addressed separately under sections 1341 and 1345 of the Safety and Soundness Act (12 U.S.C. 4581, 4585).\n(2) Amount of penalty—(i) First Tier. Section 1376(b)(1) of the Safety and Soundness Act (12 U.S.C. 4636(b)(1)) prescribes the civil penalty for violations as stated therein, in the amount of $10,000 for each day during which a violation continues.\n(ii) Second Tier. Section 1376(b)(2) of the Safety and Soundness Act (12 U.S.C. 4636(b)(2)) provides that notwithstanding paragraph (b)(1) thereof, a regulated entity or entity-affiliated party shall forfeit and pay a civil penalty of not more than $50,000 for each day during which a violation, practice, or breach continues, if the regulated entity or entity-affiliated party commits any violation described in (b)(1) thereof, recklessly engages in an unsafe or unsound practice, or breaches any fiduciary duty, and the violation, practice, or breach is part of a pattern of misconduct; causes or is likely to cause more than a minimal loss to the regulated entity; or results in pecuniary gain or other benefit to such party.\n(iii) Third Tier. Section 1376(b)(3) of the Safety and Soundness Act (12 U.S.C. 4636(b)(3)) provides that, notwithstanding paragraphs (b)(1) and (b)(2) thereof, any regulated entity or entity-affiliated party shall forfeit and pay a civil penalty, in accordance with section 1376(b)(4) of the Safety and Soundness Act (12 U.S.C. 4636(b)(4)), for each day during which such violation, practice, or breach continues, if such regulated entity or entity-affiliated party:\n(A) Knowingly—\n(1) Commits any violation described in any subparagraph of section 1376(b)(1) of the Safety and Soundness Act;\n(2) Engages in any unsafe or unsound practice in conducting the affairs of the regulated entity; or\n(3) Breaches any fiduciary duty; and\n(B) Knowingly or recklessly causes a substantial loss to the regulated entity or a substantial pecuniary gain or other benefit to such party by reason of such violation, practice, or breach.\n(b) Maximum amounts—(1) Maximum daily penalty. Section 1376(b)(4) of the Safety and Soundness Act (12 U.S.C. 4636(b)(4)), prescribes the maximum daily amount of a civil penalty that may be assessed for any violation, practice, or breach pursuant to section 1376(b)(3) of the Safety and Soundness Act (12 U.S.C. 4636(b)(3)), in the case of any entity-affiliated party (not to exceed $2,000,000.00), and in the case of any regulated entity ($2,000,000.00).\n(2) Inflation Adjustment Act. The maximum civil penalty amounts are subject to periodic adjustment under the Federal Civil Penalties Inflation Adjustment Act of 1990, as amended (28 U.S.C. 2461 note), as provided in subpart E of this part.\n(c) Factors in determining amount of penalty. In accordance with section 1376(c)(2) of the Safety and Soundness Act (12 U.S.C. 4636(c)(2)), in assessing civil money penalties on a regulated entity or an entity-affiliated party in amounts as provided in section 1376(b) of the Safety and Soundness Act (12 U.S.C. 4636(b)), the Director shall give consideration to such factors as:\n(1) The gravity of the violation, practice, or breach;\n(2) Any history of prior violations or supervisory actions, or any attempts at concealment;\n(3) The effect of the penalty on the safety and soundness of the regulated entity or the Office of Finance;\n(4) Any loss or risk of loss to the regulated entity or to the Office of Finance;\n(5) Any benefits received or derived, whether directly or indirectly, by the respondent(s);\n(6) Any injury to the public;\n(7) Any deterrent effect on future violations, practices, or breaches;\n(8) The financial capacity of the respondent(s), or any unusual circumstance(s) of hardship upon an executive officer, director, or other individual;\n(9) The promptness, cost, and effectiveness of any effort to remedy or ameliorate the consequences of the violation, practice, or breach;\n(10) The candor and cooperation, if any, of the respondent(s); and\n(11) Any other factors the Director may determine by regulation to be appropriate.\n(d) Review of imposition of penalty. Section 1376(c)(3) of the Safety and Soundness Act (12 U.S.C. 4636(c)(3)) governs judicial review of a penalty order under section 1374 of the Safety and Soundness Act (12 U.S.C. 4634).",
+      "images": []
+    },
+    {
+      "id": "1209.8",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.8 Removal and prohibition proceedings.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Enforcement Proceedings Under Sections 1371 Through 1379D of the Safety and Soundness Act"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Removal and prohibition proceedings—(1) Authority to issue order. As provided by section 1377(a)(1) of the Safety and Soundness Act (12 U.S.C. 4636a(a)(1)), the Director may serve upon a party described in paragraph (a)(2) of this section, or any officer, director, or management of the Office of Finance, a notice of the intention of the Director to suspend or remove such party from office, or to prohibit any further participation by such party in any manner in the conduct of the affairs of the regulated entity or the Office of Finance.\n(2) Applicability. As provided by section 1377(a)(2) of the Safety and Soundness Act (12 U.S.C. 4636a(a)(2)), a party described in this paragraph is an entity-affiliated party or any officer, director, or management of the Office of Finance, if the Director determines that:\n(i) That party, officer, or director has, directly or indirectly—\n(A) Violated—\n(1) Any law or regulation;\n(2) Any cease and desist order that has become final;\n(3) Any condition imposed in writing by the Director in connection with an application, notice, or other request by a regulated entity; or\n(4) Any written agreement between such regulated entity and the Director;\n(B) Engaged or participated in any unsafe or unsound practice in connection with any regulated entity or business institution; or\n(C) Committed or engaged in any act, omission, or practice which constitutes a breach of such party's fiduciary duty;\n(ii) By reason of such violation, practice, or breach—\n(A) Such regulated entity or business institution has suffered or likely will suffer financial loss or other damage; or\n(B) Such party directly or indirectly received financial gain or other benefit; and\n(iii) The violation, practice, or breach described in subparagraph (i) of this section—\n(A) Involves personal dishonesty on the part of such party; or\n(B) Demonstrates willful or continuing disregard by such party for the safety or soundness of such regulated entity or business institution.\n(3) Applicability to business entities. Under section 1377(f) of the Safety and Soundness Act (12 U.S.C. 4636a(f)), this remedy applies only to a person who is an individual, unless the Director specifically finds that it should apply to a corporation, firm, or other business entity.\n(b) Suspension order—(1) Suspension or prohibition authorized. If the Director serves written notice under section 1377(a) of the Safety and Soundness Act (12 U.S.C. 4636a(a)) upon a party subject to that section, the Director may, by order, suspend or remove such party from office, or prohibit such party from further participation in any manner in the conduct of the affairs of the regulated entity or the Office of Finance, if the Director:\n(i) Determines that such action is necessary for the protection of the regulated entity or the Office of Finance; and\n(ii) Serves such party with written notice of the order.\n(2) Effective period. The effective period of any order under section 1377(b)(1) of the Safety and Soundness Act (12 U.S.C. 4636a(b)(1)) is specified in section 1377(b)(2) of the Safety and Soundness Act (12 U.S.C. 4636a(b)(2)). An order of suspension shall become effective upon service and, absent a court-ordered stay, remains effective and enforceable until the date the Director dismisses the charges or the effective date of an order issued by the Director under section 1377(c)(4) of the Safety and Soundness Act (12 U.S.C. 4636a(c)(4),(5)).\n(3) Copy of order to be served on regulated entity. In accordance with section 1377(b)(3) of the Safety and Soundness Act (12 U.S.C. 4636a(b)(3)), the Director will serve a copy of any order to suspend, remove, or prohibit participation in the conduct of the affairs on the Office of Finance or any regulated entity with which such party is affiliated at the time such order is issued.\n(c) Notice; hearing and order—(1) Written notice. A notice of the intention of the Director to issue an order under sections 1377(a) and (c) of the Safety and Soundness Act, (12 U.S.C. 4636a(a), (c)), shall conform with § 1209.23, and may include any such additional information as the Director may require.\n(2) Hearing. A hearing on the record shall be held in the District of Columbia in accordance with sections 1373(a)(1) and 1377(c)(2) of the Safety and Soundness Act. See 12 U.S.C. 4633(a)(1), 4636a(c)(2).\n(3) Consent. As provided by section 1377(c)(3) of the Safety and Soundness Act (12 U.S.C. 4636a(c)(3)), unless the party that is the subject of a notice delivered under paragraph (a) of this section appears in person or by a duly authorized representative of record, in the adjudicatory proceeding, such party shall be deemed to have consented to the issuance of an order under this section.\n(4) Issuance of order of suspension or removal. As provided by section 1377(c)(4) of the Safety and Soundness Act (12 U.S.C. 4636a(c)(4)), the Director may issue an order under this part, as the Director may deem appropriate, if:\n(i) A party is deemed to have consented to the issuance of an order under paragraph (d); or\n(ii) Upon the record made at the hearing, the Director finds that any of the grounds specified in the notice have been established.\n(5) Effectiveness of order. As provided by section 1377(c)(5) of the Safety and Soundness Act (12 U.S.C. 4636a(c)(5)), any order issued and served upon a party in accordance with this section shall become effective at the expiration of 30 days after the date of service upon such party and any regulated entity or entity-affiliated party. An order issued upon consent under paragraph (c)(3) of this section, however, shall become effective at the time specified therein. Any such order shall remain effective and enforceable except to such extent as it is stayed, modified, terminated, or set aside by action of the Director or a reviewing court.\n(d) Prohibition of certain activities and industry-wide prohibition—(1) Prohibition of certain activities. As provided by section 1377(d) of the Safety and Soundness Act (12 U.S.C. 4636a(d)), any person subject to an order issued under subpart B of this part shall not—\n(i) Participate in any manner in the conduct of the affairs of any regulated entity or the Office of Finance;\n(ii) Solicit, procure, transfer, attempt to transfer, vote, or attempt to vote any proxy, consent, or authorization with respect to any voting rights in any regulated entity;\n(iii) Violate any voting agreement previously approved by the Director; or\n(iv) Vote for a director, or serve or act as an entity-affiliated party of a regulated entity or as an officer or director of the Office of Finance.\n(2) Industry-wide prohibition. As provided by section 1377(e)(1) of the Safety and Soundness Act (12 U.S.C. 4636a(e)(1)), except as provided in section 1377(e)(2) of the Safety and Soundness Act (12 U.S.C. 4636a(e)(2)), any person who, pursuant to an order issued under section 1377 of the Safety and Soundness Act (12 U.S.C. 4636a), has been removed or suspended from office in a regulated entity or the Office of Finance, or prohibited from participating in the conduct of the affairs of a regulated entity or the Office of Finance, may not, while such order is in effect, continue or commence to hold any office in, or participate in any manner in the conduct of the affairs of, any regulated entity or the Office of Finance.\n(3) Relief from industry-wide prohibition at the discretion of the Director—(i) Relief from order. As provided by section 1377(e)(2) of the Safety and Soundness Act (12 U.S.C. 4636a(e)(2)), if, on or after the date on which an order has been issued under section 1377 of the Safety and Soundness Act (12 U.S.C. 4636a) that removes or suspends from office any party, or prohibits such party from participating in the conduct of the affairs of a regulated entity or the Office of Finance, such party receives the written consent of the Director, the order shall cease to apply to such party with respect to the regulated entity or the Office of Finance to the extent described in the written consent. Such written consent shall be on such terms and conditions as the Director therein may specify in his discretion. Any such consent shall be publicly disclosed.\n(ii) No private right of action; no final agency action. Nothing in this paragraph shall be construed to require the Director to entertain or to provide such written consent, or to confer any rights to such consideration or consent upon any party, regulated entity, entity-affiliated party, or the Office of Finance. Additionally, whether the Director consents to relief from an outstanding order under this part is committed wholly to the discretion of the Director, and such determination shall not be a final agency action for purposes of seeking judicial review.\n(4) Violation of industry-wide prohibition. As provided by section 1377(e)(3) of the Safety and Soundness Act (12 U.S.C. 4636a(e)(3)), any violation of section 1377(e)(1) of the Safety and Soundness Act (12 U.S.C. 4636a(e)(1)) by any person who is subject to an order issued under section 1377(h) of the Safety and Soundness Act (12 U.S.C. 4636a(h)) (suspension or removal of entity-affiliated party charged with felony) shall be treated as a violation of the order.\n(e) Stay of suspension or prohibition of entity-affiliated party. As provided by section 1377(g) of the Safety and Soundness Act (12 U.S.C. 4636a(g)), not later than 10 days after the date on which any entity-affiliated party has been suspended from office or prohibited from participation in the conduct of the affairs of a regulated entity, such party may apply to the United States District Court for the District of Columbia, or the United States district court for the judicial district in which the headquarters of the regulated entity is located, for a stay of such suspension or prohibition pending the completion of the administrative enforcement proceeding pursuant to section 1377(c) of the Safety and Soundness Act (12 U.S.C. 4636a(c)). The court shall have jurisdiction to stay such suspension or prohibition, but such jurisdiction does not extend to the administrative enforcement proceeding.",
+      "images": []
+    },
+    {
+      "id": "1209.9",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.9 Supervisory actions not affected.",
+      "subpart": {
+        "id": "B",
+        "heading": "Subpart B—Enforcement Proceedings Under Sections 1371 Through 1379D of the Safety and Soundness Act"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "As provided by section 1311(c) of the Safety and Soundness Act (12 U.S.C. 4511(c)), the authority of the Director to take action under subtitle A of the Safety and Soundness Act (12 U.S.C. 4611 et seq.) (e.g., the appointment of a conservator or receiver for a regulated entity; entering into a written agreement or pursuing an informal agreement with a regulated entity as the Director deems appropriate; and undertaking other such actions as may be applicable to undercapitalized, significantly undercapitalized or critically undercapitalized regulated entities), or to initiate enforcement proceedings under subtitle C of the Safety and Soundness Act (12 U.S.C. 4631 et seq.), shall not in any way limit the general supervisory or regulatory authority granted the Director under section 1311(b) of the Safety and Soundness Act (12 U.S.C. 4511(b)). The selection and form of regulatory or supervisory action under the Safety and Soundness Act is committed to the discretion of the Director, and the selection of one form of action or a combination of actions does not foreclose the Director from pursuing any other supervisory action authorized by law.",
+      "images": []
+    },
+    {
+      "id": "1209.10",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.10 Authority of the Director.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "The Director may, at any time during the pendency of a proceeding, perform, direct the performance of, or waive performance of any act that could be done or ordered by the presiding officer.",
+      "images": []
+    },
+    {
+      "id": "1209.11",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.11 Authority of the Presiding Officer.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rule. All proceedings governed by subpart C of this part shall be conducted consistent with the provisions of chapter 5 of title 5 of the United States Code. The presiding officer shall have complete charge of the adjudicative proceeding, conduct a fair and impartial hearing, avoid unnecessary delay, and assure that a complete record of the proceeding is made.\n(b) Powers. The presiding officer shall have all powers necessary to conduct the proceeding in accordance with paragraph (a) of this section and 5 U.S.C. 556(c). The presiding officer is authorized to:\n(1) Control the proceedings. (i) Upon reasonable notice to the parties, not earlier than 30 days or later than 60 days after service of a notice of charges under the Safety and Soundness Act, set a date, time, and place for an evidentiary hearing on the record, within the District of Columbia, as provided in section 1373 of the Safety and Soundness Act (12 U.S.C. 4633), in a scheduling order that may be issued in conjunction with the initial scheduling conference set under § 1209.36, or otherwise as the presiding officer finds in the best interest of justice, in accordance with this part; and\n(ii) Upon reasonable notice to the parties, reset or change the date, time, or place (within the District of Columbia) of an evidentiary hearing;\n(2) Continue or recess the hearing in whole or in part for a reasonable period of time;\n(3) Hold conferences to address legal or factual issues, or evidentiary matters materially relevant to the charges or allowable defenses; to regulate the timing and scope of discovery and rule on discovery plans; or otherwise to consider matters that may facilitate an effective, fair, and expeditious disposition of the proceeding;\n(4) Administer oaths and affirmations;\n(5) Issue and enforce subpoenas, subpoenas duces tecum, discovery and protective orders, as authorized by this part, and to revoke, quash, or modify such subpoenas issued by the presiding officer;\n(6) Take and preserve testimony under oath;\n(7) Rule on motions and other procedural matters appropriate in an adjudicatory proceeding, except that only the Director shall have the power to grant summary disposition or any motion to dismiss the proceeding or to make a final determination of the merits of the proceeding;\n(8) Take all actions authorized under this part to regulate the scope, timing, and completion of discovery of any non-privileged documents that are materially relevant to the charges or allowable defenses;\n(9) Regulate the course of the hearing and the conduct of representatives and parties;\n(10) Examine witnesses;\n(11) Receive materially relevant evidence, and rule upon the admissibility of evidence or exclude, limit, or otherwise rule on offers of proof;\n(12) Upon motion of a party, take official notice of facts;\n(13) Recuse himself upon his own motion or upon motion made by a party;\n(14) Prepare and present to the Director a recommended decision as provided in this part;\n(15) Establish time, place, and manner limitations on the attendance of the public and the media for any public hearing; and\n(16) Do all other things necessary or appropriate to discharge the duties of a presiding officer.",
+      "images": []
+    },
+    {
+      "id": "1209.12",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.12 Public hearings; closed hearings.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rule. As provided in section 1379B(b) of the Safety and Soundness Act (12 U.S.C. 4639(b)), all hearings shall be open to the public, except that the Director, in his discretion, may determine that holding an open hearing would be contrary to the public interest. The Director may make such determination sua sponte at any time by written notice to all parties, or as provided in paragraphs (b) and (c) of this section.\n(b) Motion for closed hearing. Within 20 days of service of the notice of charges, any party may file with the presiding officer a motion for a private hearing and any party may file a pleading in reply to the motion. The presiding officer shall forward the motion and any reply, together with a recommended decision on the motion, to the Director, who shall make a final determination. Such motions and replies are governed by § 1209.28 of this part. A determination under this section is committed to the discretion of the Director and is not a reviewable final agency action.\n(c) Filing documents under seal. FHFA counsel of record, in his discretion, may file or require the filing of any document or part of a document under seal, if such counsel makes a written determination that disclosure of the document would be contrary to the public interest. The presiding officer shall issue an order to govern confidential information, and take all appropriate steps to preserve the confidentiality of such documents in whole or in part, including closing any portion of a hearing to the public or issuing a protective order under such terms as may be acceptable to FHFA counsel of record.\n(d) Procedures for closed hearing. An evidentiary hearing, or any part thereof, that is closed for the purpose of offering into evidence testimony or documents filed under seal as provided in paragraph (c) of this section shall be conducted under procedures that may include: prior notification to the submitter of confidential information; provisions for sealing portions of the record, briefs, and decisions; in camera arguments, offers of proof, and testimony; and limitations on representatives of record or other participants, as the presiding officer may designate. Additionally, at such proceedings the presiding officer may make an opening statement as to the confidentiality and limitations and deliver an oath to the parties, representatives of record, or other approved participants as to the confidentiality of the proceedings.",
+      "images": []
+    },
+    {
+      "id": "1209.13",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.13 Good faith certification.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General requirement. Every filing or submission of record following the issuance of a notice of charges by the Director shall be signed by at least one representative of record in his individual name and shall state that representative's business contact information, which shall include his address, electronic mail address, and telephone number; and the names, addresses and telephone numbers of all other representatives of record for the person making the filing or submission.\n(b) Effect of signature. (1) By signing a document, a representative of record or party appearing pro se certifies that:\n(i) The representative of record or party has read the filing or submission of record;\n(ii) To the best of his knowledge, information and belief formed after reasonable inquiry, the filing or submission of record is well-grounded in fact and is warranted by existing law or a good faith, non-frivolous argument for the extension, modification, or reversal of existing law, regulation, or FHFA order or policy; and\n(iii) The filing or submission of record is not made for any improper purpose, such as to harass or to cause unnecessary delay or needless increase in the cost of litigation.\n(2) If a filing or submission of record is not signed, the presiding officer shall strike the filing or submission of record, unless it is signed promptly after the omission is called to the attention of the pleader or movant.\n(c) Effect of making oral motion or argument. The act of making any oral motion or oral argument by any representative or party shall constitute a certification that to the best of his knowledge, information, and belief, formed after reasonable inquiry, his statements are well-grounded in fact and are warranted by existing law or a good faith, non-frivolous argument for the extension, modification, or reversal of existing law, regulation, or FHFA order or policy, and are not made for any improper purpose, such as to harass or to cause unnecessary delay or to needlessly increase litigation-related costs.",
+      "images": []
+    },
+    {
+      "id": "1209.14",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.14 Ex parte communications.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Definition—(1) Ex parte communication means any material oral or written communication relevant to an adjudication of the merits of any proceeding under this subpart that was neither on the record nor on reasonable prior notice to all parties that takes place between:\n(i) An interested person outside FHFA (including the person's representative of record); and\n(ii) The presiding officer handling that proceeding, the Director, a decisional employee assigned to that proceeding, or any other person who is or may be reasonably expected to be involved in the decisional process.\n(2) A communication that is procedural in that it does not concern the merits of an adjudicatory proceeding, such as a request for status of the proceeding, does not constitute an ex parte communication.\n(b) Prohibition of ex parte communications. From the time a notice of charges commencing a proceeding under this part is issued by the Director until the date that the Director issues his final decision pursuant to § 1209.55 of this part, no person referred to in paragraph (a)(1)(i) of this section shall knowingly make or cause to be made an ex parte communication with the Director or the presiding officer. The Director, presiding officer, or a decisional employee shall not knowingly make or cause to be made an ex parte communication.\n(c) Procedure upon occurrence of ex parte communication. If an ex parte communication is received by any person identified in paragraph (a) of this section, that person shall cause all such written communications (or, if the communication is oral, a memorandum stating the substance of the communication) to be placed on the record of the proceeding and served on all parties. All parties to the proceeding shall have an opportunity within 10 days of receipt of service of the ex parte communication to file responses thereto, and to recommend sanctions that they believe to be appropriate under the circumstances, in accordance with paragraph (d) of this section.\n(d) Sanctions. Any party or representative for a party who makes an ex parte communication, or who encourages or solicits another to make an ex parte communication, may be subject to any appropriate sanction or sanctions imposed by the Director or the presiding officer, including, but not limited to, exclusion from the proceedings, an adverse ruling on the issue that is the subject of the prohibited communication, or other appropriate and commensurate action(s).\n(e) Consultations by presiding officer. Except to the extent required for the disposition of ex parte matters as authorized by law, the presiding officer may not consult a person or party on any matter relevant to the merits of the adjudication, unless upon notice to and opportunity for all parties to participate.\n(f) Separation of functions. An employee or agent engaged in the performance of any investigative or prosecuting function for FHFA in a case may not, in that or in a factually related case, participate or advise in the recommended decision, the Director's review under § 1209.55 of the recommended decision, or the Director's final determination on the merits based upon his review of the recommended decision, except as a witness or counsel in the adjudicatory proceedings. This section shall not prohibit FHFA counsel of record from providing necessary and appropriate legal advice to the Director on supervisory (including information or legal advice as to settlement issues) or regulatory matters.",
+      "images": []
+    },
+    {
+      "id": "1209.15",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.15 Filing of papers.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[76 FR 53607, Aug. 26, 2011, as amended at 80 FR 80233, Dec. 24, 2015]",
+      "text": "(a) Filing. All pleadings, motions, memoranda, and any other submissions or papers required to be filed in the proceeding shall be addressed to the presiding officer and filed with FHFA, 400 7th Street SW., Eighth Floor, Washington, DC 20219, in accordance with paragraphs (b) and (c) of this section.\n(b) Manner of filing. Unless otherwise specified by the Director or the presiding officer, filing shall be accomplished by:\n(1) Overnight delivery. Overnight U.S. Postal Service delivery or delivery by a reliable commercial delivery service for same day or overnight delivery to the address stated above; or\n(2) U.S. Mail. First class, registered, or certified mail via the U.S. Postal Service; and\n(3) Electronic media. Transmission by electronic media shall be required by and upon any conditions specified by the Director or the presiding officer. FHFA shall provide a designated site for the electronic filing of all papers in a proceeding in accordance with any conditions specified by the presiding officer. All papers filed by electronic media shall be filed concurrently in a manner set out above and in accordance with paragraph (c) of this section.\n(c) Formal requirements as to papers filed—(1) Form. To be filed, all papers must set forth the name, address, telephone number, and electronic mail address of the representative or party seeking to make the filing. Additionally, all such papers must be accompanied by a certification setting forth when and how service has been made on all other parties. All papers filed must be double-spaced on 8 1/2 × 11-inch paper and must be clear, legible, and formatted as required by paragraph (c)(5) of this section.\n(2) Signature. All papers filed must be dated and signed as provided in § 1209.13.\n(3) Caption. All papers filed must include at the head thereof, or on a title page, the FHFA caption, title and docket number of the proceeding, the name of the filing party, and the subject of the particular paper.\n(4) Number of copies. Unless otherwise specified by the Director or the presiding officer, an original and one copy of all pleadings, motions and memoranda, or other such papers shall be filed, except that only one copy of transcripts of testimony and exhibits shall be filed.\n(5) Content format. All papers filed shall be formatted in such program(s) (e.g., MS WORD ©, MS Excel ©, or WordPerfect ©) as the presiding officer or Director shall specify.",
+      "images": []
+    },
+    {
+      "id": "1209.16",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.16 Service of papers.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Except as otherwise provided, a party filing papers or serving a subpoena shall serve a copy upon the representative of record for each party to the proceeding so represented, and upon any party who is not so represented, in accordance with the requirements of this section.\n(b) Except as provided in paragraphs (c)(2) and (d) of this section, a serving party shall use one or more of the following methods of service:\n(1) Personal service;\n(2) Overnight U.S. Postal Service delivery or delivery by a reliable commercial delivery service for same day or overnight delivery to the parties' respective street addresses; or\n(3) First class, registered, or certified mail via the U.S. Postal Service; and\n(4) For transmission by electronic media, each party shall promptly provide the presiding officer and all parties, in writing, an active electronic mail address where service will be accepted on behalf of such party. Any document transmitted via electronic mail for service on a party shall comply in all respects with the requirements of § 1209.15(c).\n(5) Service of pleadings or other papers made by facsimile may not exceed a total page count of 30 pages. Any paper served by facsimile transmission shall meet the requirements of § 1209.15(c).\n(6) Any party serving a pleading or other paper by electronic media under paragraph (4) of this section also shall concurrently serve that pleading or paper by one of the methods specified in paragraphs (1) through (5) of this section.\n(c) By the Director or the presiding officer. (1) All papers required to be served by the Director or the presiding officer upon a party who has appeared in the proceeding in accordance with § 1209.72 shall be served by the means specified in paragraph (b) of this section.\n(2) If a notice of appearance has not been filed in the proceeding for a party in accordance with § 1209.72, the Director or the presiding officer shall make service upon the party by any of the following methods:\n(i) By personal service;\n(ii) If the person to be served is an individual, by delivery to a person of suitable age and discretion at the physical location where the individual resides or works;\n(iii) If the person to be served is a corporation or other association, by delivery to an officer, managing or general agent, or to any other agent authorized by appointment or by law to receive service and, if the agent is one authorized by statute to receive service and the statute so requires, by also mailing a copy to the party;\n(iv) By registered or certified mail addressed to the person's last known address; or\n(v) By any other method reasonably calculated to give actual notice.\n(d) Subpoenas. Service of a subpoena may be made:\n(1) By personal service;\n(2) If the person to be served is an individual, by delivery to a person of suitable age and discretion at the physical location where the individual resides or works;\n(3) If the person to be served is a corporation or other association, by delivery to an officer, managing or general agent, or to any other agent authorized by appointment or by law to receive service and, if the agent is one authorized by statute to receive service and the statute so requires, by also mailing a copy to the party;\n(4) By registered or certified mail addressed to the person's last known address; or\n(5) By any other method reasonably calculated to give actual notice.\n(e) Area of service. Service in any State or the District of Columbia, or any commonwealth, possession, territory or other place subject to the jurisdiction of the United States, or on any person doing business in any State or the District of Columbia, or any commonwealth, possession, territory or other place subject to the jurisdiction of the United States, or on any person as otherwise permitted by law, is effective without regard to the place where the hearing is held.\n(f) Proof of service. Proof of service of papers filed by a party shall be filed before action is taken thereon. The proof of service, which shall serve as prima facie evidence of the fact and date of service, shall show the date and manner of service and may be by written acknowledgment of service, by declaration of the person making service, or by certificate of a representative of record. However, failure to file proof of service contemporaneously with the papers shall not affect the validity of actual service. The presiding officer may allow the proof to be amended or supplied, unless to do so would result in material prejudice to a party.",
+      "images": []
+    },
+    {
+      "id": "1209.17",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.17 Time computations.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rule. In computing any period of time prescribed or allowed under this part, the date of the act or event that commences the designated period of time is not included. Computations shall include the last day of the time period, unless the day falls on a Saturday, Sunday, or Federal holiday. When the last day is a Saturday, Sunday or Federal holiday, the period of time shall run until the end of the next day that is not a Saturday, Sunday, or Federal holiday. Intermediate Saturdays, Sundays and Federal holidays are included in the computation of time. However, when the time period within which an act is to be performed is 10 days or less, not including any additional time allowed for in paragraph (c) of this section, intermediate Saturdays, Sundays and Federal holidays are not included.\n(b) When papers are deemed to be filed or served. (1) Filing or service are deemed to be effective:\n(i) In the case of personal service or same day reliable commercial delivery service, upon actual service;\n(ii) In the case of U.S. Postal Service or reliable commercial overnight delivery service, or first class, registered, or certified mail, upon deposit in or delivery to an appropriate point of collection;\n(iii) In the case of transmission by electronic media, as specified by the authority receiving the filing, in the case of filing; or\n(iv) In the case of transmission by electronic media or facsimile, when the device through which the document was sent provides a reliable indicator that the document has been received by the opposing party, in the case of service.\n(2) The effective filing and service dates specified in paragraph (b)(1) of this section may be modified by the Director or the presiding officer, or by agreement of the parties in the case of service.\n(c) Calculation of time for service and filing of responsive papers. Whenever a time limit is measured by a prescribed period from the service of any notice, pleading or paper, the applicable time limits shall be calculated as follows:\n(1) If service was made by delivery to the U.S. Postal Service for longer than overnight delivery service by first class, registered, or certified mail, add three calendar days to the prescribed period for the responsive pleading or other filing.\n(2) If service was personal, or was made by delivery to the U.S. Postal Service or any reliable commercial delivery service for overnight delivery, add one calendar-day to the prescribed period for the responsive pleading or other filing.\n(3) If service was made by electronic media transmission or facsimile, add one calendar-day to the prescribed period for the responsive pleading or other filing—unless otherwise determined by the Director or the presiding officer sua sponte, or upon motion of a party in the case of filing or by prior agreement among the parties in the case of service.",
+      "images": []
+    },
+    {
+      "id": "1209.18",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.18 Change of time limits.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Except as otherwise by law required, the presiding officer may extend any time limit that is prescribed above or in any notice or order issued in the proceedings. After the referral of the case to the Director pursuant to § 1209.53, the Director may grant extensions of the time limits for good cause shown. Extensions may be granted on the motion of a party after notice and opportunity to respond is afforded all nonmoving parties, or on the Director's or the presiding officer's own motion.",
+      "images": []
+    },
+    {
+      "id": "1209.19",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.19 Witness fees and expenses.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Witnesses (other than parties) subpoenaed for testimony (or for a deposition in lieu of personal appearance at a hearing) shall be paid the same fees for attendance and mileage as are paid in the United States district courts in proceedings in which the United States is a party, provided that, in the case of a discovery subpoena addressed to a party, no witness fees or mileage shall be paid. Fees for witnesses shall be tendered in advance by the party requesting the subpoena, except that fees and mileage need not be tendered in advance where FHFA is the party requesting the subpoena. FHFA shall not be required to pay any fees to or expenses of any witness who was not subpoenaed by FHFA.",
+      "images": []
+    },
+    {
+      "id": "1209.20",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.20 Opportunity for informal settlement.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Any respondent may, at any time in the proceeding, unilaterally submit to FHFA's counsel of record written offers or proposals for settlement of a proceeding without prejudice to the rights of any of the parties. No such offer or proposal shall be made to any FHFA representative other than FHFA counsel of record. Submission of a written settlement offer does not provide a basis for adjourning, deferring or otherwise delaying all or any portion of a proceeding under this part. No settlement offer or proposal, or any subsequent negotiation or resolution, is admissible as evidence in any proceeding.",
+      "images": []
+    },
+    {
+      "id": "1209.21",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.21 Conduct of examination.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Nothing in this part limits or constrains in any manner any duty, authority, or right of FHFA to conduct or to continue any examination, investigation, inspection, or visitation of any regulated entity or entity-affiliated party.",
+      "images": []
+    },
+    {
+      "id": "1209.22",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.22 Collateral attacks on adjudicatory proceeding.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "If an interlocutory appeal or collateral attack is brought in any court concerning all or any part of an adjudicatory proceeding, the challenged adjudicatory proceeding shall continue without regard to the pendency of that court proceeding. No default or other failure to act as directed in the adjudicatory proceeding within the times prescribed in subpart C of this part shall be excused based on the pendency before any court of any interlocutory appeal or collateral attack.",
+      "images": []
+    },
+    {
+      "id": "1209.23",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.23 Commencement of proceeding and contents of notice of charges.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Proceedings under subpart C of this part are commenced by the Director by the issuance of a notice of charges, as defined in § 1209.3(p), that must be served upon a respondent. A notice of charges shall state all of the following:\n(a) The legal authority for the proceeding and for FHFA's jurisdiction over the proceeding;\n(b) A statement of the matters of fact or law showing that FHFA is entitled to relief;\n(c) A proposed order or prayer for an order granting the requested relief;\n(d) Information concerning the nature of the proceeding and pertinent procedural matters, including: the requirement that the hearing shall be held in the District of Columbia; the presiding officer will set the date and location for an evidentiary hearing in a scheduling order to be issued not less than 30 days or more than 60 days after service of the notice of charges; contact information for FHFA enforcement counsel and the presiding officer, if known; submission information for filings and appearances, the time within which to request a hearing, and citation to FHFA Rules of Practice and Procedure; and\n(e) Information concerning proper filing of the answer, including the time within which to file the answer as required by law or regulation, a statement that the answer shall be filed with the presiding officer or with FHFA as specified therein, and the address for filing the answer (and request for a hearing, if applicable).",
+      "images": []
+    },
+    {
+      "id": "1209.24",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.24 Answer.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Filing deadline. Unless otherwise specified by the Director in the notice, respondent shall file an answer within 20 days of service of the notice of charges initiating the enforcement action.\n(b) Content of answer. An answer must respond specifically to each paragraph or allegation of fact contained in the notice of charges and must admit, deny, or state that the party lacks sufficient information to admit or deny each allegation of fact. A statement of lack of information has the effect of a denial. Denials must fairly meet the substance of each allegation of fact denied; general denials are not permitted. When a respondent denies part of an allegation, that part must be denied and the remainder specifically admitted. Any allegation of fact in the notice that is not denied in the answer is deemed admitted for purposes of the proceeding. A respondent is not required to respond to the portion of a notice that constitutes the prayer for relief or proposed order. The answer must set forth affirmative defenses, if any, asserted by the respondent.\n(c) Default. Failure of a respondent to file an answer required by this section within the time provided constitutes a waiver of such respondent's right to appear and contest the allegations in the notice. If no timely answer is filed, FHFA counsel of record may file a motion for entry of an order of default. Upon a finding that no good cause has been shown for the failure to file a timely answer, the presiding officer shall file with the Director a recommended decision containing the findings and the relief sought in the notice. Any final order issued by the Director based upon a respondent's failure to answer is deemed to be an order issued upon consent.",
+      "images": []
+    },
+    {
+      "id": "1209.25",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.25 Amended pleadings.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Amendments. The notice or answer may be amended or supplemented at any stage of the proceeding. The respondent must answer an amended notice within the time remaining for the respondent's answer to the original notice, or within 10 days after service of the amended notice, whichever period is longer, unless the Director or presiding officer orders otherwise for good cause shown.\n(b) Amendments to conform to the evidence. When issues not raised in the notice or answer are tried at the hearing by express or implied consent of the parties, or as the presiding officer may allow for good cause shown, such issues will be treated in all respects as if they had been raised in the notice or answer, and no formal amendments are required. If evidence is objected to at the hearing on the ground that it is not within the issues raised by the notice or answer, the presiding officer may admit the evidence when admission is likely to assist in adjudicating the merits of the action. The presiding officer will do so freely when the determination of the merits of the action is served thereby and the objecting party fails to satisfy the presiding officer that the admission of such evidence would unfairly prejudice that party's action or defense upon the merits. The presiding officer may grant a continuance to enable the objecting party to meet such evidence.",
+      "images": []
+    },
+    {
+      "id": "1209.26",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.26 Failure to appear.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Failure of a respondent to appear in person at the hearing or by a duly authorized representative of record constitutes a waiver of respondent's right to a hearing and is deemed an admission of the facts as alleged and consent to the relief sought in the notice. Without further proceedings or notice to the respondent, the presiding officer shall file with the Director a recommended decision containing the Agency's findings and the relief sought in the notice.",
+      "images": []
+    },
+    {
+      "id": "1209.27",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.27 Consolidation and severance of actions.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Consolidation. On the motion of any party, or on the presiding officer's own motion, the presiding officer may consolidate, for some or all purposes, any two or more proceedings, if each such proceeding involves or arises out of the same transaction, occurrence or series of transactions or occurrences, or involves at least one common respondent or a material common question of law or fact, unless such consolidation would cause unreasonable delay or injustice. In the event of consolidation under this section, appropriate adjustment to the pre-hearing schedule must be made to avoid unnecessary expense, inconvenience, or delay.\n(b) Severance. The presiding officer may, upon the motion of any party, sever the proceeding for separate resolution of the matter as to any respondent only if the presiding officer finds that undue prejudice or injustice to the moving party would result from not severing the proceeding and such undue prejudice or injustice would outweigh the interests of judicial economy and expedition in the complete and final resolution of the proceeding.",
+      "images": []
+    },
+    {
+      "id": "1209.28",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.28 Motions.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) In writing. (1) Except as otherwise provided herein, an application or request for an order or ruling must be made by written motion.\n(2) All written motions must state with particularity the relief sought and must be accompanied by a proposed order.\n(3) No oral argument may be held on written motions except as otherwise directed by the presiding officer. Written memoranda, briefs, affidavits, or other relevant material or documents may be filed in support of or in opposition to a motion.\n(b) Oral motions. A motion may be made orally on the record, unless the presiding officer directs that such motion be reduced to writing, in which case the motion will be subject to the requirements of this section.\n(c) Filing of motions. Motions must be filed with the presiding officer and served on all parties; except that following the filing of a recommended decision, motions must be filed with the Director. Motions for pre-trial relief such as motions in limine or objections to offers of proof or experts shall be filed not less than 10 days prior to the date of the evidentiary hearing, except as provided with the consent of the presiding officer for good cause shown.\n(d) Responses and replies. (1) Except as otherwise provided herein, any party may file a written response to a non-dispositive motion within 10 days after service of any written motion, or within such other period of time as may be established by the presiding officer or the Director; and the moving party may file a written reply to a written response to a non-dispositive motion within five days after the service of the response, unless some other period is ordered by the presiding officer or the Director. The presiding officer shall not rule on any oral or written motion before each party with an interest in the motion has had an opportunity to respond as provided in this section.\n(2) The failure of a party to oppose a written motion or an oral motion made on the record is deemed as consent by that party to the entry of an order substantially in the form of the order accompanying the motion.\n(e) Dilatory motions. Frivolous, dilatory, or substantively repetitive motions are prohibited. The filing of such motions may form the basis for sanctions.\n(f) Dispositive motions. Dispositive motions are governed by §§ 1209.34 and 1209.35 of this part.",
+      "images": []
+    },
+    {
+      "id": "1209.29",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.29 Discovery.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rule. (1) Limits on discovery. Subject to the limitations set out in paragraphs (a)(2), (b), (d), and (e) of this section, a party to a proceeding under this part may obtain document discovery by serving upon any other party in the proceeding a written request to produce documents. For purposes of such requests, the term “documents” may be defined to include records, drawings, graphs, charts, photographs, recordings, or data stored in electronic form or other data compilations from which information can be obtained or translated, if necessary, by the parties through detection devices into reasonably usable form (e.g., electronically stored information), as well as written material of all kinds.\n(2) Discovery plan. (i) In the initial scheduling conference held in accordance with § 1209.36, or otherwise at the earliest practicable time, the presiding officer shall require the parties to confer in good faith to develop and submit a joint discovery plan for the timely, cost-effective management of document discovery (including, if applicable, electronically stored information). The discovery plan should provide for the coordination of similar discovery requests by multiple parties, if any, and specify how costs are to be apportioned among those parties. The discovery plan shall specify the form of electronic productions, if any. Documents are to be produced in accordance with the technical specifications described in the discovery plan.\n(ii) Discovery in the proceeding may commence upon the approval of the discovery plan by the presiding officer. Thereafter, the presiding officer may interpret or modify the discovery plan for good cause shown or in his or her discretion due to changed circumstances.\n(iii) Nothing in paragraph (a)(2) of this section shall be interpreted or deemed to require the production of documents that are privileged or not reasonably accessible because of undue burden or cost, or to require any document production otherwise inconsistent with the limitations on discovery set forth in this part.\n(b) Relevance and scope. (1) A party may obtain document discovery regarding any matter not privileged that is materially relevant to the charges or allowable defenses raised in the pending proceeding.\n(2) The scope of available discovery shall be limited in accordance with subpart C of this part. Any request for the production of documents that seeks to obtain privileged information or documents not materially relevant under paragraph (b)(1) of this section, or that is unreasonable, oppressive, excessive in scope, unduly burdensome, cumulative, or repetitive of any prior discovery requests, shall be denied or modified.\n(3) A request for document discovery is unreasonable, oppressive, excessive in scope, or unduly burdensome—and shall be denied or modified—if, among other things, the request:\n(i) Fails to specify justifiable limitations on the relevant subject matter, time period covered, search parameters, or the geographic location(s) or data repositories to be searched;\n(ii) Fails to identify documents with sufficient specificity;\n(iii) Seeks material that is duplicative, cumulative, or obtainable from another source that is more accessible, cost-effective, or less burdensome;\n(iv) Calls for the production of documents to be delivered to the requesting party or his or her designee and fails to provide a written agreement by the requestor to pay in advance for the costs of production in accordance with § 1209.30, or otherwise fails to take into account costs associated with processing electronically stored information or any cost-sharing agreements between the parties;\n(v) Fails to afford the responding party adequate time to respond; or\n(vi) Fails to take into account retention policies or security protocols with respect to Federal information systems.\n(c) Forms of discovery. Discovery shall be limited to requests for production of documents for inspection and copying. No other form of discovery shall be allowed. Discovery by use of interrogatories is not permitted. This paragraph shall not be interpreted to require the creation of a document.\n(d) Privileged matter. (1) Privileged documents are not discoverable. (i) Privileges include the attorney-client privilege, work-product privilege, any government's or government agency's deliberative process privilege, and any other privileges provided by the Constitution, any applicable act of Congress, or the principles of common law.\n(ii) The parties may enter into a written agreement to permit a producing party to assert applicable privileges of a document even after its production and to request the return or destruction of privileged matter (claw back agreement). The parties shall file the claw back agreement with the presiding officer. To ensure the enforceability of the terms of any such claw back agreement, the presiding officer shall enter an order. Any party may petition the presiding officer for an order specifying claw back procedures for good cause shown.\n(2) No effect on examination authority. The limitations on discoverable matter provided for in this part are not intended and shall not be construed to limit or otherwise affect the examination, regulatory or supervisory authority of FHFA.\n(e) Time limits. All discovery matters, including all responses to discovery requests, shall be completed at least 20 days prior to the date scheduled for the commencement of the testimonial phase of the hearing. No exception to this discovery time limit shall be permitted, unless the presiding officer finds on the record that good cause exists for waiving the 20-day requirement of this paragraph.\n(f) Production. Documents must be produced as they are kept in the usual course of business, or labeled and organized to correspond with the categories in the request, or otherwise produced in a manner determined by mutual agreement between the requesting party and the party or non-party to whom the request is directed in accordance with this part.",
+      "images": []
+    },
+    {
+      "id": "1209.30",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.30 Request for document discovery from parties.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rule. Each request for the production of documents must conform to the requirements of this part.\n(1) Limitations. Subject to applicable limitations on discovery in this part, a party may serve (requesting party) a request on another party (responding party) for the production of any non-privileged, discoverable documents in the possession, custody, or control of the responding party. A requesting party shall serve a copy of any such document request on all other parties. Each request for the production of documents must, with reasonable particularity, identify or describe the documents to be produced, either by individual item or by category, with sufficient specificity to enable the responding party to respond consistent with the requirements of this part.\n(2) Discovery plan. Document discovery under subpart C of this part shall be consistent with any discovery plan approved by the presiding officer under § 1209.29.\n(b) Production and costs—(1) General rule. Subject to the applicable limitations on discovery in this part and the discovery plan, the requesting party shall specify a reasonable time, place, and manner for the production of documents and the performance of any related acts. The responding party shall produce documents to the requesting party in a manner consistent with the discovery plan.\n(2) Costs. All costs associated with document productions—including, without limitation, photocopying (as specified in paragraph (b)(4) of this section) or electronic processing (as specified in paragraph (b)(5) of this section)—shall be born by the requesting party, or otherwise in accordance with any discovery plan approved by the presiding officer that may require such costs be apportioned between parties, or as otherwise ordered by the presiding officer. If consistent with the discovery plan approved by the presiding officer, the responding party may require receipt of payment of any such document production costs in advance before any such production of responsive documents.\n(3) Organization. Unless otherwise provided for in any discovery plan approved by the presiding officer under § 1209.29 of this part, or by order of the presiding officer, documents must be produced as they are kept in the usual course of business or they shall be labeled and organized to correspond with the categories in the document request.\n(4) Photocopying charges. Photocopying charges are to be set at the current rate per page imposed by FHFA under the fee schedule pursuant to § 1202.11(c) of this part for requests for documents filed under the Freedom of Information Act, 5 U.S.C. 552.\n(5) Electronic processing. In the event that any party seeks the production of electronically stored information (i.e., information created, stored, communicated, or used in digital format requiring the use of computer hardware and software), the parties shall confer in good faith to resolve common discovery issues related to electronically stored information, such as preservation, search methodology, collection, and need for such information; the suitability of alternative means to obtain it; and the format of production. Consistent with the discovery plan approved by the presiding officer under § 1209.29, costs associated with the processing of such electronic information (i.e., imaging; scanning; conversion of “native” files to images that are viewable and searchable; indexing; coding; database or Web-based hosting; searches; branding of endorsements, such as “confidential” or document control numbering; privilege reviews; and copies of production discs) and delivery of any such document production, shall be born by the requesting party, apportioned among the parties, or as otherwise ordered by the presiding officer. Nothing in this part shall be deemed to require FHFA to produce privileged documents or any electronic records in violation of applicable Federal law or security protocols.\n(c) Obligation to update responses. A party who has responded to a discovery request is not required to supplement the response, unless:\n(1) The responding party learns that in some material respect the information disclosed is incomplete or incorrect, and\n(2) The additional or corrective information has not otherwise been made known to the other parties during the discovery process or in writing.\n(d) Motions to strike or limit discovery requests. (1) Any party served with a document discovery request may object within 30 days of service of the request by filing a motion to strike or limit the request in accordance with the provisions of § 1209.28 of this part. No other party may file an objection. If an objection is made only to a portion of an item or category in a request, the objection shall specify that portion. Any objections not made in accordance with this paragraph and § 1209.28 are waived.\n(2) The party who served the request that is the subject of a motion to strike or limit may file a written response in accordance with the provisions of § 1209.28. A reply by the moving party, if any, shall be governed by § 1209.28. No other party may file a response.\n(e) Privilege. At the time other documents are produced, all documents withheld on a claim of privilege must be reasonably identified, together with a statement of the basis for the assertion of privilege on a privilege log. When similar documents that are protected by the government's deliberative process, investigative or examination privilege, the attorney work-product doctrine, or the attorney-client privilege are voluminous, such documents may be identified on the log by category instead of by individual document. The presiding officer has discretion to permit submission of a privilege log subsequent to the document production(s), which may occur on a rolling basis if agreed to by the parties in the discovery plan, and to determine whether an identification by category is sufficient to provide notice of withheld documents.\n(f) Motions to compel production. (1) If a party withholds any document as privileged or fails to comply fully with a document discovery request, the requesting party may, within 10 days of the assertion of privilege or of the time the failure to comply becomes known to the requesting party, file a motion in accordance with the provisions of § 1209.28 for the issuance of a subpoena compelling the production of any such document.\n(2) The party who asserted the privilege or failed to comply with the request may, within five days of service of a motion for the issuance of a subpoena compelling production, file a written response to the motion. No other party may file a response.\n(g) Ruling on motions—(1) Appropriate protective orders. After the time for filing a response to a motion to compel pursuant to this section has expired, the presiding officer shall rule promptly on any such motion. The presiding officer may deny, grant in part, or otherwise modify any request for the production of documents, if he determines that a discovery request, or any one or more of its terms, seeks to obtain the production of documents that are privileged or otherwise not within the scope of permissible discovery under § 1209.29(b), and may issue appropriate protective orders, upon such conditions as justice may require.\n(2) No stay. The pendency of a motion to strike or limit discovery, or to compel the production of any document, shall not stay or continue the proceeding, unless otherwise ordered by the presiding officer. Notwithstanding any other provision in this part, the presiding officer may not release, or order any party to produce, any document withheld on the basis of privilege, if the withholding party has stated to the presiding officer its intention to file with the Director a timely motion for interlocutory review of the presiding officer's privilege determination or order to produce the documents, until the Director has rendered a decision on the motion for interlocutory review.\n(3) Interlocutory review by the Director. Interlocutory review of a privilege determination or document discovery subpoena of the presiding officer shall be in accordance with § 1209.33. To the extent necessary to rule promptly on such matters, the Director may request that the presiding officer provide additional information from the record. As provided by § 1209.33 of this part, a pending interlocutory review of a privilege determination or document discovery subpoena shall not stay the proceedings, unless otherwise ordered by the presiding officer or the Director.\n(h) Enforcement of document discovery subpoenas—(1) Authority. If the presiding officer or Director issues a subpoena compelling production of documents by a party in a proceeding under this part, in the event of noncompliance with the subpoena and to the extent authorized by section 1379D(c)(1) of the Safety and Soundness Act (12 U.S.C. 4641(c)(1)), the Director or the subpoenaing party may apply to the appropriate United States district court for an order requiring compliance with the subpoena.\n(2) United States district court jurisdiction. As provided by section 1379D(c)(2) of the Safety and Soundness Act (12 U.S.C. 4641(c)(2)), the appropriate United States district court has the jurisdiction and power to order and to require compliance with any discovery subpoena issued under this part.\n(3) No stay; sanctions. The judicial enforcement of a discovery subpoena shall not operate as a stay of the proceedings, unless the presiding officer or the Director orders a stay of such duration as the presiding officer or Director may find reasonable and in the best interest of the parties or as justice may require. A party's right to seek judicial enforcement of a subpoena shall not in any manner limit the sanctions that may be imposed by the presiding officer or Director against a party who fails to produce or induces another to fail to produce subpoenaed documents.",
+      "images": []
+    },
+    {
+      "id": "1209.31",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.31 Document discovery subpoenas to non-parties.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rules—(1) Application for subpoena. As provided under this part, any party may apply to the presiding officer for the issuance of a document discovery subpoena addressed to any person who is not a party to the proceeding. The application must contain the proposed document subpoena, and a brief statement of facts demonstrating that the documents are materially relevant to the charges and issues presented in the proceeding and the reasonableness of the scope of the document request. The subpoenaing party shall specify a reasonable time, place, and manner for production in response to the subpoena, and state its unequivocal intention to pay for the production of the documents as provided in this part.\n(2) Service of subpoena. A party shall apply for a document subpoena under this section only within the time period during which such party could serve a discovery request under § 1209.30 of this part. The party obtaining the document subpoena is responsible for serving it on the subpoenaed person and for serving copies on all other parties. Document subpoenas may be served in the District of Columbia, or any State, Territory, possession, or other place subject to the jurisdiction of the United States, or as otherwise provided by law.\n(3) Presiding officer's discretion. The presiding officer shall issue promptly any document subpoena applied for under this section subject to the application conditions set forth in this section and his or her discretion. If the presiding officer determines that the application does not set forth a valid basis for the issuance of the requested document subpoena, or that any of its terms are unreasonable, oppressive, excessive in scope, unduly burdensome, or otherwise objectionable under § 1209.29(b), he may refuse to issue the requested document subpoena or may issue it in a modified form upon such additional conditions as may be determined by the presiding officer.\n(b) Motion to quash or modify—(1) Limited appearance. Any non-party to a pending proceeding to whom a document subpoena is directed may enter a limited appearance, through a representative or on his or her own behalf, before the presiding officer to file with the presiding officer a motion to quash or modify such subpoena, accompanied by a statement of the basis for quashing or modifying the subpoena.\n(2) Objections. Any motion to quash or modify a document subpoena must be filed on the same basis, including the assertion of any privileges, upon which a party could object to a discovery document request under § 1209.30 and during the same time limits during which such an objection could be filed.\n(3) Responses and replies. The party who obtained the subpoena may respond to such motion within 10 days of service of the motion; the response shall be served on the non-party in accordance with this part. Absent express leave of the presiding officer, no other party may respond to the non-party's motion. The non-party may file a reply within five days of service of a response.\n(4) No stay. A non-party's right to seek to quash or modify a document subpoena shall not stay the proceeding, or limit in any manner the sanctions that may be imposed by the presiding officer against a party who induces another to fail to produce any such subpoenaed documents. No party may rely upon the pendency of a non-party's motion to quash or modify a document subpoena to excuse performance of any action required of that party under this part.\n(c) Enforcing document subpoenas to non-parties—(1) Application for enforcement of subpoena. If a non-party fails to comply with any subpoena issued pursuant to this section or with any order of the presiding officer that directs compliance with all or any portion of a document subpoena issued pursuant to this section, the subpoenaing party or any other aggrieved party to the proceeding may, to the extent authorized by section 1379D(c) of the Safety and Soundness Act (12 U.S.C. 4641(c)), apply to an appropriate United States district court for an order requiring compliance with the subpoena.\n(2) No stay. A party's right to seek district court enforcement of a non-party document production subpoena under this section shall not automatically stay an enforcement proceeding under of the Safety and Soundness Act.\n(3) Sanctions. A party's right to seek district court enforcement of a non-party document subpoena shall in no way limit the sanctions that may be imposed by the presiding officer on a party who induces another to fail to comply with any subpoena issued under this section.",
+      "images": []
+    },
+    {
+      "id": "1209.32",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.32 Deposition of witness unavailable for hearing.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rules. (1) If a witness will not be available for the hearing, a party desiring to preserve that witness's testimony for the record may apply to the presiding officer in accordance with the procedures set forth in paragraph (a)(2) of this section for the issuance of a subpoena or subpoena duces tecum requiring attendance of the witness at a deposition for the purpose of preserving that witness's testimony. The presiding officer may issue a deposition subpoena under this section upon a showing that:\n(i) The witness will be unable to attend or may be prevented from attending the testimonial phase of the hearing because of age, sickness, or infirmity, or will be otherwise unavailable;\n(ii) The subpoenaing party did not cause or contribute to the unavailability of the witness for the hearing;\n(iii) The witness has personal knowledge and the testimony is reasonably expected to be materially relevant to claims, defenses, or matters determined to be at issue in the proceeding; and\n(iv) Taking the deposition will not result in any undue burden to any other party and will not cause undue delay of the proceeding.\n(2) The application must contain a proposed deposition subpoena and a brief statement of the reasons for the issuance of the subpoena. The subpoena must name the witness whose deposition is to be taken and specify the time and place for taking the deposition. A deposition subpoena may require the witness to be deposed anywhere within the United States, or its Territories and possessions, in which that witness resides or has a regular place of employment or such other convenient place as the presiding officer shall fix.\n(3) Subpoenas must be issued promptly upon request, unless the presiding officer determines that the request fails to set forth a valid basis under this section for its issuance. Before making a determination that there is no valid basis for issuing the subpoena, the presiding officer shall require a written response from the party requesting the subpoena or require attendance at a conference to determine whether there is a valid basis upon which to issue the requested subpoena.\n(4) The party obtaining a deposition subpoena is responsible for serving it on the witness and for serving copies on all parties. Unless the presiding officer orders otherwise, no deposition under this section shall be taken on fewer than 10 days' notice to the witness and all parties. Deposition subpoenas may be served anywhere within the United States or its Territories and possessions, or on any person doing business anywhere within the United States or its Territories and possessions, or as otherwise permitted by law.\n(b) Objections to deposition subpoenas. (1) The witness and any party who has not had an opportunity to oppose a deposition subpoena issued under this section may file a motion with the presiding officer under § 1209.28 of this part to quash or modify the subpoena prior to the time for compliance specified in the subpoena, but not more than 10 days after service of the subpoena.\n(2) A statement of the basis for the motion to quash or modify a subpoena issued under this section must accompany the motion. The motion must be served on all parties.\n(c) Procedure upon deposition. (1) Each witness testifying pursuant to a deposition subpoena must be duly sworn and each party shall have the right to examine the witness. Objections to questions or documents must be in short form, stating the grounds for the objection. Failure to object to questions or documents is not deemed a waiver except where the ground for objection might have been avoided if the objection had been presented timely. All questions, answers, and objections must be recorded and transcribed. Videotaped depositions must be transcribed for the record; copies and transcriptions must be supplied to each party.\n(2) Any party may move before the presiding officer for an order compelling the witness to answer any questions the witness has refused to answer or submit any evidence that, during the deposition, the witness has refused to submit.\n(3) The deposition transcript must be subscribed by the witness, unless the parties and the witness, by stipulation, have waived the signing, or the witness is ill, cannot be found, or has refused to sign. If the deposition is not subscribed by the witness, the court reporter taking the deposition shall certify that the transcript is a true and complete transcript of the deposition.\n(d) Enforcing subpoenas. If a subpoenaed person fails to comply with any subpoena issued pursuant to this section or with any order of the presiding officer made upon motion under paragraph (c)(2) of this section, the subpoenaing party or other aggrieved party may, to the extent authorized by section 1379D(c) of the Safety and Soundness Act (12 U.S.C. 4641(c)), apply to an appropriate United States district court for an order requiring compliance with the portions of the subpoena that the presiding officer has ordered enforced. A party's right to seek court enforcement of a deposition subpoena in no way limits the sanctions that may be imposed by the presiding officer on a party who fails to comply with or induces a failure to comply with a subpoena issued under this section.",
+      "images": []
+    },
+    {
+      "id": "1209.33",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.33 Interlocutory review.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rule. The Director may review a ruling of the presiding officer prior to the certification of the record to the Director only in accordance with the procedures set forth in this section.\n(b) Scope of review. The Director may exercise interlocutory review of a ruling of the presiding officer if the Director finds that:\n(1) The ruling involves a controlling question of law or policy as to which substantial grounds exist for a difference of opinion;\n(2) Immediate review of the ruling may materially advance the ultimate termination of the proceeding;\n(3) Subsequent modification of the ruling at the conclusion of the proceeding would be an inadequate remedy; or\n(4) Subsequent modification of the ruling would cause unusual delay or expense.\n(c) Procedure. Any motion for interlocutory review shall be filed by a party with the presiding officer within 10 days of his or her ruling. Upon the expiration of the time for filing all responses, the presiding officer shall refer the matter to the Director for final disposition. In referring the matter to the Director, the presiding officer may indicate agreement or disagreement with the asserted grounds for interlocutory review of the ruling in question.\n(d) Suspension of proceeding. Neither a request for interlocutory review nor any disposition of such a request by the Director under this section suspends or stays the proceeding unless otherwise ordered by the presiding officer or the Director.",
+      "images": []
+    },
+    {
+      "id": "1209.34",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.34 Summary disposition.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) In general. The presiding officer shall recommend that the Director issue a final order granting a motion for summary disposition if the undisputed pleaded facts, admissions, affidavits, stipulations, documentary evidence, matters as to which official notice may be taken, and any other evidentiary materials properly submitted in connection with a motion for summary disposition show that:\n(1) There is no genuine issue as to any material fact; and\n(2) The movant is entitled to a decision in its favor as a matter of law.\n(b) Filing of motions and responses. (1) Any party who believes there is no genuine issue of material fact to be determined and that such party is entitled to a decision as a matter of law may move at any time for summary disposition in its favor of all or any part of the proceeding. Any party, within 30 days after service of such motion or within such time period as allowed by the presiding officer, may file a response to such motion.\n(2) A motion for summary disposition must be accompanied by a statement of material facts as to which the movant contends there is no genuine issue. Such motion must be supported by documentary evidence, which may take the form of admissions in pleadings, stipulations, depositions, investigatory depositions, transcripts, affidavits, and any other evidentiary materials that the movant contends support its position. The motion must also be accompanied by a brief containing the points and authorities in support of the contention of the movant. Any party opposing a motion for summary disposition must file a statement setting forth those material facts as to which the party contends a genuine dispute exists. Such opposition must be supported by evidence of the same type as that submitted with the motion for summary disposition and a brief containing the points and authorities in support of the contention that summary disposition would be inappropriate.\n(c) Hearing on motion. At the request of any party or on his or her own motion, the presiding officer may hear oral argument on the motion for summary disposition.\n(d) Decision on motion. Following receipt of a motion for summary disposition and all responses thereto, the presiding officer shall determine whether the movant is entitled to summary disposition. If the presiding officer determines that summary disposition is warranted, the presiding officer shall submit a recommended decision to that effect to the Director, under § 1209.53. If the presiding officer finds that the moving party is not entitled to summary disposition, the presiding officer shall make a ruling denying the motion.",
+      "images": []
+    },
+    {
+      "id": "1209.35",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.35 Partial summary disposition.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "If the presiding officer determines that a party is entitled to summary disposition as to certain claims only, he shall defer submitting a recommended decision to the Director as to those claims. A hearing on the remaining issues must be ordered. Those claims for which the presiding officer has determined that summary disposition is warranted will be addressed in the recommended decision filed at the conclusion of the hearing.",
+      "images": []
+    },
+    {
+      "id": "1209.36",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.36 Scheduling and pre-hearing conferences.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Scheduling conference. After service of a notice of charges commencing a proceeding under this part, the presiding officer shall order the representative(s) of record for each party, and any party not so represented who is appearing pro se, to meet in person or to confer by telephone at a specified time within 30 days of service of such notice for the purpose of setting the time and place of the testimonial hearing on the record to be held within the District of Columbia and scheduling the course and conduct of the proceeding (the “scheduling conference”). The identification of potential witnesses, the time for and manner of discovery, and the exchange of any pre-hearing materials including witness lists, statements of issues, stipulations, exhibits, and any other materials also may be determined at the scheduling conference.\n(b) Pre-hearing conferences. The presiding officer may, in addition to the scheduling conference, on his or her own motion or at the request of any party, direct representatives for the parties to meet with (in person or by telephone) at a pre-hearing conference to address any or all of the following:\n(1) Simplification and clarification of the issues;\n(2) Stipulations, admissions of fact and the contents, authenticity and admissibility into evidence of documents;\n(3) Matters of which official notice may be taken;\n(4) Limitation of the number of witnesses;\n(5) Summary disposition of any or all issues;\n(6) Resolution of discovery issues or disputes;\n(7) Amendments to pleadings; and\n(8) Such other matters as may aid in the orderly disposition of the proceeding.\n(c) Transcript. The presiding officer, in his or her discretion, may require that a scheduling or pre-hearing conference be recorded by a court reporter. Any transcript of the conference and any materials filed, including orders, become part of the record of the proceeding. A party may obtain a copy of a transcript at such party's expense.\n(d) Scheduling or pre-hearing orders. Within a reasonable time following the conclusion of the scheduling conference or any pre-hearing conference, the presiding officer shall serve on each party an order setting forth any agreements reached and any procedural determinations made.",
+      "images": []
+    },
+    {
+      "id": "1209.37",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.37 Pre-hearing submissions.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General. Within the time set by the presiding officer, but in no case later than 10 days before the start of the hearing, each party shall serve on every other party the serving party's:\n(1) Pre-hearing statement;\n(2) Final list of witnesses to be called to testify at the hearing, including name and address of each witness, and a short summary of the expected testimony of each witness;\n(3) List of the exhibits to be introduced at the hearing along with a copy of each exhibit; and\n(4) Stipulations of fact, if any.\n(b) Effect of failure to comply. No witness may testify and no exhibit may be introduced at the hearing that is not listed in the pre-hearing submissions pursuant to paragraph (a) of this section, except for good cause shown.",
+      "images": []
+    },
+    {
+      "id": "1209.38",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.38 Hearing subpoenas.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Issuance. (1) Upon application of a party to the presiding officer showing relevance and reasonableness of scope of the testimony or other evidence sought, the presiding officer may issue a subpoena or a subpoena duces tecum requiring the attendance of a witness at the hearing or the production of documentary or physical evidence at such hearing. The application for a hearing subpoena must also contain a proposed subpoena specifying the attendance of a witness or the production of evidence from any place within the United States or its territories and possessions, or as otherwise provided by law, at the designated place where the hearing is being conducted. The party making the application shall serve a copy of the application and the proposed subpoena on every other party.\n(2) A party may apply for a hearing subpoena at any time before the commencement of or during a hearing. During a hearing, a party may make an application for a subpoena orally on the record before the presiding officer.\n(3) The presiding officer shall promptly issue any hearing subpoena applied for under this section; except that, if the presiding officer determines that the application does not set forth a valid basis for the issuance of the subpoena, or that any of its terms are unreasonable, oppressive, excessive in scope, or unduly burdensome, he may refuse to issue the subpoena or may issue the subpoena in a modified form upon any conditions consistent with subpart C of this part. Upon issuance by the presiding officer, the party making the application shall serve the subpoena on the person named in the subpoena and on each party.\n(b) Motion to quash or modify. (1) Any person to whom a hearing subpoena is directed or any party may file a motion to quash or modify such subpoena, accompanied by a statement of the basis for quashing or modifying the subpoena. The movant must serve the motion on each party and on the person named in the subpoena. Any party may respond to the motion within 10 days of service of the motion.\n(2) Any motion to quash or modify a hearing subpoena must be filed prior to the time specified in the subpoena for compliance, but no more than 10 days after the date of service of the subpoena upon the movant.\n(c) Enforcing subpoenas. If a subpoenaed person fails to comply with any subpoena issued pursuant to this section or any order of the presiding officer that directs compliance with all or any portion of a hearing subpoena, the subpoenaing party or any other aggrieved party may seek enforcement of the subpoena pursuant to § 1209.31. A party's right to seek court enforcement of a hearing subpoena shall in no way limit the sanctions that may be imposed by the presiding officer on a party who induces a failure to comply with subpoenas issued under this section.",
+      "images": []
+    },
+    {
+      "id": "1209.50",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.50 Conduct of hearings.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rules. (1) Conduct. Hearings shall be conducted in accordance with chapter 5 of title 5 and other applicable law and so as to provide a fair and expeditious presentation of the relevant disputed issues. Except as limited by this subpart, each party has the right to present its case or defense by oral and documentary evidence and to conduct such cross examination as may be required for full disclosure of the facts.\n(2) Order of hearing. FHFA counsel of record shall present its case-in-chief first, unless otherwise ordered by the presiding officer or unless otherwise expressly specified by law or regulation. FHFA counsel of record shall be the first party to present an opening statement and a closing statement and may make a rebuttal statement after the respondent's closing statement. If there are multiple respondents, respondents may agree among themselves as to the order of presentation of their cases, but if they do not agree, the presiding officer shall fix the order.\n(3) Examination of witnesses. Only one representative for each party may conduct an examination of a witness, except that in the case of extensive direct examination, the presiding officer may permit more than one representative for the party presenting the witness to conduct the examination. A party may have one representative conduct the direct examination and another representative conduct re-direct examination of a witness, or may have one representative conduct the cross examination of a witness and another representative conduct the re-cross examination of a witness.\n(4) Stipulations. Unless the presiding officer directs otherwise, all documents that the parties have stipulated as admissible shall be admitted into evidence upon commencement of the hearing.\n(b) Transcript. The hearing shall be recorded and transcribed. The transcript shall be made available to any party upon payment of the cost thereof. The presiding officer shall have authority to order the record corrected, either upon motion to correct, upon stipulation of the parties, or following notice to the parties upon the presiding officer's own motion.",
+      "images": []
+    },
+    {
+      "id": "1209.51",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.51 Evidence.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Admissibility. (1) Except as is otherwise set forth in this section, relevant, material, and reliable evidence that is not unduly repetitive is admissible to the fullest extent authorized by the Administrative Procedure Act (5 U.S.C. 552 et seq.) and other applicable law.\n(2) Evidence that would be admissible under the Federal Rules of Evidence is admissible in a proceeding conducted pursuant to subpart C of this part.\n(3) Evidence that would be inadmissible under the Federal Rules of Evidence may not be deemed or ruled to be inadmissible in a proceeding conducted pursuant to subpart C of this part if such evidence is relevant, material, probative and reliable, and not unduly repetitive.\n(b) Official notice. (1) Official notice may be taken of any material fact that may be judicially noticed by a United States district court and of any materially relevant information in the official public records of any Federal or State government agency.\n(2) All matters officially noticed by the presiding officer or the Director shall appear on the record.\n(3) If official notice is requested of any material fact, the parties, upon timely request, shall be afforded an opportunity to object.\n(c) Documents. (1) A duplicate copy of a document is admissible to the same extent as the original, unless a genuine issue is raised as to whether the copy is in some material respect not a true and legible copy of the original.\n(2) Subject to the requirements of paragraph (a)(1) of this section, any document, including a report of examination, oversight activity, inspection, or visitation prepared by FHFA or by another Federal or State financial institution's regulatory agency, is admissible either with or without a sponsoring witness.\n(3) Witnesses may use existing or newly created charts, exhibits, calendars, calculations, outlines, or other graphic material to summarize, illustrate, or simplify the presentation of testimony. Such materials may, subject to the presiding officer's discretion, be used with or without being admitted into evidence.\n(d) Objections. (1) Objections to the admissibility of evidence must be timely made and rulings on all objections must appear in the record.\n(2) When an objection to a question or line of questioning is sustained, the examining representative of record may make a specific proffer on the record of what he or she expected to prove by the expected testimony of the witness. The proffer may be by representation of the representative or by direct interrogation of the witness.\n(3) The presiding officer shall retain rejected exhibits, adequately marked for identification, for the record and transmit such exhibits to the Director.\n(4) Failure to object to admission of evidence or to any ruling constitutes a waiver of the objection.\n(e) Stipulations. The parties may stipulate as to any relevant matters of fact or the authentication of any document to be admitted into evidence. Such stipulations must be received in evidence at a hearing, are binding on the parties with respect to the matters stipulated, and shall be made part of the record.\n(f) Depositions of unavailable witnesses. (1) If a witness is unavailable to testify at a hearing and that witness has testified in a deposition in accordance with § 1209.32, a party may offer as evidence all or any part of the transcript of the deposition, including deposition exhibits, if any.\n(2) Such deposition transcript is admissible to the same extent that testimony would have been admissible had that person testified at the hearing, provided that if a witness refused to answer proper questions during the deposition the presiding officer may, on that basis, limit the admissibility of the deposition in any manner that justice requires.\n(3) Only those portions of a deposition or related exhibits received in evidence at the hearing in accordance with this section shall constitute a part of the record.",
+      "images": []
+    },
+    {
+      "id": "1209.52",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.52 Post-hearing filings.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Proposed findings and conclusions and supporting briefs. (1) Using the same method of service for each party, the presiding officer shall serve notice upon each party that the certified transcript, together with all hearing exhibits and exhibits introduced but not admitted into evidence at the hearing, has been filed with the presiding officer. Any party may file with the presiding officer proposed findings of fact, proposed conclusions of law, and a proposed order within 30 days after the parties have received notice that the transcript has been filed with the presiding officer, unless otherwise ordered by the presiding officer.\n(2) Proposed findings and conclusions must be supported by citation to any relevant authorities and by page and line references to any relevant portions of the record. A post-hearing brief may be filed in support of proposed findings and conclusions, either as part of the same document or in a separate document.\n(3) A party is deemed to have waived any issue not raised in proposed findings or conclusions timely filed by that party.\n(b) Reply briefs. Reply briefs may be filed within 15 days after the date on which the parties' proposed findings and conclusions and proposed order are due. Reply briefs shall be limited strictly to responding to new matters, issues, or arguments raised by another party in papers filed in the proceeding. A party who has not filed proposed findings of fact and conclusions of law or a post-hearing brief may not file a reply brief.\n(c) Simultaneous filing required. The presiding officer shall not order the filing by any party of any brief or reply brief supporting proposed findings and conclusions in advance of the other party's filing of its brief.",
+      "images": []
+    },
+    {
+      "id": "1209.53",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.53 Recommended decision and filing of record.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Filing of recommended decision and record. Within 45 days after expiration of the time allowed for filing reply briefs under § 1209.52(b), the presiding officer shall file with and certify to the Director, for decision, the record of the proceeding. The record must include the presiding officer's recommended decision, recommended findings of fact and conclusions of law, and proposed order; all pre-hearing and hearing transcripts, exhibits and rulings; and the motions, briefs, memoranda, and other supporting papers filed in connection with the hearing. The presiding officer shall serve upon each party the recommended decision, recommended findings and conclusions, and proposed order.\n(b) Filing of index. At the same time the presiding officer files with and certifies to the Director, for final determination, the record of the proceeding, the presiding officer shall furnish to the Director a certified index of the entire record of the proceeding. The certified index shall include, at a minimum, an entry for each paper, document or motion filed with the presiding officer in the proceeding, the date of the filing, and the identity of the filer. The certified index shall also include an exhibit index containing, at a minimum, an entry consisting of exhibit number and title or description for: each exhibit introduced and admitted into evidence at the hearing; each exhibit introduced but not admitted into evidence at the hearing; each exhibit introduced and admitted into evidence after the completion of the hearing; and each exhibit introduced but not admitted into evidence after the completion of the hearing.",
+      "images": []
+    },
+    {
+      "id": "1209.54",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.54 Exceptions to recommended decision.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Filing exceptions. Within 30 days after service of the recommended decision, recommended findings and conclusions, and proposed order under § 1209.53, a party may file with the Director written exceptions to the presiding officer's recommended decision, recommended findings and conclusions, and proposed order; to the admission or exclusion of evidence; or to the failure of the presiding officer to make a ruling proposed by a party. A supporting brief may be filed at the time the exceptions are filed, either as part of the same document or in a separate document.\n(b) Effect of failure to file or raise exceptions. (1) Failure of a party to file exceptions to those matters specified in paragraph (a) of this section within the time prescribed is deemed a waiver of objection thereto.\n(2) No exception need be considered by the Director if the party taking exception had an opportunity to raise the same objection, issue, or argument before the presiding officer and failed to do so.\n(c) Contents. (1) All exceptions and briefs in support of such exceptions must be confined to the particular matters in or omissions from the presiding officer's recommendations to which that party takes exception.\n(2) All exceptions and briefs in support of exceptions must set forth page or paragraph references to the specific parts of the presiding officer's recommendations to which exception is taken, the page or paragraph references to those portions of the record relied upon to support each exception, and the legal authority relied upon to support each exception. Exceptions and briefs in support shall not exceed a total of 30 pages, except by leave of the Director on motion.\n(3) One reply brief may be submitted by each party opposing the exceptions within 10 days of service of exceptions and briefs in support of exceptions. Reply briefs shall not exceed 15 pages, except by leave of the Director on motion.",
+      "images": []
+    },
+    {
+      "id": "1209.55",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.55 Review by Director.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Notice of submission to the Director. When the Director determines that the record in the proceeding is complete, the Director shall serve notice upon the parties that the case has been submitted to the Director for final decision.\n(b) Oral argument before the Director. Upon the initiative of the Director or on the written request of any party filed with the Director within the time for filing exceptions, the Director may order and hear oral argument on the recommended findings, conclusions, decision and order of the presiding officer. A written request by a party must show good cause for oral argument and state reasons why arguments cannot be presented adequately in writing. A denial of a request for oral argument may be set forth in the Director's final decision. Oral argument before the Director must be transcribed.\n(c) Director's final decision and order. (1) Decisional employees may advise and assist the Director in the consideration and disposition of the case. The final decision of the Director will be based upon review of the entire record of the proceeding, except that the Director may limit the issues to be reviewed to those findings and conclusions to which opposing arguments or exceptions have been filed by the parties.\n(2) The Director shall render a final decision and issue an appropriate order within 90 days after notification to the parties that the case has been submitted for final decision, unless the Director orders that the action or any aspect thereof be remanded to the presiding officer for further proceedings. Copies of the final decision including findings of fact and an appropriate order of the Director shall be served upon each party to the proceeding and as otherwise required by statute.\n(3) The Director may modify, terminate, or set aside an order in accordance with section 1373(b)(2) of the Safety and Soundness Act (12 U.S.C. 4633(b)(2)).",
+      "images": []
+    },
+    {
+      "id": "1209.56",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.56 Exhaustion of administrative remedies.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "To exhaust administrative remedies as to any issue on which a party disagrees with the presiding officer's recommendations, a party must file exceptions with the Director under § 1209.54 of this part. A party must exhaust administrative remedies as a precondition to seeking judicial review of any final decision and order issued under this part.",
+      "images": []
+    },
+    {
+      "id": "1209.57",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.57 Judicial review; no automatic stay.",
+      "subpart": {
+        "id": "C",
+        "heading": "Subpart C—Rules of Practice and Procedure"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Judicial review. Judicial review of any final order of the Director shall be exclusively as provided by section 1374 of the Safety and Soundness Act (12 U.S.C. 4634).\n(b) No automatic stay. Commencement of proceedings for judicial review of a final decision and order of the Director may not, unless specifically ordered by the Director or a reviewing court, operate as a stay of any order issued by the Director. The Director may, in his or her discretion and on such terms as he finds just, stay the effectiveness of all or any part of an order of the Director pending a final decision on a petition for review of that order.",
+      "images": []
+    },
+    {
+      "id": "1209.70",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.70 Scope.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Parties and Representational Practice Before the Federal Housing Finance Agency; Standards of Conduct"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Subpart D of this part contains rules governing practice by parties or their representatives before FHFA. This subpart addresses the imposition of sanctions by the presiding officer or the Director against parties or their representatives in an adjudicatory proceeding under this part. This subpart also covers other disciplinary sanctions—censure, suspension, or disbarment—against individuals who appear before FHFA in a representational capacity either in an adjudicatory proceeding under this part or in any other matters connected with presentations to FHFA relating to a client's or other principal's rights, privileges, or liabilities. This representation includes, but is not limited to, the practice of attorneys and accountants. Employees of FHFA are not subject to disciplinary proceedings under this subpart.",
+      "images": []
+    },
+    {
+      "id": "1209.71",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.71 Definitions.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Parties and Representational Practice Before the Federal Housing Finance Agency; Standards of Conduct"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Practice before FHFA for the purposes of subpart D of this part, includes, but is not limited to, transacting any business with FHFA as counsel of record, representative, or agent for any other person, unless the Director orders otherwise. Practice before FHFA also includes the preparation of any statement, opinion, or other paper by a counsel, representative or agent that is filed with FHFA in any certification, notification, application, report, or other document, with the consent of such counsel, representative, or agent. Practice before FHFA does not include work prepared for a regulated entity or entity-affiliated party solely at the request of such party for use in the ordinary course of its business.",
+      "images": []
+    },
+    {
+      "id": "1209.72",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.72 Appearance and practice in adjudicatory proceedings.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Parties and Representational Practice Before the Federal Housing Finance Agency; Standards of Conduct"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Appearance before FHFA or a presiding officer—(1) By attorneys. A party may be represented by an attorney who is a member in good standing of the bar of the highest court of any State, commonwealth, possession or territory of the United States, or the District of Columbia, and who is not currently suspended or disbarred from practice before FHFA.\n(2) By non-attorneys. An individual may appear on his or her own behalf, pro se. A member of a partnership may represent the partnership and a duly authorized officer, director, employee, or other agent of any corporation or other entity not specifically listed herein may represent such corporation or other entity; provided that such officer, director, employee, or other agent is not currently suspended or disbarred from practice before FHFA. A duly authorized officer or employee of any Government unit, agency, or authority may represent that unit, agency, or authority.\n(b) Notice of appearance. Any person appearing in a representative capacity on behalf of a party, including FHFA, shall execute and file a notice of appearance with the presiding officer at or before the time such person submits papers or otherwise appears on behalf of a party in the adjudicatory proceeding. Such notice of appearance shall include a written declaration that the individual is currently qualified as provided in paragraph (a)(1) or (a)(2) of this section and is authorized to represent the particular party. By filing a notice of appearance on behalf of a party in an adjudicatory proceeding, the representative thereby agrees and represents that he is authorized to accept service on behalf of the represented party and that, in the event of withdrawal from representation, he or she will, if required by the presiding officer, continue to accept service until a new representative has filed a notice of appearance or until the represented party indicates that he or she will proceed on a pro se basis. Unless the representative filing the notice is an attorney, the notice of appearance shall also be executed by the person represented or, if the person is not an individual, by the chief executive officer, or duly authorized officer of that person.",
+      "images": []
+    },
+    {
+      "id": "1209.73",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.73 Conflicts of interest.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Parties and Representational Practice Before the Federal Housing Finance Agency; Standards of Conduct"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Conflict of interest in representation. No representative shall represent another person in an adjudicatory proceeding if it reasonably appears that such representation may be limited materially by that representative's responsibilities to a third person or by that representative's own interests. The presiding officer may take corrective measures at any stage of a proceeding to cure a conflict of interest in representation, including the issuance of an order limiting the scope of representation or disqualifying an individual from appearing in a representative capacity for the duration of the proceeding.\n(b) Certification and waiver. If any person appearing as counsel or other representative represents two or more parties to an adjudicatory proceeding, or also represents a non-party on a matter relevant to an issue in the proceeding, that representative must certify in writing at the time of filing the notice of appearance required by § 1209.72 of this part as follows:\n(1) That the representative has personally and fully discussed the possibility of conflicts of interest with each affected party and non-party; and\n(2) That each affected party and non-party waives any right it might otherwise have had to assert any known conflicts of interest or to assert any non-material conflicts of interest during the course of the proceeding.",
+      "images": []
+    },
+    {
+      "id": "1209.74",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.74 Sanctions.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Parties and Representational Practice Before the Federal Housing Finance Agency; Standards of Conduct"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) General rule. Appropriate sanctions may be imposed during the course of any proceeding when any party or representative of record has acted or failed to act in a manner required by applicable statute, regulation, or order, and that act or failure to act:\n(1) Constitutes contemptuous conduct, which includes dilatory, obstructionist, egregious, contumacious, unethical, or other improper conduct at any phase of any proceeding, hearing, or appearance before a presiding officer or the Director;\n(2) Has caused some other party material and substantive injury, including, but not limited to, incurring expenses including attorney's fees or experiencing prejudicial delay;\n(3) Is a clear and unexcused violation of an applicable statute, regulation, or order; or\n(4) Has delayed the proceeding unduly.\n(b) Sanctions. Sanctions that may be imposed include, but are not limited to, any one or more of the following:\n(1) Issuing an order against a party;\n(2) Rejecting or striking any testimony or documentary evidence offered, or other papers filed, by the party;\n(3) Precluding the party from contesting specific issues or findings;\n(4) Precluding the party from offering certain evidence or from challenging or contesting certain evidence offered by another party;\n(5) Precluding the party from making a late filing or conditioning a late filing on any terms that may be just; or\n(6) Assessing reasonable expenses, including attorney's fees, incurred by any other party as a result of the improper action or failure to act.\n(c) Procedure for imposition of sanctions. (1) The presiding officer, on the motion of any party, or on his or her own motion, and after such notice and responses as may be directed by the presiding officer, may impose any sanction authorized by this section. The presiding officer shall submit to the Director for final ruling any sanction that would result in a final order that terminates the case on the merits or is otherwise dispositive of the case.\n(2) Except as provided in paragraph (d) of this section, no sanction authorized by this section, other than refusing to accept late papers, shall be imposed without prior notice to all parties and an opportunity for any representative or party against whom sanctions may be imposed to be heard. The presiding officer shall determine and direct the appropriate notice and form for such opportunity to be heard. The opportunity to be heard may be limited to an opportunity to respond verbally immediately after the act or inaction in question is noted by the presiding officer.\n(3) For purposes of interlocutory review, motions for the imposition of sanctions by any party and the imposition of sanctions shall be treated the same as motions for any other ruling by the presiding officer.\n(4) Nothing in this section shall be read to preclude the presiding officer or the Director from taking any other action or imposing any other restriction or sanction authorized by any applicable statute or regulation.\n(d) Sanctions for contemptuous conduct. If, during the course of any proceeding, a presiding officer finds any representative or any individual representing themself to have engaged in contemptuous conduct, the presiding officer may summarily suspend that individual from participating in that or any related proceeding or impose any other appropriate sanction.",
+      "images": []
+    },
+    {
+      "id": "1209.75",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.75 Censure, suspension, disbarment, and reinstatement.",
+      "subpart": {
+        "id": "D",
+        "heading": "Subpart D—Parties and Representational Practice Before the Federal Housing Finance Agency; Standards of Conduct"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Discretionary censure, suspension, and disbarment. (1) The Director may censure any individual who practices or attempts to practice before FHFA or suspend or revoke the privilege to appear or practice before FHFA of such individual if, after notice of and opportunity for hearing in the matter, that individual is found by the Director—\n(i) Not to possess the requisite qualifications or competence to represent others;\n(ii) To be seriously lacking in character or integrity or to have engaged in material unethical or improper professional conduct;\n(iii) To have caused unfair and material injury or prejudice to another party, such as prejudicial delay or unnecessary expenses including attorney's fees;\n(iv) To have engaged in, or aided and abetted, a material and knowing violation of the Safety and Soundness Act, the Federal Home Loan Mortgage Corporation Act, the Federal National Mortgage Association Charter Act, or the rules or regulations issued under those statutes, or any other applicable law or regulation;\n(v) To have engaged in contemptuous conduct before FHFA;\n(vi) With intent to defraud in any manner, to have willfully and knowingly deceived, misled, or threatened any client or prospective client; or\n(vii) Within the last 10 years, to have been convicted of an offense involving moral turpitude, dishonesty, or breach of trust, if the conviction has not been reversed on appeal. A conviction within the meaning of this paragraph shall be deemed to have occurred when the convicting court enters its judgment or order, regardless of whether an appeal is pending or could be taken and includes a judgment or an order on a plea of nolo contendere or on consent, regardless of whether a violation is admitted in the consent.\n(2) Suspension or revocation on the grounds set forth in paragraphs (a)(1)(ii) through (vii) of this section shall only be ordered upon a further finding that the individual's conduct or character was sufficiently egregious as to justify suspension or revocation. Suspension or disbarment under this paragraph shall continue until the applicant has been reinstated by the Director for good cause shown or until, in the case of a suspension, the suspension period has expired.\n(3) If the final order against the respondent is for censure, the individual may be permitted to practice before FHFA, but such individual's future representations may be subject to conditions designed to promote high standards of conduct. If a written letter of censure is issued, a copy will be maintained in FHFA's files.\n(b) Mandatory suspension and disbarment. (1) Any counsel who has been and remains suspended or disbarred by a court of the United States or of any State, commonwealth, possession or territory of the United States, or the District of Columbia; any accountant or other licensed expert whose license to practice has been revoked in any State, commonwealth, possession or territory of the United States, or the District of Columbia; any person who has been and remains suspended or barred from practice by or before the Department of Housing and Urban Development, the Office of the Comptroller of the Currency, the Board of Governors of the Federal Reserve System, the Office of Thrift Supervision, the Federal Deposit Insurance Corporation, the National Credit Union Administration, the Federal Housing Finance Board, the Farm Credit Administration, the Securities and Exchange Commission, or the Commodity Futures Trading Commission is also suspended automatically from appearing or practicing before FHFA. A disbarment or suspension within the meaning of this paragraph shall be deemed to have occurred when the disbarring or suspending agency or tribunal enters its judgment or order, regardless of whether an appeal is pending or could be taken and regardless of whether a violation is admitted in the consent.\n(2) A suspension or disbarment from practice before FHFA under paragraph (b)(1) of this section shall continue until the person suspended or disbarred is reinstated under paragraph (d)(2) of this section.\n(c) Notices to be filed. (1) Any individual appearing or practicing before FHFA who is the subject of an order, judgment, decree, or finding of the types set forth in paragraph (b)(1) of this section shall file promptly with the Director a copy thereof, together with any related opinion or statement of the agency or tribunal involved.\n(2) Any individual appearing or practicing before FHFA who is or within the last 10 years has been convicted of a felony or of a misdemeanor that resulted in a sentence of prison term or in a fine or restitution order totaling more than $5,000 promptly shall file a notice with the Director. The notice shall include a copy of the order imposing the sentence or fine, together with any related opinion or statement of the court involved.\n(d) Reinstatement. (1) Unless otherwise ordered by the Director, an application for reinstatement for good cause may be made in writing by a person suspended or disbarred under paragraph (a)(1) of this section at any time more than three years after the effective date of the suspension or disbarment and, thereafter, at any time more than one year after the person's most recent application for reinstatement. An applicant for reinstatement hereunder may, in the Director's sole discretion, be afforded a hearing.\n(2) An application for reinstatement for good cause by any person suspended or disbarred under paragraph (b)(1) of this section may be filed at any time, but not less than one year after the applicant's most recent application. An applicant for reinstatement for good cause hereunder may, in the Director's sole discretion, be afforded a hearing.\nIf, however, all the grounds for suspension or disbarment under paragraph (b)(1) of this section have been removed by a reversal of the order of suspension or disbarment or by termination of the underlying suspension or disbarment, any person suspended or disbarred under paragraph (b)(1) of this section may apply immediately for reinstatement and shall be reinstated by FHFA upon written application notifying FHFA that the grounds have been removed.\n(e) Conferences. (1) General rule. The FHFA counsel of record may confer with a proposed respondent concerning allegations of misconduct or other grounds for censure, disbarment, or suspension, regardless of whether a proceeding for censure, disbarment or suspension has been commenced. If a conference results in a stipulation in connection with a proceeding in which the individual is the respondent, the stipulation may be entered in the record at the request of either party to the proceeding.\n(2) Resignation or voluntary suspension. In order to avoid the institution of or a decision in a disbarment or suspension proceeding, a person who practices before FHFA may consent to censure, suspension, or disbarment from practice. At the discretion of the Director, the individual may be censured, suspended, or disbarred in accordance with the consent offered.\n(f) Hearings under this section. Hearings conducted under this section shall be conducted in substantially the same manner as other hearings under this part, except that in proceedings to terminate an existing FHFA suspension or disbarment order, the person seeking the termination of the order shall bear the burden of going forward with an application and with proof and that the Director may, in the Director's sole discretion, direct that any proceeding to terminate an existing suspension or disbarment by FHFA be limited to written submissions. All hearings held under this section shall be closed to the public unless the Director, on the Director's own motion or upon the request of a party, otherwise directs.",
+      "images": []
+    },
+    {
+      "id": "1209.80",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.80 Inflation adjustments.",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Civil Money Penalty Inflation Adjustments"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[90 FR 59965, Dec. 23, 2025]",
+      "text": "The maximum amount of each civil money penalty within FHFA's jurisdiction, as set by the Safety and Soundness Act and thereafter adjusted in accordance with the Inflation Adjustment Act, is as follows:\nTable 1 to § 1209.80\nU.S. Code citation | Description | Catch-up adjusted maximum penalty amount\n12 U.S.C. 4636(b)(1) | First Tier | $14,575\n12 U.S.C. 4636(b)(2) | Second Tier | 72,876\n12 U.S.C. 4636(b)(4) | Third Tier (Regulated Entity or Entity-Affiliated party) | 2,915,057\n12 U.S.C. 4585(b)(1) | Maximum penalty for failure described in section 1345(a)(1), for each day that the failure occurs | 145,754\n12 U.S.C. 4585(b)(2) | Maximum penalty for failure described in section 1345(a)(2), (3), or (4), for each day that the failure occurs | 72,876",
+      "images": []
+    },
+    {
+      "id": "1209.81",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.81 Applicability.",
+      "subpart": {
+        "id": "E",
+        "heading": "Subpart E—Civil Money Penalty Inflation Adjustments"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[90 FR 59965, Dec. 23, 2025]",
+      "text": "(a) Applicability to penalties under 12 U.S.C. 4636. The inflation adjustments set out in § 1209.80 for 12 U.S.C. 4636 shall apply to civil money penalties assessed in accordance with the provisions of the Safety and Soundness Act, 12 U.S.C. 4636, and subparts B and C of this part, for violations occurring on or after January 15, 2025.\n(b) Applicability to penalties under 12 U.S.C. 4585. The inflation adjustments set out in § 1209.80 for 12 U.S.C. 4585 shall apply to civil money penalties assessed under the provisions of the Safety and Soundness Act, 12 U.S.C. 4585 and subpart C of this part. The inflation adjusted maximum civil money penalty amounts shall apply to violations occurring on or after the effective date of this section.",
+      "images": []
+    },
+    {
+      "id": "1209.100",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.100 Scope.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Suspension or Removal of an Entity-Affiliated Party Charged With Felony"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Subpart F of this part applies to informal hearings afforded to any entity-affiliated party who has been suspended, removed, or prohibited from further participation in the business affairs of a regulated entity by a notice or order issued by the Director under section 1377(h) of the Safety and Soundness Act (12 U.S.C. 4636a(h)).",
+      "images": []
+    },
+    {
+      "id": "1209.101",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.101 Suspension, removal, or prohibition.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Suspension or Removal of an Entity-Affiliated Party Charged With Felony"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Notice of suspension or prohibition. (1) As provided by section 1377(h)(1) of the Safety and Soundness Act (12 U.S.C. 4636a(h)(1)), if an entity-affiliated party is charged in any information, indictment, or complaint, with the commission of or participation in a crime that involves dishonesty or breach of trust that is punishable by imprisonment for more than one year under State or Federal law, the Director may, if continued service or participation by such party may pose a threat to the regulated entity or impair public confidence in the regulated entity, by written notice served upon such party, suspend such party from office or prohibit such party from further participation in any manner in the conduct of the affairs of any regulated entity.\n(2) In accordance with section 1377(h)(1) of the Safety and Soundness Act (12 U.S.C. 4636a(h)(1)), the notice of suspension or prohibition is effective upon service. A copy of such notice will be served on the relevant regulated entity. The notice will state the basis for the suspension and the right of the party to request an informal hearing as provided in § 1209.102. The suspension or prohibition is to remain in effect until the information, indictment, or complaint is finally disposed of, or until terminated by the Director, or otherwise as provided in paragraph (c) of this section.\n(b) Order of removal or prohibition. As provided by section 1377(h)(2) of the Safety and Soundness Act (12 U.S.C. 4636a(h)(2)), at such time as a judgment of conviction is entered (or pretrial diversion or other plea bargain is agreed to) in connection with a crime as referred to above in paragraph (a) (the “conviction”), and the conviction is no longer subject to appellate review, the Director may, if continued service or participation by such party may pose a threat to the regulated entity or impair public confidence in the regulated entity, issue an order removing such party from office or prohibiting such party from further participation in any manner in the conduct of the affairs of the regulated entity without the prior written consent of the Director. A copy of such order will be served on the relevant regulated entity, at which time the entity-affiliated party shall immediately cease to be a director or officer of the regulated entity. The notice will state the basis for the removal or prohibition and the right of the party to request a hearing as provided in § 1209.102.\n(c) Effective period. Unless terminated by the Director, a notice of suspension or order of removal issued under section 1377(h)(1) or (2) of the Safety and Soundness Act (12 U.S.C. 4636a(h)(1), (2)) shall remain effective and outstanding until the completion of any informal hearing or appeal provided under section 1377(h)(4) of the Safety and Soundness Act (12 U.S.C. 4636a(h)(4)). The pendency of an informal hearing, if any, does not stay any notice of suspension or prohibition or order of removal or prohibition under subpart F of this part.\n(d) Effect of acquittal. As provided by section 1377(h)(2)(B)(ii) of the Safety and Soundness Act (12 U.S.C. 4636a(h)(2)(B)(ii)), a finding of not guilty or other disposition of the charge does not preclude the Director from instituting removal, suspension, or prohibition proceedings under section 1377(a) or (b) of the Safety and Soundness Act (12 U.S.C. 4636a(a), (b)).\n(e) Preservation of authority. Action by the Director under section 1377(h) of the Safety and Soundness Act (12 U.S.C. 4636a(h)), shall not be deemed as a predicate or a bar to any other regulatory, supervisory, or enforcement action under the Safety and Soundness Act.",
+      "images": []
+    },
+    {
+      "id": "1209.102",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.102 Hearing on removal or suspension.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Suspension or Removal of an Entity-Affiliated Party Charged With Felony"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": "[76 FR 53607, Aug. 26, 2011,, as amended at 80 FR 80233, Dec. 24, 2015]",
+      "text": "(a) Hearing requests—(1) Deadline. An entity-affiliated party served with a notice of suspension or prohibition or an order of removal or prohibition, within 30 days of service of such notice or order, may submit to the Director a written request to appear before the Director to show that his or her continued service or participation in the affairs of the regulated entity will not pose a threat to the interests of, or threaten to impair public confidence in, the Enterprises or the Banks. The request must be addressed to the Director and sent to the Federal Housing Finance Agency at 400 Seventh Street, SW., Eighth Floor, Washington, DC 20219, by:\n(i) Overnight U.S. Postal Service delivery or delivery by a reliable commercial delivery service for same day or overnight delivery to the address stated above; or\n(ii) First class, registered, or certified mail via the U.S. Postal Service.\n(2) Waiver of appearance. An entity-affiliated party may elect in writing to waive his or her right to appear to make a statement in person or through counsel and have the matter determined solely on the basis of his or her written submission.\n(b) Form and timing of hearing. (1) Informal hearing. Hearings under subpart F of this part are not subject to the formal adjudication provisions of the Administrative Procedure Act (5 U.S.C. 554 through 557), and are not conducted under subpart C of this part.\n(2) Setting of the hearing. Upon receipt of a timely request for a hearing, the Director will give written notice and set a date within 30 days for the entity-affiliated party to appear, personally, or through counsel, before the Director or his or her designee(s) to submit written materials (or, at the discretion of the Director, oral testimony and oral argument) to make the necessary showing under paragraph (a) of this section. The entity-affiliated party may submit a written request for additional time for the hearing to commence, without undue delay, and the Director may extend the hearing date for a specified time.\n(3) Oral testimony. The Director or his or her designee, in his or her discretion, may deny, permit, or limit oral testimony in the hearing.\n(c) Conduct of the hearing—(1) Hearing officer. A hearing under this section may be presided over by the Director or one or more designated FHFA employees, except that an officer designated by the Director (hearing officer) to conduct the hearing may not have been involved in an underlying criminal proceeding, a factually related proceeding, or an enforcement proceeding in a prosecutorial or investigative role. This provision does not preclude the Director otherwise from seeking information on the matters at issue from appropriate FHFA staff on an as needed basis consistent with § 1209.101(d)(2).\n(2) Submissions. All submissions of the requestor and FHFA's counsel of record must be received by the Director or his or her designee no later than 10 days prior to the date set for the hearing. FHFA may respond in writing to the requestor's submission and serve the requestor (and any other interested party such as the regulated entity) not later than the date fixed by the hearing officer for submissions or other time period as the hearing officer may require.\n(3) Procedures. (i) Fact finding authority of the hearing officer. The hearing officer shall determine all procedural matters under subpart F of this part, permit or limit the appearance of witnesses in accordance with paragraph (b)(3) of this section, and impose time limits as he or she deems reasonable. All oral statements, witness testimony, if permitted, and documents submitted that are found by the hearing officer to be materially relevant to the proceeding and not unduly repetitious may be considered. The hearing officer may question any person appearing in the proceeding, and may make any ruling reasonably necessary to ensure the full and fair presentation of evidence and to facilitate the efficient and effective operation of the proceeding.\n(ii) Statements to an officer. Any oral or written statement made to the Director, a hearing officer, or any FHFA employee under subpart F of this part is deemed to be a statement made to a Federal officer or agency within the meaning of 18 U.S.C. 1006.\n(iii) Oral testimony. If either the requestor or FHFA counsel of record desires to present oral testimony to supplement the party's written submission he or she must make a request in writing to the hearing officer not later than 10 days prior to the hearing, as provided in paragraph (c)(2) of this section, or within a shorter time period as permitted by the hearing officer for good cause shown. The request should include the name of the individual(s), a statement generally descriptive of the expected testimony, and the reasons why such oral testimony is warranted. The hearing officer generally will not admit witnesses, absent a strong showing of specific and compelling need. Witnesses, if admitted, shall be sworn.\n(iv) Written materials. Each party must file a copy of any affidavit, memorandum, or other written material to be presented at the hearing with the hearing officer and serve copies on any other interested party (such as the affected regulated entity) not later than 10 days prior to commencement of the informal hearing, as provided in paragraph (c)(2), or within a shorter time period as permitted by the hearing officer for good cause shown.\n(v) Relief. The purpose of the hearing is to determine whether the suspension or prohibition from participation in any manner in the conduct of the affairs of the regulated entity will be continued, terminated, or otherwise modified, or whether the order removing such party from office or prohibiting the party from further participation in any manner in the conduct of the affairs of the regulated entity will be rescinded or otherwise modified.\n(vi) Ultimate question. In deciding on any request for relief from a notice of suspension or prohibition, the hearing officer shall not consider the ultimate question of guilt or innocence with respect to the outstanding criminal charge(s). In deciding on a request for relief from a removal order, the hearing officer shall not consider challenges to or efforts to impeach the validity of the conviction. In either case, the hearing officer may consider facts that show the nature of the events on which the conviction or charges were based.\n(4) Record. If warranted under the circumstances of the matter, the hearing officer may require that a transcript of the proceedings be prepared at the expense of the requesting party. The hearing officer may order the record be kept open for a reasonable time following the hearing, not to exceed five business days, to permit the filing of additional pertinent submissions for the record. Thereafter, no further submissions are to be admitted to the record, absent good cause shown.",
+      "images": []
+    },
+    {
+      "id": "1209.103",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 1209.103 Recommended and final decisions.",
+      "subpart": {
+        "id": "F",
+        "heading": "Subpart F—Suspension or Removal of an Entity-Affiliated Party Charged With Felony"
+      },
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) Recommended decision—(1) Written recommended decision of the hearing officer. Not later than 20 days following the close of the hearing (or if the requestor waived a hearing, from the deadline for submission of the written materials), the hearing officer will serve a copy of the recommended decision on the parties to the proceeding. The recommended decision must include a summary of the findings, the parties' respective arguments, and support for the determination.\n(2) Five-day comment period. Not later than five business days after receipt of the recommended decision, the parties shall submit written comments in response to the recommended decision, if any, to the hearing officer. The hearing officer shall not grant any extension of the stated time for responses to a recommended decision.\n(3) Recommended decision to be transmitted to the Director. The hearing officer shall promptly forward the recommended decision, and written comments, if any, and the record to the Director for final determination.\n(b) Decision of the Director. Within 60 days of the date of the hearing, or if the requestor waived a hearing the date fixed for the hearing, the Director will notify the entity-affiliated party in writing by registered mail of the disposition of his or her request for relief from the notice of suspension or prohibition or the order of removal or prohibition. The decision will state whether the suspension or prohibition will be continued, terminated, or otherwise modified, or whether the order removing such party from any participation in the affairs of the regulated entity will be rescinded or otherwise modified. The decision will contain a brief statement of the basis for an adverse determination. The Director's decision is a final and non-appealable order.\n(c) Effect of notice or order. A removal or prohibition by order shall remain in effect until terminated by the Director. A suspension or prohibition by notice remains in effect until the criminal charge is disposed of or until terminated by the Director.\n(d) Reconsideration. A suspended or removed entity-affiliated party subsequently may petition the Director to reconsider the final decision any time after the expiration of a 12-month period from the date of the decision, but no such request may be made within 12 months of a previous petition for reconsideration. An entity-affiliated party must submit a petition for reconsideration in writing; the petition shall state the specific grounds for relief from the notice of suspension or order or removal and be supported by a memorandum and any other documentation materially relevant to the request for reconsideration. No hearing will be held on a petition for reconsideration, and the Director will inform the requestor of the disposition of the reconsideration request in a timely manner. A decision on a request for reconsideration shall not constitute an appealable order.",
+      "images": []
+    }
+  ]
+}

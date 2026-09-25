@@ -1,0 +1,99 @@
+{
+  "source": "eCFR (Electronic Code of Federal Regulations)",
+  "source_url": null,
+  "title": "PART 749—VITAL RECORDS PRESERVATION PROGRAM",
+  "date": "2026-09-22",
+  "retrieved_at": "2026-09-24T15:40:26+00:00",
+  "metadata": {
+    "cfr_title": 12,
+    "cfr_title_name": "Banks and Banking",
+    "chapter": {
+      "id": "VII",
+      "heading": "CHAPTER VII—NATIONAL CREDIT UNION ADMINISTRATION"
+    },
+    "subchapter": {
+      "id": "A",
+      "heading": "SUBCHAPTER A—REGULATIONS AFFECTING CREDIT UNIONS"
+    },
+    "part": "749",
+    "citation": "12 CFR Part 749",
+    "authority": "Authority: 12 U.S.C. 1756, 1766(a), 1784, 1786, 1789; 15 U.S.C. 7001(d).",
+    "source_note": "Source: 91 FR 36076, June 16, 2026, unless otherwise noted.",
+    "section_count": 6,
+    "char_count": 4419
+  },
+  "sections": [
+    {
+      "id": "749.0",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 749.0 Purpose and scope.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) This part describes the obligations of a federally insured credit union to maintain a vital records preservation program to identify, store, and reconstruct vital records in the event such records are destroyed.\n(b) This part does not supersede records preservation requirements that may apply to a credit union pursuant to other law or regulation.",
+      "images": []
+    },
+    {
+      "id": "749.1",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 749.1 Definitions.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "For purposes of this part:\nVital member services are the essential financial services that a credit union provides to its members, such as member access to their accounts, share withdrawal and deposit facilities, and loan payments and disbursements.\nVital records are the most recent and current versions of the records a credit union needs to restore vital member services. These records are:\n(1) A list of share, deposit, and loan balances for each member's account as of the close of the most recent business day that:\n(i) Shows each balance individually identified by a name or number,\n(ii) Lists multiple loans of one account separately, and\n(iii) Contains information sufficient to enable the credit union to locate each member, such as address and telephone number.\n(2) A financial report, which lists all of the credit union's asset and liability accounts, current as of the most recent month-end.\n(3) Bank reconcilements, current as of the most recent month-end.\n(4) A list of the credit union's accounts at financial institutions, insurance policies, and investments along with related contact information, current as of the most recent month-end.\n(5) Emergency contact information for employees, officials, regulatory offices, and vendors used to support vital records.\n(6) A credit union may classify additional records as vital and maintain older versions of any vital records as it determines necessary.\nVital records center is a storage facility, which may include another federally insured credit union, at any location far enough from the credit union's offices to avoid the simultaneous loss of both sets of records in the event of a catastrophic act.",
+      "images": []
+    },
+    {
+      "id": "749.2",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 749.2 Vital records preservation program.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "(a) The board of directors of a credit union is responsible for establishing a vital records preservation program within six months of its insurance certificate being issued. The program must be in writing and contain procedures for maintaining duplicate vital records at a vital records center. The procedures must include:\n(1) Designated staff responsible for vital records preservation,\n(2) A schedule for the storage and destruction of vital records, and\n(3) A records preservation log as determined by the credit union that will aid in locating and easily accessing the vital records. The log may be in electronic or any other format as determined by the credit union.\n(b) A credit union that has some or all of its vital records maintained by an off-site data processor is considered to be in compliance for the storage of those records if the service agreement specifies the data processor safeguards against the simultaneous destruction of production and back-up information.\n(c) Unless required by other law or regulation, older versions of vital records may be destroyed once their current versions are stored.",
+      "images": []
+    },
+    {
+      "id": "749.3",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 749.3 Vital records center and third-party service providers.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "A credit union must maintain, or contract with a third-party service provider to maintain, any equipment or software for its vital records center necessary for the credit union to access its records. If a credit union contracts with a third-party service provider to maintain its records, the credit union must maintain effective oversight of the third-party service provider to ensure the records meet the requirements of this section.",
+      "images": []
+    },
+    {
+      "id": "749.4",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 749.4 Format for vital records preservation.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Preserved vital records may be in any format that can be used to reconstruct the credit union's vital records. The format used must accurately reflect the information in the record, remain accessible to all persons entitled to access by statute, regulation, or rule of law, and be capable of reproduction by transmission, printing, or otherwise.",
+      "images": []
+    },
+    {
+      "id": "749.5",
+      "type": "section",
+      "citation": null,
+      "heading": "§ 749.5 Format for records required by other NCUA regulations.",
+      "subpart": null,
+      "subject_group": null,
+      "url": null,
+      "source_citation": null,
+      "text": "Where NCUA regulations require a credit union to retain certain writings, records, or information, the credit union may use any format that accurately reflects the information in the record, is accessible to all persons entitled to access by statute, regulation, or rule of law, and is capable of being reproduced by transmission, printing, or otherwise. The credit union must maintain the necessary equipment or software to permit an examiner to access the records during the examination process.",
+      "images": []
+    }
+  ]
+}
