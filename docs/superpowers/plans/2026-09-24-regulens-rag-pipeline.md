@@ -1767,7 +1767,7 @@ git commit -m "feat: API schemas and compliance-constrained generation chain"
 **Interfaces:**
 - Consumes: `QueryRequest`, `QueryResponse`, `HealthResponse`, `SourceItem` (Task 6); `generate_answer` (Task 6); `hybrid_search`, `build_metadata_filter` (Task 4); `Reranker` (Task 5); `Settings` (Task 1).
 - Produces:
-  - `src.api.main.AppDependencies` (dataclass: `engine: Engine`, `embeddings: Embeddings`, `llm: BaseChatModel`, `reranker: Reranker`, `settings: Settings`).
+  - `src.api.main.AppDependencies` (dataclass: `engine: Engine`, `embeddings: Embeddings | None`, `llm: BaseChatModel | None`, `reranker: Reranker | None`, `settings: Settings` — the three are nullable because `_build_real_dependencies` catches each client's construction failure individually rather than letting it crash ASGI startup; see that function's docstring).
   - `src.api.main.create_app(deps: AppDependencies | None = None) -> FastAPI`.
   - `src.api.main.app: FastAPI` (module-level instance for `uvicorn src.api.main:app`).
   - Routes: `GET /health -> HealthResponse`, `POST /query -> QueryResponse`.
@@ -1925,6 +1925,36 @@ def test_query_returns_503_when_generation_fails():
 
     assert response.status_code == 503
     assert "detail" in response.json()
+
+
+def test_build_real_dependencies_survives_a_missing_api_key(monkeypatch):
+    # Reproduces a real production incident: without GOOGLE_API_KEY,
+    # GoogleGenerativeAIEmbeddings/ChatGoogleGenerativeAI's constructors
+    # raise a pydantic ValidationError immediately (no network call needed
+    # to fail this way). Confirmed against a real Docker container: an
+    # earlier version of _build_real_dependencies let that exception
+    # escape `lifespan`, crashing the whole ASGI app before /health ever
+    # ran ("Application startup failed. Exiting.", connection refused).
+    # Reranker construction is monkeypatched to fail too (a real model
+    # load is unrelated to this test and belongs to Task 5's own
+    # integration test) so this stays a fast, network-free unit test.
+    # monkeypatch restores both patched attributes automatically at
+    # teardown, so this can't leak into a later test.
+    import src.api.main as main_module
+
+    monkeypatch.setattr(main_module, "get_settings", lambda: Settings(google_api_key=None))
+
+    def raising_reranker(*args, **kwargs):
+        raise RuntimeError("model download failed")
+
+    monkeypatch.setattr(main_module, "CrossEncoderReranker", raising_reranker)
+
+    deps = main_module._build_real_dependencies()  # must not raise
+
+    assert deps.embeddings is None
+    assert deps.llm is None
+    assert deps.reranker is None
+    assert deps.engine is not None  # create_engine is lazy; never fails here
 ```
 
 - [ ] **Step 2: Run tests to verify they fail**
@@ -1950,6 +1980,7 @@ actually starts (uvicorn, or a TestClient used as a context manager).
 
 from __future__ import annotations
 
+import logging
 import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -1967,29 +1998,74 @@ from src.config import Settings, get_settings
 from src.retrieval.hybrid_search import build_metadata_filter, hybrid_search
 from src.retrieval.reranker import CrossEncoderReranker, Reranker
 
+log = logging.getLogger("api.main")
+
 
 @dataclass
 class AppDependencies:
     engine: Engine
-    embeddings: Embeddings
-    llm: BaseChatModel
-    reranker: Reranker
+    embeddings: Embeddings | None
+    llm: BaseChatModel | None
+    reranker: Reranker | None
     settings: Settings
 
 
 def _build_real_dependencies() -> AppDependencies:
+    """Construct real dependencies for a live process (uvicorn, or a
+    container). Each Gemini-backed client's constructor validates eagerly —
+    an empty/invalid GOOGLE_API_KEY raises immediately, before the process
+    ever reaches a request handler. Left uncaught, that exception escapes
+    `lifespan` and crashes ASGI startup entirely: the whole container exits
+    before `/health` gets a chance to report the graceful "degraded" state
+    it was built for (confirmed against a real container without
+    GOOGLE_API_KEY: `Application startup failed. Exiting.`, connection
+    refused on `/health`). So each risky construction is caught here
+    individually, storing None on failure — `/health`'s and `/query`'s
+    existing try/except blocks already handle a None client correctly
+    (calling a method on None raises AttributeError, which they already
+    catch), so no other code changes are needed.
+    """
     from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 
     settings = get_settings()
-    return AppDependencies(
-        engine=create_engine(settings.database_url),
-        embeddings=GoogleGenerativeAIEmbeddings(
+    engine = create_engine(settings.database_url)  # lazy — never raises here
+
+    embeddings: Embeddings | None
+    try:
+        embeddings = GoogleGenerativeAIEmbeddings(
             model=settings.embedding_model, google_api_key=settings.google_api_key
-        ),
-        llm=ChatGoogleGenerativeAI(model=settings.chat_model, google_api_key=settings.google_api_key),
-        reranker=CrossEncoderReranker(model_name=settings.reranker_model),
-        settings=settings,
-    )
+        )
+    except Exception:
+        log.warning(
+            "Could not construct GoogleGenerativeAIEmbeddings (missing/invalid "
+            "GOOGLE_API_KEY?); /health will report embeddings as degraded",
+            exc_info=True,
+        )
+        embeddings = None
+
+    llm: BaseChatModel | None
+    try:
+        llm = ChatGoogleGenerativeAI(model=settings.chat_model, google_api_key=settings.google_api_key)
+    except Exception:
+        log.warning(
+            "Could not construct ChatGoogleGenerativeAI (missing/invalid "
+            "GOOGLE_API_KEY?); /query will 503 until this is fixed",
+            exc_info=True,
+        )
+        llm = None
+
+    reranker: Reranker | None
+    try:
+        reranker = CrossEncoderReranker(model_name=settings.reranker_model)
+    except Exception:
+        log.warning(
+            "Could not construct CrossEncoderReranker (model download failed?); "
+            "/query will 503 until this is fixed",
+            exc_info=True,
+        )
+        reranker = None
+
+    return AppDependencies(engine=engine, embeddings=embeddings, llm=llm, reranker=reranker, settings=settings)
 
 
 def create_app(deps: AppDependencies | None = None) -> FastAPI:
@@ -2064,7 +2140,7 @@ app = create_app()
 - [ ] **Step 4: Run tests to verify they pass**
 
 Run: `.venv311/bin/pytest tests/unit/test_api.py -v`
-Expected: PASS (6 tests)
+Expected: PASS (7 tests)
 
 - [ ] **Step 5: Smoke-test the whole stack against the live Postgres (manual, needs `GOOGLE_API_KEY`)**
 
