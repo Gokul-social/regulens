@@ -47,3 +47,19 @@ def test_generate_answer_with_no_results_still_produces_an_honest_answer():
     llm = FakeChatModel(canned_response="The regulatory context is missing for this question.")
     answer = generate_answer(llm, "What is the capital of France?", [])
     assert "missing" in answer.lower()
+
+
+def test_generate_answer_returns_plain_text_when_the_model_replies_in_content_blocks():
+    # Newer Gemini models (e.g. gemini-3.8-flash) return message content as a
+    # list of blocks, including an opaque "signature" block field, rather
+    # than a plain string. QueryResponse.answer is a str, so the chain must
+    # flatten this to text or the API crashes after a successful model call.
+    blocks = [
+        {"type": "text", "text": "Regulation B implements the ECOA. "},
+        {"type": "text", "text": "See 12 CFR 1002.1.", "extras": {"signature": "opaque"}},
+    ]
+    llm = FakeChatModel(responder=lambda messages: blocks)
+
+    answer = generate_answer(llm, "What does Regulation B implement?", [])
+
+    assert answer == "Regulation B implements the ECOA. See 12 CFR 1002.1."

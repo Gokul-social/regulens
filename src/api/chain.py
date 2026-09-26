@@ -42,4 +42,7 @@ def generate_answer(llm: BaseChatModel, question: str, results: Sequence[RankedR
     context = build_context(results)
     messages = build_messages(question, context)
     response = llm.invoke(messages)
-    return response.content if hasattr(response, "content") else str(response)
+    # .text, not .content: newer Gemini models return content as a list of
+    # blocks (text plus an opaque signature), and .text flattens either shape
+    # to the plain string QueryResponse.answer expects.
+    return response.text

@@ -31,7 +31,7 @@ services:
       DATABASE_URL: postgresql+psycopg://regulens:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/regulens
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:?Set GOOGLE_API_KEY in .env}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-models/gemini-embedding-001}
-      CHAT_MODEL: ${CHAT_MODEL:-gemini-2.5-flash}
+      CHAT_MODEL: ${CHAT_MODEL:-gemini-3.8-flash}
       RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-base}
       PORT: "8080"
       # A t3.micro/t2.micro has 1 vCPU; letting torch spin up its default

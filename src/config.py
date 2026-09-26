@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     google_api_key: str | None = None
 
     embedding_model: str = "models/gemini-embedding-001"
-    chat_model: str = "gemini-2.5-flash"
+    chat_model: str = "gemini-3.8-flash"
     reranker_model: str = "BAAI/bge-reranker-base"
     embedding_dim: int = 768
 
