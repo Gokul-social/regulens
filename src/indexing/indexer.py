@@ -35,11 +35,16 @@ from src.indexing.chunker import chunk_ecfr_part, chunk_sec_filing
 
 log = logging.getLogger("indexer")
 
-# Gemini accepts at most 100 texts per embedding API call. Sending more in one
-# embed_documents() call makes the client library split it into several API
-# calls, and if a later one is rate-limited the whole call raises, discarding
-# results the earlier calls already used quota for. So never send more.
-EMBED_BATCH_SIZE = 100
+# How many chunks go to embed_documents() per call. The client library splits
+# a call into several HTTP requests whenever a batch passes 100 texts OR
+# ~20,000 *estimated* tokens (it estimates 2x the word/punctuation count). If
+# any later request in a split call is rate-limited, the whole call raises and
+# the earlier requests' results -- already counted against quota -- are lost.
+# Measured on the real corpus: chunks (capped at 3,000 chars) estimate at
+# ~1,800 tokens median, 3,338 max, so 5 per call always fits one request
+# (5 x 3,338 = 16,690). The free tier counts every text against its quota
+# regardless of grouping, so small calls cost nothing extra.
+EMBED_BATCH_SIZE = 5
 
 # The free tier allows roughly 100 embedded texts per minute and answers with
 # 429 RESOURCE_EXHAUSTED ("Please retry in 47.18s") past that. Waiting and

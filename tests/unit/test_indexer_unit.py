@@ -84,16 +84,29 @@ def test_embed_chunks_waits_the_server_suggested_time_then_retries(recorded_slee
 
 
 def test_embed_chunks_never_sends_more_than_one_api_call_worth_per_request(recorded_sleeps):
-    # The client library splits anything over 100 texts into several API
-    # calls inside one embed_documents() call. If a later one is rate-limited,
-    # the whole call raises and the earlier, already-counted results are
-    # thrown away. Sending at most EMBED_BATCH_SIZE at a time avoids that.
+    # The client library splits a call into several HTTP requests past 100
+    # texts or ~20,000 estimated tokens. If a later one is rate-limited, the
+    # whole call raises and the earlier, already-counted results are thrown
+    # away -- a real deploy looped this way, burning quota and saving nothing.
     fake = _FlakyEmbeddings(failures=0)
 
     embed_chunks(_chunks(250), fake)
 
-    assert max(fake.call_sizes) <= EMBED_BATCH_SIZE == 100
+    assert max(fake.call_sizes) <= EMBED_BATCH_SIZE == 5
     assert sum(fake.call_sizes) == 250
+
+
+def test_embed_batch_size_fits_one_http_request_for_the_largest_real_chunk():
+    # Guards the EMBED_BATCH_SIZE rationale with the client library's own
+    # splitting rule: EMBED_BATCH_SIZE copies of a worst-case chunk (dense,
+    # punctuation-heavy, at the chunker's 3,000-char cap) must still go out
+    # as a single HTTP request.
+    from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+    worst_case_chunk = ("(a) " + "Regulation B, 12 CFR 1002.9(a)(1)(i). " * 80)[:3000]
+    requests = GoogleGenerativeAIEmbeddings._prepare_batches([worst_case_chunk] * EMBED_BATCH_SIZE, 100)
+
+    assert len(requests) == 1
 
 
 def test_embed_chunks_gives_up_with_a_clear_message_after_max_retries(recorded_sleeps):
