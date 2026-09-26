@@ -139,7 +139,7 @@ def test_embed_chunks_stops_immediately_on_the_daily_quota(recorded_sleeps):
     )
     fake = _FlakyEmbeddings(failures=10_000, message=daily)
 
-    with pytest.raises(RuntimeError, match="daily"):
+    with pytest.raises(RuntimeError, match="Daily embedding quota"):
         embed_chunks(_chunks(1), fake)
 
     assert recorded_sleeps == []
