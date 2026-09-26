@@ -5,9 +5,12 @@ mapping: the generated tsvector column and the HNSW WITH (...) clause don't
 have first-class SQLAlchemy constructs, and writing the DDL by hand keeps
 it readable as exactly what will run.
 
-`upsert_chunks` dedupes on `content_hash` (see compute_content_hash) so
-re-running ingestion over unchanged data is a no-op at the row level and a
-changed chunk overwrites its old embedding in place.
+`ingest_directory` is resumable: before embedding a batch it looks up which
+chunks' `content_hash` values are already stored and skips them, so
+re-running after an interrupted ingest (a free-tier daily quota, a dropped
+connection) only embeds what's missing. Embedding calls are sent at most
+EMBED_BATCH_SIZE texts at a time and wait-and-retry when the API reports a
+rate limit.
 """
 
 from __future__ import annotations
@@ -16,12 +19,14 @@ import argparse
 import hashlib
 import json
 import logging
+import re
+import time
 import uuid
 from pathlib import Path
 from typing import Any, Sequence
 
 from langchain_core.embeddings import Embeddings
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import Engine, bindparam, create_engine, text
 
 from src.common.models import Chunk, EmbeddedChunk, IngestStats
 from src.common.utils import batched, latest_ecfr_snapshot_dirs, to_vector_literal
@@ -29,6 +34,21 @@ from src.config import get_settings
 from src.indexing.chunker import chunk_ecfr_part, chunk_sec_filing
 
 log = logging.getLogger("indexer")
+
+# Gemini accepts at most 100 texts per embedding API call. Sending more in one
+# embed_documents() call makes the client library split it into several API
+# calls, and if a later one is rate-limited the whole call raises, discarding
+# results the earlier calls already used quota for. So never send more.
+EMBED_BATCH_SIZE = 100
+
+# The free tier allows roughly 100 embedded texts per minute and answers with
+# 429 RESOURCE_EXHAUSTED ("Please retry in 47.18s") past that. Waiting and
+# retrying turns the limit into pacing instead of a crash.
+_MAX_RATE_LIMIT_RETRIES = 30
+_RETRY_AFTER_RE = re.compile(r"retry in ([\d.]+)s", re.IGNORECASE)
+_DEFAULT_RETRY_WAIT_SECONDS = 60.0
+_MAX_SINGLE_WAIT_SECONDS = 120.0
+_RETRY_MARGIN_SECONDS = 2.0
 
 
 def ensure_schema(engine: Engine, embedding_dim: int = 768) -> None:
@@ -76,12 +96,47 @@ def compute_content_hash(text_: str, metadata: dict[str, Any]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def _is_rate_limit(exc: Exception) -> bool:
+    return "RESOURCE_EXHAUSTED" in str(exc)
+
+
+def _retry_wait_seconds(exc: Exception) -> float:
+    match = _RETRY_AFTER_RE.search(str(exc))
+    suggested = float(match.group(1)) if match else _DEFAULT_RETRY_WAIT_SECONDS
+    return min(suggested, _MAX_SINGLE_WAIT_SECONDS) + _RETRY_MARGIN_SECONDS
+
+
+def _embed_with_retry(embeddings: Embeddings, texts: list[str], max_retries: int) -> list[list[float]]:
+    for attempt in range(max_retries + 1):
+        try:
+            return embeddings.embed_documents(texts)
+        except Exception as exc:
+            if not _is_rate_limit(exc):
+                raise
+            if attempt == max_retries:
+                raise RuntimeError(
+                    f"Embedding API still rate-limited after {max_retries} retries. "
+                    "Re-run later: chunks already saved will be skipped."
+                ) from exc
+            wait = _retry_wait_seconds(exc)
+            log.info(
+                "Rate-limited by the embedding API; waiting %.0fs (retry %d/%d)",
+                wait, attempt + 1, max_retries,
+            )
+            time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def embed_chunks(
-    chunks: Sequence[Chunk], embeddings: Embeddings, *, batch_size: int = 250
+    chunks: Sequence[Chunk],
+    embeddings: Embeddings,
+    *,
+    batch_size: int = EMBED_BATCH_SIZE,
+    max_retries: int = _MAX_RATE_LIMIT_RETRIES,
 ) -> list[EmbeddedChunk]:
     embedded: list[EmbeddedChunk] = []
-    for batch in batched(chunks, batch_size):
-        vectors = embeddings.embed_documents([c.text for c in batch])
+    for batch in batched(chunks, min(batch_size, EMBED_BATCH_SIZE)):
+        vectors = _embed_with_retry(embeddings, [c.text for c in batch], max_retries)
         for chunk, vector in zip(batch, vectors):
             embedded.append(
                 EmbeddedChunk(
@@ -132,29 +187,51 @@ def upsert_chunks(
     return stats
 
 
+_EXISTING_HASHES_SQL = text(
+    "SELECT content_hash FROM documents WHERE content_hash IN :hashes"
+).bindparams(bindparam("hashes", expanding=True))
+
+
+def _existing_hashes(engine: Engine, hashes: Sequence[str]) -> set[str]:
+    if not hashes:
+        return set()
+    with engine.connect() as conn:
+        return set(conn.execute(_EXISTING_HASHES_SQL, {"hashes": list(hashes)}).scalars())
+
+
 def ingest_directory(
     data_dir: Path, engine: Engine, embeddings: Embeddings, *, batch_size: int = 250
 ) -> IngestStats:
     chunks: list[Chunk] = []
+    documents = 0
     for filing_path in sorted((data_dir / "sec").glob("*/*.json")):
         filing = json.loads(filing_path.read_text())
         chunks.extend(chunk_sec_filing(filing))
+        documents += 1
     for snapshot_dir in latest_ecfr_snapshot_dirs(data_dir):
         for part_path in sorted(snapshot_dir.glob("part-*.json")):
             part = json.loads(part_path.read_text())
             chunks.extend(chunk_ecfr_part(part))
+            documents += 1
 
-    log.info("Chunked %d documents into %d chunks", 0, len(chunks))
+    log.info("Chunked %d documents into %d chunks", documents, len(chunks))
     total = IngestStats()
+    processed = 0
     for batch in batched(chunks, batch_size):
-        embedded = embed_chunks(batch, embeddings, batch_size=batch_size)
-        batch_stats = upsert_chunks(engine, embedded, batch_size=batch_size)
-        total.inserted += batch_stats.inserted
-        total.updated += batch_stats.updated
-        total.errors.extend(batch_stats.errors)
+        hashes = [compute_content_hash(c.text, c.metadata) for c in batch]
+        stored = _existing_hashes(engine, hashes)
+        todo = [c for c, h in zip(batch, hashes) if h not in stored]
+        total.skipped += len(batch) - len(todo)
+        if todo:
+            embedded = embed_chunks(todo, embeddings)
+            batch_stats = upsert_chunks(engine, embedded, batch_size=batch_size)
+            total.inserted += batch_stats.inserted
+            total.updated += batch_stats.updated
+            total.errors.extend(batch_stats.errors)
+        processed += len(batch)
         log.info(
-            "Batch of %d: %d inserted, %d updated, %d errors",
-            len(batch), batch_stats.inserted, batch_stats.updated, len(batch_stats.errors),
+            "Progress %d/%d chunks: %d inserted, %d skipped (already stored), %d errors so far",
+            processed, len(chunks), total.inserted, total.skipped, len(total.errors),
         )
     return total
 
@@ -182,7 +259,10 @@ def main() -> int:
     ensure_schema(engine, settings.embedding_dim)
     embeddings = build_embeddings(settings)
     stats = ingest_directory(args.data_dir, engine, embeddings)
-    log.info("Done: %d inserted, %d updated, %d errors", stats.inserted, stats.updated, len(stats.errors))
+    log.info(
+        "Done: %d inserted, %d updated, %d skipped (already stored), %d errors",
+        stats.inserted, stats.updated, stats.skipped, len(stats.errors),
+    )
     return exit_code_for(stats)
 
 

@@ -116,3 +116,40 @@ def test_ingest_directory_only_ingests_the_latest_ecfr_snapshot(tmp_path: Path, 
     assert len(rows) == 1
     assert "CURRENT" in rows[0]
     assert "STALE" not in rows[0]
+
+
+class _CountingEmbeddings(FakeEmbeddings):
+    """FakeEmbeddings that counts how many texts it was asked to embed."""
+
+    def __init__(self):
+        super().__init__()
+        self.texts_embedded = 0
+
+    def embed_documents(self, texts):
+        self.texts_embedded += len(texts)
+        return super().embed_documents(texts)
+
+
+def test_ingest_directory_resumes_by_skipping_chunks_already_stored(tmp_path: Path, pg_engine):
+    # Free-tier embedding quotas mean a full ingest can stop partway (a
+    # daily cap, a dropped connection). Re-running must pick up where it
+    # left off instead of paying to re-embed everything already saved.
+    snapshot = tmp_path / "ecfr" / "title-12" / "2026-09-23"
+    snapshot.mkdir(parents=True)
+    (snapshot / "part-1002.json").write_text(json.dumps(_make_ecfr_part("1002", "1002.1", "Section one text.")))
+    (snapshot / "part-1003.json").write_text(json.dumps(_make_ecfr_part("1003", "1003.1", "Section two text.")))
+    (tmp_path / "sec").mkdir(parents=True)
+
+    first = _CountingEmbeddings()
+    first_stats = ingest_directory(tmp_path, pg_engine, first)
+    assert first_stats.inserted == 2
+    assert first.texts_embedded == 2
+
+    second = _CountingEmbeddings()
+    second_stats = ingest_directory(tmp_path, pg_engine, second)
+
+    assert second.texts_embedded == 0  # nothing re-embedded
+    assert second_stats.skipped == 2
+    assert second_stats.inserted == 0
+    with pg_engine.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM documents")).scalar_one() == 2
