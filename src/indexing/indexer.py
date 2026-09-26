@@ -118,6 +118,14 @@ def _embed_with_retry(embeddings: Embeddings, texts: list[str], max_retries: int
         except Exception as exc:
             if not _is_rate_limit(exc):
                 raise
+            if "PerDay" in str(exc):
+                # A daily cap (free tier: 1,000/day) won't clear by waiting
+                # minutes, even though Google's error still suggests a
+                # few-second retry. Stop now instead of retrying pointlessly.
+                raise RuntimeError(
+                    "Daily embedding quota reached (Gemini free tier: 1,000 per day). "
+                    "Re-run tomorrow: chunks already saved will be skipped."
+                ) from exc
             if attempt == max_retries:
                 raise RuntimeError(
                     f"Embedding API still rate-limited after {max_retries} retries. "

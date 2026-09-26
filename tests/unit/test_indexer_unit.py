@@ -125,3 +125,21 @@ def test_embed_chunks_does_not_retry_errors_that_are_not_rate_limits(recorded_sl
         embed_chunks(_chunks(1), fake)
 
     assert recorded_sleeps == []
+
+
+def test_embed_chunks_stops_immediately_on_the_daily_quota(recorded_sleeps):
+    # The free tier also caps embeddings at 1,000/day. Google's error still
+    # says "Please retry in 2.5s", but retrying can't succeed until the next
+    # day -- a real run sat retrying for 30 minutes. Fail fast instead.
+    daily = (
+        "429 RESOURCE_EXHAUSTED. Quota exceeded for metric: "
+        "generativelanguage.googleapis.com/embed_content_free_tier_requests, limit: 1000 "
+        "'quotaId': 'EmbedContentRequestsPerDayPerUserPerProjectPerModel-FreeTier' "
+        "Please retry in 2.505542815s."
+    )
+    fake = _FlakyEmbeddings(failures=10_000, message=daily)
+
+    with pytest.raises(RuntimeError, match="daily"):
+        embed_chunks(_chunks(1), fake)
+
+    assert recorded_sleeps == []
