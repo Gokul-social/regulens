@@ -30,7 +30,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://regulens:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/regulens
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:?Set GOOGLE_API_KEY in .env}
-      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-models/text-embedding-004}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-models/gemini-embedding-001}
       CHAT_MODEL: ${CHAT_MODEL:-gemini-2.5-flash}
       RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-base}
       PORT: "8080"

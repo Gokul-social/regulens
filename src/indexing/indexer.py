@@ -167,7 +167,7 @@ def exit_code_for(stats: IngestStats) -> int:
 
 
 def main() -> int:
-    from langchain_google_genai import GoogleGenerativeAIEmbeddings
+    from src.common.embeddings import build_embeddings
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
@@ -180,9 +180,7 @@ def main() -> int:
 
     engine = create_engine(settings.database_url)
     ensure_schema(engine, settings.embedding_dim)
-    embeddings = GoogleGenerativeAIEmbeddings(
-        model=settings.embedding_model, google_api_key=settings.google_api_key
-    )
+    embeddings = build_embeddings(settings)
     stats = ingest_directory(args.data_dir, engine, embeddings)
     log.info("Done: %d inserted, %d updated, %d errors", stats.inserted, stats.updated, len(stats.errors))
     return exit_code_for(stats)

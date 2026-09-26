@@ -25,6 +25,7 @@ from sqlalchemy import Engine, create_engine, text
 
 from src.api.chain import generate_answer
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
+from src.common.embeddings import build_embeddings
 from src.common.models import RankedResult, SearchResult
 from src.config import Settings, get_settings
 from src.retrieval.hybrid_search import build_metadata_filter, hybrid_search
@@ -57,16 +58,14 @@ def _build_real_dependencies() -> AppDependencies:
     (calling a method on None raises AttributeError, which they already
     catch), so no other code changes are needed.
     """
-    from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
+    from langchain_google_genai import ChatGoogleGenerativeAI
 
     settings = get_settings()
     engine = create_engine(settings.database_url)  # lazy — never raises here
 
     embeddings: Embeddings | None
     try:
-        embeddings = GoogleGenerativeAIEmbeddings(
-            model=settings.embedding_model, google_api_key=settings.google_api_key
-        )
+        embeddings = build_embeddings(settings)
     except Exception:
         log.warning(
             "Could not construct GoogleGenerativeAIEmbeddings (missing/invalid "

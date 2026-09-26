@@ -115,10 +115,11 @@ def render_markdown_table(summary: dict) -> str:
 
 
 def main() -> int:
-    from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
+    from langchain_google_genai import ChatGoogleGenerativeAI
     from sqlalchemy import create_engine
 
     from evals.generate_eval_dataset import EvalRow
+    from src.common.embeddings import build_embeddings
     from src.config import get_settings
     from src.retrieval.reranker import CrossEncoderReranker
 
@@ -134,7 +135,7 @@ def main() -> int:
 
     rows = [EvalRow(**json.loads(line)) for line in args.eval_dataset.read_text().splitlines() if line.strip()]
     engine = create_engine(settings.database_url)
-    embeddings = GoogleGenerativeAIEmbeddings(model=settings.embedding_model, google_api_key=settings.google_api_key)
+    embeddings = build_embeddings(settings)
     llm = ChatGoogleGenerativeAI(model=settings.chat_model, google_api_key=settings.google_api_key)
     reranker = CrossEncoderReranker(model_name=settings.reranker_model)
 

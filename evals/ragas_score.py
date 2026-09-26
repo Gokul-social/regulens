@@ -29,7 +29,7 @@ def _judge():
         raise SystemExit("GOOGLE_API_KEY is not set (see .env.example)")
     llm = LangchainLLMWrapper(ChatGoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=api_key))
     embeddings = LangchainEmbeddingsWrapper(
-        GoogleGenerativeAIEmbeddings(model="models/text-embedding-004", google_api_key=api_key)
+        GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001", google_api_key=api_key)
     )
     return llm, embeddings
 
