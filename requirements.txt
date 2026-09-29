@@ -1,7 +1,7 @@
 requests>=2.31
 beautifulsoup4>=4.12
 lxml>=5.0
-# --- RAG pipeline (Python 3.11; see docs/superpowers/plans/2026-09-24-regulens-rag-pipeline.md) ---
+# --- RAG pipeline (Python 3.11) ---
 langchain>=1.4,<2
 langchain-core>=1.6,<2
 langchain-google-genai>=4.4,<5

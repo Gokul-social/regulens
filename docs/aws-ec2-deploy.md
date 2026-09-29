@@ -109,14 +109,17 @@ docker compose -f docker-compose.prod.yml exec api \
 if you want to ingest here rather than pointing `DATABASE_URL` at this
 box's Postgres from elsewhere.)
 
-**Known limitation, not yet fixed** (see the plan's ledger,
-"Final review fix wave" section): re-running the indexer after a future
-eCFR re-scrape currently inserts duplicate rows for unchanged regulation
-text rather than updating in place, because the content hash includes the
-scrape-dated URL. Fine for a single initial ingest; before ingesting a
-second time after a re-scrape, either truncate the `documents` table
-first or fix `compute_content_hash` to drop `source_url` from its key
-(the plan's ledger has the exact recommended one-liner).
+**Known limitation, not yet fixed:** re-running the indexer after a
+future eCFR re-scrape inserts duplicate rows for unchanged regulation text
+instead of skipping it. Each chunk's content hash includes its
+`source_url`, and eCFR URLs contain the scrape date
+(`.../on/2026-09-23/...`), so a new scrape date gives the same text a new
+hash. Re-running on the *same* scrape is fine (already-saved chunks are
+skipped). Before ingesting a *new* scrape, either empty the table first
+(`TRUNCATE documents;`) or remove `"source_url"` from the key fields in
+`compute_content_hash` (`src/indexing/indexer.py`). That is safe because
+`part`, `section_id`, and `citation` already identify an eCFR chunk
+without the date.
 
 ## 6. Updating later
 

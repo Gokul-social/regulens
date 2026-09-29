@@ -34,7 +34,8 @@ _SOURCE_ALIASES = {
 
 def build_metadata_filter(filter_source: str | None) -> dict[str, Any]:
     """Turn the API's `source` filter field into an exact-match metadata
-    dict. Recognized source aliases (see Review Focus in the plan) map to
+    dict. Recognized source aliases (e.g. "cfpb" -> cfr_regulation, since
+    stored rows say doc_type="cfr_regulation", not "cfpb") map to
     `doc_type`; anything else is passed through as a literal `source` match
     rather than silently dropped.
 

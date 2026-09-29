@@ -2,10 +2,11 @@
 evals/run_benchmark.py in the main venv) and scores Faithfulness,
 AnswerRelevancy, and LLMContextRecall with Ragas.
 
-Runs ONLY in .venv-eval — see Global Constraints in
-docs/superpowers/plans/2026-09-24-regulens-rag-pipeline.md for why this
-can't be merged into the main app's venv (a real, verified dependency
-conflict between ragas and langchain-core 1.x).
+Runs ONLY in .venv-eval (see evals/requirements-eval.txt), never in the
+main app's venv: every ragas release imports
+langchain_community.chat_models.vertexai, which langchain-community 0.4+
+(the line the main app needs for langchain-core 1.x) no longer ships. The
+two dependency sets can't be installed together.
 """
 
 from __future__ import annotations

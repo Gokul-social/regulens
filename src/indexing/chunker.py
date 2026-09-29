@@ -9,9 +9,10 @@ that's still too large is split first on enumerated-clause boundaries
 ((a), (1), (i) ...), then recursively, so a clause is never cut mid-sentence
 if it can be helped.
 
-Both paths bottom out in `_recursive_split`, which guarantees every chunk is
-<= target_chars — this is load-bearing: see the Review Focus item on
-oversized eCFR appendices in the plan this file implements.
+Both paths end in a recursive character splitter (`_recursive_split` for
+SEC, `_recursive_split_ecfr` for eCFR), which guarantees every chunk is
+<= target_chars. That matters: some real eCFR appendices run past 300,000
+characters, far beyond what one embedding call accepts.
 """
 
 from __future__ import annotations

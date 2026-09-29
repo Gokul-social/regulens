@@ -1,8 +1,9 @@
 """Stage A of the benchmark: runs pure-vector and hybrid+reranked retrieval
 plus generation for every eval row, computes Hit Rate@5 and a lexical
 context-recall metric directly, and writes evals/run_outputs.jsonl for
-Stage B (evals/ragas_score.py, run in the isolated .venv-eval — see the
-plan's Task 9 for why).
+Stage B (evals/ragas_score.py). Stage B runs in a separate venv,
+.venv-eval, because ragas can't be installed alongside this app's
+langchain version (see that file's docstring).
 """
 
 from __future__ import annotations
