@@ -31,6 +31,8 @@ from sqlalchemy import Engine, bindparam, create_engine, text
 from src.common.models import Chunk, EmbeddedChunk, IngestStats
 from src.common.utils import batched, to_vector_literal
 from src.config import get_settings
+from src.indexing.chunker import chunk_legal_document
+from src.legal.document import load_legal_documents
 
 log = logging.getLogger("indexer")
 
@@ -82,18 +84,18 @@ def ensure_schema(engine: Engine, embedding_dim: int = 768) -> None:
 def compute_content_hash(text_: str, metadata: dict[str, Any]) -> str:
     """A chunk's identity for dedup purposes: its text plus the metadata
     fields that make an otherwise-identical string a different chunk
-    (which document, which item/citation, which position in it)."""
+    (which document, which notification, which effective date, which
+    position in it)."""
     key_fields = {
         k: metadata.get(k)
         for k in (
             "source_url",
             "chunk_index",
             "citation",
-            "accession_number",
-            "item",
-            "part",
-            "section_id",
             "doc_type",
+            "doc_id",
+            "notification_no",
+            "effective_from",
         )
     }
     payload = json.dumps({"text": text_, "key": key_fields}, sort_keys=True, default=str)
@@ -214,11 +216,9 @@ def _existing_hashes(engine: Engine, hashes: Sequence[str]) -> set[str]:
 def ingest_directory(
     data_dir: Path, engine: Engine, embeddings: Embeddings, *, batch_size: int = 250
 ) -> IngestStats:
-    # Placeholder until the Indian legal-document loader lands: no source
-    # is read, so nothing is ingested. Only this list's source changes then;
-    # the hash/skip/batch/embed loop below stays as is.
-    chunks: list[Chunk] = []
-    documents = 0
+    docs = load_legal_documents(data_dir)
+    chunks: list[Chunk] = [c for doc in docs for c in chunk_legal_document(doc)]
+    documents = len(docs)
 
     log.info("Chunked %d documents into %d chunks", documents, len(chunks))
     total = IngestStats()

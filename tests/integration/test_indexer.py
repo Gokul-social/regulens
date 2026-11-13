@@ -89,3 +89,14 @@ def test_existing_hashes_reports_only_chunks_already_stored(pg_engine):
 
     assert _existing_hashes(pg_engine, [stored_hash, fresh_hash]) == {stored_hash}
     assert _existing_hashes(pg_engine, []) == set()
+
+
+def test_ingest_india_sample(pg_engine):
+    data_dir = Path(__file__).resolve().parents[2] / "data"
+    first = ingest_directory(data_dir, pg_engine, FakeEmbeddings())
+    assert first.inserted > 0
+    assert first.errors == []
+
+    second = ingest_directory(data_dir, pg_engine, FakeEmbeddings())
+    assert second.inserted == 0
+    assert second.skipped == first.inserted
