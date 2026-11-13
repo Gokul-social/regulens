@@ -29,15 +29,21 @@ requires_postgres = pytest.mark.skipif(
 )
 
 
+def _truncate_all(engine: Engine) -> None:
+    with engine.begin() as conn:
+        conn.execute(text("TRUNCATE TABLE documents;"))
+        conn.execute(text("TRUNCATE TABLE alerts_sent, users, businesses RESTART IDENTITY CASCADE;"))
+
+
 @pytest.fixture()
 def pg_engine() -> Engine:
+    from src.db.app_schema import ensure_app_schema
     from src.indexing.indexer import ensure_schema
 
     engine = create_engine(TEST_DATABASE_URL)
     ensure_schema(engine)
-    with engine.begin() as conn:
-        conn.execute(text("TRUNCATE TABLE documents;"))
+    ensure_app_schema(engine)
+    _truncate_all(engine)
     yield engine
-    with engine.begin() as conn:
-        conn.execute(text("TRUNCATE TABLE documents;"))
+    _truncate_all(engine)
     engine.dispose()
