@@ -29,9 +29,8 @@ from langchain_core.embeddings import Embeddings
 from sqlalchemy import Engine, bindparam, create_engine, text
 
 from src.common.models import Chunk, EmbeddedChunk, IngestStats
-from src.common.utils import batched, latest_ecfr_snapshot_dirs, to_vector_literal
+from src.common.utils import batched, to_vector_literal
 from src.config import get_settings
-from src.indexing.chunker import chunk_ecfr_part, chunk_sec_filing
 
 log = logging.getLogger("indexer")
 
@@ -215,17 +214,11 @@ def _existing_hashes(engine: Engine, hashes: Sequence[str]) -> set[str]:
 def ingest_directory(
     data_dir: Path, engine: Engine, embeddings: Embeddings, *, batch_size: int = 250
 ) -> IngestStats:
+    # Placeholder until the Indian legal-document loader lands: no source
+    # is read, so nothing is ingested. Only this list's source changes then;
+    # the hash/skip/batch/embed loop below stays as is.
     chunks: list[Chunk] = []
     documents = 0
-    for filing_path in sorted((data_dir / "sec").glob("*/*.json")):
-        filing = json.loads(filing_path.read_text())
-        chunks.extend(chunk_sec_filing(filing))
-        documents += 1
-    for snapshot_dir in latest_ecfr_snapshot_dirs(data_dir):
-        for part_path in sorted(snapshot_dir.glob("part-*.json")):
-            part = json.loads(part_path.read_text())
-            chunks.extend(chunk_ecfr_part(part))
-            documents += 1
 
     log.info("Chunked %d documents into %d chunks", documents, len(chunks))
     total = IngestStats()

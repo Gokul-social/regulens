@@ -1,15 +1,14 @@
 # ReguLens
 
-A retrieval-augmented (RAG) question-answering service for US banking compliance. It answers questions from two sources, citing the exact section each answer comes from:
+A retrieval-augmented (RAG) question-answering service for compliance, being rebuilt for Indian MSMEs. It cites the exact section each answer comes from.
 
-- **Federal banking regulations**: Title 12 of the Code of Federal Regulations (CFR), from the official eCFR API, including the CFPB's rules (parts 1000–1099, e.g. Regulation B, E, Z).
-- **SEC filings**: 10-K and 8-K filings from EDGAR (Apple and JPMorgan Chase are included).
+**Sources:** Indian law (in progress, see plan).
 
 If the retrieved text doesn't answer a question, the service says the regulatory context is missing instead of answering from general knowledge.
 
 ## How it works
 
-**Loading data (once):** the scraped documents are split into chunks of about 3,000 characters on legal boundaries (SEC "Item" headings; CFR sections and clauses like `(a)`, `(1)`, `(i)`). Each chunk is embedded with Gemini (`gemini-embedding-001`, 768 dimensions) and stored in PostgreSQL.
+**Loading data (once):** the source documents are split into chunks of about 3,000 characters on paragraph and sentence boundaries. Each chunk is embedded with Gemini (`gemini-embedding-001`, 768 dimensions) and stored in PostgreSQL.
 
 **Answering a question:**
 
@@ -34,8 +33,7 @@ Both the API and Postgres run as Docker containers. `docker-compose.prod.yml` ru
 
 | Path | What it is |
 |---|---|
-| `scrapers/` | SEC EDGAR and eCFR scrapers that write JSON into `data/` |
-| `data/` | Scraped corpus: `sec/<CIK>/*.json` and `ecfr/title-12/<date>/part-*.json` |
+| `data/` | Source corpus (Indian law documents to be added) |
 | `src/indexing/` | Chunker, schema, and the batch indexer (embed and store) |
 | `src/retrieval/` | Hybrid search, RRF, and the cross-encoder reranker |
 | `src/api/` | FastAPI app, request/response schemas, and the answer prompt |
@@ -69,20 +67,16 @@ docker compose up -d          # local Postgres + pgvector on port 5433
 
 # Start the API locally, then open http://localhost:8080/docs
 .venv311/bin/uvicorn src.api.main:app --port 8080
-
-# Re-scrape the source data
-SEC_CONTACT_EMAIL=you@example.com .venv311/bin/python scrapers/sec_edgar_scraper.py --tickers AAPL JPM --forms 10-K 8-K --limit 1
-.venv311/bin/python scrapers/ecfr_scraper.py --refresh
 ```
 
 ### Example query
 
 ```bash
 curl -s -X POST localhost:8080/query -H 'content-type: application/json' \
-  -d '{"question": "What must a creditor include in an adverse action notice?", "filter_source": "cfpb"}'
+  -d '{"question": "What is the time limit to claim input tax credit?"}'
 ```
 
-Optional filters: `filter_source` (`sec` or `cfpb`) and `filter_company` (case-insensitive, partial match, e.g. `"jpmorgan"`).
+Optional filter: `filter_source` (matches the chunk's `doc_type`).
 
 ## Deployment
 
@@ -91,6 +85,5 @@ Optional filters: `filter_source` (`sec` or `cfpb`) and `filter_company` (case-i
 
 ## Limits worth knowing
 
-- **Gemini free tier:** 100 embeddings per minute and 1,000 per day. The full corpus is about 18,900 chunks (the CFPB subset about 4,100), so loading it on the free tier takes several days. The indexer waits when it hits the per-minute limit, stops at the daily limit, and skips already-saved chunks when re-run.
+- **Gemini free tier:** 100 embeddings per minute and 1,000 per day. Loading a large corpus on the free tier can take several days. The indexer waits when it hits the per-minute limit, stops at the daily limit, and skips already-saved chunks when re-run.
 - **Memory:** the API container uses about 550–850 MB at idle, so a 1 GB server is tight. See the deployment guide.
-- **Re-scraping:** ingesting a new eCFR scrape on top of an old one duplicates unchanged text. See "Known limitation" in the deployment guide.

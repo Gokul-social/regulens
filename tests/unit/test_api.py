@@ -45,7 +45,7 @@ class _FakeReranker:
 def _make_client(*, engine_healthy=True, hybrid_results=None, reranked=None, llm=None) -> TestClient:
     import src.api.main as main_module
 
-    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, company=None):
+    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None):
         return hybrid_results if hybrid_results is not None else []
 
     main_module.hybrid_search = fake_hybrid_search  # patched for this test module
@@ -83,7 +83,7 @@ def test_health_reports_degraded_when_db_is_down():
 def test_health_reports_degraded_when_embeddings_call_fails():
     import src.api.main as main_module
 
-    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, company=None):
+    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None):
         return []
 
     main_module.hybrid_search = fake_hybrid_search
@@ -119,6 +119,12 @@ def test_query_returns_answer_with_sources_and_latency():
     assert body["answer"] == "Regulation B requires written notice."
     assert body["sources"][0]["citation"] == "12 CFR 1002.9"
     assert body["latency_seconds"] >= 0
+
+
+def test_query_ignores_removed_filter_company_field():
+    with _make_client() as client:
+        response = client.post("/query", json={"question": "What is GST?", "filter_company": "acme"})
+    assert response.status_code == 200
 
 
 def test_query_rejects_empty_question():

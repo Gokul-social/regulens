@@ -142,7 +142,6 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
                 top_k=current.settings.vector_top_k,
                 top_n=current.settings.fusion_top_n,
                 filters=filters,
-                company=payload.filter_company,
             )
             ranked: list[RankedResult] = current.reranker.rerank(
                 payload.question, candidates, top_n=current.settings.final_top_n

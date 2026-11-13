@@ -15,7 +15,6 @@ class SourceItem(BaseModel):
 class QueryRequest(BaseModel):
     question: str = Field(..., min_length=1)
     filter_source: str | None = None
-    filter_company: str | None = None
 
 
 class QueryResponse(BaseModel):

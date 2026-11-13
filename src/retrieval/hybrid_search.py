@@ -18,59 +18,21 @@ from sqlalchemy import Engine, text
 from src.common.models import SearchResult
 from src.common.utils import to_vector_literal
 
-_SOURCE_ALIASES = {
-    "sec": "sec_filing",
-    "edgar": "sec_filing",
-    "sec edgar": "sec_filing",
-    "sec_filing": "sec_filing",
-    "10-k": "sec_filing",
-    "cfpb": "cfr_regulation",
-    "ecfr": "cfr_regulation",
-    "cfr": "cfr_regulation",
-    "cfr_regulation": "cfr_regulation",
-    "ecfr (electronic code of federal regulations)": "cfr_regulation",
-}
-
-
-def build_metadata_filter(filter_source: str | None) -> dict[str, Any]:
-    """Turn the API's `source` filter field into an exact-match metadata
-    dict. Recognized source aliases (e.g. "cfpb" -> cfr_regulation, since
-    stored rows say doc_type="cfr_regulation", not "cfpb") map to
-    `doc_type`; anything else is passed through as a literal `source` match
-    rather than silently dropped.
-
-    Company is deliberately *not* handled here: real stored values are
-    things like "JPMORGAN CHASE & CO" or "Apple Inc.", so a company filter
-    needs a case-insensitive partial match, which JSONB containment
-    (`metadata @> :filter`) can't express. See the `company` parameter on
-    vector_search/keyword_search/hybrid_search below.
-    """
-    filt: dict[str, Any] = {}
-    if filter_source:
-        key = filter_source.strip().lower()
-        if key in _SOURCE_ALIASES:
-            filt["doc_type"] = _SOURCE_ALIASES[key]
-        else:
-            filt["source"] = filter_source
-    return filt
+def build_metadata_filter(filter_doc_type: str | None) -> dict[str, Any]:
+    """Turn the API's document-type filter into an exact-match metadata
+    dict for JSONB containment (`metadata @> :filter`)."""
+    return {"doc_type": filter_doc_type} if filter_doc_type else {}
 
 
 def _build_where(
     filters: dict[str, Any] | None,
     extra: str | None = None,
-    *,
-    company: str | None = None,
 ) -> tuple[str, dict[str, Any]]:
     clauses: list[str] = []
     params: dict[str, Any] = {}
     if filters:
         clauses.append("metadata @> CAST(:filter_json AS jsonb)")
         params["filter_json"] = json.dumps(filters)
-    if company:
-        # Case-insensitive, substring match: "jpmorgan" should find
-        # "JPMORGAN CHASE & CO". Bound as a parameter, never interpolated.
-        clauses.append("lower(metadata->>'company') LIKE lower(:company_pattern)")
-        params["company_pattern"] = f"%{company}%"
     if extra:
         clauses.append(extra)
     if not clauses:
@@ -85,10 +47,9 @@ def vector_search(
     *,
     top_k: int = 20,
     filters: dict[str, Any] | None = None,
-    company: str | None = None,
 ) -> list[SearchResult]:
     query_vector = to_vector_literal(embeddings.embed_query(query))
-    where_clause, params = _build_where(filters, company=company)
+    where_clause, params = _build_where(filters)
     params.update({"qvec": query_vector, "limit": top_k})
     stmt = text(
         f"""
@@ -113,10 +74,9 @@ def keyword_search(
     *,
     top_k: int = 20,
     filters: dict[str, Any] | None = None,
-    company: str | None = None,
 ) -> list[SearchResult]:
     where_clause, params = _build_where(
-        filters, extra="tsv @@ websearch_to_tsquery('english', :query)", company=company
+        filters, extra="tsv @@ websearch_to_tsquery('english', :query)"
     )
     params.update({"query": query, "limit": top_k})
     stmt = text(
@@ -161,8 +121,7 @@ def hybrid_search(
     top_k: int = 20,
     top_n: int = 15,
     filters: dict[str, Any] | None = None,
-    company: str | None = None,
 ) -> list[SearchResult]:
-    vector_results = vector_search(engine, embeddings, query, top_k=top_k, filters=filters, company=company)
-    keyword_results = keyword_search(engine, query, top_k=top_k, filters=filters, company=company)
+    vector_results = vector_search(engine, embeddings, query, top_k=top_k, filters=filters)
+    keyword_results = keyword_search(engine, query, top_k=top_k, filters=filters)
     return reciprocal_rank_fusion([vector_results, keyword_results], top_n=top_n)

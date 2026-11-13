@@ -1,7 +1,7 @@
 """Compliance-constrained prompt and generation over reranked results.
 
-The system prompt is deliberately strict: cite exact legal sections or SEC
-items for every claim, and say so explicitly rather than guess when the
+The system prompt is deliberately strict: cite exact legal sections or
+notifications for every claim, and say so explicitly rather than guess when the
 retrieved context doesn't answer the question (see Review Focus in the
 plan this implements).
 """
@@ -16,9 +16,10 @@ from src.common.models import RankedResult
 
 SYSTEM_PROMPT = (
     "You are a compliance research assistant. Answer strictly based on the provided "
-    "statutory and filing context below. Cite the exact legal section (for example, "
-    "'12 CFR § 1005.15') or SEC filing item (for example, 'Item 1A') that supports each "
-    "claim. If the provided context does not contain the answer, explicitly state that "
+    "statutory and notification context below. Cite the exact legal section or "
+    "notification (for example, 'Section 9, CGST Act 2017' or 'Notification "
+    "15/2025-Central Tax (Rate)') that supports each claim. "
+    "If the provided context does not contain the answer, explicitly state that "
     "regulatory context is missing for this question — do not answer from general "
     "knowledge and do not guess."
 )
