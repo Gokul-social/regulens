@@ -1,10 +1,13 @@
 import re
+from datetime import datetime, timezone
 
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 
 from src.api.main import AppDependencies, create_app
 from src.business.demo import seed_demo_business
+from src.business.models import BusinessProfile
+from src.business.repo import create_business, create_user, issue_link_code
 from src.config import Settings
 from tests.conftest import requires_postgres
 
@@ -85,10 +88,6 @@ def test_add_user_and_link_code_issued(pg_engine):
 
 @requires_postgres
 def test_link_code_alphabet(pg_engine):
-    from src.business.repo import create_business, create_user, issue_link_code
-    from src.business.models import BusinessProfile
-    from datetime import datetime, timezone
-
     uid = create_user(pg_engine, create_business(pg_engine, BusinessProfile(**PROFILE)), "A", "owner")
     for _ in range(20):
         code = issue_link_code(pg_engine, uid, datetime.now(timezone.utc))
