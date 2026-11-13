@@ -153,17 +153,21 @@
       "kind": "annual_dates",
       "dates": [
         {
-          "md": "07-31"
+          "md": "07-31",
+          "label": "Q1"
         },
         {
-          "md": "10-31"
+          "md": "10-31",
+          "label": "Q2"
         },
         {
-          "md": "01-31"
+          "md": "01-31",
+          "label": "Q3"
         },
         {
           "md": "05-31",
-          "fy_offset": -1
+          "fy_offset": -1,
+          "label": "Q4"
         }
       ]
     },
@@ -185,16 +189,20 @@
       "kind": "annual_dates",
       "dates": [
         {
-          "md": "06-15"
+          "md": "06-15",
+          "label": "Instalment 1"
         },
         {
-          "md": "09-15"
+          "md": "09-15",
+          "label": "Instalment 2"
         },
         {
-          "md": "12-15"
+          "md": "12-15",
+          "label": "Instalment 3"
         },
         {
-          "md": "03-15"
+          "md": "03-15",
+          "label": "Instalment 4"
         }
       ]
     },

@@ -79,8 +79,8 @@ def test_override_earlier_month_rolls_year():
 def test_advance_tax_fy_labels():
     items = due_dates(_ob("advance_tax"), date(2026, 4, 1), date(2027, 3, 31))
     by_date = {i.due_date: i.period_label for i in items}
-    assert by_date[date(2026, 12, 15)] == "FY2026-27"
-    assert by_date[date(2027, 3, 15)] == "FY2026-27"
+    assert by_date[date(2026, 12, 15)] == "Instalment 3 FY2026-27"
+    assert by_date[date(2027, 3, 15)] == "Instalment 4 FY2026-27"
     assert len(items) == 4
 
 
@@ -92,9 +92,9 @@ def test_gstr9_label():
 def test_tds_q4_label_previous_fy():
     ob = _ob("tds_return_140")
     q4 = due_dates(ob, date(2027, 5, 31), date(2027, 5, 31))
-    assert [i.period_label for i in q4] == ["FY2026-27"]
+    assert [i.period_label for i in q4] == ["Q4 FY2026-27"]
     q1 = due_dates(ob, date(2026, 7, 31), date(2026, 7, 31))
-    assert [i.period_label for i in q1] == ["FY2026-27"]
+    assert [i.period_label for i in q1] == ["Q1 FY2026-27"]
 
 
 def test_extension_replaces_due_date():
@@ -177,3 +177,39 @@ def test_invalid_override_value_and_key_rejected():
 def test_quarterly_includes_prior_fy_q4_due_in_april():
     items = due_dates(_ob("gstr3b_qrmp_tn"), date(2026, 4, 1), date(2026, 4, 30))
     assert [(i.due_date, i.period_label) for i in items] == [(date(2026, 4, 22), "Q4 FY2025-26")]
+
+
+def test_annual_extension_crossing_year_is_found():
+    ob = _ob("gstr9_annual").model_copy(update={"extensions": {"FY2025-26": date(2027, 1, 31)}})
+    items = due_dates(ob, date(2027, 1, 1), date(2027, 1, 31))
+    assert [(i.due_date, i.period_label) for i in items] == [(date(2027, 1, 31), "FY2025-26")]
+
+
+def test_extension_moves_only_one_installment():
+    ob = _ob("tds_return_140").model_copy(update={"extensions": {"Q4 FY2026-27": date(2027, 6, 30)}})
+    items = due_dates(ob, date(2026, 6, 1), date(2027, 6, 30))
+    assert [(i.due_date, i.period_label) for i in items] == [
+        (date(2026, 7, 31), "Q1 FY2026-27"),
+        (date(2026, 10, 31), "Q2 FY2026-27"),
+        (date(2027, 1, 31), "Q3 FY2026-27"),
+        (date(2027, 6, 30), "Q4 FY2026-27"),
+    ]
+
+
+def test_multi_date_schedule_needs_unique_labels():
+    ob = _ob("advance_tax").model_dump(mode="json")
+    ob["schedule"]["dates"][1]["label"] = None
+    with pytest.raises(ValidationError):
+        Obligation.model_validate(ob)
+    ob["schedule"]["dates"][1]["label"] = ob["schedule"]["dates"][0]["label"]
+    with pytest.raises(ValidationError):
+        Obligation.model_validate(ob)
+
+
+def test_invalid_day_and_period_months_rejected():
+    with pytest.raises(ValidationError):
+        Obligation.model_validate(_row(day=32))
+    with pytest.raises(ValidationError):
+        Obligation.model_validate(_row(day=0))
+    with pytest.raises(ValidationError):
+        Obligation.model_validate(_row(period_months=[13]))

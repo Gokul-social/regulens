@@ -17,6 +17,9 @@ from src.compliance.obligations import (
 )
 
 
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
 @dataclass(frozen=True)
 class DueItem:
     obligation_id: str
@@ -57,7 +60,7 @@ def _monthly(s: MonthlySchedule, start: date, end: date) -> list[tuple[date, str
             else:
                 due_year, due_month = _next_month(year, month)
                 due = _clamped(due_year, due_month, s.day)
-            out.append((due, f"{date(year, month, 1):%b %Y}"))
+            out.append((due, f"{_MONTHS[month - 1]} {year}"))
     return out
 
 
@@ -75,11 +78,12 @@ def _quarterly(s: QuarterlySchedule, start: date, end: date) -> list[tuple[date,
 
 def _annual(s: AnnualDatesSchedule, start: date, end: date) -> list[tuple[date, str]]:
     out: list[tuple[date, str]] = []
-    for year in range(start.year, end.year + 1):
+    for year in range(start.year - 1, end.year + 2):
         for ad in s.dates:
             month, day = (int(p) for p in ad.md.split("-"))
             due = _clamped(year, month, day)
-            out.append((due, _fy_label(_fy_start_year(due) + ad.fy_offset)))
+            fy = _fy_label(_fy_start_year(due) + ad.fy_offset)
+            out.append((due, f"{ad.label} {fy}" if ad.label else fy))
     return out
 
 

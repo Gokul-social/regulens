@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
 from src.business.models import BusinessProfile
 
@@ -43,12 +43,31 @@ def _check_md(value: str) -> str:
     return value
 
 
+def _check_day(v: int) -> int:
+    if not 1 <= v <= 31:
+        raise ValueError(f"day must be 1-31, got {v}")
+    return v
+
+
 class MonthlySchedule(BaseModel):
     """Due on `day` of the month after the period month."""
 
     kind: Literal["monthly"]
     day: int
     period_months: list[int] | None = None
+
+    @field_validator("day")
+    @classmethod
+    def _valid_day(cls, v: int) -> int:
+        return _check_day(v)
+
+    @field_validator("period_months")
+    @classmethod
+    def _valid_period_months(cls, v: list[int] | None) -> list[int] | None:
+        if v is not None and not all(1 <= m <= 12 for m in v):
+            raise ValueError("period_months items must be 1-12")
+        return v
+
     overrides: dict[str, str] | None = None  # period month number (as string) -> "MM-DD"
 
     @field_validator("overrides")
@@ -67,10 +86,16 @@ class QuarterlySchedule(BaseModel):
     kind: Literal["quarterly"]
     day: int
 
+    @field_validator("day")
+    @classmethod
+    def _valid_day(cls, v: int) -> int:
+        return _check_day(v)
+
 
 class AnnualDate(BaseModel):
     md: str  # "MM-DD"
     fy_offset: int = 0  # -1: the due date belongs to the previous FY
+    label: str | None = None  # distinguishes several dates in one FY, e.g. "Q1"
 
     @field_validator("md")
     @classmethod
@@ -81,6 +106,14 @@ class AnnualDate(BaseModel):
 class AnnualDatesSchedule(BaseModel):
     kind: Literal["annual_dates"]
     dates: list[AnnualDate]
+
+    @model_validator(mode="after")
+    def _labels_for_multiple_dates(self) -> AnnualDatesSchedule:
+        if len(self.dates) > 1:
+            labels = [d.label for d in self.dates]
+            if not all(labels) or len(set(labels)) != len(labels):
+                raise ValueError("annual_dates with several dates need unique non-empty labels")
+        return self
 
 
 Schedule = Annotated[MonthlySchedule | QuarterlySchedule | AnnualDatesSchedule, Field(discriminator="kind")]
@@ -105,7 +138,10 @@ def load_obligations(path: Path = DEFAULT_RULES_PATH) -> list[Obligation]:
     obligations: list[Obligation] = []
     seen: set[str] = set()
     for row in rows:
-        ob = Obligation.model_validate(row)
+        try:
+            ob = Obligation.model_validate(row)
+        except ValidationError as exc:
+            raise ValueError(f"obligation {row.get('id')!r} invalid: {exc}") from exc
         if ob.id in seen:
             raise ValueError(f"duplicate obligation id: {ob.id}")
         seen.add(ob.id)
