@@ -9,6 +9,19 @@ from src.business.repo import create_business, create_user
 
 DEMO_NAME = "Demo Fabricators"
 
+DEMO_PROFILE = BusinessProfile(
+    name=DEMO_NAME,
+    gstin="33AAAAA0000A1Z5",
+    legal_form="proprietorship",
+    state="TN",
+    gst_registered=True,
+    gst_scheme="monthly",
+    turnover_inr=25000000,
+    employee_count=35,
+    tds_deductor=True,
+    tax_audit_required=True,
+)
+
 
 def seed_demo_business(engine: Engine) -> int:
     """Create the demo business and its owner once; return its id."""
@@ -19,20 +32,6 @@ def seed_demo_business(engine: Engine) -> int:
         ).scalar()
     if existing is not None:
         return existing
-    business_id = create_business(
-        engine,
-        BusinessProfile(
-            name=DEMO_NAME,
-            gstin="33AAAAA0000A1Z5",
-            legal_form="proprietorship",
-            state="TN",
-            gst_registered=True,
-            gst_scheme="monthly",
-            turnover_inr=25000000,
-            employee_count=35,
-            tds_deductor=True,
-            tax_audit_required=True,
-        ),
-    )
+    business_id = create_business(engine, DEMO_PROFILE)
     create_user(engine, business_id, "Demo Owner", "owner")
     return business_id

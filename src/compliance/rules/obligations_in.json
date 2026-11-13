@@ -1,0 +1,355 @@
+[
+  {
+    "id": "gstr1_monthly",
+    "name": "GSTR-1 (monthly)",
+    "domain": "gst",
+    "schedule": {
+      "kind": "monthly",
+      "day": 11
+    },
+    "applies_if": {
+      "gst_scheme": "monthly"
+    },
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://www.gst.gov.in/",
+    "note": "",
+    "extensions": {}
+  },
+  {
+    "id": "gstr3b_monthly",
+    "name": "GSTR-3B (monthly)",
+    "domain": "gst",
+    "schedule": {
+      "kind": "monthly",
+      "day": 20
+    },
+    "applies_if": {
+      "gst_scheme": "monthly"
+    },
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://www.gst.gov.in/",
+    "note": "",
+    "extensions": {}
+  },
+  {
+    "id": "gstr1_qrmp",
+    "name": "GSTR-1 (quarterly, QRMP)",
+    "domain": "gst",
+    "schedule": {
+      "kind": "quarterly",
+      "day": 13
+    },
+    "applies_if": {
+      "gst_scheme": "qrmp"
+    },
+    "effective_from": "2021-01-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://www.gst.gov.in/",
+    "note": "",
+    "extensions": {}
+  },
+  {
+    "id": "gstr3b_qrmp_tn",
+    "name": "GSTR-3B (quarterly, QRMP, Category-I)",
+    "domain": "gst",
+    "schedule": {
+      "kind": "quarterly",
+      "day": 22
+    },
+    "applies_if": {
+      "gst_scheme": "qrmp",
+      "state": "TN"
+    },
+    "effective_from": "2021-01-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://www.gst.gov.in/",
+    "note": "",
+    "extensions": {}
+  },
+  {
+    "id": "pmt06_qrmp",
+    "name": "PMT-06 GST payment (QRMP)",
+    "domain": "gst",
+    "schedule": {
+      "kind": "monthly",
+      "day": 25,
+      "period_months": [
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        1,
+        2
+      ]
+    },
+    "applies_if": {
+      "gst_scheme": "qrmp"
+    },
+    "effective_from": "2021-01-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://www.gst.gov.in/",
+    "note": "",
+    "extensions": {}
+  },
+  {
+    "id": "gstr9_annual",
+    "name": "GSTR-9 annual return",
+    "domain": "gst",
+    "schedule": {
+      "kind": "annual_dates",
+      "dates": [
+        {
+          "md": "12-31",
+          "fy_offset": -1
+        }
+      ]
+    },
+    "applies_if": {
+      "gst_registered": true,
+      "turnover_above_inr": 20000000
+    },
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "conflicting",
+    "source_url": "https://www.caclubindia.com/news/gst-portal-enables-gstr-9-and-gstr-9c-filing-for-fy-2025-26-26861.asp",
+    "note": "Whether the ₹2 cr exemption is permanent or year-by-year is disputed",
+    "extensions": {}
+  },
+  {
+    "id": "tds_deposit",
+    "name": "TDS deposit",
+    "domain": "income_tax",
+    "schedule": {
+      "kind": "monthly",
+      "day": 7,
+      "overrides": {
+        "3": "04-30"
+      }
+    },
+    "applies_if": {
+      "tds_deductor": true
+    },
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://onefinops.com/blog/section-194-to-393-tds-mapping-guide-fy-2026-27",
+    "note": "March deductions due 30 April",
+    "extensions": {}
+  },
+  {
+    "id": "tds_return_140",
+    "name": "TDS return (Form 140, non-salary)",
+    "domain": "income_tax",
+    "schedule": {
+      "kind": "annual_dates",
+      "dates": [
+        {
+          "md": "07-31"
+        },
+        {
+          "md": "10-31"
+        },
+        {
+          "md": "01-31"
+        },
+        {
+          "md": "05-31",
+          "fy_offset": -1
+        }
+      ]
+    },
+    "applies_if": {
+      "tds_deductor": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://www.computaxonline.com/blog/post/2026/07/16/tds-return-filing-q1-fy-2026-27-new-forms-138-140-143-due-date",
+    "note": "Replaces 26Q under Income-tax Rules 2026",
+    "extensions": {}
+  },
+  {
+    "id": "advance_tax",
+    "name": "Advance tax instalment",
+    "domain": "income_tax",
+    "schedule": {
+      "kind": "annual_dates",
+      "dates": [
+        {
+          "md": "06-15"
+        },
+        {
+          "md": "09-15"
+        },
+        {
+          "md": "12-15"
+        },
+        {
+          "md": "03-15"
+        }
+      ]
+    },
+    "applies_if": {},
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://carajput.com/learn/all-about-advance-tax-under-the-income-tax-act-2025.html",
+    "note": "Cumulative 15% / 45% / 75% / 100%",
+    "extensions": {}
+  },
+  {
+    "id": "tax_audit_report",
+    "name": "Tax audit report",
+    "domain": "income_tax",
+    "schedule": {
+      "kind": "annual_dates",
+      "dates": [
+        {
+          "md": "09-30",
+          "fy_offset": -1
+        }
+      ]
+    },
+    "applies_if": {
+      "tax_audit_required": true
+    },
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://www.taxheal.com/tax-audit-in-new-income-tax-act-2025.html",
+    "note": "",
+    "extensions": {}
+  },
+  {
+    "id": "itr_audit",
+    "name": "Income-tax return (audit case)",
+    "domain": "income_tax",
+    "schedule": {
+      "kind": "annual_dates",
+      "dates": [
+        {
+          "md": "10-31",
+          "fy_offset": -1
+        }
+      ]
+    },
+    "applies_if": {
+      "tax_audit_required": true
+    },
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://ncagrawal.com/budget-2026-income-tax-updates/",
+    "note": "",
+    "extensions": {}
+  },
+  {
+    "id": "epf_monthly",
+    "name": "EPF contribution",
+    "domain": "labour",
+    "schedule": {
+      "kind": "monthly",
+      "day": 15
+    },
+    "applies_if": {
+      "min_employees": 20
+    },
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "conflicting",
+    "source_url": "https://hrtailor.com/compliance/tamil-nadu-labour-law-compliance/",
+    "note": "One source says PF applies from the first worker under the Labour Codes; ceiling ₹25,000 from 17 Sep 2026 (S.O. 5109(E))",
+    "extensions": {}
+  },
+  {
+    "id": "esi_monthly",
+    "name": "ESI contribution",
+    "domain": "labour",
+    "schedule": {
+      "kind": "monthly",
+      "day": 15
+    },
+    "applies_if": {
+      "min_employees": 10
+    },
+    "effective_from": "2017-07-01",
+    "effective_to": null,
+    "confidence": "conflicting",
+    "source_url": "https://hrtailor.com/compliance/tamil-nadu-labour-law-compliance/",
+    "note": "One source says ESI applies from the first worker under the Labour Codes",
+    "extensions": {}
+  },
+  {
+    "id": "wages_by_7th",
+    "name": "Pay contract-worker wages (by bank)",
+    "domain": "labour",
+    "schedule": {
+      "kind": "monthly",
+      "day": 7
+    },
+    "applies_if": {
+      "min_employees": 1
+    },
+    "effective_from": "2025-11-21",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://taxguru.in/corporate-law/contract-labour-osh-rules-2026-key-compliance-guide.html",
+    "note": "Labour Codes: within 7 days of wage period end",
+    "extensions": {}
+  },
+  {
+    "id": "tn_pt_h1",
+    "name": "Professional tax remittance (Aug deduction)",
+    "domain": "state",
+    "schedule": {
+      "kind": "annual_dates",
+      "dates": [
+        {
+          "md": "09-30"
+        }
+      ]
+    },
+    "applies_if": {
+      "state": "TN",
+      "min_employees": 1
+    },
+    "effective_from": "2024-10-01",
+    "effective_to": null,
+    "confidence": "secondary_only",
+    "source_url": "https://hrtailor.com/compliance/tamil-nadu-labour-law-compliance/",
+    "note": "Greater Chennai Corporation rule; confirm the local body for the workplace; Jan-half date not yet verified",
+    "extensions": {}
+  },
+  {
+    "id": "tn_lwf",
+    "name": "TN Labour Welfare Fund",
+    "domain": "state",
+    "schedule": {
+      "kind": "annual_dates",
+      "dates": [
+        {
+          "md": "01-31"
+        }
+      ]
+    },
+    "applies_if": {
+      "state": "TN",
+      "min_employees": 1
+    },
+    "effective_from": "2022-01-01",
+    "effective_to": null,
+    "confidence": "conflicting",
+    "source_url": "https://kygcms.tn.gov.in/cms_migrated/document/press_release/pr070122_e_039.pdf",
+    "note": "Sources say 31 Jan or 31 Jul",
+    "extensions": {}
+  }
+]
