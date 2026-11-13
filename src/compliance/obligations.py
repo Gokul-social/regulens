@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from src.business.models import BusinessProfile
 
@@ -30,6 +30,19 @@ ALLOWED_APPLIES_IF_KEYS = frozenset(
 )
 
 
+def _check_md(value: str) -> str:
+    """Require a real "MM-DD" (02-29 allowed)."""
+    try:
+        month_s, day_s = value.split("-")
+        month, day = int(month_s), int(day_s)
+        date(2024, month, day)  # 2024 is a leap year, so 02-29 is valid
+    except ValueError:
+        raise ValueError(f"invalid MM-DD: {value!r}") from None
+    if len(month_s) != 2 or len(day_s) != 2:
+        raise ValueError(f"invalid MM-DD: {value!r}")
+    return value
+
+
 class MonthlySchedule(BaseModel):
     """Due on `day` of the month after the period month."""
 
@@ -37,6 +50,15 @@ class MonthlySchedule(BaseModel):
     day: int
     period_months: list[int] | None = None
     overrides: dict[str, str] | None = None  # period month number (as string) -> "MM-DD"
+
+    @field_validator("overrides")
+    @classmethod
+    def _valid_overrides(cls, v: dict[str, str] | None) -> dict[str, str] | None:
+        for key, md in (v or {}).items():
+            if key not in {str(m) for m in range(1, 13)}:
+                raise ValueError(f"override key must be a month number 1-12, got {key!r}")
+            _check_md(md)
+        return v
 
 
 class QuarterlySchedule(BaseModel):
@@ -50,15 +72,18 @@ class AnnualDate(BaseModel):
     md: str  # "MM-DD"
     fy_offset: int = 0  # -1: the due date belongs to the previous FY
 
+    @field_validator("md")
+    @classmethod
+    def _valid_md(cls, v: str) -> str:
+        return _check_md(v)
+
 
 class AnnualDatesSchedule(BaseModel):
     kind: Literal["annual_dates"]
     dates: list[AnnualDate]
 
 
-Schedule = Annotated[
-    MonthlySchedule | QuarterlySchedule | AnnualDatesSchedule, Field(discriminator="kind")
-]
+Schedule = Annotated[MonthlySchedule | QuarterlySchedule | AnnualDatesSchedule, Field(discriminator="kind")]
 
 
 class Obligation(BaseModel):
