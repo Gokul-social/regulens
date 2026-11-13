@@ -10,6 +10,7 @@ Task 3's ensure_schema.
 from __future__ import annotations
 
 import json
+from datetime import date
 from typing import Any, Sequence
 
 from langchain_core.embeddings import Embeddings
@@ -27,9 +28,19 @@ def build_metadata_filter(filter_doc_type: str | None) -> dict[str, Any]:
 def _build_where(
     filters: dict[str, Any] | None,
     extra: str | None = None,
+    as_of: date | None = None,
 ) -> tuple[str, dict[str, Any]]:
     clauses: list[str] = []
     params: dict[str, Any] = {}
+    if as_of is not None:
+        # ISO date strings compare correctly as text. Rows without an
+        # effective_from yield NULL here and are excluded.
+        clauses.append(
+            "metadata->>'effective_from' <= :as_of "
+            "AND (metadata->>'effective_to' IS NULL OR metadata->>'effective_to' >= :as_of) "
+            "AND metadata->>'status' <> 'repealed'"
+        )
+        params["as_of"] = as_of.isoformat()
     if filters:
         clauses.append("metadata @> CAST(:filter_json AS jsonb)")
         params["filter_json"] = json.dumps(filters)
@@ -47,9 +58,10 @@ def vector_search(
     *,
     top_k: int = 20,
     filters: dict[str, Any] | None = None,
+    as_of: date | None = None,
 ) -> list[SearchResult]:
     query_vector = to_vector_literal(embeddings.embed_query(query))
-    where_clause, params = _build_where(filters)
+    where_clause, params = _build_where(filters, as_of=as_of)
     params.update({"qvec": query_vector, "limit": top_k})
     stmt = text(
         f"""
@@ -74,9 +86,10 @@ def keyword_search(
     *,
     top_k: int = 20,
     filters: dict[str, Any] | None = None,
+    as_of: date | None = None,
 ) -> list[SearchResult]:
     where_clause, params = _build_where(
-        filters, extra="tsv @@ websearch_to_tsquery('english', :query)"
+        filters, extra="tsv @@ websearch_to_tsquery('english', :query)", as_of=as_of
     )
     params.update({"query": query, "limit": top_k})
     stmt = text(
@@ -121,7 +134,8 @@ def hybrid_search(
     top_k: int = 20,
     top_n: int = 15,
     filters: dict[str, Any] | None = None,
+    as_of: date | None = None,
 ) -> list[SearchResult]:
-    vector_results = vector_search(engine, embeddings, query, top_k=top_k, filters=filters)
-    keyword_results = keyword_search(engine, query, top_k=top_k, filters=filters)
+    vector_results = vector_search(engine, embeddings, query, top_k=top_k, filters=filters, as_of=as_of)
+    keyword_results = keyword_search(engine, query, top_k=top_k, filters=filters, as_of=as_of)
     return reciprocal_rank_fusion([vector_results, keyword_results], top_n=top_n)

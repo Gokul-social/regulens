@@ -27,6 +27,7 @@ from src.api.chain import generate_answer
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
 from src.common.embeddings import build_embeddings
 from src.common.models import RankedResult, SearchResult
+from src.compliance.clock import today_ist
 from src.config import Settings, get_settings
 from src.retrieval.hybrid_search import build_metadata_filter, hybrid_search
 from src.retrieval.reranker import CrossEncoderReranker, Reranker
@@ -132,7 +133,8 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
     def query(payload: QueryRequest, request: Request) -> QueryResponse:
         current: AppDependencies = request.app.state.deps
         start = time.perf_counter()
-        filters = build_metadata_filter(payload.filter_source) or None
+        filters = build_metadata_filter(payload.filter_doc_type) or None
+        as_of = payload.as_of or today_ist()
 
         try:
             candidates: list[SearchResult] = hybrid_search(
@@ -142,6 +144,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
                 top_k=current.settings.vector_top_k,
                 top_n=current.settings.fusion_top_n,
                 filters=filters,
+                as_of=as_of,
             )
             ranked: list[RankedResult] = current.reranker.rerank(
                 payload.question, candidates, top_n=current.settings.final_top_n
@@ -157,6 +160,9 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
                 excerpt=r.content[:500],
                 source_url=r.metadata.get("source_url"),
                 relevance_score=r.relevance_score,
+                effective_from=r.metadata.get("effective_from"),
+                status=r.metadata.get("status"),
+                confidence=r.metadata.get("confidence"),
             )
             for r in ranked
         ]

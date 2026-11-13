@@ -21,14 +21,25 @@ SYSTEM_PROMPT = (
     "15/2025-Central Tax (Rate)') that supports each claim. "
     "If the provided context does not contain the answer, explicitly state that "
     "regulatory context is missing for this question — do not answer from general "
-    "knowledge and do not guess."
+    "knowledge and do not guess. "
+    "Mention the effective date of each cited rule. If a source is marked DRAFT or "
+    "SOURCES DISAGREE, say so plainly. End every answer with: Confirm with your CA."
 )
+
+
+def _markers(result: RankedResult) -> str:
+    prefix = ""
+    if result.metadata.get("status") == "draft":
+        prefix += "[DRAFT] "
+    if result.metadata.get("confidence") == "conflicting":
+        prefix += "[SOURCES DISAGREE] "
+    return prefix
 
 
 def build_context(results: Sequence[RankedResult]) -> str:
     if not results:
         return "No regulatory context was retrieved for this question."
-    blocks = [f"[{r.citation}] (relevance {r.relevance_score:.3f})\n{r.content}" for r in results]
+    blocks = [f"{_markers(r)}[{r.citation}] (relevance {r.relevance_score:.3f})\n{r.content}" for r in results]
     return "\n\n---\n\n".join(blocks)
 
 

@@ -63,3 +63,22 @@ def test_generate_answer_returns_plain_text_when_the_model_replies_in_content_bl
     answer = generate_answer(llm, "What does Regulation B implement?", [])
 
     assert answer == "Regulation B implements the ECOA. See 12 CFR 1002.1."
+
+
+def test_context_marks_draft_and_conflicting():
+    draft = RankedResult(id="a", content="Draft body.", metadata={"status": "draft"}, relevance_score=0.9, citation="Draft Rule")
+    conflict = RankedResult(id="b", content="Conflict body.", metadata={"confidence": "conflicting"}, relevance_score=0.8, citation="Conflict Rule")
+    both = RankedResult(id="c", content="Both body.", metadata={"status": "draft", "confidence": "conflicting"}, relevance_score=0.7, citation="Both Rule")
+    plain = _ranked("Plain Rule", "Plain body.", 0.6)
+    context = build_context([draft, conflict, both, plain])
+    assert "[DRAFT] [Draft Rule]" in context
+    assert "[SOURCES DISAGREE] [Conflict Rule]" in context
+    assert "[DRAFT] [SOURCES DISAGREE] [Both Rule]" in context
+    assert "[Plain Rule]" in context and "[DRAFT] [Plain Rule]" not in context
+
+
+def test_system_prompt_requires_effective_date_and_ca_footer():
+    from src.api.chain import SYSTEM_PROMPT
+
+    assert "effective date" in SYSTEM_PROMPT
+    assert "Confirm with your CA." in SYSTEM_PROMPT

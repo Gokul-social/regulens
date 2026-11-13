@@ -6,7 +6,8 @@ from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceI
 
 def test_query_request_requires_only_question():
     req = QueryRequest(question="What is Regulation B?")
-    assert req.filter_source is None
+    assert req.filter_doc_type is None
+    assert req.as_of is None
 
 
 def test_query_request_ignores_removed_filter_company_field():
