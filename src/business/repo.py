@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import secrets
+import string
 from datetime import datetime, timedelta
 
 from sqlalchemy import Engine, text
@@ -12,6 +13,7 @@ from sqlalchemy.exc import IntegrityError
 from src.business.models import BusinessProfile, UserRecord
 
 LINK_CODE_TTL = timedelta(hours=24)
+_LINK_ALPHABET = "".join(c for c in string.ascii_uppercase + string.digits if c not in "0O1I")
 _USER_COLS = "id, business_id, name, role, telegram_chat_id"
 
 
@@ -62,7 +64,7 @@ def create_user(engine: Engine, business_id: int, name: str, role: str) -> int:
 
 
 def issue_link_code(engine: Engine, user_id: int, now: datetime) -> str:
-    code = secrets.token_urlsafe(8)[:8]
+    code = "".join(secrets.choice(_LINK_ALPHABET) for _ in range(8))
     with engine.begin() as conn:
         result = conn.execute(
             text(

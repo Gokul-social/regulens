@@ -23,6 +23,7 @@ from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 from sqlalchemy import Engine, create_engine, text
 
+from src.api.admin import router as admin_router
 from src.api.chain import generate_answer
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
 from src.common.embeddings import build_embeddings
@@ -107,6 +108,8 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
         yield
 
     app = FastAPI(title="ReguLens Compliance API", lifespan=lifespan)
+
+    app.include_router(admin_router)
 
     @app.get("/health", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:
