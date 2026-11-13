@@ -36,7 +36,7 @@ from src.common.models import Chunk
 # the real 8-K filings in data/sec.
 _ITEM_TOKEN = r"Item\s+\d+(?:\.\d+)?[A-Z]?\.?(?=[\s.]|$)"
 _ITEM_BOUNDARY_RE = re.compile(rf"\n(?={_ITEM_TOKEN})", re.IGNORECASE)
-_ITEM_LABEL_RE = re.compile(rf"^(Item\s+\d+(?:\.\d+)?[A-Z]?)\.?(?=[\s.]|$)", re.IGNORECASE)
+_ITEM_LABEL_RE = re.compile(r"^(Item\s+\d+(?:\.\d+)?[A-Z]?)\.?(?=[\s.]|$)", re.IGNORECASE)
 # eCFR clause-boundary separators, in priority order, passed to
 # RecursiveCharacterTextSplitter with is_separator_regex=True. Letting the
 # splitter itself see these (rather than pre-splitting on clause boundaries

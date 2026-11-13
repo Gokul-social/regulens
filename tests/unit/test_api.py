@@ -1,8 +1,6 @@
 from dataclasses import dataclass
 
-import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import text
 
 from src.api.main import AppDependencies, create_app
 from src.common.models import RankedResult, SearchResult

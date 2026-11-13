@@ -1,4 +1,4 @@
-from src.common.models import RankedResult, SearchResult
+from src.common.models import SearchResult
 from evals.run_benchmark import hit_rate_at_k, lexical_context_recall, render_markdown_table
 
 

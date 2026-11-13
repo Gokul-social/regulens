@@ -4,7 +4,7 @@ the app, so unit tests never need GOOGLE_API_KEY or a network call."""
 from __future__ import annotations
 
 import hashlib
-from typing import Any, Optional, Sequence
+from typing import Any, Optional
 
 from langchain_core.callbacks import CallbackManagerForLLMRun
 from langchain_core.embeddings import Embeddings
