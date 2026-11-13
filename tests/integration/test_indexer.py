@@ -100,3 +100,32 @@ def test_ingest_india_sample(pg_engine):
     second = ingest_directory(data_dir, pg_engine, FakeEmbeddings())
     assert second.inserted == 0
     assert second.skipped == first.inserted
+
+
+def test_reingest_refreshes_effective_to_without_reembedding(tmp_path: Path, pg_engine):
+    import json
+
+    doc = {
+        "doc_id": "d1", "title": "T", "text": "Some placeholder rule text.",
+        "source_url": "https://example.test", "issuer": "CBIC", "doc_type": "notification",
+        "notification_no": "1/2025", "effective_from": "2025-01-01", "effective_to": None,
+        "jurisdiction": "central", "status": "final", "confidence": "secondary_only",
+    }
+    path = tmp_path / "india" / "d1.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(doc))
+    first = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    n = first.inserted
+    assert n > 0
+
+    class ExplodingEmbeddings(FakeEmbeddings):
+        def embed_documents(self, texts):
+            raise AssertionError("must not re-embed")
+
+    path.write_text(json.dumps({**doc, "effective_to": "2025-09-21", "status": "repealed"}))
+    second = ingest_directory(tmp_path, pg_engine, ExplodingEmbeddings())
+    assert (second.inserted, second.updated, second.skipped, second.errors) == (0, n, 0, [])
+    with pg_engine.connect() as conn:
+        metas = conn.execute(text("SELECT metadata FROM documents")).scalars().all()
+    assert len(metas) == n
+    assert all(m["effective_to"] == "2025-09-21" and m["status"] == "repealed" for m in metas)

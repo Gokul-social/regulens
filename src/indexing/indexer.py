@@ -213,6 +213,27 @@ def _existing_hashes(engine: Engine, hashes: Sequence[str]) -> set[str]:
         return set(conn.execute(_EXISTING_HASHES_SQL, {"hashes": list(hashes)}).scalars())
 
 
+_REFRESH_METADATA_SQL = text(
+    """
+    UPDATE documents d SET metadata = v.m
+    FROM jsonb_to_recordset(CAST(:payload AS jsonb)) AS v(h text, m jsonb)
+    WHERE d.content_hash = v.h AND d.metadata IS DISTINCT FROM v.m
+    """
+)
+
+
+def _refresh_metadata(engine: Engine, items: Sequence[tuple[str, dict[str, Any]]]) -> int:
+    """Overwrite stored metadata for already-stored chunks and return how many
+    rows actually changed. The content hash ignores fields such as
+    `effective_to`, `status` and `confidence`, so without this a superseded
+    rule would keep its stale metadata. No embedding is recomputed."""
+    if not items:
+        return 0
+    payload = json.dumps([{"h": h, "m": m} for h, m in items], default=str)
+    with engine.begin() as conn:
+        return conn.execute(_REFRESH_METADATA_SQL, {"payload": payload}).rowcount
+
+
 def ingest_directory(
     data_dir: Path, engine: Engine, embeddings: Embeddings, *, batch_size: int = 250
 ) -> IngestStats:
@@ -227,7 +248,11 @@ def ingest_directory(
         hashes = [compute_content_hash(c.text, c.metadata) for c in batch]
         stored = _existing_hashes(engine, hashes)
         todo = [c for c, h in zip(batch, hashes) if h not in stored]
-        total.skipped += len(batch) - len(todo)
+        refreshed = _refresh_metadata(
+            engine, [(h, c.metadata) for c, h in zip(batch, hashes) if h in stored]
+        )
+        total.updated += refreshed
+        total.skipped += len(batch) - len(todo) - refreshed
         if todo:
             embedded = embed_chunks(todo, embeddings)
             batch_stats = upsert_chunks(engine, embedded, batch_size=batch_size)
