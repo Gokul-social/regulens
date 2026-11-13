@@ -102,3 +102,34 @@ def test_seed_demo_idempotent(pg_engine):
         n = conn.execute(text("SELECT count(*) FROM businesses")).scalar_one()
         users = conn.execute(text("SELECT count(*) FROM users")).scalar_one()
     assert n == 1 and users == 1
+
+
+@requires_postgres
+def test_admin_calendar_endpoint(pg_engine, monkeypatch):
+    from datetime import date
+
+    from src.compliance.obligations import load_obligations
+
+    monkeypatch.setattr("src.api.admin.today_ist", lambda: date(2026, 11, 14))
+    deps = AppDependencies(
+        engine=pg_engine,
+        embeddings=None,
+        llm=None,
+        reranker=None,
+        settings=Settings(admin_token=TOKEN),
+        obligations=load_obligations(),
+    )
+    bid = seed_demo_business(pg_engine)
+    with TestClient(create_app(deps)) as c:
+        r = c.get(f"/admin/businesses/{bid}/calendar", headers=AUTH)
+        assert r.status_code == 200
+        rows = r.json()
+        assert {"obligation_id", "name", "due_date", "period_label", "confidence", "note", "source_url"} <= set(rows[0])
+        assert any(x["obligation_id"] == "gstr3b_monthly" and x["due_date"] == "2026-11-20" for x in rows)
+        assert all(x["due_date"] <= "2026-12-14" for x in rows)
+        r = c.get(f"/admin/businesses/{bid}/calendar?days=3", headers=AUTH)
+        assert all(x["due_date"] <= "2026-11-17" for x in r.json())
+        assert c.get(f"/admin/businesses/{bid}/calendar?days=0", headers=AUTH).status_code == 422
+        assert c.get(f"/admin/businesses/{bid}/calendar?days=367", headers=AUTH).status_code == 422
+        assert c.get("/admin/businesses/9999/calendar", headers=AUTH).status_code == 404
+        assert c.get(f"/admin/businesses/{bid}/calendar").status_code == 401

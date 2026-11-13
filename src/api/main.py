@@ -15,7 +15,7 @@ from __future__ import annotations
 import logging
 import time
 from contextlib import asynccontextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import AsyncIterator
 
 from fastapi import FastAPI, HTTPException, Request
@@ -29,6 +29,7 @@ from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceI
 from src.common.embeddings import build_embeddings
 from src.common.models import RankedResult, SearchResult
 from src.compliance.clock import today_ist
+from src.compliance.obligations import Obligation, load_obligations
 from src.config import Settings, get_settings
 from src.retrieval.hybrid_search import build_metadata_filter, hybrid_search
 from src.retrieval.reranker import CrossEncoderReranker, Reranker
@@ -43,6 +44,7 @@ class AppDependencies:
     llm: BaseChatModel | None
     reranker: Reranker | None
     settings: Settings
+    obligations: list[Obligation] = field(default_factory=list)
 
 
 def _build_real_dependencies() -> AppDependencies:
@@ -98,7 +100,14 @@ def _build_real_dependencies() -> AppDependencies:
         )
         reranker = None
 
-    return AppDependencies(engine=engine, embeddings=embeddings, llm=llm, reranker=reranker, settings=settings)
+    return AppDependencies(
+        engine=engine,
+        embeddings=embeddings,
+        llm=llm,
+        reranker=reranker,
+        settings=settings,
+        obligations=load_obligations(),
+    )
 
 
 def create_app(deps: AppDependencies | None = None) -> FastAPI:

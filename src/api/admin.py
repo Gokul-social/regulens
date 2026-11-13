@@ -9,7 +9,7 @@ import secrets
 from datetime import datetime, timezone
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel
 
 from src.business.models import BusinessProfile
@@ -21,6 +21,9 @@ from src.business.repo import (
     issue_link_code,
     update_business,
 )
+from src.compliance.calendar import upcoming
+from src.compliance.clock import today_ist
+from src.compliance.due_dates import DueItem
 
 
 def require_admin(request: Request) -> None:
@@ -81,3 +84,13 @@ def post_link_code(user_id: int, request: Request) -> dict:
     except ValueError as exc:
         raise HTTPException(status_code=404, detail="User not found") from exc
     return {"code": code, "expires_at": (now + LINK_CODE_TTL).isoformat()}
+
+
+@router.get("/businesses/{business_id}/calendar")
+def get_calendar(
+    business_id: int, request: Request, days: int = Query(30, ge=1, le=366)
+) -> list[DueItem]:
+    profile = get_business(_engine(request), business_id)
+    if profile is None:
+        raise HTTPException(status_code=404, detail="Business not found")
+    return upcoming(profile, request.app.state.deps.obligations, today_ist(), days)
