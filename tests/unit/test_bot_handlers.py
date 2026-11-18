@@ -107,3 +107,23 @@ def test_update_without_text_ignored(pg_engine):
     for upd in ({"update_id": 1}, {"message": {"chat": {"id": 1}}}, {"message": {"text": "/due"}}):
         handle_update(upd, pg_engine, ch, load_obligations(), TODAY)
     assert ch.sent == []
+
+
+@requires_postgres
+def test_linked_user_start_without_code_is_told_already_linked(pg_engine):
+    _link(pg_engine)
+    assert _send(pg_engine, "/start") == [(CHAT, LINKED_OK_TEXT)]
+
+
+@requires_postgres
+def test_linked_user_start_with_bad_code_is_not_told_unlinked(pg_engine):
+    _link(pg_engine)
+    assert _send(pg_engine, "/start BADCODE") == [(CHAT, LINKED_OK_TEXT)]
+    assert find_user_by_chat(pg_engine, CHAT) is not None
+
+
+@requires_postgres
+def test_start_code_is_normalised(pg_engine):
+    seed_demo_business(pg_engine)
+    code = issue_link_code(pg_engine, 1, datetime.now(timezone.utc))
+    assert _send(pg_engine, f"/start {code.lower()}") == [(CHAT, LINKED_OK_TEXT)]

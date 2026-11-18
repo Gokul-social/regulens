@@ -36,10 +36,13 @@ def handle_update(
         channel.send(chat_id, HELP_TEXT)
         return
     if command == "/start":
+        if find_user_by_chat(engine, chat_id) is not None:
+            channel.send(chat_id, LINKED_OK_TEXT)  # already linked
+            return
         if len(parts) < 2:
             channel.send(chat_id, NOT_LINKED_TEXT)
             return
-        user = link_telegram(engine, parts[1], chat_id, datetime.now(timezone.utc))
+        user = link_telegram(engine, parts[1].strip().upper(), chat_id, datetime.now(timezone.utc))
         channel.send(chat_id, LINKED_OK_TEXT if user else NOT_LINKED_TEXT)
         return
 

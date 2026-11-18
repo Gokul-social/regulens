@@ -19,7 +19,7 @@ In the EC2 console → **Launch instance**:
 - **Key pair:** create or select one you have the private key for (you'll need it to SSH in).
 - **Network settings → Security group:** allow inbound
   - SSH (22) from **My IP** (not `0.0.0.0/0` — no reason to expose SSH to the whole internet)
-  - Custom TCP (8080) from **Anywhere** (or your own IP if you don't need public access yet)
+  - Custom TCP (8080) from **My IP** only, and close it entirely once Nginx/TLS (see "P1: bot and alerts") is in place. Never leave 8080 open to Anywhere: it is plain HTTP.
   - For the Telegram bot (see "P1: bot and alerts"): HTTP (80) and HTTPS (443) from **Anywhere**
 - **Storage:** the default (usually 8–30GB gp3) is fine; free tier covers up to 30GB.
 - **Advanced details → User data:** paste the contents of [`deploy/ec2-user-data.sh`](../deploy/ec2-user-data.sh) verbatim. This runs automatically on first boot — installs Docker, the Compose and Buildx plugins, and a 2GB swap file. Takes 1-2 minutes after the instance shows "running."
@@ -88,7 +88,7 @@ daemon itself is enabled, which the user-data script already did via
 curl -s localhost:8080/health | python3 -m json.tool   # on the instance
 ```
 
-From your own machine: `curl -s http://<PUBLIC_IP>:8080/health`
+From your own machine: `curl -s http://<PUBLIC_IP>:8080/health` (health only; this works while 8080 is open to My IP)
 
 Expect `{"status": "ok", "database": true, "embeddings": true}` once a
 real `GOOGLE_API_KEY` is set. If `embeddings` is `false`, check
@@ -136,8 +136,22 @@ P1 adds the compliance calendar, a Telegram bot (`/start`, `/due`,
 **HTTPS is required.** Telegram only delivers webhooks to an `https://`
 URL on a hostname you control, so put Nginx with a Let's Encrypt
 certificate in front of port 8080, as described in
-[`learning/09-aws-deployment.md`](../learning/09-aws-deployment.md). Open
-inbound 80 and 443 in the security group for that.
+the usual Nginx reverse-proxy setup. Open inbound 80 and 443 in the security
+group for that.
+
+**Admin API and `/docs`.** Reach them only at `https://<host>/docs` (through
+Nginx/TLS) or over an SSH tunnel (`ssh -L 8080:localhost:8080 ec2-user@<ip>`,
+then `http://localhost:8080/docs`). Never browse to `http://<ip>:8080`: the
+`ADMIN_TOKEN` would travel in clear text. Once Nginx is in place, restrict
+port 8080 in the security group to My IP or close it.
+
+**Existing EC2 box with the old US corpus?** The US corpus was removed from
+the India deploy. One time, drop the old chunks:
+
+```bash
+docker exec regulens-postgres psql -U regulens -d regulens -c 'TRUNCATE documents;'
+```
+
 
 **Environment variables.** Add these to the instance's `.env` (compose
 refuses to start without them):
@@ -145,7 +159,7 @@ refuses to start without them):
 ```bash
 ADMIN_TOKEN=<long random string; Bearer token for /admin/*>
 TELEGRAM_BOT_TOKEN=<token from @BotFather>
-TELEGRAM_WEBHOOK_SECRET=<long random string; becomes part of the webhook URL>
+TELEGRAM_WEBHOOK_SECRET=<random string, 1-256 chars of A-Z a-z 0-9 _ - only; Telegram sends it back in a header>
 ```
 
 Then `docker compose -f docker-compose.prod.yml up -d --build`. The
@@ -158,8 +172,9 @@ starting the API.
 docker exec regulens-api python -m src.bot.set_webhook --base-url https://<host>
 ```
 
-It calls `setWebhook` with `<base-url>/telegram/webhook/<secret>` and prints
-`getWebhookInfo`, with the secret redacted. Check that `pending_update_count`
+It calls `setWebhook` with `<base-url>/telegram/webhook` and the secret as
+Telegram's `secret_token` (the secret is never in the URL, so it stays out of
+access logs), then prints `getWebhookInfo`. Check that `pending_update_count`
 is small and there is no `last_error_message`.
 
 **Daily alerts.** Install the cron file (02:30 UTC is 08:00 IST):

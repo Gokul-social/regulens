@@ -13,6 +13,13 @@ from tests.fakes import FakeChannel
 UPDATE = {"update_id": 1, "message": {"chat": {"id": 5}, "text": "/help"}}
 
 
+HOOK = "/telegram/webhook"
+
+
+def _h(secret):
+    return {"X-Telegram-Bot-Api-Secret-Token": secret}
+
+
 def _client(secret, channel=None) -> TestClient:
     deps = AppDependencies(
         engine=None,
@@ -28,30 +35,38 @@ def _client(secret, channel=None) -> TestClient:
 def test_webhook_wrong_secret_403():
     fake = FakeChannel()
     with _client("right", fake) as c:
-        r = c.post("/telegram/webhook/wrong", json=UPDATE)
+        r = c.post(HOOK, json=UPDATE, headers=_h("wrong"))
     assert r.status_code == 403
+    assert fake.sent == []
+
+
+def test_webhook_missing_header_403():
+    fake = FakeChannel()
+    with _client("right", fake) as c:
+        assert c.post(HOOK, json=UPDATE).status_code == 403
+        assert c.post("/telegram/webhook/right", json=UPDATE).status_code in (404, 405)
     assert fake.sent == []
 
 
 def test_webhook_disabled_when_secret_unset():
     fake = FakeChannel()
     with _client(None, fake) as c:
-        assert c.post("/telegram/webhook/anything", json=UPDATE).status_code == 403
-        assert c.post("/telegram/webhook/", json=UPDATE).status_code in (403, 404, 405)
+        assert c.post(HOOK, json=UPDATE, headers=_h("anything")).status_code == 403
+        assert c.post(HOOK, json=UPDATE).status_code == 403
     assert fake.sent == []
 
 
 def test_webhook_right_secret_handles_update():
     fake = FakeChannel()
     with _client("right", fake) as c:
-        r = c.post("/telegram/webhook/right", json=UPDATE)
+        r = c.post(HOOK, json=UPDATE, headers=_h("right"))
     assert r.status_code == 200 and r.json() == {"ok": True}
     assert fake.sent and fake.sent[0][0] == 5
 
 
 def test_webhook_503_without_channel():
     with _client("right", None) as c:
-        assert c.post("/telegram/webhook/right", json=UPDATE).status_code == 503
+        assert c.post(HOOK, json=UPDATE, headers=_h("right")).status_code == 503
 
 
 def test_telegram_channel_send_posts_plain_text():
@@ -150,5 +165,5 @@ class _RaisingChannel:
 
 def test_webhook_returns_ok_when_reply_send_fails():
     with _client("right", _RaisingChannel()) as c:
-        r = c.post("/telegram/webhook/right", json=UPDATE)
+        r = c.post(HOOK, json=UPDATE, headers=_h("right"))
     assert r.status_code == 200 and r.json() == {"ok": True}

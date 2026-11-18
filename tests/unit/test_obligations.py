@@ -83,3 +83,31 @@ def _row(oid, applies_if):
         "applies_if": applies_if, "effective_from": "2017-07-01", "effective_to": None,
         "confidence": "secondary_only", "source_url": "https://www.gst.gov.in/",
     }  # fmt: skip
+
+
+def _bad_row(applies_if):
+    return {
+        "id": "x1", "name": "X", "domain": "gst",
+        "schedule": {"kind": "monthly", "day": 20},
+        "applies_if": applies_if, "effective_from": "2017-07-01",
+        "confidence": "verified_primary", "source_url": "https://example.com",
+    }
+
+
+@pytest.mark.parametrize(
+    "applies_if",
+    [
+        {"min_employees": "20"},
+        {"gst_registered": "true"},
+        {"min_employees": True},
+        {"turnover_above_inr": 1.5},
+        {"gst_scheme": 1},
+        {"legal_form_in": "proprietorship"},
+        {"legal_form_in": [1]},
+    ],
+)
+def test_wrong_applies_if_value_type_rejected(tmp_path, applies_if):
+    path = tmp_path / "r.json"
+    path.write_text(json.dumps([_bad_row(applies_if)]))
+    with pytest.raises(ValueError, match=r"x1.*" + next(iter(applies_if))):
+        load_obligations(path)

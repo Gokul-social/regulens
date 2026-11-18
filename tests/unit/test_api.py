@@ -117,7 +117,7 @@ def test_query_returns_answer_with_sources_and_latency():
 
     assert response.status_code == 200
     body = response.json()
-    assert body["answer"] == "Regulation B requires written notice."
+    assert body["answer"] == "Regulation B requires written notice.\n\nConfirm with your CA."
     assert body["sources"][0]["citation"] == "12 CFR 1002.9"
     assert body["latency_seconds"] >= 0
 

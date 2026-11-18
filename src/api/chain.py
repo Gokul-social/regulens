@@ -12,6 +12,7 @@ from typing import Sequence
 
 from langchain_core.language_models.chat_models import BaseChatModel
 
+from src.bot.messages import CA_FOOTER
 from src.common.models import RankedResult
 
 SYSTEM_PROMPT = (
@@ -33,6 +34,8 @@ def _markers(result: RankedResult) -> str:
         prefix += "[DRAFT] "
     if result.metadata.get("confidence") == "conflicting":
         prefix += "[SOURCES DISAGREE] "
+    if result.metadata.get("confidence") == "secondary_only":
+        prefix += "[UNVERIFIED] "
     return prefix
 
 
@@ -57,4 +60,8 @@ def generate_answer(llm: BaseChatModel, question: str, results: Sequence[RankedR
     # .text, not .content: newer Gemini models return content as a list of
     # blocks (text plus an opaque signature), and .text flattens either shape
     # to the plain string QueryResponse.answer expects.
-    return response.text
+    answer = response.text.rstrip()
+    # The footer is guaranteed in code, not left to the model.
+    if not answer.endswith(CA_FOOTER):
+        answer += "\n\n" + CA_FOOTER
+    return answer

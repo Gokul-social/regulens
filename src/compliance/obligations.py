@@ -133,6 +133,23 @@ class Obligation(BaseModel):
     extensions: dict[str, date] = {}  # period_label -> extended due date (CBIC/CBDT extensions)
 
 
+_BOOL_KEYS = {"gst_registered", "tds_deductor", "tax_audit_required"}
+_STR_KEYS = {"gst_scheme", "state"}
+_INT_KEYS = {"turnover_above_inr", "min_employees"}
+
+
+def _valid_applies_if_value(key: str, value: object) -> bool:
+    if key in _BOOL_KEYS:
+        return isinstance(value, bool)
+    if key in _STR_KEYS:
+        return isinstance(value, str)
+    if key in _INT_KEYS:
+        return isinstance(value, int) and not isinstance(value, bool)
+    if key == "legal_form_in":
+        return isinstance(value, list) and all(isinstance(v, str) for v in value)
+    return True
+
+
 def load_obligations(path: Path = DEFAULT_RULES_PATH) -> list[Obligation]:
     rows = json.loads(Path(path).read_text(encoding="utf-8"))
     obligations: list[Obligation] = []
@@ -148,6 +165,8 @@ def load_obligations(path: Path = DEFAULT_RULES_PATH) -> list[Obligation]:
         for key in ob.applies_if:
             if key not in ALLOWED_APPLIES_IF_KEYS:
                 raise ValueError(f"obligation {ob.id}: unknown applies_if key {key!r}")
+            if not _valid_applies_if_value(key, ob.applies_if[key]):
+                raise ValueError(f"obligation {ob.id}: applies_if {key!r} has wrong value type {ob.applies_if[key]!r}")
         obligations.append(ob)
     return obligations
 

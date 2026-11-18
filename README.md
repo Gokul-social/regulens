@@ -97,7 +97,7 @@ curl -s -X POST localhost:8080/query -H 'content-type: application/json' \
   -d '{"question": "What is the time limit to claim input tax credit?"}'
 ```
 
-Optional filter: `filter_source` (matches the chunk's `doc_type`).
+Optional filter: `filter_doc_type` (matches the chunk's `doc_type`).
 
 ## Deployment
 

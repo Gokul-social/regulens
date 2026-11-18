@@ -1,14 +1,15 @@
 """Register the Telegram webhook: `python -m src.bot.set_webhook --base-url https://<host>`.
 
-Reads the bot token and webhook secret from Settings. Neither is ever printed:
-Telegram echoes the webhook URL (which contains the secret) in getWebhookInfo,
-so that field is redacted before printing.
+Reads the bot token and webhook secret from Settings. Neither is ever printed.
+The secret is sent to Telegram as `secret_token`; Telegram then echoes it back
+in the X-Telegram-Bot-Api-Secret-Token header on every update.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 
 import httpx
@@ -17,16 +18,23 @@ from src.bot.channel import TelegramSendError, configure_logging, telegram_call
 from src.config import get_settings
 
 
+SECRET_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{1,256}")
+
+
 def register_webhook(client: httpx.Client, token: str, secret: str, base_url: str) -> dict:
-    """Call setWebhook, then return a getWebhookInfo result with the URL redacted."""
+    """Call setWebhook with a secret_token, then return the getWebhookInfo result."""
+    if not SECRET_TOKEN_RE.fullmatch(secret):
+        raise ValueError(
+            "TELEGRAM_WEBHOOK_SECRET must be 1-256 characters from A-Z a-z 0-9 _ - (Telegram's secret_token rule)"
+        )
     if not base_url.startswith("https://"):
         raise ValueError("--base-url must start with https:// (Telegram requires HTTPS webhooks)")
     api = f"https://api.telegram.org/bot{token}"
-    webhook_url = f"{base_url.rstrip('/')}/telegram/webhook/{secret}"
-    telegram_call(lambda: client.post(f"{api}/setWebhook", data={"url": webhook_url}))
+    webhook_url = f"{base_url.rstrip('/')}/telegram/webhook"
+    telegram_call(
+        lambda: client.post(f"{api}/setWebhook", data={"url": webhook_url, "secret_token": secret})
+    )
     info = telegram_call(lambda: client.get(f"{api}/getWebhookInfo")).json().get("result", {})
-    if info.get("url"):
-        info["url"] = info["url"].replace(secret, "<secret>")
     return info
 
 
