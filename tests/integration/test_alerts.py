@@ -3,10 +3,10 @@ from datetime import date, datetime, timedelta, timezone
 from sqlalchemy import text
 
 from src.bot.channel import TelegramSendError
-from src.bot.messages import CA_FOOTER
+from src.bot.messages import CA_FOOTER, MARKERS
 from src.business.demo import DEMO_PROFILE, seed_demo_business
 from src.business.repo import create_user, issue_link_code, link_telegram
-from src.compliance.alerts import send_due_alerts
+from src.compliance.alerts import alert_bucket, send_due_alerts
 from src.compliance.calendar import upcoming
 from src.compliance.obligations import load_obligations
 from tests.conftest import requires_postgres
@@ -91,6 +91,11 @@ def test_alert_text_has_marker_and_footer(pg_engine):
     for _, body in ch.sent:
         assert body.startswith("Reminder: ")
         assert body.endswith("\n" + CA_FOOTER)
+    items = upcoming(DEMO_PROFILE, load_obligations(), TODAY, days=7)
+    marked = [i for i in items if MARKERS[i.confidence]]
+    assert marked, "demo window should contain a non-verified item"
+    for i in marked:
+        assert any(f"{i.name} ({i.period_label})" in b and MARKERS[i.confidence] in b for _, b in ch.sent)
 
 
 @requires_postgres
@@ -124,6 +129,8 @@ def test_one_failing_user_does_not_stop_others(pg_engine):
     ch = _FailsFor({111})
     assert send_due_alerts(pg_engine, ch, obs, TODAY) == n
     assert {c for c, _ in ch.sent} == {222}
+    ch2 = FakeChannel()
+    assert send_due_alerts(pg_engine, ch2, obs, TODAY) == 0
 
 
 @requires_postgres
@@ -133,3 +140,28 @@ def test_fully_failed_alert_is_retried_next_run(pg_engine):
     assert send_due_alerts(pg_engine, _FailsFor({111}), obs, TODAY) == 0
     ch = FakeChannel()
     assert send_due_alerts(pg_engine, ch, obs, TODAY) == len(upcoming(DEMO_PROFILE, obs, TODAY, days=7))
+
+
+def test_alert_bucket_mapping():
+    assert [alert_bucket(n) for n in range(-1, 9)] == [None, 0, 1, 3, 3, 7, 7, 7, 7, None]
+
+
+@requires_postgres
+def test_consecutive_days_same_bucket_no_duplicates(pg_engine):
+    _demo_with_owner(pg_engine)
+    item = upcoming(DEMO_PROFILE, load_obligations(), TODAY, days=30)[0]
+    obs = [o for o in load_obligations() if o.id == item.obligation_id]
+    due = item.due_date
+    expected = {7: 1, 6: 0, 5: 0, 4: 0, 2: 1, 1: 1, 0: 1}
+    for offset, n in expected.items():
+        ch = FakeChannel()
+        got = send_due_alerts(pg_engine, ch, obs, due - timedelta(days=offset))
+        assert got == n, f"due-{offset}"
+    with pg_engine.connect() as conn:
+        buckets = sorted(
+            conn.execute(
+                text("SELECT bucket FROM alerts_sent WHERE obligation_id=:o AND due_date=:d"),
+                {"o": item.obligation_id, "d": due},
+            ).scalars()
+        )
+    assert buckets == [0, 1, 3, 7]

@@ -10,7 +10,7 @@ from typing import Callable
 import httpx
 from sqlalchemy import create_engine
 
-from src.bot.channel import TelegramChannel, TelegramSendError, telegram_call
+from src.bot.channel import TelegramChannel, configure_logging, TelegramSendError, telegram_call
 from src.bot.handlers import handle_update
 from src.compliance.clock import today_ist
 from src.compliance.obligations import load_obligations
@@ -40,11 +40,11 @@ def poll_once(
 
 def backoff_seconds(failures: int) -> float:
     """2 s after the first failure, doubling, capped at 30 s."""
-    return min(2.0 * 2 ** (failures - 1), 30.0)
+    return min(2.0 * 2 ** min(failures - 1, 4), 30.0)
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO)
+    configure_logging()
     settings = get_settings()
     token = settings.telegram_bot_token
     if not token:

@@ -2,9 +2,17 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Callable, Protocol
 
 import httpx
+
+
+def configure_logging() -> None:
+    """basicConfig at INFO, but keep httpx/httpcore quiet: their INFO lines include the bot-token URL."""
+    logging.basicConfig(level=logging.INFO)
+    for name in ("httpx", "httpcore"):
+        logging.getLogger(name).setLevel(logging.WARNING)
 
 
 class TelegramSendError(Exception):

@@ -9,7 +9,7 @@ from datetime import date
 
 from sqlalchemy import Engine, create_engine, text
 
-from src.bot.channel import MessageChannel, TelegramChannel, TelegramSendError
+from src.bot.channel import MessageChannel, TelegramChannel, TelegramSendError, configure_logging
 from src.bot.messages import format_alert
 from src.business.repo import get_business, list_linked_users
 from src.compliance.calendar import upcoming
@@ -20,6 +20,13 @@ from src.config import get_settings
 log = logging.getLogger("compliance.alerts")
 
 ALERT_BUCKETS = (7, 3, 1, 0)
+
+
+def alert_bucket(days_left: int) -> int | None:
+    """Tightest alert bucket covering `days_left`; None when outside the 0..7 day window."""
+    if days_left < 0 or days_left > max(ALERT_BUCKETS):
+        return None
+    return min(b for b in ALERT_BUCKETS if b >= days_left)
 
 
 def _already_sent(engine: Engine, business_id: int, obligation_id: str, due: date, bucket: int) -> bool:
@@ -65,7 +72,9 @@ def send_due_alerts(
             continue
         for item in upcoming(profile, obligations, today, days=7):
             days_left = (item.due_date - today).days
-            bucket = min(b for b in ALERT_BUCKETS if b >= days_left)
+            bucket = alert_bucket(days_left)
+            if bucket is None:
+                continue
             if _already_sent(engine, business_id, item.obligation_id, item.due_date, bucket):
                 continue
             text_out = format_alert(item, days_left)
@@ -84,7 +93,7 @@ def send_due_alerts(
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO)
+    configure_logging()
     settings = get_settings()
     if not settings.telegram_bot_token:
         print("TELEGRAM_BOT_TOKEN is not set. Put it in .env and try again.", file=sys.stderr)

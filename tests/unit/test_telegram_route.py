@@ -118,6 +118,26 @@ def test_poll_once_failure_raises_token_free_error():
     assert "SECRETTOK" not in str(info.value)
 
 
+def test_logging_helper_keeps_token_out_of_logs(caplog):
+    import logging
+
+    from src.bot.channel import configure_logging
+
+    configure_logging()
+    logging.getLogger().setLevel(logging.INFO)
+    channel = TelegramChannel(
+        "SECRETTOK",
+        client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={}))),
+    )
+    with caplog.at_level(logging.INFO):
+        channel.send(1, "x")
+    assert "SECRETTOK" not in caplog.text
+
+
+def test_backoff_no_overflow():
+    assert backoff_seconds(5000) == 30.0
+
+
 def test_backoff_grows_and_caps():
     assert [backoff_seconds(n) for n in (1, 2, 3)] == [2.0, 4.0, 8.0]
     assert backoff_seconds(50) == 30.0
