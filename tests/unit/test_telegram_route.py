@@ -1,11 +1,12 @@
 import json
 
 import httpx
+import pytest
 from fastapi.testclient import TestClient
 
 from src.api.main import AppDependencies, create_app
-from src.bot.channel import TelegramChannel
-from src.bot.poll import poll_once
+from src.bot.channel import TelegramChannel, TelegramSendError
+from src.bot.poll import backoff_seconds, poll_once
 from src.config import Settings
 from tests.fakes import FakeChannel
 
@@ -86,3 +87,48 @@ def test_poll_once_no_updates_keeps_offset():
         transport=httpx.MockTransport(lambda r: httpx.Response(200, json={"ok": True, "result": []}))
     )
     assert poll_once(client, "TOK", 5, lambda u: None) == 5
+
+
+def test_telegram_send_error_does_not_leak_token():
+    channel = TelegramChannel(
+        "SECRETTOK",
+        client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(403))),
+    )
+    with pytest.raises(TelegramSendError) as info:
+        channel.send(1, "x")
+    assert "SECRETTOK" not in str(info.value)
+    assert "403" in str(info.value)
+    assert info.value.__cause__ is None
+
+
+def test_telegram_transport_error_does_not_leak_token():
+    def boom(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("failed for " + str(request.url))
+
+    channel = TelegramChannel("SECRETTOK", client=httpx.Client(transport=httpx.MockTransport(boom)))
+    with pytest.raises(TelegramSendError) as info:
+        channel.send(1, "x")
+    assert "SECRETTOK" not in str(info.value)
+
+
+def test_poll_once_failure_raises_token_free_error():
+    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(502)))
+    with pytest.raises(TelegramSendError) as info:
+        poll_once(client, "SECRETTOK", None, lambda u: None)
+    assert "SECRETTOK" not in str(info.value)
+
+
+def test_backoff_grows_and_caps():
+    assert [backoff_seconds(n) for n in (1, 2, 3)] == [2.0, 4.0, 8.0]
+    assert backoff_seconds(50) == 30.0
+
+
+class _RaisingChannel:
+    def send(self, chat_id: int, text: str) -> None:
+        raise TelegramSendError("HTTP 403")
+
+
+def test_webhook_returns_ok_when_reply_send_fails():
+    with _client("right", _RaisingChannel()) as c:
+        r = c.post("/telegram/webhook/right", json=UPDATE)
+    assert r.status_code == 200 and r.json() == {"ok": True}

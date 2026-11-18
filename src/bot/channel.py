@@ -2,9 +2,24 @@
 
 from __future__ import annotations
 
-from typing import Protocol
+from typing import Callable, Protocol
 
 import httpx
+
+
+class TelegramSendError(Exception):
+    """A Telegram call failed. Carries only a status code or short reason, never the URL or token."""
+
+
+def telegram_call(do: Callable[[], httpx.Response]) -> httpx.Response:
+    """Run an HTTP call to Telegram, converting any failure into a token-free TelegramSendError."""
+    try:
+        response = do()
+    except httpx.HTTPError as exc:
+        raise TelegramSendError(f"transport error: {type(exc).__name__}") from None
+    if not response.is_success:
+        raise TelegramSendError(f"HTTP {response.status_code}")
+    return response
 
 
 class MessageChannel(Protocol):
@@ -17,5 +32,4 @@ class TelegramChannel:
         self._client = client or httpx.Client(timeout=10.0)
 
     def send(self, chat_id: int, text: str) -> None:
-        response = self._client.post(self._url, json={"chat_id": chat_id, "text": text})
-        response.raise_for_status()
+        telegram_call(lambda: self._client.post(self._url, json={"chat_id": chat_id, "text": text}))

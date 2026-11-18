@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import logging
 import sys
+import time
 from typing import Callable
 
 import httpx
 from sqlalchemy import create_engine
 
-from src.bot.channel import TelegramChannel
+from src.bot.channel import TelegramChannel, TelegramSendError, telegram_call
 from src.bot.handlers import handle_update
 from src.compliance.clock import today_ist
 from src.compliance.obligations import load_obligations
@@ -25,8 +26,9 @@ def poll_once(
     params: dict[str, int] = {"timeout": 30}
     if offset is not None:
         params["offset"] = offset
-    response = client.get(f"https://api.telegram.org/bot{token}/getUpdates", params=params)
-    response.raise_for_status()
+    response = telegram_call(
+        lambda: client.get(f"https://api.telegram.org/bot{token}/getUpdates", params=params)
+    )
     for update in response.json().get("result", []):
         try:
             handle(update)
@@ -34,6 +36,11 @@ def poll_once(
             log.exception("failed to handle update %s", update.get("update_id"))
         offset = update["update_id"] + 1
     return offset
+
+
+def backoff_seconds(failures: int) -> float:
+    """2 s after the first failure, doubling, capped at 30 s."""
+    return min(2.0 * 2 ** (failures - 1), 30.0)
 
 
 def main() -> None:
@@ -50,12 +57,16 @@ def main() -> None:
         handle_update(update, engine, channel, obligations, today_ist())
 
     offset: int | None = None
+    failures = 0
     with httpx.Client(timeout=40.0) as client:
         while True:
             try:
                 offset = poll_once(client, token, offset, handle)
-            except httpx.HTTPError:
-                log.exception("getUpdates failed; retrying")
+                failures = 0
+            except TelegramSendError as exc:
+                failures += 1
+                log.error("getUpdates failed (%s); retrying", exc)
+                time.sleep(backoff_seconds(failures))
 
 
 if __name__ == "__main__":

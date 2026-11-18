@@ -54,3 +54,16 @@ def test_constants():
     for text in (messages.HELP_TEXT, messages.LINKED_OK_TEXT, messages.ASK_COMING_SOON_TEXT):
         assert text.endswith(CA_FOOTER)
     assert "/start" in messages.NOT_LINKED_TEXT
+
+
+def test_format_alert_days_and_footer():
+    out = messages.format_alert(_item(), 3)
+    assert out == "Reminder: GSTR-3B (Oct 2026) is due on 20 Nov 2026 – 3 days left\n" + CA_FOOTER
+    assert "due today" in messages.format_alert(_item(), 0)
+    assert "1 day left" in messages.format_alert(_item(), 1)
+
+
+def test_format_alert_marker_before_footer():
+    out = messages.format_alert(_item(confidence="secondary_only"), 7)
+    assert out.split("\n")[0].endswith(messages.MARKERS["secondary_only"])
+    assert out.endswith("\n" + CA_FOOTER)

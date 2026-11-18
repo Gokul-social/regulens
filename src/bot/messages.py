@@ -54,3 +54,12 @@ def format_due_list(items: list[DueItem], today: date) -> str:
         for i in items
     ] or [EMPTY_DUE_TEXT]
     return "\n".join(lines) + "\n\n" + CA_FOOTER
+
+
+def format_alert(item: DueItem, days_left: int) -> str:
+    """One reminder line, then the CA footer on the next line (always the last line)."""
+    due = f"{item.due_date.day:02d} {_MONTHS[item.due_date.month - 1]} {item.due_date.year}"
+    return (
+        f"Reminder: {item.name} ({item.period_label}) is due on {due} – "
+        f"{_days_left(days_left)}{MARKERS[item.confidence]}\n" + CA_FOOTER
+    )
