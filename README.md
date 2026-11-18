@@ -32,7 +32,7 @@ Owner data never goes to the LLM, and the system only messages linked owners, ne
 ### Run the bot locally
 
 1. Set `ADMIN_TOKEN` and `TELEGRAM_BOT_TOKEN` (from @BotFather) in `.env`, and start Postgres (`docker compose up -d`).
-2. Create the tables: `.venv311/bin/python -m src.db.app_schema`, then seed the demo business: `.venv311/bin/python -c "from sqlalchemy import create_engine; from src.business.demo import seed_demo_business; from src.config import get_settings; print(seed_demo_business(create_engine(get_settings().database_url)))"`.
+2. Create the tables and seed the demo business: `.venv311/bin/python scripts/seed_demo_business.py` (it ensures the schema first).
 3. Start the API, open `http://localhost:8080/docs`, authorize with `ADMIN_TOKEN`, and call `POST /admin/users/{user_id}/link-code` for the demo owner to get a link code.
 4. Run `.venv311/bin/python -m src.bot.poll`, then send `/start <code>` to your bot, followed by `/due`.
 

@@ -30,8 +30,9 @@ Launch it, then note its **public IPv4 address**.
 else** — this is the single most common snag: the launch wizard's rule form
 can silently not persist a rule if you don't explicitly confirm it. Instance
 page → **Security** tab → click the security group name → **Inbound rules**
-tab → confirm you see two rows, one for port 22 and one for port 8080. If
-you only see one (or the port-22 row's source is a specific IP address
+tab → confirm you see a row for each rule you added: port 22 and port 8080,
+plus ports 80 and 443 if you are deploying the Telegram bot behind HTTPS (see
+"P1: bot and alerts"). If you are missing one (or the port-22 row's source is a specific IP address
 rather than "My IP" and your IP has since changed — home/mobile IPs
 routinely change), click **Edit inbound rules**, fix it, and click **Save
 rules**. Skipping this check means discovering it later as `ssh`/`curl`
