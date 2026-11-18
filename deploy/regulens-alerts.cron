@@ -1,0 +1,2 @@
+# Daily compliance alerts. 02:30 UTC = 08:00 IST (cron on the server runs in UTC).
+30 2 * * * root docker exec regulens-api python -m src.compliance.alerts >> /var/log/regulens-alerts.log 2>&1

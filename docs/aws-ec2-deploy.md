@@ -20,6 +20,7 @@ In the EC2 console → **Launch instance**:
 - **Network settings → Security group:** allow inbound
   - SSH (22) from **My IP** (not `0.0.0.0/0` — no reason to expose SSH to the whole internet)
   - Custom TCP (8080) from **Anywhere** (or your own IP if you don't need public access yet)
+  - For the Telegram bot (see "P1: bot and alerts"): HTTP (80) and HTTPS (443) from **Anywhere**
 - **Storage:** the default (usually 8–30GB gp3) is fine; free tier covers up to 30GB.
 - **Advanced details → User data:** paste the contents of [`deploy/ec2-user-data.sh`](../deploy/ec2-user-data.sh) verbatim. This runs automatically on first boot — installs Docker, the Compose and Buildx plugins, and a 2GB swap file. Takes 1-2 minutes after the instance shows "running."
 
@@ -62,9 +63,9 @@ EOF
 ```
 
 `docker-compose.prod.yml` reads `POSTGRES_PASSWORD` and `GOOGLE_API_KEY`
-from this file automatically (`docker compose` loads `.env` from the
-current directory by default) and refuses to start with a clear error if
-either is missing — see the `${VAR:?...}` guards in the compose file.
+(plus the P1 variables listed in the next section) from this file
+automatically (`docker compose` loads `.env` from the current directory by
+default) and refuses to start with a clear error if any is missing — see the `${VAR:?...}` guards in the compose file.
 
 ## 3. Build and start
 
@@ -95,31 +96,26 @@ logs when a client fails to construct (see `src/api/main.py`) — the app
 stays up and reports this gracefully rather than crashing, per the fix
 made during this project's final review.
 
-## 5. Ingest the corpus (one-time, or after a re-scrape)
+## 5. Ingest the corpus (later phase)
 
-Run the indexer against the running Postgres, from the instance:
+The `/query` endpoint answers from a corpus of Indian compliance sources
+(GST, labour law, and so on). Ingesting real Indian sources is a later
+phase; until then the table is empty and `/query` says the regulatory
+context is missing. The compliance calendar and Telegram bot below do not
+depend on it.
+
+When the corpus exists, run the indexer from the instance (copy `data/`
+over first; it is not in the `scp` list above):
 
 ```bash
 docker compose -f docker-compose.prod.yml exec api \
   python -m src.indexing.indexer --data-dir data
 ```
 
-(Only if you also copied `data/` onto the instance — it's not in the
-`scp` list above since it's large; add `data/` to the `scp`/`git clone`
-if you want to ingest here rather than pointing `DATABASE_URL` at this
-box's Postgres from elsewhere.)
-
-**Known limitation, not yet fixed:** re-running the indexer after a
-future eCFR re-scrape inserts duplicate rows for unchanged regulation text
-instead of skipping it. Each chunk's content hash includes its
-`source_url`, and eCFR URLs contain the scrape date
-(`.../on/2026-09-23/...`), so a new scrape date gives the same text a new
-hash. Re-running on the *same* scrape is fine (already-saved chunks are
-skipped). Before ingesting a *new* scrape, either empty the table first
-(`TRUNCATE documents;`) or remove `"source_url"` from the key fields in
-`compute_content_hash` (`src/indexing/indexer.py`). That is safe because
-`part`, `section_id`, and `citation` already identify an eCFR chunk
-without the date.
+Re-running on unchanged files skips chunks already saved. The content hash
+includes each chunk's `source_url`, so if a source URL embeds a date and
+you re-scrape, the same text gets a new hash and is inserted again; empty
+the table first (`TRUNCATE documents;`) before ingesting such a re-scrape.
 
 ## 6. Updating later
 
@@ -130,6 +126,58 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 Compose only rebuilds/restarts what changed; Postgres's data volume
 (`regulens_pg_data`) persists across this.
+
+## P1: bot and alerts
+
+P1 adds the compliance calendar, a Telegram bot (`/start`, `/due`,
+`/help`) and a daily alert job.
+
+**HTTPS is required.** Telegram only delivers webhooks to an `https://`
+URL on a hostname you control, so put Nginx with a Let's Encrypt
+certificate in front of port 8080, as described in
+[`learning/09-aws-deployment.md`](../learning/09-aws-deployment.md). Open
+inbound 80 and 443 in the security group for that.
+
+**Environment variables.** Add these to the instance's `.env` (compose
+refuses to start without them):
+
+```bash
+ADMIN_TOKEN=<long random string; Bearer token for /admin/*>
+TELEGRAM_BOT_TOKEN=<token from @BotFather>
+TELEGRAM_WEBHOOK_SECRET=<long random string; becomes part of the webhook URL>
+```
+
+Then `docker compose -f docker-compose.prod.yml up -d --build`. The
+container's `entrypoint.sh` creates or updates the app tables before
+starting the API.
+
+**Register the webhook** (once, and again if the host or secret changes):
+
+```bash
+docker exec regulens-api python -m src.bot.set_webhook --base-url https://<host>
+```
+
+It calls `setWebhook` with `<base-url>/telegram/webhook/<secret>` and prints
+`getWebhookInfo`, with the secret redacted. Check that `pending_update_count`
+is small and there is no `last_error_message`.
+
+**Daily alerts.** Install the cron file (02:30 UTC is 08:00 IST):
+
+```bash
+sudo cp deploy/regulens-alerts.cron /etc/cron.d/regulens-alerts
+sudo chmod 644 /etc/cron.d/regulens-alerts
+sudo systemctl enable --now crond   # Amazon Linux 2023 may not run cron by default
+```
+
+(On Amazon Linux 2023 you may first need `sudo dnf install -y cronie`.)
+Output goes to `/var/log/regulens-alerts.log`. To test it now, run
+`docker exec regulens-api python -m src.compliance.alerts`.
+
+**Real business data stays on the server.** Enter the real business, its
+workers and its linking details through the admin API
+(`Authorization: Bearer $ADMIN_TOKEN`, see `/docs`) on the server only.
+Never put them in git, in `.env.example`, or in seed files: the repo is
+public and its only business is the synthetic "Demo Fabricators".
 
 ## If you hit an OOM kill
 
