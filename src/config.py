@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://regulens:regulens@localhost:5433/regulens"
     google_api_key: str | None = None
     admin_token: str | None = None
+    telegram_bot_token: str | None = None
+    telegram_webhook_secret: str | None = None
 
     embedding_model: str = "models/gemini-embedding-001"
     chat_model: str = "gemini-3.8-flash"

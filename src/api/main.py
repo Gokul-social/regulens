@@ -25,7 +25,9 @@ from sqlalchemy import Engine, create_engine, text
 
 from src.api.admin import router as admin_router
 from src.api.chain import generate_answer
+from src.api.telegram_route import router as telegram_router
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
+from src.bot.channel import MessageChannel, TelegramChannel
 from src.common.embeddings import build_embeddings
 from src.common.models import RankedResult, SearchResult
 from src.compliance.clock import today_ist
@@ -45,6 +47,7 @@ class AppDependencies:
     reranker: Reranker | None
     settings: Settings
     obligations: list[Obligation] = field(default_factory=list)
+    channel: MessageChannel | None = None
 
 
 def _build_real_dependencies() -> AppDependencies:
@@ -107,6 +110,7 @@ def _build_real_dependencies() -> AppDependencies:
         reranker=reranker,
         settings=settings,
         obligations=load_obligations(),
+        channel=TelegramChannel(settings.telegram_bot_token) if settings.telegram_bot_token else None,
     )
 
 
@@ -119,6 +123,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
     app = FastAPI(title="ReguLens Compliance API", lifespan=lifespan)
 
     app.include_router(admin_router)
+    app.include_router(telegram_router)
 
     @app.get("/health", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:

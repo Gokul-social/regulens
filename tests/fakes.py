@@ -53,3 +53,13 @@ class FakeChatModel(BaseChatModel):
     @property
     def _llm_type(self) -> str:
         return "fake-chat-model"
+
+
+class FakeChannel:
+    """Records every message a MessageChannel would have sent."""
+
+    def __init__(self) -> None:
+        self.sent: list[tuple[int, str]] = []
+
+    def send(self, chat_id: int, text: str) -> None:
+        self.sent.append((chat_id, text))
