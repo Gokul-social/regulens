@@ -1,0 +1,289 @@
+{
+ "id": null,
+ "scope": null,
+ "query": "dc.identifier.act_id:\"AC_CEN_6_0_00035_201929_1608714855550\" AND dc.identifier.collection:SECTION",
+ "sort": {
+  "by": "dc.identifier.order_number",
+  "order": "ASC"
+ },
+ "configuration": null,
+ "type": "discover",
+ "_embedded": {
+  "searchResult": {
+   "_embedded": {
+    "objects": [
+     {
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "b25e4dda-ba60-408b-a127-5caec6e95277",
+        "uuid": "b25e4dda-ba60-408b-a127-5caec6e95277",
+        "name": "Fixation of minimum wages.",
+        "handle": "123456789/539218",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:01:42Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2019",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_6_0_00035_201929_1608714855550",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Code on Wages, 2019",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "29",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "51618",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "6",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Labour and Employment",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "6",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "7",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "51618",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "6",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "[Omitted]"
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/539218",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Fixation of minimum wages.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:01:42.932527Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     }
+    ]
+   },
+   "page": {
+    "number": 0,
+    "size": 1,
+    "totalPages": 1,
+    "totalElements": 1
+   }
+  },
+  "facets": [
+   {
+    "name": "dateIssued",
+    "facetType": "date",
+    "facetLimit": 12,
+    "minValue": "0002-11-30",
+    "maxValue": "9668-11-25",
+    "openByDefault": true,
+    "_embedded": {
+     "values": []
+    }
+   },
+   {
+    "name": "identifier_collection",
+    "facetType": "text",
+    "facetLimit": 10,
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 10
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "SECTION",
+       "count": 69,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   },
+   {
+    "name": "itemtype",
+    "facetType": "text",
+    "facetLimit": 5,
+    "openByDefault": true,
+    "_embedded": {
+     "values": []
+    }
+   }
+  ]
+ }
+}

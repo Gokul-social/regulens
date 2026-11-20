@@ -1,0 +1,248 @@
+"""Tests for the corpus manifest and the India Code fetcher. All HTTP goes
+through httpx.MockTransport serving recorded fixtures; nothing is live."""
+
+from __future__ import annotations
+
+import copy
+import json
+from datetime import date
+from pathlib import Path
+
+import httpx
+import pytest
+
+from src.legal.document import LegalDocument
+from src.legal.india_code import (
+    USER_AGENT,
+    IndiaCodeSection,
+    fetch_act_sections,
+    make_client,
+    write_section_documents,
+)
+from src.legal.manifest import ManifestEntry, load_manifest
+
+FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "indiacode"
+BASE = "https://indiacode.test/server/api"
+ACT_ID = "AC_CEN_6_0_00035_201929_1608714855550"
+
+
+def _load(name: str) -> dict:
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+def _objects(payload: dict) -> list[dict]:
+    return payload["_embedded"]["searchResult"]["_embedded"]["objects"]
+
+
+def _paged(objects: list[dict], total: int, page_size: int) -> httpx.MockTransport:
+    """Serve `objects` in pages of `page_size`, reporting `total` elements."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        page = int(request.url.params.get("page", "0"))
+        chunk = objects[page * page_size : (page + 1) * page_size]
+        body = {
+            "_embedded": {
+                "searchResult": {
+                    "_embedded": {"objects": chunk},
+                    "page": {"number": page, "size": page_size, "totalElements": total},
+                }
+            }
+        }
+        return httpx.Response(200, json=body)
+
+    return httpx.MockTransport(handler)
+
+
+def _seven_sections() -> list[dict]:
+    return _objects(_load("code-wages-page0.json")) + _objects(_load("code-wages-page1.json"))[:2]
+
+
+def _fetch(objects: list[dict], total: int | None = None, page_size: int = 5, **kw):
+    client = httpx.Client(transport=_paged(objects, total or len(objects), page_size))
+    return fetch_act_sections(client, ACT_ID, base_url=BASE, cache_dir=None, sleep_s=0, **kw)
+
+
+def _entry(**over) -> ManifestEntry:
+    data = dict(
+        key="code-wages-2019",
+        short_title="Code on Wages 2019",
+        source="indiacode",
+        act_id=ACT_ID,
+        issuer="Parliament of India",
+        doc_type="act",
+        effective_from=date(2025, 11, 21),
+        jurisdiction="central",
+        status="final",
+        confidence="secondary_only",
+        priority=1,
+        note="India Code / PDF text not yet spot-checked against the Gazette",
+    )
+    data.update(over)
+    return ManifestEntry(**data)
+
+
+def test_fetch_pages_until_total():
+    sections = _fetch(_seven_sections(), total=7, page_size=5)
+    assert [s.order for s in sections] == [1, 2, 3, 4, 5, 6, 7]
+    assert [s.section_number for s in sections] == ["1", "2", "3", "4", "5", "6", "7"]
+
+
+def test_fetch_sorts_numerically_not_lexically():
+    objs = _seven_sections()
+    # Serve them reversed so the client-side numeric sort has to fix the order.
+    sections = _fetch(list(reversed(objs)), total=7, page_size=5)
+    assert [s.order for s in sections] == [1, 2, 3, 4, 5, 6, 7]
+
+
+def test_section_text_is_plain():
+    sections = _fetch(_seven_sections())
+    for s in sections:
+        assert "<span" not in s.text and "<br" not in s.text and "<hr" not in s.text
+    # Section 2 (definitions) has many clauses: paragraph breaks must survive.
+    assert "\n\n" in sections[1].text
+    assert "(a)" in sections[1].text and "&quot;" not in sections[1].text
+
+
+def test_item_url_uses_indiacode_gov_in():
+    sections = _fetch(_seven_sections())
+    assert sections[1].item_url == "https://indiacode.gov.in/handle/123456789/539214"
+    assert all(s.item_url.startswith("https://indiacode.gov.in/handle/") for s in sections)
+
+
+def test_omitted_section_skipped():
+    sections = _fetch(_objects(_load("code-wages-omitted.json")))
+    assert sections == []
+
+
+def test_request_uses_polite_user_agent_and_query():
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json=_load("code-wages-omitted.json"))
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    fetch_act_sections(client, ACT_ID, base_url=BASE, cache_dir=None, sleep_s=0)
+    req = seen[0]
+    assert req.headers["user-agent"] == USER_AGENT
+    assert f'dc.identifier.act_id:"{ACT_ID}"' in req.url.params["query"]
+    assert "dc.identifier.collection:SECTION" in req.url.params["query"]
+    assert req.url.params["sort"] == "dc.identifier.order_number,ASC"
+
+
+def test_cache_written_and_reused(tmp_path):
+    calls = {"n": 0}
+    objs = _seven_sections()
+    inner = _paged(objs, 7, 100)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        return inner.handle_request(request)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    first = fetch_act_sections(client, ACT_ID, base_url=BASE, cache_dir=tmp_path, sleep_s=0)
+    assert (tmp_path / ACT_ID / "page-0.json").is_file()
+    n_after_first = calls["n"]
+    second = fetch_act_sections(client, ACT_ID, base_url=BASE, cache_dir=tmp_path, sleep_s=0)
+    assert calls["n"] == n_after_first
+    assert second == first
+
+
+def test_retries_then_succeeds():
+    calls = {"n": 0}
+    good = _paged(_seven_sections(), 7, 100)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] < 3:
+            return httpx.Response(503)
+        return good.handle_request(request)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    sections = fetch_act_sections(client, ACT_ID, base_url=BASE, cache_dir=None, sleep_s=0)
+    assert len(sections) == 7 and calls["n"] == 3
+
+
+def test_gives_up_after_two_retries():
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        return httpx.Response(503)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    with pytest.raises(httpx.HTTPStatusError):
+        fetch_act_sections(client, ACT_ID, base_url=BASE, cache_dir=None, sleep_s=0)
+    assert calls["n"] == 3
+
+
+def test_write_section_documents_fields(tmp_path):
+    section = IndiaCodeSection(
+        section_number="14",
+        order=14,
+        heading="Wages for overtime work.",
+        text="Where an employee works overtime, wages are twice the rate.",
+        item_url="https://indiacode.gov.in/handle/123456789/539227",
+    )
+    count = write_section_documents(_entry(), [section], tmp_path)
+    assert count == 1
+    path = tmp_path / "indiacode" / "code-wages-2019" / "s0014.json"
+    doc = LegalDocument.model_validate_json(path.read_text(encoding="utf-8"))
+    assert doc.doc_id == "code-wages-2019-s14"
+    assert doc.title == "Code on Wages 2019, Section 14: Wages for overtime work"
+    assert doc.source_url == section.item_url
+    assert doc.effective_from == date(2025, 11, 21)
+    assert doc.confidence == "secondary_only"
+    assert doc.jurisdiction == "central" and doc.status == "final" and doc.doc_type == "act"
+
+
+def test_write_section_documents_lowercases_lettered_section(tmp_path):
+    section = IndiaCodeSection("2A", 3, "Extra.", "text", "https://indiacode.gov.in/handle/1/2")
+    write_section_documents(_entry(), [section], tmp_path)
+    doc = LegalDocument.model_validate_json(
+        (tmp_path / "indiacode" / "code-wages-2019" / "s0003.json").read_text(encoding="utf-8")
+    )
+    assert doc.doc_id == "code-wages-2019-s2a"
+
+
+def test_manifest_requires_act_id_for_indiacode():
+    with pytest.raises(ValueError):
+        _entry(act_id=None)
+    assert _entry(source="pdf", act_id=None).act_id is None
+
+
+def test_manifest_sorted_by_priority(tmp_path):
+    entries = load_manifest()
+    keys = [(e.priority, e.key) for e in entries]
+    assert keys == sorted(keys)
+    assert len({e.key for e in entries}) == len(entries)
+    assert entries[0].priority == 1
+
+    dup = tmp_path / "m.json"
+    row = json.loads(_entry().model_dump_json())
+    dup.write_text(json.dumps([row, copy.deepcopy(row)]), encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_manifest(dup)
+
+
+def test_manifest_seed_rows():
+    by_key = {e.key: e for e in load_manifest()}
+    assert len(by_key) == 12
+    assert all(e.confidence == "secondary_only" for e in by_key.values())
+    assert all(e.note.startswith("India Code / PDF text not yet spot-checked") for e in by_key.values())
+    assert all(e.act_id for e in by_key.values() if e.source == "indiacode")
+    epf = by_key["epf-ceiling-2026"]
+    assert epf.doc_type == "notification" and epf.notification_no == "S.O. 5109(E)"
+    old = by_key["it-act-1961"]
+    assert old.effective_from == date(1962, 4, 1) and old.effective_to == date(2026, 3, 31)
+    assert old.status == "final"
+    assert by_key["tn-labour-draft-rules-2022"].jurisdiction == "TN"
+    assert by_key["tn-labour-draft-rules-2022"].status == "draft"
+
+
+def test_user_agent_has_no_email():
+    assert USER_AGENT == "ReguLens/0.2 (+https://github.com/Gokul-social/regulens)"
+    assert "@" not in USER_AGENT
+    client = make_client()
+    assert client.headers["user-agent"] == USER_AGENT
+    assert not any("@" in v for v in client.headers.values())

@@ -20,3 +20,7 @@ data-cfpb/
 
 # Private business data (never commit)
 private/
+
+# Generated law text (fetched/imported; regenerate with the legal CLIs)
+data/india/indiacode/
+data/india/pdf/

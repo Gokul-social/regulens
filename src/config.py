@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     reranker_model: str = "BAAI/bge-reranker-base"
     embedding_dim: int = 768
 
+    india_code_base_url: str = "https://indiacode.gov.in/server/api"
+
     vector_top_k: int = 20
     keyword_top_k: int = 20
     rrf_k: int = 60
