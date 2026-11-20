@@ -234,36 +234,94 @@ def _refresh_metadata(engine: Engine, items: Sequence[tuple[str, dict[str, Any]]
         return conn.execute(_REFRESH_METADATA_SQL, {"payload": payload}).rowcount
 
 
-def ingest_directory(
-    data_dir: Path, engine: Engine, embeddings: Embeddings, *, batch_size: int = 250
-) -> IngestStats:
-    docs = load_legal_documents(data_dir)
-    chunks: list[Chunk] = [c for doc in docs for c in chunk_legal_document(doc)]
-    documents = len(docs)
+_DELETE_STALE_SQL = text(
+    """
+    DELETE FROM documents
+    WHERE metadata->>'doc_id' = :doc_id
+      AND metadata->>'effective_from' = :effective_from
+      AND content_hash NOT IN :hashes
+    """
+).bindparams(bindparam("hashes", expanding=True))
 
-    log.info("Chunked %d documents into %d chunks", documents, len(chunks))
+
+def _delete_stale_chunks(
+    engine: Engine, doc_id: str, effective_from: str, current_hashes: Sequence[str]
+) -> int:
+    """Remove stored chunks of this document version that its current text no
+    longer produces (e.g. the text got shorter)."""
+    with engine.begin() as conn:
+        return conn.execute(
+            _DELETE_STALE_SQL,
+            {"doc_id": doc_id, "effective_from": effective_from, "hashes": list(current_hashes)},
+        ).rowcount
+
+
+def ingest_directory(
+    data_dir: Path,
+    engine: Engine,
+    embeddings: Embeddings,
+    *,
+    batch_size: int = 250,
+    only_keys: set[str] | None = None,
+    max_new_chunks: int | None = None,
+) -> IngestStats:
+    """Ingest every legal document under `data_dir`.
+
+    `only_keys` keeps documents whose `doc_id` starts with `"<key>-"`.
+    `max_new_chunks` caps how many chunks are embedded in this run; when it
+    is reached the run stops and the rest is picked up by a later run.
+    Stale-chunk cleanup runs per document only once all of its chunks are
+    stored, so a stopped run never deletes anything of an unprocessed
+    document."""
+    docs = load_legal_documents(data_dir)
+    if only_keys is not None:
+        prefixes = tuple(f"{k}-" for k in only_keys)
+        docs = [d for d in docs if d.doc_id.startswith(prefixes)]
+    chunked = [(doc, chunk_legal_document(doc)) for doc in docs]
+    n_chunks = sum(len(c) for _, c in chunked)
+
+    log.info("Chunked %d documents into %d chunks", len(docs), n_chunks)
     total = IngestStats()
     processed = 0
-    for batch in batched(chunks, batch_size):
-        hashes = [compute_content_hash(c.text, c.metadata) for c in batch]
-        stored = _existing_hashes(engine, hashes)
-        todo = [c for c, h in zip(batch, hashes) if h not in stored]
-        refreshed = _refresh_metadata(
-            engine, [(h, c.metadata) for c, h in zip(batch, hashes) if h in stored]
-        )
-        total.updated += refreshed
-        total.skipped += len(batch) - len(todo) - refreshed
-        if todo:
-            embedded = embed_chunks(todo, embeddings)
-            batch_stats = upsert_chunks(engine, embedded, batch_size=batch_size)
-            total.inserted += batch_stats.inserted
-            total.updated += batch_stats.updated
-            total.errors.extend(batch_stats.errors)
-        processed += len(batch)
-        log.info(
-            "Progress %d/%d chunks: %d inserted, %d skipped (already stored), %d errors so far",
-            processed, len(chunks), total.inserted, total.skipped, len(total.errors),
-        )
+    new_embedded = 0
+    for doc, chunks in chunked:
+        complete = True
+        errors_before = len(total.errors)
+        hashes = [compute_content_hash(c.text, c.metadata) for c in chunks]
+        for start in range(0, len(chunks), batch_size):
+            batch = chunks[start : start + batch_size]
+            batch_hashes = hashes[start : start + batch_size]
+            stored = _existing_hashes(engine, batch_hashes)
+            todo = [c for c, h in zip(batch, batch_hashes) if h not in stored]
+            refreshed = _refresh_metadata(
+                engine, [(h, c.metadata) for c, h in zip(batch, batch_hashes) if h in stored]
+            )
+            total.updated += refreshed
+            total.skipped += len(batch) - len(todo) - refreshed
+            if max_new_chunks is not None and new_embedded + len(todo) > max_new_chunks:
+                todo = todo[: max_new_chunks - new_embedded]
+                complete = False
+            if todo:
+                embedded = embed_chunks(todo, embeddings)
+                new_embedded += len(todo)
+                batch_stats = upsert_chunks(engine, embedded, batch_size=batch_size)
+                total.inserted += batch_stats.inserted
+                total.updated += batch_stats.updated
+                total.errors.extend(batch_stats.errors)
+            processed += len(batch)
+            log.info(
+                "Progress %d/%d chunks: %d inserted, %d skipped (already stored), %d errors so far",
+                processed, n_chunks, total.inserted, total.skipped, len(total.errors),
+            )
+            if not complete:
+                break
+        if not complete:
+            log.info("budget reached")
+            break
+        if chunks and len(total.errors) == errors_before:
+            total.deleted += _delete_stale_chunks(
+                engine, doc.doc_id, doc.effective_from.isoformat(), hashes
+            )
     return total
 
 
@@ -279,6 +337,8 @@ def main() -> int:
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--only", action="append", help="manifest key to ingest (repeatable)")
+    parser.add_argument("--max-new", type=int, help="stop after embedding this many new chunks")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -289,10 +349,16 @@ def main() -> int:
     engine = create_engine(settings.database_url)
     ensure_schema(engine, settings.embedding_dim)
     embeddings = build_embeddings(settings)
-    stats = ingest_directory(args.data_dir, engine, embeddings)
+    stats = ingest_directory(
+        args.data_dir,
+        engine,
+        embeddings,
+        only_keys=set(args.only) if args.only else None,
+        max_new_chunks=args.max_new,
+    )
     log.info(
-        "Done: %d inserted, %d updated, %d skipped (already stored), %d errors",
-        stats.inserted, stats.updated, stats.skipped, len(stats.errors),
+        "Done: %d inserted, %d updated, %d skipped (already stored), %d deleted, %d errors",
+        stats.inserted, stats.updated, stats.skipped, stats.deleted, len(stats.errors),
     )
     return exit_code_for(stats)
 

@@ -13,7 +13,9 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import re
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,7 +33,8 @@ HANDLE_URL = "https://indiacode.gov.in/handle/{handle}"
 PAGE_SIZE = 100
 TIMEOUT_S = 30.0
 MAX_RETRIES = 2
-_OMITTED = re.compile(r"^\[?\s*omitted\s*\]?\.?$", re.IGNORECASE)
+_OMITTED = re.compile(r"^\[?\s*omitted\b", re.IGNORECASE)
+_OMITTED_MAX_CHARS = 300
 
 
 @dataclass
@@ -87,17 +90,51 @@ def _item_url(item: dict, metadata: dict) -> str:
 def _to_section(item: dict) -> IndiaCodeSection | None:
     metadata = item.get("metadata", {})
     number = _first(metadata, "dc.identifier.section_number")
+    try:
+        order = int(_first(metadata, "dc.identifier.order_number"))
+    except ValueError:
+        order = None
+    if order is None or not number:
+        logger.warning("Skipping malformed section item %s (missing number or order)", item.get("name"))
+        return None
     text = _html_to_text(_first(metadata, "dc.identifier.section_page_note"))
-    if not text or _OMITTED.match(text):
-        logger.info("Skipping empty/omitted section %s", number or item.get("name"))
+    if not text or (len(text) < _OMITTED_MAX_CHARS and _OMITTED.match(text)):
+        logger.info("Skipping empty/omitted section %s", number)
         return None
     return IndiaCodeSection(
         section_number=number,
-        order=int(_first(metadata, "dc.identifier.order_number")),
+        order=order,
         heading=_first(metadata, "dc.title"),
         text=text,
         item_url=_item_url(item, metadata),
     )
+
+
+def _read_cache(path: Path) -> dict | None:
+    """Cached page, or None when absent or unreadable (a corrupt file is a miss)."""
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["_embedded"]["searchResult"]["page"]["totalElements"]
+        return data
+    except (ValueError, KeyError, TypeError, OSError):
+        logger.warning("Ignoring corrupt cache file %s; refetching", path)
+        return None
+
+
+def _write_cache(path: Path, data: dict) -> None:
+    """Write via a temp file in the same directory, then rename, so a crash
+    never leaves a half-written cache file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(data))
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def fetch_act_sections(
@@ -114,9 +151,8 @@ def fetch_act_sections(
     page = 0
     while True:
         cache_file = Path(cache_dir) / act_id / f"page-{page}.json" if cache_dir else None
-        if cache_file and cache_file.is_file():
-            data = json.loads(cache_file.read_text(encoding="utf-8"))
-        else:
+        data = _read_cache(cache_file) if cache_file else None
+        if data is None:
             params = {
                 "query": query,
                 "dsoType": "ITEM",
@@ -126,8 +162,7 @@ def fetch_act_sections(
             }
             data = _get_json(client, f"{base_url}/discover/search/objects", params, sleep_s)
             if cache_file:
-                cache_file.parent.mkdir(parents=True, exist_ok=True)
-                cache_file.write_text(json.dumps(data), encoding="utf-8")
+                _write_cache(cache_file, data)
             time.sleep(sleep_s)
         result = data["_embedded"]["searchResult"]
         objects = result.get("_embedded", {}).get("objects", [])
@@ -144,8 +179,15 @@ def write_section_documents(entry: ManifestEntry, sections: list[IndiaCodeSectio
     """Write one LegalDocument JSON per section; returns how many."""
     target = Path(out_dir) / "indiacode" / entry.key
     target.mkdir(parents=True, exist_ok=True)
+    seen: set[str] = set()
     for s in sections:
         doc = build_section_document(entry, s.section_number, s.heading, s.text, s.item_url)
+        if doc.doc_id in seen:
+            doc = doc.model_copy(update={"doc_id": f"{doc.doc_id}-o{s.order}"})
+            logger.warning(
+                "%s: duplicate section number %s; stored as %s", entry.key, s.section_number, doc.doc_id
+            )
+        seen.add(doc.doc_id)
         (target / f"s{s.order:04d}.json").write_text(doc.model_dump_json(indent=2), encoding="utf-8")
     return len(sections)
 

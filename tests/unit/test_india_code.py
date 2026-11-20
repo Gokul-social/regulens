@@ -246,3 +246,68 @@ def test_user_agent_has_no_email():
     client = make_client()
     assert client.headers["user-agent"] == USER_AGENT
     assert not any("@" in v for v in client.headers.values())
+
+
+def _item_with(**fields) -> dict:
+    """First fixture section with some metadata fields replaced (None removes)."""
+    item = copy.deepcopy(_seven_sections()[0])
+    meta = item["_embedded"]["indexableObject"]["metadata"]
+    for key, value in fields.items():
+        if value is None:
+            meta.pop(key, None)
+        else:
+            meta[key] = [{"value": value}]
+    return item
+
+
+def _ik(name: str) -> str:
+    return "dc.identifier." + name
+
+
+def test_cache_write_is_atomic_and_leaves_no_temp_files(tmp_path):
+    client = httpx.Client(transport=_paged(_seven_sections(), 7, 100))
+    fetch_act_sections(client, ACT_ID, base_url=BASE, cache_dir=tmp_path, sleep_s=0)
+    assert [p.name for p in (tmp_path / ACT_ID).iterdir()] == ["page-0.json"]
+
+
+def test_corrupt_cache_is_refetched_and_overwritten(tmp_path):
+    cache = tmp_path / ACT_ID / "page-0.json"
+    cache.parent.mkdir(parents=True)
+    cache.write_text('{"_embedded": {"searchRes', encoding="utf-8")
+    client = httpx.Client(transport=_paged(_seven_sections(), 7, 100))
+    sections = fetch_act_sections(client, ACT_ID, base_url=BASE, cache_dir=tmp_path, sleep_s=0)
+    assert len(sections) == 7
+    assert json.loads(cache.read_text(encoding="utf-8"))["_embedded"]
+
+
+def test_malformed_items_skipped_not_fatal():
+    good = _seven_sections()
+    bad_order = _item_with(**{_ik("order_number"): "n/a"})
+    no_order = _item_with(**{_ik("order_number"): None})
+    no_number = _item_with(**{_ik("section_number"): None})
+    sections = _fetch([bad_order, no_order, no_number, *good])
+    assert [s.order for s in sections] == [1, 2, 3, 4, 5, 6, 7]
+
+
+def test_omitted_variants_skipped_but_long_text_kept():
+    note = _ik("section_page_note")
+    variants = ["[Omitted by Act 12 of 2020.]", "Omitted.", "<p>[ Omitted ]</p>"]
+    items = [_item_with(**{note: v, _ik("order_number"): str(100 + i)}) for i, v in enumerate(variants)]
+    long_body = "Omitted persons shall nevertheless comply. " + "Clause text. " * 40
+    kept = _item_with(**{note: long_body, _ik("order_number"): "200"})
+    sections = _fetch(items + [kept])
+    assert [s.order for s in sections] == [200]
+
+
+def test_duplicate_section_numbers_get_order_suffix(tmp_path):
+    sections = [
+        IndiaCodeSection("5", 5, "First.", "text one", "https://indiacode.gov.in/handle/1/1"),
+        IndiaCodeSection("5", 9, "Second.", "text two", "https://indiacode.gov.in/handle/1/2"),
+    ]
+    write_section_documents(_entry(), sections, tmp_path)
+    folder = tmp_path / "indiacode" / "code-wages-2019"
+    ids = [
+        LegalDocument.model_validate_json(p.read_text(encoding="utf-8")).doc_id
+        for p in sorted(folder.glob("*.json"))
+    ]
+    assert ids == ["code-wages-2019-s5", "code-wages-2019-s5-o9"]

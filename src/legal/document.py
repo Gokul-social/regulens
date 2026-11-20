@@ -33,11 +33,21 @@ class LegalDocument(BaseModel):
 
 def load_legal_documents(data_dir: Path) -> list[LegalDocument]:
     """Read every `data_dir/india/**/*.json` file as one document, in sorted
-    path order. A missing `india` directory means no documents."""
+    path order. A missing `india` directory means no documents. Two files with
+    the same `(doc_id, effective_from)` raise `ValueError` naming both paths."""
     root = Path(data_dir) / "india"
     if not root.is_dir():
         return []
-    return [
-        LegalDocument.model_validate_json(path.read_text(encoding="utf-8"))
-        for path in sorted(root.rglob("*.json"))
-    ]
+    docs: list[LegalDocument] = []
+    seen: dict[tuple[str, date], Path] = {}
+    for path in sorted(root.rglob("*.json")):
+        doc = LegalDocument.model_validate_json(path.read_text(encoding="utf-8"))
+        key = (doc.doc_id, doc.effective_from)
+        if key in seen:
+            raise ValueError(
+                f"duplicate (doc_id, effective_from) {key[0]!r}, {key[1]}: "
+                f"{seen[key]} and {path}"
+            )
+        seen[key] = path
+        docs.append(doc)
+    return docs

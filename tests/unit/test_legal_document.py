@@ -130,3 +130,17 @@ def test_short_section_single_chunk():
     chunks = chunk_legal_document(doc)
     assert len(chunks) == 1
     assert chunks[0].text == f"{doc.title}\n(1) Wages shall be paid on time."
+
+
+def test_duplicate_doc_and_date_rejected(tmp_path: Path):
+    _write(tmp_path / "india" / "a" / "one.json", _doc_dict(doc_id="same"))
+    _write(tmp_path / "india" / "b" / "two.json", _doc_dict(doc_id="same"))
+    with pytest.raises(ValueError) as exc:
+        load_legal_documents(tmp_path)
+    assert "one.json" in str(exc.value) and "two.json" in str(exc.value)
+
+
+def test_same_doc_id_different_effective_date_allowed(tmp_path: Path):
+    _write(tmp_path / "india" / "a.json", _doc_dict(doc_id="same"))
+    _write(tmp_path / "india" / "b.json", _doc_dict(doc_id="same", effective_from="2020-01-01"))
+    assert len(load_legal_documents(tmp_path)) == 2

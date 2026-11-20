@@ -4,6 +4,8 @@ import pytest
 from sqlalchemy import text
 
 from src.common.models import Chunk
+from src.indexing.chunker import chunk_legal_document
+from src.legal.document import load_legal_documents
 from src.indexing.indexer import compute_content_hash, embed_chunks, ensure_schema, ingest_directory, upsert_chunks, _existing_hashes
 from tests.conftest import requires_postgres
 from tests.fakes import FakeEmbeddings
@@ -129,3 +131,87 @@ def test_reingest_refreshes_effective_to_without_reembedding(tmp_path: Path, pg_
         metas = conn.execute(text("SELECT metadata FROM documents")).scalars().all()
     assert len(metas) == n
     assert all(m["effective_to"] == "2025-09-21" and m["status"] == "repealed" for m in metas)
+
+
+def _write_doc(root: Path, doc_id: str, text: str) -> Path:
+    import json
+
+    doc = {
+        "doc_id": doc_id, "title": "T", "text": text,
+        "source_url": "https://example.test", "issuer": "CBIC", "doc_type": "notification",
+        "notification_no": "1/2025", "effective_from": "2025-01-01", "effective_to": None,
+        "jurisdiction": "central", "status": "final", "confidence": "secondary_only",
+    }
+    path = root / "india" / f"{doc_id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc))
+    return path
+
+
+def _long_text(paragraphs: int) -> str:
+    return "\n\n".join(f"({i}) " + ("clause words " * 60) for i in range(paragraphs))
+
+
+def _count(engine, doc_id: str | None = None) -> int:
+    sql = "SELECT count(*) FROM documents"
+    params = {}
+    if doc_id:
+        sql += " WHERE metadata->>'doc_id' = :d"
+        params = {"d": doc_id}
+    with engine.connect() as conn:
+        return conn.execute(text(sql), params).scalar_one()
+
+
+def test_reingest_removes_stale_chunks(tmp_path: Path, pg_engine):
+    _write_doc(tmp_path, "d1", _long_text(3))
+    first = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    assert first.inserted == 3 and first.deleted == 0
+
+    _write_doc(tmp_path, "d1", _long_text(1))  # keeps the first chunk, drops two
+    second = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    assert second.inserted == 0
+    assert second.deleted == 2
+    assert _count(pg_engine, "d1") == 1
+
+
+def test_reingest_unchanged_deletes_nothing(tmp_path: Path, pg_engine):
+    _write_doc(tmp_path, "d1", _long_text(8))
+    ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    again = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    assert again.deleted == 0 and again.inserted == 0
+
+
+def test_only_keys_filters(tmp_path: Path, pg_engine):
+    _write_doc(tmp_path, "alpha-s1", "Alpha text.")
+    _write_doc(tmp_path, "beta-s1", "Beta text.")
+    _write_doc(tmp_path, "alphabet-s1", "Not alpha.")
+    stats = ingest_directory(tmp_path, pg_engine, FakeEmbeddings(), only_keys={"alpha"})
+    assert stats.inserted == 1
+    assert _count(pg_engine, "alpha-s1") == 1 and _count(pg_engine) == 1
+
+
+def test_max_new_chunks_stops(tmp_path: Path, pg_engine, caplog):
+    _write_doc(tmp_path, "d1", _long_text(12))  # several chunks, one document
+    total = len(chunk_legal_document(load_legal_documents(tmp_path)[0]))
+    assert total >= 5
+    with caplog.at_level("INFO", logger="indexer"):
+        first = ingest_directory(tmp_path, pg_engine, FakeEmbeddings(), max_new_chunks=2)
+    assert first.inserted == 2
+    assert sum("budget reached" in r.message for r in caplog.records) == 1
+    assert first.deleted == 0
+    second = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    assert second.inserted == total - 2
+    assert _count(pg_engine, "d1") == total
+
+
+def test_budget_stop_keeps_chunks_of_unprocessed_documents(tmp_path: Path, pg_engine):
+    _write_doc(tmp_path, "a-s1", _long_text(8))
+    _write_doc(tmp_path, "b-s1", _long_text(8))
+    ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    before = _count(pg_engine)
+    # Both documents change; the budget covers only part of the first.
+    _write_doc(tmp_path, "a-s1", _long_text(9))
+    _write_doc(tmp_path, "b-s1", _long_text(10))
+    stats = ingest_directory(tmp_path, pg_engine, FakeEmbeddings(), max_new_chunks=1)
+    assert stats.inserted == 1 and stats.deleted == 0
+    assert _count(pg_engine) == before + 1
