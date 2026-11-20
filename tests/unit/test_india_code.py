@@ -311,3 +311,55 @@ def test_duplicate_section_numbers_get_order_suffix(tmp_path):
         for p in sorted(folder.glob("*.json"))
     ]
     assert ids == ["code-wages-2019-s5", "code-wages-2019-s5-o9"]
+
+
+def test_decimal_order_kept_and_sorted_between_neighbours(tmp_path):
+    n, o = _ik("section_number"), _ik("order_number")
+    items = [
+        _item_with(**{n: "16", o: "16"}),
+        _item_with(**{n: "15A", o: "15.1"}),
+        _item_with(**{n: "15", o: "15"}),
+    ]
+    sections = _fetch(items)
+    assert [s.section_number for s in sections] == ["15", "15A", "16"]
+    write_section_documents(_entry(), sections, tmp_path)
+    names = sorted(p.name for p in (tmp_path / "indiacode" / "code-wages-2019").iterdir())
+    assert names == ["s0015.1.json", "s0015.json", "s0016.json"]
+
+
+def test_duplicate_with_decimal_order_suffix(tmp_path):
+    sections = [
+        IndiaCodeSection("5", 5, "A.", "one", "https://indiacode.gov.in/handle/1/1"),
+        IndiaCodeSection("5", "15.1", "B.", "two", "https://indiacode.gov.in/handle/1/2"),
+    ]
+    write_section_documents(_entry(), sections, tmp_path)
+    ids = {
+        LegalDocument.model_validate_json(p.read_text(encoding="utf-8")).doc_id
+        for p in (tmp_path / "indiacode" / "code-wages-2019").glob("s*.json")
+    }
+    assert ids == {"code-wages-2019-s5", "code-wages-2019-s5-o15.1"}
+
+
+def test_write_clears_stale_section_files(tmp_path):
+    folder = tmp_path / "indiacode" / "code-wages-2019"
+    folder.mkdir(parents=True)
+    (folder / "s0099.json").write_text("{}", encoding="utf-8")
+    section = IndiaCodeSection("1", 1, "H.", "text", "https://indiacode.gov.in/handle/1/1")
+    write_section_documents(_entry(), [section], tmp_path)
+    assert [p.name for p in folder.iterdir()] == ["s0001.json"]
+
+
+def test_failed_cache_write_keeps_old_file_and_leaves_no_temp(tmp_path, monkeypatch):
+    from src.legal import india_code
+
+    cache = tmp_path / "page-0.json"
+    cache.write_text('{"old": true}', encoding="utf-8")
+
+    def boom(*a, **k):
+        raise OSError("disk gone")
+
+    monkeypatch.setattr(india_code.os, "replace", boom)
+    with pytest.raises(OSError):
+        india_code._write_cache(cache, {"new": True})
+    assert json.loads(cache.read_text(encoding="utf-8")) == {"old": True}
+    assert [p.name for p in tmp_path.iterdir()] == ["page-0.json"]

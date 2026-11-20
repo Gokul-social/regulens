@@ -273,6 +273,8 @@ def ingest_directory(
     Stale-chunk cleanup runs per document only once all of its chunks are
     stored, so a stopped run never deletes anything of an unprocessed
     document."""
+    if max_new_chunks is not None and max_new_chunks < 0:
+        raise ValueError("max_new_chunks must be >= 0")
     docs = load_legal_documents(data_dir)
     if only_keys is not None:
         prefixes = tuple(f"{k}-" for k in only_keys)
@@ -340,6 +342,8 @@ def main() -> int:
     parser.add_argument("--only", action="append", help="manifest key to ingest (repeatable)")
     parser.add_argument("--max-new", type=int, help="stop after embedding this many new chunks")
     args = parser.parse_args()
+    if args.max_new is not None and args.max_new < 0:
+        parser.error("--max-new must be >= 0")
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     settings = get_settings()

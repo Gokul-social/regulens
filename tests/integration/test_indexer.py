@@ -204,14 +204,54 @@ def test_max_new_chunks_stops(tmp_path: Path, pg_engine, caplog):
     assert _count(pg_engine, "d1") == total
 
 
+def _hashes(engine, doc_id: str) -> set[str]:
+    with engine.connect() as conn:
+        return set(
+            conn.execute(
+                text("SELECT content_hash FROM documents WHERE metadata->>'doc_id' = :d"), {"d": doc_id}
+            ).scalars()
+        )
+
+
 def test_budget_stop_keeps_chunks_of_unprocessed_documents(tmp_path: Path, pg_engine):
-    _write_doc(tmp_path, "a-s1", _long_text(8))
-    _write_doc(tmp_path, "b-s1", _long_text(8))
+    _write_doc(tmp_path, "a-s1", _long_text(4))
+    _write_doc(tmp_path, "b-s1", _long_text(4))
     ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
-    before = _count(pg_engine)
-    # Both documents change; the budget covers only part of the first.
-    _write_doc(tmp_path, "a-s1", _long_text(9))
-    _write_doc(tmp_path, "b-s1", _long_text(10))
+    a_before, b_before = _hashes(pg_engine, "a-s1"), _hashes(pg_engine, "b-s1")
+    assert len(a_before) == len(b_before) == 4
+
+    # Both documents now have genuinely stale rows: a's first paragraph
+    # changed (its old first chunk is stale), b shrank to one paragraph.
+    paragraphs = _long_text(4).split("\n\n")
+    _write_doc(tmp_path, "a-s1", "\n\n".join(["(0) changed opening."] + paragraphs[1:]))
+    _write_doc(tmp_path, "b-s1", _long_text(1))
     stats = ingest_directory(tmp_path, pg_engine, FakeEmbeddings(), max_new_chunks=1)
     assert stats.inserted == 1 and stats.deleted == 0
-    assert _count(pg_engine) == before + 1
+    assert a_before <= _hashes(pg_engine, "a-s1")  # nothing removed yet
+    assert _hashes(pg_engine, "b-s1") == b_before
+
+    full = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    a_after = _hashes(pg_engine, "a-s1")
+    assert a_after and a_before - a_after  # a really had stale rows
+    assert full.deleted == len(a_before - a_after) + 3  # plus b's three dropped chunks
+    assert len(_hashes(pg_engine, "b-s1")) == 1
+
+
+def test_cleanup_skipped_when_upsert_reports_errors(tmp_path: Path, pg_engine, monkeypatch):
+    from src.common.models import IngestStats
+    from src.indexing import indexer
+
+    _write_doc(tmp_path, "d1", _long_text(3))
+    ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    before = _hashes(pg_engine, "d1")
+
+    _write_doc(tmp_path, "d1", "(0) brand new text only.")
+    monkeypatch.setattr(indexer, "upsert_chunks", lambda *a, **k: IngestStats(errors=["boom"]))
+    stats = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    assert stats.errors == ["boom"] and stats.deleted == 0
+    assert _hashes(pg_engine, "d1") == before
+
+
+def test_negative_max_new_chunks_rejected(tmp_path: Path, pg_engine):
+    with pytest.raises(ValueError):
+        ingest_directory(tmp_path, pg_engine, FakeEmbeddings(), max_new_chunks=-1)

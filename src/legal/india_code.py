@@ -18,6 +18,7 @@ import re
 import tempfile
 import time
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import httpx
@@ -40,10 +41,13 @@ _OMITTED_MAX_CHARS = 300
 @dataclass
 class IndiaCodeSection:
     section_number: str
-    order: int
+    order: Decimal
     heading: str
     text: str
     item_url: str
+
+    def __post_init__(self) -> None:
+        self.order = Decimal(str(self.order))
 
 
 def make_client() -> httpx.Client:
@@ -90,12 +94,19 @@ def _item_url(item: dict, metadata: dict) -> str:
 def _to_section(item: dict) -> IndiaCodeSection | None:
     metadata = item.get("metadata", {})
     number = _first(metadata, "dc.identifier.section_number")
+    if not number:
+        logger.warning("Skipping malformed section item %s: missing section_number", item.get("name"))
+        return None
+    raw_order = _first(metadata, "dc.identifier.order_number")
     try:
-        order = int(_first(metadata, "dc.identifier.order_number"))
-    except ValueError:
-        order = None
-    if order is None or not number:
-        logger.warning("Skipping malformed section item %s (missing number or order)", item.get("name"))
+        order = Decimal(raw_order.strip())
+        if not order.is_finite():
+            raise InvalidOperation
+    except InvalidOperation:
+        logger.warning(
+            "Skipping malformed section item %s: order_number %r is missing or not numeric",
+            item.get("name"), raw_order,
+        )
         return None
     text = _html_to_text(_first(metadata, "dc.identifier.section_page_note"))
     if not text or (len(text) < _OMITTED_MAX_CHARS and _OMITTED.match(text)):
@@ -175,20 +186,35 @@ def fetch_act_sections(
     return sorted(sections, key=lambda s: s.order)
 
 
+def _order_str(order: Decimal) -> str:
+    """15 -> "15", Decimal("15.10") -> "15.1" (no exponent notation)."""
+    return format(order.normalize(), "f")
+
+
+def _order_filename(order: Decimal) -> str:
+    """Zero-padded integer part, then the fractional part when present:
+    15 -> s0015.json, 15.1 -> s0015.1.json."""
+    text = _order_str(order)
+    whole, _, frac = text.partition(".")
+    return f"s{int(whole):04d}" + (f".{frac}" if frac else "") + ".json"
+
+
 def write_section_documents(entry: ManifestEntry, sections: list[IndiaCodeSection], out_dir: Path) -> int:
     """Write one LegalDocument JSON per section; returns how many."""
     target = Path(out_dir) / "indiacode" / entry.key
     target.mkdir(parents=True, exist_ok=True)
+    for stale in target.glob("s*.json"):
+        stale.unlink()
     seen: set[str] = set()
     for s in sections:
         doc = build_section_document(entry, s.section_number, s.heading, s.text, s.item_url)
         if doc.doc_id in seen:
-            doc = doc.model_copy(update={"doc_id": f"{doc.doc_id}-o{s.order}"})
+            doc = doc.model_copy(update={"doc_id": f"{doc.doc_id}-o{_order_str(s.order)}"})
             logger.warning(
                 "%s: duplicate section number %s; stored as %s", entry.key, s.section_number, doc.doc_id
             )
         seen.add(doc.doc_id)
-        (target / f"s{s.order:04d}.json").write_text(doc.model_dump_json(indent=2), encoding="utf-8")
+        (target / _order_filename(s.order)).write_text(doc.model_dump_json(indent=2), encoding="utf-8")
     return len(sections)
 
 
