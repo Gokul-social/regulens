@@ -22,8 +22,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from src.config import get_settings
-from src.legal.document import LegalDocument
-from src.legal.manifest import ManifestEntry, load_manifest
+from src.legal.manifest import ManifestEntry, build_section_document, load_manifest
 
 logger = logging.getLogger(__name__)
 
@@ -146,20 +145,7 @@ def write_section_documents(entry: ManifestEntry, sections: list[IndiaCodeSectio
     target = Path(out_dir) / "indiacode" / entry.key
     target.mkdir(parents=True, exist_ok=True)
     for s in sections:
-        doc = LegalDocument(
-            doc_id=f"{entry.key}-s{s.section_number.lower()}",
-            title=f"{entry.short_title}, Section {s.section_number}: {s.heading.rstrip('.')}",
-            text=s.text,
-            source_url=s.item_url,
-            issuer=entry.issuer,
-            doc_type=entry.doc_type,
-            notification_no=entry.notification_no,
-            effective_from=entry.effective_from,
-            effective_to=entry.effective_to,
-            jurisdiction=entry.jurisdiction,
-            status=entry.status,
-            confidence=entry.confidence,
-        )
+        doc = build_section_document(entry, s.section_number, s.heading, s.text, s.item_url)
         (target / f"s{s.order:04d}.json").write_text(doc.model_dump_json(indent=2), encoding="utf-8")
     return len(sections)
 

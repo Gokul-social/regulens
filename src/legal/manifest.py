@@ -11,6 +11,8 @@ from typing import Literal
 
 from pydantic import BaseModel, model_validator
 
+from src.legal.document import LegalDocument
+
 DEFAULT_MANIFEST = Path(__file__).with_name("manifest.json")
 
 
@@ -47,3 +49,24 @@ def load_manifest(path: Path = DEFAULT_MANIFEST) -> list[ManifestEntry]:
     if dupes:
         raise ValueError(f"duplicate manifest keys: {', '.join(dupes)}")
     return sorted(entries, key=lambda e: (e.priority, e.key))
+
+
+def build_section_document(
+    entry: ManifestEntry, section_number: str, heading: str, text: str, source_url: str
+) -> LegalDocument:
+    """One section of a manifest law as a LegalDocument; the doc_id and title
+    convention is shared by every importer."""
+    return LegalDocument(
+        doc_id=f"{entry.key}-s{section_number.lower()}",
+        title=f"{entry.short_title}, Section {section_number}: {heading.rstrip('.')}",
+        text=text,
+        source_url=source_url,
+        issuer=entry.issuer,
+        doc_type=entry.doc_type,
+        notification_no=entry.notification_no,
+        effective_from=entry.effective_from,
+        effective_to=entry.effective_to,
+        jurisdiction=entry.jurisdiction,
+        status=entry.status,
+        confidence=entry.confidence,
+    )

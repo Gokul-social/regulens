@@ -1,0 +1,123 @@
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+from pypdf import PdfReader, PdfWriter
+
+from src.legal.manifest import load_manifest
+from src.legal.pdf_import import extract_text, import_pdf, main, split_sections
+
+_spec = importlib.util.spec_from_file_location(
+    "make_pdf", Path(__file__).parent.parent / "fixtures" / "pdf" / "make_pdf.py"
+)
+make_pdf = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(make_pdf)
+
+PAGE_1 = [
+    "1. Short title and commencement.-(1) This Sample Act may be called the Sample Act.",
+    "(2) It shall come into force on a date the Government may appoint by notice in the",
+    "official journal, and different dates may be appointed for different provisions.",
+    "2. Definitions.-(1) In this Sample Act, unless the context otherwise requires,",
+    "(a) example means a made-up term used only for testing the importer.",
+]
+PAGE_2 = [
+    "(b) widget means another made-up term that has no meaning in real law at all.",
+    "2A. Sample levy.-A levy of an imaginary amount may be charged on every widget",
+    "that is made up for the purpose of exercising this test fixture thoroughly.",
+]
+
+
+def _write(tmp_path, pages, name="sample.pdf"):
+    path = tmp_path / name
+    path.write_bytes(make_pdf.build_pdf(pages))
+    return path
+
+
+@pytest.fixture
+def sample_pdf(tmp_path):
+    return _write(tmp_path, [PAGE_1, PAGE_2])
+
+
+def test_builder_round_trips_through_pypdf(sample_pdf):
+    text = PdfReader(str(sample_pdf)).pages[0].extract_text()
+    for line in PAGE_1:
+        assert line in text
+
+
+def test_split_sections_basic(sample_pdf):
+    sections = split_sections(extract_text(sample_pdf))
+    assert [s[0] for s in sections] == ["1", "2", "2A"]
+    assert [s[1] for s in sections] == ["Short title and commencement", "Definitions", "Sample levy"]
+    assert "(2) It shall come into force" in sections[0][2]
+    assert "widget means" in sections[1][2]
+
+
+def test_running_header_removed(tmp_path):
+    pages = []
+    for i in range(4):
+        word = ["Alpha", "Bravo", "Charlie", "Delta"][i]
+        body = [f"{i + 1}. {word} heading.-Body text about {word.lower()} " + "x" * 40]
+        pages.append(["SAMPLE ACT, 2099", *body, f"Page {i + 1} of 4"])
+    text = extract_text(_write(tmp_path, pages))
+    assert "SAMPLE ACT" in text  # the extractor itself leaves it
+    sections = split_sections(text)
+    assert [s[0] for s in sections] == ["1", "2", "3", "4"]
+    assert all("SAMPLE ACT" not in s[2] and "Page" not in s[2] for s in sections)
+
+
+def test_scanned_pdf_rejected(tmp_path):
+    writer = PdfWriter()
+    writer.add_blank_page(width=612, height=792)
+    path = tmp_path / "scan.pdf"
+    with path.open("wb") as fh:
+        writer.write(fh)
+    with pytest.raises(ValueError, match="scanned PDF"):
+        extract_text(path)
+
+
+def test_import_pdf_writes_documents(tmp_path, sample_pdf):
+    entry = next(e for e in load_manifest() if e.key == "it-act-2025")
+    out = tmp_path / "india"
+    assert import_pdf(entry, sample_pdf, out, source_url="https://example.invalid/act.pdf") == 3
+    files = sorted((out / "pdf" / "it-act-2025").glob("*.json"))
+    assert [f.name for f in files] == ["s0001.json", "s0002.json", "s0003.json"]
+    doc = json.loads(files[2].read_text(encoding="utf-8"))
+    assert doc["doc_id"] == "it-act-2025-s2a"
+    assert doc["title"] == f"{entry.short_title}, Section 2A: Sample levy"
+    assert doc["source_url"] == "https://example.invalid/act.pdf"
+    assert doc["confidence"] == entry.confidence
+
+
+def test_import_pdf_rejects_no_sections_and_duplicates(tmp_path):
+    entry = next(e for e in load_manifest() if e.key == "it-act-2025")
+    prose = _write(tmp_path, [["Just prose with no numbered headings. " * 3] * 8], "prose.pdf")
+    with pytest.raises(ValueError, match="no numbered sections"):
+        import_pdf(entry, prose, tmp_path / "o", source_url="u")
+    dup = _write(tmp_path, [PAGE_1 + ["2. Definitions again.-Second copy of the same number, made up."]], "dup.pdf")
+    with pytest.raises(ValueError, match="duplicate section number.*2"):
+        import_pdf(entry, dup, tmp_path / "o", source_url="u")
+
+
+def test_cli_rejects_indiacode_key(tmp_path, sample_pdf, capsys):
+    key = next(e.key for e in load_manifest() if e.source == "indiacode")
+    code = main(["--key", key, "--pdf", str(sample_pdf), "--source-url", "u", "--data-dir", str(tmp_path)])
+    assert code == 1
+    assert "not 'pdf'" in capsys.readouterr().err
+
+
+def test_cli_errors_and_success(tmp_path, sample_pdf, capsys):
+    base = ["--source-url", "u", "--data-dir", str(tmp_path)]
+    assert main(["--key", "nope", "--pdf", str(sample_pdf), *base]) == 1
+    assert "unknown manifest key" in capsys.readouterr().err
+    assert main(["--key", "it-act-2025", "--pdf", str(tmp_path / "missing.pdf"), *base]) == 1
+    assert "not found" in capsys.readouterr().err
+    writer = PdfWriter()
+    writer.add_blank_page(width=612, height=792)
+    scan = tmp_path / "scan.pdf"
+    with scan.open("wb") as fh:
+        writer.write(fh)
+    assert main(["--key", "it-act-2025", "--pdf", str(scan), *base]) == 1
+    assert "scanned PDF" in capsys.readouterr().err
+    assert main(["--key", "it-act-2025", "--pdf", str(sample_pdf), *base]) == 0
+    assert len(list((tmp_path / "india" / "pdf" / "it-act-2025").glob("*.json"))) == 3
