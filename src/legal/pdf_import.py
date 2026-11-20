@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 from src.legal.manifest import ManifestEntry, build_section_document, load_manifest
 
@@ -28,8 +29,11 @@ _SECTION_START = re.compile(r"^\s*(\d{1,3}[A-Z]{0,2})\.\s+(.{3,120}?)[.—–-]"
 def extract_text(pdf_path: Path) -> str:
     """Text of every page joined by a form feed. Raises ValueError for a PDF
     with no usable text layer (a scan)."""
-    reader = PdfReader(str(pdf_path))
-    pages = [page.extract_text() or "" for page in reader.pages]
+    try:
+        reader = PdfReader(str(pdf_path))
+        pages = [page.extract_text() or "" for page in reader.pages]
+    except PyPdfError as exc:
+        raise ValueError(f"{pdf_path}: not a readable PDF ({exc})") from exc
     if sum(len(p.strip()) for p in pages) < MIN_TEXT_CHARS:
         raise ValueError("no extractable text — scanned PDF; OCR is not supported yet")
     return PAGE_BREAK.join(pages)
@@ -39,15 +43,31 @@ def _line_key(line: str) -> str:
     return re.sub(r"[\d\s]+", "", line)
 
 
+def _edge_indexes(lines: list[str]) -> set[int]:
+    """Indexes of the first 2 and last 2 non-empty lines of a page."""
+    idx = [i for i, line in enumerate(lines) if line.strip()]
+    return set(idx[:2]) | set(idx[-2:])
+
+
+def _is_header_candidate(key: str) -> bool:
+    return sum(c.isalpha() for c in key) >= 4
+
+
 def _strip_running_lines(text: str) -> str:
-    """Drop lines that repeat (ignoring digits and spaces) on 3+ pages."""
+    """Drop running headers/footers: lines in the first 2 or last 2 non-empty
+    positions of a page whose key (digits/spaces ignored) has 4+ letters and
+    appears in such positions on 3+ pages. Body lines are never dropped."""
     pages = [p.splitlines() for p in text.split(PAGE_BREAK)]
     page_count: dict[str, int] = {}
     for lines in pages:
-        for key in {_line_key(line) for line in lines} - {""}:
+        keys = {_line_key(lines[i]) for i in _edge_indexes(lines)}
+        for key in filter(_is_header_candidate, keys):
             page_count[key] = page_count.get(key, 0) + 1
     running = {k for k, n in page_count.items() if n >= HEADER_MIN_PAGES}
-    kept = [line for lines in pages for line in lines if _line_key(line) not in running]
+    kept: list[str] = []
+    for lines in pages:
+        edges = _edge_indexes(lines)
+        kept += [ln for i, ln in enumerate(lines) if not (i in edges and _line_key(ln) in running)]
     return "\n".join(kept)
 
 
@@ -77,6 +97,8 @@ def import_pdf(entry: ManifestEntry, pdf_path: Path, out_dir: Path, *, source_ur
         raise ValueError(f"{pdf_path}: duplicate section number(s): {', '.join(dupes)}")
     target = Path(out_dir) / "pdf" / entry.key
     target.mkdir(parents=True, exist_ok=True)
+    for stale in target.glob("s*.json"):
+        stale.unlink()
     for index, (num, heading, body) in enumerate(sections, start=1):
         doc = build_section_document(entry, num, heading, body, source_url)
         (target / f"s{index:04d}.json").write_text(doc.model_dump_json(indent=2), encoding="utf-8")

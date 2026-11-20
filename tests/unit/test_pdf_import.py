@@ -121,3 +121,39 @@ def test_cli_errors_and_success(tmp_path, sample_pdf, capsys):
     assert "scanned PDF" in capsys.readouterr().err
     assert main(["--key", "it-act-2025", "--pdf", str(sample_pdf), *base]) == 0
     assert len(list((tmp_path / "india" / "pdf" / "it-act-2025").glob("*.json"))) == 3
+
+
+def test_clause_marker_lines_kept(tmp_path):
+    words = ["Alpha", "Bravo", "Charlie", "Delta"]
+    pages = []
+    for i, w in enumerate(words):
+        lines = [f"{i + 1}. {w} heading.-Body text about {w.lower()} " + "x" * 40]
+        lines += ["(1)", "(a)", "Provided that", f"Filler line about {w.lower()} one.",
+                  f"Filler line about {w.lower()} two.", f"Filler line about {w.lower()} three."]
+        if i == 1:
+            lines.insert(0, "(1)")
+        pages.append(lines)
+    sections = split_sections(extract_text(_write(tmp_path, pages)))
+    assert [s[0] for s in sections] == ["1", "2", "3", "4"]
+    for _, _, body in sections:
+        assert "(1)" in body and "(a)" in body and "Provided that" in body
+
+
+def test_non_pdf_rejected_and_cli_exits_1(tmp_path, capsys):
+    bad = tmp_path / "bad.pdf"
+    bad.write_text("this is not a pdf")
+    with pytest.raises(ValueError, match="not a readable PDF"):
+        extract_text(bad)
+    code = main(["--key", "it-act-2025", "--pdf", str(bad), "--source-url", "u", "--data-dir", str(tmp_path)])
+    assert code == 1
+    assert "not a readable PDF" in capsys.readouterr().err
+
+
+def test_reimport_removes_stale_files(tmp_path, sample_pdf):
+    entry = next(e for e in load_manifest() if e.key == "it-act-2025")
+    out = tmp_path / "india"
+    import_pdf(entry, sample_pdf, out, source_url="u")
+    smaller = _write(tmp_path, [PAGE_1], "smaller.pdf")
+    assert import_pdf(entry, smaller, out, source_url="u") == 2
+    names = sorted(f.name for f in (out / "pdf" / "it-act-2025").glob("*.json"))
+    assert names == ["s0001.json", "s0002.json"]
