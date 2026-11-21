@@ -1,6 +1,14 @@
 """Indian retrieval benchmark: hit@5 and MRR over a golden question set,
 for four retrieval modes (vector, keyword, hybrid, hybrid_rerank).
 
+Each mode produces a ranked list of chunks, which is mapped to doc_ids,
+de-duplicated in order, and cut to the first 5 unique documents:
+- vector: vector search only.
+- keyword: full-text search only.
+- hybrid: vector + keyword fused with Reciprocal Rank Fusion.
+- hybrid_rerank: the same fused candidates, ALL re-scored by the reranker,
+  then the first 5 unique doc_ids (so it is compared like with like).
+
 Run: python -m evals.india_benchmark [--modes all] [--as-of YYYY-MM-DD]
 Costs one embedding call per question for each mode that embeds.
 """
@@ -71,7 +79,7 @@ def _retrieve(engine, embeddings, reranker, question: str, mode: str, as_of: dat
             engine, embeddings, question, top_k=s.vector_top_k, top_n=s.fusion_top_n, as_of=as_of
         )
         if mode == "hybrid_rerank":
-            results = reranker.rerank(question, results, top_n=s.final_top_n)
+            results = reranker.rerank(question, results, top_n=len(results))
     else:
         raise ValueError(f"unknown mode: {mode}")
     return unique_doc_ids(results)[:5]

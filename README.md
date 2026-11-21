@@ -38,6 +38,27 @@ Owner data never goes to the LLM, and the system only messages linked owners, ne
 
 Production uses a webhook instead of polling; see the deployment guide.
 
+## P2: Ask (Indian law corpus)
+
+Linked users can type a law question in Telegram and get an answer with citations and effective dates. Answers carry `[UNVERIFIED]`-style markers for any law whose manifest `confidence` is not yet `verified_primary`.
+
+**Privacy.** Before anything reaches the LLM the question is scrubbed (GSTIN, PAN, phone numbers, Aadhaar-like IDs, email, IFSC, account numbers, and the business's known names). No question text is stored. `/query` scrubs too. Each linked user is limited to `ASK_DAILY_LIMIT` questions per day (default 20).
+
+**Load the corpus.** The manifest `src/legal/manifest.json` lists every law. Every entry starts as `confidence: secondary_only`.
+
+1. Fetch the India Code laws (cgst-2017, msmed-2006, code-wages-2019, ir-code-2020, ss-code-2020, osh-code-2020) into `data/india/indiacode/`:
+   `python -m src.legal.india_code` (or `--only cgst-2017`; the cache is `data/raw/indiacode/`).
+2. For manifest rows with source `pdf` (it-act-2025, it-rules-2026, labour-central-rules-2026, tn-labour-draft-rules-2022, epf-ceiling-2026, it-act-1961), download each official PDF yourself to `data/raw/pdf/`, then run:
+   `python -m src.legal.pdf_import --key it-act-2025 --pdf data/raw/pdf/it-act-2025.pdf --source-url <official URL>`
+   Official sites may block non-Indian IPs, so download from India. Scanned PDFs are rejected (no OCR).
+3. Index under the free tier (about 1,000 embeddings a day). The indexer resumes, so run it once a day:
+   `python -m src.indexing.indexer --data-dir data --only cgst-2017 --max-new 900`
+4. Run the benchmark: `python -m evals.india_benchmark --modes all` (optionally `--as-of YYYY-MM-DD`). It prints hit@5 and MRR per mode and writes `evals/india_benchmark_results.md` (git-ignored). Each mode ranks chunks, maps them to documents, drops repeats, and keeps the first 5 unique documents: `vector` is vector search alone, `keyword` is full-text alone, `hybrid` fuses both with Reciprocal Rank Fusion, and `hybrid_rerank` reranks all fused candidates before taking the first 5 unique documents.
+5. Spot-check a law against the Gazette, then set its manifest `confidence` to `verified_primary`.
+6. Ask from Telegram: send a question to the linked bot.
+
+Known limitations: sections inserted by an amendment inherit the Act's `effective_from`; when a document disappears from the source, its old chunks are not cleaned up automatically (no corpus-level orphan cleanup); OCR is not supported.
+
 ## Architecture
 
 ```

@@ -47,15 +47,6 @@ class _Emb:
         return [0.0]
 
 
-class _Reranker:
-    def rerank(self, query, candidates, *, top_n=5):
-        # Reverse the candidates so rerank order is observable.
-        return [
-            RankedResult(id=c.id, content=c.content, metadata=c.metadata, relevance_score=1.0, citation="c")
-            for i, c in enumerate(list(reversed(candidates))[:top_n])
-        ]
-
-
 @pytest.fixture
 def fakes(monkeypatch):
     # 6 chunks, duplicate doc "a" first; expected doc "t" is the 3rd unique doc.
@@ -103,10 +94,29 @@ def test_run_hybrid(fakes):
     assert out["hit@5"] == 1.0 and out["mrr"] == pytest.approx(1 / 3)
 
 
+class _PromotingReranker:
+    """Puts doc "t" first and records what it was asked to rerank."""
+
+    def __init__(self):
+        self.n_candidates = None
+        self.top_n = None
+
+    def rerank(self, query, candidates, *, top_n=5):
+        self.n_candidates, self.top_n = len(candidates), top_n
+        ordered = sorted(candidates, key=lambda c: c.metadata["doc_id"] != "t")[:top_n]
+        return [
+            RankedResult(id=c.id, content=c.content, metadata=c.metadata, relevance_score=1.0, citation="c")
+            for c in ordered
+        ]
+
+
 def test_run_hybrid_rerank(fakes):
-    # reversed chunks 6,5,4,3,2 -> docs d, c, t, b, a -> t rank 3
-    out = ib.run(None, _Emb(), _Reranker(), ROWS, mode="hybrid_rerank", as_of=AS_OF)
-    assert out["mrr"] == pytest.approx(1 / 3)
+    # hybrid ranks t 3rd; the reranker promotes it to 1st, so MRR differs from hybrid.
+    rr = _PromotingReranker()
+    out = ib.run(None, _Emb(), rr, ROWS, mode="hybrid_rerank", as_of=AS_OF)
+    assert out["mrr"] == pytest.approx(1.0)
+    # all fused candidates are reranked (no truncation before de-duplication)
+    assert rr.n_candidates == 6 and rr.top_n == 6
 
 
 def test_run_unknown_mode():

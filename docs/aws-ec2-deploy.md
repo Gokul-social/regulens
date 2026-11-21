@@ -195,6 +195,37 @@ workers and its linking details through the admin API
 Never put them in git, in `.env.example`, or in seed files: the repo is
 public and its only business is the synthetic "Demo Fabricators".
 
+## P2: loading the law corpus on the server
+
+Run the loaders inside the API container (`regulens-api`). Generated law text is
+git-ignored, so it lives on the server only.
+
+```bash
+# fetch India Code laws (add --only cgst-2017 for one law)
+docker exec regulens-api python -m src.legal.india_code
+
+# PDFs: download them from India, docker cp them in (see below), then
+docker exec regulens-api python -m src.legal.pdf_import --key it-act-2025 \
+  --pdf data/raw/pdf/it-act-2025.pdf --source-url <official URL>
+
+# embed under the free tier (~1,000/day); resumable, re-run daily
+docker exec regulens-api python -m src.indexing.indexer --data-dir data --only cgst-2017 --max-new 900
+```
+
+Optional: run the indexer daily from cron until the corpus is fully loaded
+(commented out; enable it only if you want it):
+
+```
+# 30 3 * * * root docker exec regulens-api python -m src.indexing.indexer --data-dir data --max-new 900 >> /var/log/regulens-index.log 2>&1
+```
+
+The image does not contain or mount `data/`, so files fetched in the container
+disappear when it is rebuilt (indexed chunks live in Postgres and persist). Index
+a law before rebuilding, or re-fetch it. Copy PDFs in with
+`docker cp it-act-2025.pdf regulens-api:/app/data/raw/pdf/` (create the folder
+first with `docker exec regulens-api mkdir -p data/raw/pdf`). Optionally set `ASK_DAILY_LIMIT` in `.env` (default 20
+questions per user per day).
+
 ## If you hit an OOM kill
 
 ```bash
