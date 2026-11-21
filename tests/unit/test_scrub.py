@@ -117,3 +117,53 @@ def test_redactions_in_order_of_occurrence():
 def test_empty_text():
     r = scrub("")
     assert r == ScrubResult(text="", redactions=[])
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "my aadhaar 1234 5678 9012 2 times",
+        "No. 1 1234 5678 9012",
+        "virtual id 9123 4567 8901 2345",
+        "card 1234 5678 9012 3456",
+        "a/c 1234 5678 9012 345",
+    ],
+)
+def test_grouped_digit_runs_leave_no_group_behind(q):
+    r = scrub(q)
+    assert not any(g in r.text for g in ("1234", "5678", "9012", "3456", "9123", "4567", "8901", "2345"))
+    assert r.redactions == ["ID"]
+
+
+@pytest.mark.parametrize("q", ["0", "5 9876543210", "x0 27ABCDE1234F1Z5", "0 a"])
+def test_placeholder_characters_in_input_are_harmless(q):
+    r = scrub(q)
+    assert "" not in r.text and "" not in r.text
+    assert len(r.redactions) == len(set(r.redactions))
+
+
+def test_injected_marker_gives_single_label():
+    assert scrub("x0 27ABCDE1234F1Z5").redactions == ["GSTIN"]
+    assert scrub("5 9876543210").redactions == ["PHONE"]
+    assert scrub("0").text == "0"
+
+
+@pytest.mark.parametrize("value", ["987-654-3210", "98 76 54 32 10", "+91 (987) 654 3210"])
+def test_phone_with_arbitrary_separators(value):
+    assert scrub(f"call {value} now").text == "call [PHONE] now"
+
+
+def test_decimal_amount_not_turned_into_phone():
+    q = "paid 9876543210.50 total"
+    assert scrub(q).text == q
+
+
+@pytest.mark.parametrize("q", ["gstin27ABCDE1234F1Z5", "PAN_ABCDE1234F", "panABCDE1234F"])
+def test_glued_prefix_ids_redacted(q):
+    r = scrub(q)
+    assert "1234" not in r.text
+    assert r.redactions and r.redactions[0] in {"GSTIN", "PAN"}
+
+
+def test_known_names_plain_string_guarded():
+    assert scrub("Ramesh Kumar", "Ramesh Kumar").text == "[NAME]"

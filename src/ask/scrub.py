@@ -15,27 +15,32 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 _I = re.IGNORECASE
-_NOT_DIGIT_BEFORE = r"(?<!\d)"
-_NOT_DIGIT_AFTER = r"(?!\d)"
 
 # Applied in this order; GSTIN must precede PAN (a GSTIN contains a PAN).
+# Privacy-first: where a number pattern is ambiguous we redact. Letter-based
+# IDs have no leading boundary so glued prefixes ("PAN_ABCDE1234F") are caught.
+_TAIL = r"(?![A-Za-z0-9])"
+# Phone: optional +91 / 0, then 10 digits starting 6-9 with up to two
+# separator characters (space, hyphen, parentheses) between any two digits.
+_SEP = r"[ \-()]{0,2}"
 _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("GSTIN", re.compile(r"\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b", _I)),
-    ("PAN", re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b", _I)),
+    ("GSTIN", re.compile(r"\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]" + _TAIL, _I)),
+    ("PAN", re.compile(r"[A-Z]{5}\d{4}[A-Z]" + _TAIL, _I)),
     ("EMAIL", re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}", _I)),
-    ("IFSC", re.compile(r"\b[A-Z]{4}0[A-Z0-9]{6}\b", _I)),
+    ("IFSC", re.compile(r"[A-Z]{4}0[A-Z0-9]{6}" + _TAIL, _I)),
     (
+        # 12 contiguous digits, or 4-digit groups (12-digit Aadhaar, 16-digit
+        # VID, cards) plus an optional short trailing group; all labelled ID.
         "ID",
         re.compile(
-            _NOT_DIGIT_BEFORE + r"(?<!\d[ -])(?<!\+)"
-            r"(?:\d{12}|\d{4}([ -])\d{4}\1\d{4})"
-            + _NOT_DIGIT_AFTER + r"(?![ -]\d)"
+            r"(?<![\d+])(?:\d{12}(?!\d)"
+            r"|\d{4}(?:[ -]\d{4}){2,}(?:[ -]\d{1,3})?(?!\d))(?!\.\d)"
         ),
     ),
     (
         "PHONE",
         re.compile(
-            _NOT_DIGIT_BEFORE + r"(?:\+91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}" + _NOT_DIGIT_AFTER
+            r"(?<!\d)(?:\+91[ -]?|0[ -]?)?\(?[6-9](?:" + _SEP + r"\d){9}(?!\d)(?!\.\d)"
         ),
     ),
     (
@@ -68,6 +73,10 @@ def _name_pattern(names: Iterable[str]) -> re.Pattern[str] | None:
 
 def scrub(text: str, known_names: Iterable[str] = ()) -> ScrubResult:
     """Replace personal identifiers in ``text`` with ``[CATEGORY]`` tokens."""
+    if isinstance(known_names, str):
+        known_names = (known_names,)
+    # Our placeholder characters must never come from user input.
+    text = text.replace(_OPEN, "").replace(_CLOSE, "")
     labels: list[str] = []
 
     def replacer(label: str):
