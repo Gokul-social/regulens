@@ -157,3 +157,92 @@ def test_reimport_removes_stale_files(tmp_path, sample_pdf):
     assert import_pdf(entry, smaller, out, source_url="u") == 2
     names = sorted(f.name for f in (out / "pdf" / "it-act-2025").glob("*.json"))
     assert names == ["s0001.json", "s0002.json"]
+
+
+def _body(label: str) -> str:
+    return f"{label} Body text about an imaginary {label.lower()} rule, made up for the test fixture."
+
+
+def test_toc_is_skipped_and_bodies_kept(tmp_path):
+    toc = [
+        "ARRANGEMENT OF SECTIONS",
+        "1. Short title.-",
+        "2. Definitions.-",
+        "3. Imaginary charge.-",
+    ]
+    body = [
+        f"1. Short title.-{_body('Alpha')}",
+        f"2. Definitions.-{_body('Bravo')}",
+        f"3. Imaginary charge.-{_body('Charlie')}",
+    ]
+    sections = split_sections(extract_text(_write(tmp_path, [toc, body], "toc.pdf")))
+    assert [s[0] for s in sections] == ["1", "2", "3"]
+    assert all("Body text" in s[2] for s in sections)
+    entry = next(e for e in load_manifest() if e.key == "it-act-2025")
+    assert import_pdf(entry, tmp_path / "toc.pdf", tmp_path / "o", source_url="u") == 3
+
+
+def test_repeated_number_keeps_occurrence_with_body_without_arrangement_heading(tmp_path):
+    lines = [
+        "1. Short title.-",
+        f"1. Short title.-{_body('Alpha')}",
+        f"2. Definitions.-{_body('Bravo')}",
+    ]
+    sections = split_sections(extract_text(_write(tmp_path, [lines], "rep.pdf")))
+    assert [s[0] for s in sections] == ["1", "2"]
+    assert "Body text" in sections[0][2]
+
+
+def test_schedule_is_cut_and_logged(tmp_path, caplog):
+    lines = [
+        f"1. Short title.-{_body('Alpha')}",
+        f"2. Definitions.-{_body('Bravo')}",
+        "THE FIRST SCHEDULE",
+        f"3. Looks like a section.-{_body('Schedule')}",
+    ]
+    path = _write(tmp_path, [lines], "sched.pdf")
+    assert [s[0] for s in split_sections(extract_text(path))] == ["1", "2"]
+    entry = next(e for e in load_manifest() if e.key == "it-act-2025")
+    with caplog.at_level("INFO"):
+        assert import_pdf(entry, path, tmp_path / "o", source_url="u") == 2
+    assert "dropped" in caplog.text and "Schedule" in caplog.text
+
+
+def test_notification_imported_as_single_document(tmp_path):
+    base = next(e for e in load_manifest() if e.key == "it-act-2025")
+    entry = base.model_copy(
+        update={"key": "demo-notif", "doc_type": "notification", "notification_no": "99/2099",
+                "short_title": "Demo notification"}
+    )
+    path = _write(tmp_path, [PAGE_1, PAGE_2], "notif.pdf")
+    assert import_pdf(entry, path, tmp_path / "o", source_url="u") == 1
+    files = list((tmp_path / "o" / "pdf" / "demo-notif").glob("*.json"))
+    assert len(files) == 1
+    doc = json.loads(files[0].read_text(encoding="utf-8"))
+    assert doc["doc_id"] == "demo-notif"
+    assert doc["title"] == "Demo notification, 99/2099"
+    assert "widget means" in doc["text"] and "Sample levy" in doc["text"]
+
+
+def test_extended_section_numbers(tmp_path):
+    lines = [
+        f"80JJAA. Imaginary deduction.-{_body('Alpha')}",
+        f"115BAC. Imaginary regime.-{_body('Bravo')}",
+        f"80-IA. Imaginary infrastructure.-{_body('Charlie')}",
+    ]
+    sections = split_sections(extract_text(_write(tmp_path, [lines], "nums.pdf")))
+    assert [s[0] for s in sections] == ["80JJAA", "115BAC", "80-IA"]
+    entry = next(e for e in load_manifest() if e.key == "it-act-2025")
+    import_pdf(entry, tmp_path / "nums.pdf", tmp_path / "o", source_url="u")
+    ids = {json.loads(f.read_text())["doc_id"] for f in (tmp_path / "o" / "pdf" / "it-act-2025").glob("*.json")}
+    assert "it-act-2025-s80-ia" in ids and "it-act-2025-s80jjaa" in ids
+
+
+def test_hyphen_inside_heading_word_does_not_cut():
+    lines = [
+        f"1. Charge of income-tax.—{_body('Alpha')}",
+        f"2. Plain heading – {_body('Bravo')}",
+    ]
+    sections = split_sections("\n".join(lines))
+    assert sections[0][1] == "Charge of income-tax"
+    assert sections[1][1] == "Plain heading"

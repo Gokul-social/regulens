@@ -16,6 +16,7 @@ from pathlib import Path
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
+from src.legal.document import LegalDocument
 from src.legal.manifest import ManifestEntry, build_section_document, load_manifest
 
 logger = logging.getLogger(__name__)
@@ -23,7 +24,17 @@ logger = logging.getLogger(__name__)
 PAGE_BREAK = "\f"
 MIN_TEXT_CHARS = 200
 HEADER_MIN_PAGES = 3
-_SECTION_START = re.compile(r"^\s*(\d{1,3}[A-Z]{0,2})\.\s+(.{3,120}?)[.—–-]")
+# Number like 2, 2A, 80JJAA, 115BAC, 80-IA. The heading ends at ".—", ".–",
+# ".-" or a standalone dash; a plain hyphen inside a word ("income-tax") does not.
+_SECTION_START = re.compile(r"^\s*(\d{1,3}(?:-?[A-Z]{1,5})?)\.\s+(.{3,120}?)(?:\.\s?[—–-]|\s?[—–])")
+_SCHEDULE = re.compile(
+    r"^\s*THE\s+(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH"
+    r"|ELEVENTH|TWELFTH|THIRTEENTH|FOURTEENTH)\s+)?SCHEDULE\b.{0,60}$",
+    re.IGNORECASE,
+)
+_ARRANGEMENT = re.compile(r"ARRANGEMENT\s+OF\s+SECTIONS", re.IGNORECASE)
+_TOC_BODY_CHARS = 25  # a table-of-contents entry has (almost) no body
+_WHOLE_DOCUMENT_TYPES = ("notification", "circular", "go")
 
 
 def extract_text(pdf_path: Path) -> str:
@@ -73,36 +84,104 @@ def _strip_running_lines(text: str) -> str:
 
 def split_sections(text: str) -> list[tuple[str, str, str]]:
     """Cut `text` into `(section_number, heading, body)` in document order,
-    after removing running headers and footers."""
+    after removing running headers and footers.
+
+    A table of contents ("ARRANGEMENT OF SECTIONS") is skipped, a repeated
+    section number keeps the occurrence with a real body, and everything from
+    the first Schedule heading on is dropped (schedules are not sections)."""
+    return _split(text)[0]
+
+
+def _split(text: str) -> tuple[list[tuple[str, str, str]], int]:
+    """`split_sections` plus the number of characters dropped as Schedules."""
     sections: list[list[str]] = []
-    for line in _strip_running_lines(text).splitlines():
+    in_toc = False
+    dropped = 0
+    lines = _strip_running_lines(text).splitlines()
+    for i, line in enumerate(lines):
+        if _ARRANGEMENT.search(line):
+            in_toc = True
+            continue
+        if not in_toc and _SCHEDULE.match(line):
+            dropped = sum(len(rest) for rest in lines[i:])
+            break
         m = _SECTION_START.match(line)
         if m:
             rest = line[m.end():].strip()
-            sections.append([m.group(1), m.group(2).strip(), rest])
+            if in_toc and rest:
+                in_toc = False
+            sections.append([m.group(1), m.group(2).strip(), rest, in_toc])
         elif sections and line.strip():
             sections[-1][2] += "\n" + line.strip()
-    return [(num, heading, body.strip()) for num, heading, body in sections]
+            if in_toc and len(sections[-1][2]) >= _TOC_BODY_CHARS:
+                in_toc = False
+                sections[-1][3] = False
+    found = [(num, heading, body.strip()) for num, heading, body, _ in sections]
+    return _resolve_repeats(found), dropped
+
+
+def _resolve_repeats(sections: list[tuple[str, str, str]]) -> list[tuple[str, str, str]]:
+    """Drop table-of-contents echoes: for a repeated number, discard the
+    occurrences with a near-empty body when another one has a real body. Two
+    real bodies for one number are kept so the caller can report them."""
+    real = {
+        num.lower() for num, _, body in sections if len(body) >= _TOC_BODY_CHARS
+    }
+    return [
+        (num, heading, body)
+        for num, heading, body in sections
+        if len(body) >= _TOC_BODY_CHARS or num.lower() not in real
+    ]
+
+
+def _write_document(target: Path, index: int, doc: LegalDocument) -> None:
+    (target / f"s{index:04d}.json").write_text(doc.model_dump_json(indent=2), encoding="utf-8")
+
+
+def _import_whole_document(entry: ManifestEntry, text: str, source_url: str) -> LegalDocument:
+    title = entry.short_title + (f", {entry.notification_no}" if entry.notification_no else "")
+    return LegalDocument(
+        doc_id=entry.key,
+        title=title,
+        text=_strip_running_lines(text).strip(),
+        source_url=source_url,
+        issuer=entry.issuer,
+        doc_type=entry.doc_type,
+        notification_no=entry.notification_no,
+        effective_from=entry.effective_from,
+        effective_to=entry.effective_to,
+        jurisdiction=entry.jurisdiction,
+        status=entry.status,
+        confidence=entry.confidence,
+    )
 
 
 def import_pdf(entry: ManifestEntry, pdf_path: Path, out_dir: Path, *, source_url: str) -> int:
-    """Write one LegalDocument JSON per section to `out_dir/pdf/<key>/`;
-    returns how many."""
-    sections = split_sections(extract_text(pdf_path))
-    if not sections:
-        raise ValueError(f"{pdf_path}: no numbered sections found; nothing to import")
-    numbers = [num.lower() for num, _, _ in sections]
-    dupes = sorted({n for n in numbers if numbers.count(n) > 1})
-    if dupes:
-        raise ValueError(f"{pdf_path}: duplicate section number(s): {', '.join(dupes)}")
+    """Write LegalDocument JSON to `out_dir/pdf/<key>/`; returns how many.
+
+    Acts and rules are split into one document per section; notifications,
+    circulars and GOs are imported whole as a single document."""
+    text = extract_text(pdf_path)
     target = Path(out_dir) / "pdf" / entry.key
+    if entry.doc_type in _WHOLE_DOCUMENT_TYPES:
+        docs = [_import_whole_document(entry, text, source_url)]
+    else:
+        sections, dropped = _split(text)
+        if not sections:
+            raise ValueError(f"{pdf_path}: no numbered sections found; nothing to import")
+        numbers = [num.lower() for num, _, _ in sections]
+        dupes = sorted({n for n in numbers if numbers.count(n) > 1})
+        if dupes:
+            raise ValueError(f"{pdf_path}: duplicate section number(s): {', '.join(dupes)}")
+        if dropped:
+            logger.info("%s: dropped %d characters from the Schedule(s)", entry.key, dropped)
+        docs = [build_section_document(entry, n, h, b, source_url) for n, h, b in sections]
     target.mkdir(parents=True, exist_ok=True)
     for stale in target.glob("s*.json"):
         stale.unlink()
-    for index, (num, heading, body) in enumerate(sections, start=1):
-        doc = build_section_document(entry, num, heading, body, source_url)
-        (target / f"s{index:04d}.json").write_text(doc.model_dump_json(indent=2), encoding="utf-8")
-    return len(sections)
+    for index, doc in enumerate(docs, start=1):
+        _write_document(target, index, doc)
+    return len(docs)
 
 
 def main(argv: list[str] | None = None) -> int:
