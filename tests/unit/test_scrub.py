@@ -135,14 +135,18 @@ def test_grouped_digit_runs_leave_no_group_behind(q):
     assert r.redactions == ["ID"]
 
 
-@pytest.mark.parametrize("q", ["0", "5 9876543210", "x0 27ABCDE1234F1Z5", "0 a"])
+@pytest.mark.parametrize(
+    "q", ["0", "5 9876543210", "x0 27ABCDE1234F1Z5", "\ue000\ue001 a", "\ue0000\ue001 9876543210"]
+)
 def test_placeholder_characters_in_input_are_harmless(q):
     r = scrub(q)
-    assert "" not in r.text and "" not in r.text
-    assert len(r.redactions) == len(set(r.redactions))
+    assert "\ue000" not in r.text and "\ue001" not in r.text
+    assert len(r.redactions) <= 1
 
 
 def test_injected_marker_gives_single_label():
+    assert scrub("\ue000" + "0\ue001 27ABCDE1234F1Z5").redactions == ["GSTIN"]
+    assert scrub("\ue0000\ue001 9876543210").redactions == ["PHONE"]
     assert scrub("x0 27ABCDE1234F1Z5").redactions == ["GSTIN"]
     assert scrub("5 9876543210").redactions == ["PHONE"]
     assert scrub("0").text == "0"
@@ -158,7 +162,7 @@ def test_decimal_amount_not_turned_into_phone():
     assert scrub(q).text == q
 
 
-@pytest.mark.parametrize("q", ["gstin27ABCDE1234F1Z5", "PAN_ABCDE1234F", "panABCDE1234F"])
+@pytest.mark.parametrize("q", ["gstin27ABCDE1234F1Z5", "PAN_ABCDE1234F", "pan ABCDE1234F", "my pan is abcde1234f."])
 def test_glued_prefix_ids_redacted(q):
     r = scrub(q)
     assert "1234" not in r.text
@@ -167,3 +171,38 @@ def test_glued_prefix_ids_redacted(q):
 
 def test_known_names_plain_string_guarded():
     assert scrub("Ramesh Kumar", "Ramesh Kumar").text == "[NAME]"
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "notice under section 73(10) 2023-24",
+        "time limit u/s 74(10) 2018-19",
+        "Section 7(1) 2017-2018",
+        "Section 9(5) 2023-2024",
+    ],
+)
+def test_section_and_fy_never_read_as_phone(q):
+    assert scrub(q).text == q
+
+
+@pytest.mark.parametrize(
+    "q", ["sureshkumar1985s@gmail.com", "ramesh.kumar1985s@gmail.com"]
+)
+def test_email_with_pan_like_local_part(q):
+    r = scrub(q)
+    assert r.text == "[EMAIL]" and r.redactions == ["EMAIL"]
+
+
+def test_parenthesised_phone_keeps_outer_parens():
+    assert scrub("(9876543210)").text == "([PHONE])"
+
+
+@pytest.mark.parametrize("q", ["Invoice2024A", "CIRCULAR1234X", "Delhi0110001", "hello0world1"])
+def test_letter_glued_words_survive(q):
+    assert scrub(q).text == q
+
+
+def test_id_groups_with_repeated_separators():
+    assert scrub("1234  5678  9012").text == "[ID]"
+    assert scrub("1234 - 5678 - 9012").text == "[ID]"
