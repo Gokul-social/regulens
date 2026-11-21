@@ -95,11 +95,11 @@ def test_existing_hashes_reports_only_chunks_already_stored(pg_engine):
 
 def test_ingest_india_sample(pg_engine):
     data_dir = Path(__file__).resolve().parents[2] / "data"
-    first = ingest_directory(data_dir, pg_engine, FakeEmbeddings())
+    first = ingest_directory(data_dir, pg_engine, FakeEmbeddings(), include_sample=True)
     assert first.inserted > 0
     assert first.errors == []
 
-    second = ingest_directory(data_dir, pg_engine, FakeEmbeddings())
+    second = ingest_directory(data_dir, pg_engine, FakeEmbeddings(), include_sample=True)
     assert second.inserted == 0
     assert second.skipped == first.inserted
 

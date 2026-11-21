@@ -31,16 +31,21 @@ class LegalDocument(BaseModel):
     language: str = "en"
 
 
-def load_legal_documents(data_dir: Path) -> list[LegalDocument]:
+def load_legal_documents(data_dir: Path, *, include_sample: bool = False) -> list[LegalDocument]:
     """Read every `data_dir/india/**/*.json` file as one document, in sorted
     path order. A missing `india` directory means no documents. Two files with
-    the same `(doc_id, effective_from)` raise `ValueError` naming both paths."""
+    the same `(doc_id, effective_from)` raise `ValueError` naming both paths.
+    The tracked placeholder under `india/sample/` is skipped unless
+    `include_sample` is true."""
     root = Path(data_dir) / "india"
     if not root.is_dir():
         return []
     docs: list[LegalDocument] = []
     seen: dict[tuple[str, date], Path] = {}
+    sample_dir = root / "sample"
     for path in sorted(root.rglob("*.json")):
+        if not include_sample and sample_dir in path.parents:
+            continue
         doc = LegalDocument.model_validate_json(path.read_text(encoding="utf-8"))
         key = (doc.doc_id, doc.effective_from)
         if key in seen:

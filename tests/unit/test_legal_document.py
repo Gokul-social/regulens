@@ -144,3 +144,11 @@ def test_same_doc_id_different_effective_date_allowed(tmp_path: Path):
     _write(tmp_path / "india" / "a.json", _doc_dict(doc_id="same"))
     _write(tmp_path / "india" / "b.json", _doc_dict(doc_id="same", effective_from="2020-01-01"))
     assert len(load_legal_documents(tmp_path)) == 2
+
+
+def test_load_skips_sample_dir_unless_included(tmp_path: Path):
+    _write(tmp_path / "india" / "sample" / "s.json", _doc_dict(doc_id="placeholder"))
+    _write(tmp_path / "india" / "real" / "r.json", _doc_dict(doc_id="real"))
+    assert [d.doc_id for d in load_legal_documents(tmp_path)] == ["real"]
+    both = load_legal_documents(tmp_path, include_sample=True)
+    assert sorted(d.doc_id for d in both) == ["placeholder", "real"]

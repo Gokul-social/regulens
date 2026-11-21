@@ -264,6 +264,7 @@ def ingest_directory(
     batch_size: int = 250,
     only_keys: set[str] | None = None,
     max_new_chunks: int | None = None,
+    include_sample: bool = False,
 ) -> IngestStats:
     """Ingest every legal document under `data_dir`.
 
@@ -275,7 +276,13 @@ def ingest_directory(
     document."""
     if max_new_chunks is not None and max_new_chunks < 0:
         raise ValueError("max_new_chunks must be >= 0")
-    docs = load_legal_documents(data_dir)
+    docs = load_legal_documents(data_dir, include_sample=include_sample)
+    if not docs:
+        log.warning(
+            "No legal documents found under %s/india; nothing to index. "
+            "Fetch or import the laws first (check the data directory path or mount).",
+            data_dir,
+        )
     if only_keys is not None:
         prefixes = tuple(f"{k}-" for k in only_keys)
         docs = [d for d in docs if d.doc_id.startswith(prefixes)]
@@ -341,6 +348,10 @@ def main() -> int:
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--only", action="append", help="manifest key to ingest (repeatable)")
     parser.add_argument("--max-new", type=int, help="stop after embedding this many new chunks")
+    parser.add_argument(
+        "--include-sample", action="store_true",
+        help="also index the placeholder under data/india/sample (dev only)",
+    )
     args = parser.parse_args()
     if args.max_new is not None and args.max_new < 0:
         parser.error("--max-new must be >= 0")
@@ -359,6 +370,7 @@ def main() -> int:
         embeddings,
         only_keys=set(args.only) if args.only else None,
         max_new_chunks=args.max_new,
+        include_sample=args.include_sample,
     )
     log.info(
         "Done: %d inserted, %d updated, %d skipped (already stored), %d deleted, %d errors",
