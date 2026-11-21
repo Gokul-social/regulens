@@ -44,12 +44,12 @@ class _FakeReranker:
 
 
 def _make_client(*, engine_healthy=True, hybrid_results=None, reranked=None, llm=None) -> TestClient:
-    import src.api.main as main_module
+    import src.ask.service as ask_service
 
     def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
         return hybrid_results if hybrid_results is not None else []
 
-    main_module.hybrid_search = fake_hybrid_search  # patched for this test module
+    ask_service.hybrid_search = fake_hybrid_search  # patched for this test module
 
     deps = AppDependencies(
         engine=_FakeEngine(healthy=engine_healthy),
@@ -82,12 +82,12 @@ def test_health_reports_degraded_when_db_is_down():
 
 
 def test_health_reports_degraded_when_embeddings_call_fails():
-    import src.api.main as main_module
+    import src.ask.service as ask_service
 
     def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
         return []
 
-    main_module.hybrid_search = fake_hybrid_search
+    ask_service.hybrid_search = fake_hybrid_search
 
     class _RaisingEmbeddings(FakeEmbeddings):
         def embed_query(self, text):
@@ -187,6 +187,7 @@ def test_build_real_dependencies_survives_a_missing_api_key(monkeypatch):
 
 def test_query_defaults_as_of_to_today_ist(monkeypatch):
     import src.api.main as main_module
+    import src.ask.service as ask_service
 
     captured = {}
 
@@ -197,7 +198,7 @@ def test_query_defaults_as_of_to_today_ist(monkeypatch):
 
     monkeypatch.setattr(main_module, "today_ist", lambda: date(2026, 3, 5))
     with _make_client() as client:
-        main_module.hybrid_search = capturing_search
+        monkeypatch.setattr(ask_service, "hybrid_search", capturing_search)
         client.post("/query", json={"question": "What is GST?"})
         assert captured["as_of"] == date(2026, 3, 5)
         client.post("/query", json={"question": "What is GST?", "as_of": "2024-01-01", "filter_doc_type": "act"})
