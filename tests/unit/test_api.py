@@ -9,6 +9,10 @@ from src.config import Settings
 from tests.fakes import FakeChatModel, FakeEmbeddings
 
 
+ADMIN_TOKEN = "test-admin-token"
+ADMIN_HEADERS = {"Authorization": f"Bearer {ADMIN_TOKEN}"}
+
+
 class _FakeEngineConnection:
     def __enter__(self):
         return self
@@ -56,10 +60,10 @@ def _make_client(monkeypatch, *, engine_healthy=True, hybrid_results=None, reran
         embeddings=FakeEmbeddings(),
         llm=llm or FakeChatModel(canned_response="Regulation B requires written notice."),
         reranker=_FakeReranker(results=reranked),
-        settings=Settings(),
+        settings=Settings(admin_token=ADMIN_TOKEN),
     )
     app = create_app(deps)
-    return TestClient(app)
+    return TestClient(app, headers=ADMIN_HEADERS)
 
 
 def test_health_reports_ok_when_db_and_embeddings_are_fine(monkeypatch):
@@ -237,9 +241,9 @@ def test_query_scrubs_question(monkeypatch):
         embeddings=_CapturingEmbeddings(),
         llm=FakeChatModel(),
         reranker=_FakeReranker(),
-        settings=Settings(),
+        settings=Settings(admin_token=ADMIN_TOKEN),
     )
-    with TestClient(create_app(deps)) as client:
+    with TestClient(create_app(deps), headers=ADMIN_HEADERS) as client:
         r = client.post("/query", json={"question": "My PAN ABCDE1234F, is TDS due?"})
     assert r.status_code == 200
     assert seen and all("ABCDE1234F" not in t for t in seen)
@@ -249,3 +253,24 @@ def test_query_scrubs_question(monkeypatch):
 def _real_embedding_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
     embeddings.embed_query(query)  # what the real hybrid_search does first
     return []
+
+
+def test_query_requires_admin_token(monkeypatch):
+    with _make_client(monkeypatch) as client:
+        body = {"question": "What is GST?"}
+        assert client.post("/query", json=body, headers={"Authorization": ""}).status_code == 401
+        assert client.post("/query", json=body, headers={"Authorization": "Bearer wrong"}).status_code == 401
+        assert client.post("/query", json=body).status_code == 200
+
+
+def test_query_disabled_when_admin_token_unset(monkeypatch):
+    deps = AppDependencies(
+        engine=_FakeEngine(),
+        embeddings=FakeEmbeddings(),
+        llm=FakeChatModel(),
+        reranker=_FakeReranker(),
+        settings=Settings(admin_token=None),
+    )
+    with TestClient(create_app(deps)) as client:
+        r = client.post("/query", json={"question": "What is GST?"}, headers=ADMIN_HEADERS)
+    assert r.status_code == 403

@@ -193,3 +193,47 @@ def test_start_code_is_normalised(pg_engine):
     seed_demo_business(pg_engine)
     code = issue_link_code(pg_engine, 1, datetime.now(timezone.utc))
     assert _send(pg_engine, f"/start {code.lower()}") == [(CHAT, LINKED_OK_TEXT)]
+
+
+@requires_postgres
+def test_end_to_end_nothing_raw_reaches_embeddings_reranker_or_llm(pg_engine, monkeypatch):
+    import src.ask.service as ask_service
+    from src.ask.service import make_ask
+    from src.business.repo import get_business
+    from src.common.models import RankedResult, SearchResult
+    from src.config import Settings
+    from tests.fakes import FakeChatModel, FakeEmbeddings
+
+    _link(pg_engine)
+    business = get_business(pg_engine, 1).name
+    seen: list[str] = []
+
+    class _Embeddings(FakeEmbeddings):
+        def embed_query(self, text):
+            seen.append(text)
+            return super().embed_query(text)
+
+    class _Reranker:
+        def rerank(self, query, candidates, *, top_n=5):
+            seen.append(query)
+            return [RankedResult(id=c.id, content=c.content, metadata=c.metadata,
+                                 relevance_score=1.0, citation=c.id) for c in candidates]
+
+    def fake_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
+        embeddings.embed_query(query)  # what the real hybrid_search does first
+        return [SearchResult(id="s1", content="Made-up rule text.", metadata={"citation": "Sec 1"},
+                             score=0.9, rank=1)]
+
+    llm = FakeChatModel(responder=lambda messages: (
+        seen.append("\n".join(str(m.content) for m in messages)) or "ITC is allowed.\n\nConfirm with your CA."
+    ))
+    monkeypatch.setattr(ask_service, "hybrid_search", fake_search)
+    ask = make_ask(pg_engine, _Embeddings(), _Reranker(), llm, Settings())
+
+    q = f"{business} PAN ABCDE1234F phone 9876543210 udyam-tn-01-1234567: is ITC allowed?"
+    sent = _send(pg_engine, q, ask=ask)
+    assert len(seen) >= 3  # embeddings, reranker and llm all ran
+    for text in seen:
+        for raw in (business, "ABCDE1234F", "9876543210", "1234567"):
+            assert raw not in text
+    assert any("ITC is allowed." in t for _, t in sent)

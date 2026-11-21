@@ -16,9 +16,11 @@ from dataclasses import dataclass
 
 _I = re.IGNORECASE
 
-# Applied in this order; GSTIN must precede PAN (a GSTIN contains a PAN).
-# Privacy-first: where a number pattern is ambiguous we redact. Letter-based
-# IDs have no leading boundary so glued prefixes ("PAN_ABCDE1234F") are caught.
+# Applied in this order; GSTIN must precede PAN (a GSTIN contains a PAN), and
+# UDYAM must precede the digit-only rules. Privacy-first: where a number
+# pattern is ambiguous we redact. PAN and IFSC refuse a letter directly before
+# them (so they never match inside a longer word) but accept digits or
+# underscores, so glued prefixes ("PAN_ABCDE1234F") are still caught.
 _TAIL = r"(?![A-Za-z0-9])"
 _NO_LETTER = r"(?<![A-Za-z])"
 # Phone: optional +91 / 0, then 10 digits starting 6-9 with up to two spaces or
@@ -36,6 +38,7 @@ _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("EMAIL", re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}", _I)),
     ("PAN", re.compile(_NO_LETTER + r"[A-Z]{5}\d{4}[A-Z]" + _TAIL, _I)),
     ("IFSC", re.compile(_NO_LETTER + r"[A-Z]{4}0[A-Z0-9]{6}" + _TAIL, _I)),
+    ("UDYAM", re.compile(_NO_LETTER + r"UDYAM-[A-Z]{2}-\d{2}-\d{7}" + _TAIL, _I)),
     (
         # 12 contiguous digits, or 4-digit groups (12-digit Aadhaar, 16-digit
         # VID, cards) plus an optional short trailing group; all labelled ID.

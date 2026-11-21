@@ -206,3 +206,9 @@ def test_letter_glued_words_survive(q):
 def test_id_groups_with_repeated_separators():
     assert scrub("1234  5678  9012").text == "[ID]"
     assert scrub("1234 - 5678 - 9012").text == "[ID]"
+
+
+def test_udyam_redacted_before_digit_rules():
+    r = scrub("Udyam no udyam-tn-01-1234567 registered")
+    assert r.text == "Udyam no [UDYAM] registered"
+    assert r.redactions == ["UDYAM"]

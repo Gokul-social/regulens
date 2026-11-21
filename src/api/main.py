@@ -18,12 +18,12 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from typing import AsyncIterator
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 from sqlalchemy import Engine, create_engine, text
 
-from src.api.admin import router as admin_router
+from src.api.admin import require_admin, router as admin_router
 from src.ask.scrub import scrub
 from src.ask.service import AskUnavailable, answer_question
 from src.api.telegram_route import router as telegram_router
@@ -145,7 +145,9 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
         status = "ok" if database_ok and embeddings_ok else "degraded"
         return HealthResponse(status=status, database=database_ok, embeddings=embeddings_ok)
 
-    @app.post("/query", response_model=QueryResponse)
+    # Admin/dev endpoint: unauthenticated access would let anyone drain the
+    # shared Gemini quota. Owners use the Telegram bot instead.
+    @app.post("/query", response_model=QueryResponse, dependencies=[Depends(require_admin)])
     def query(payload: QueryRequest, request: Request) -> QueryResponse:
         current: AppDependencies = request.app.state.deps
         start = time.perf_counter()
