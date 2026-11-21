@@ -1,0 +1,12 @@
+{"question": "Who is liable to pay GST and on what?", "expected_doc_ids": ["cgst-2017-s9"]}
+{"question": "When can a registered person take input tax credit?", "expected_doc_ids": ["cgst-2017-s16"]}
+{"question": "On which goods and services is input tax credit blocked?", "expected_doc_ids": ["cgst-2017-s17"]}
+{"question": "What is the turnover threshold for GST registration?", "expected_doc_ids": ["cgst-2017-s22"]}
+{"question": "What must a tax invoice contain and when must it be issued?", "expected_doc_ids": ["cgst-2017-s31"]}
+{"question": "How do I report details of outward supplies each month?", "expected_doc_ids": ["cgst-2017-s37"]}
+{"question": "Who must file an annual GST return?", "expected_doc_ids": ["cgst-2017-s44"]}
+{"question": "What interest is payable on delayed GST payment?", "expected_doc_ids": ["cgst-2017-s50"]}
+{"question": "Within how many days must a buyer pay a micro or small enterprise?", "expected_doc_ids": ["msmed-2006-s15"]}
+{"question": "What interest does a buyer owe for late payment to an MSE supplier?", "expected_doc_ids": ["msmed-2006-s16"]}
+{"question": "How is overtime paid under the Code on Wages?", "expected_doc_ids": ["code-wages-2019-s14"]}
+{"question": "What is the time limit for paying wages?", "expected_doc_ids": ["code-wages-2019-s17"]}

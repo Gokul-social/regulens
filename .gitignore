@@ -24,3 +24,4 @@ private/
 # Generated law text (fetched/imported; regenerate with the legal CLIs)
 data/india/indiacode/
 data/india/pdf/
+evals/india_benchmark_results.md
