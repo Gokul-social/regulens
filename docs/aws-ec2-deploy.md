@@ -97,21 +97,33 @@ logs when a client fails to construct (see `src/api/main.py`) — the app
 stays up and reports this gracefully rather than crashing, per the fix
 made during this project's final review.
 
-## 5. Ingest the corpus (later phase)
+## 5. Ingest the corpus
 
-The `/query` endpoint answers from a corpus of Indian compliance sources
-(GST, labour law, and so on). Ingesting real Indian sources is a later
-phase; until then the table is empty and `/query` says the regulatory
-context is missing. The compliance calendar and Telegram bot below do not
-depend on it.
+The `/query` endpoint and the Telegram bot answer from a corpus of Indian
+compliance sources (GST, labour law, and so on). Until it is loaded the table
+is empty and answers say the regulatory context is missing. The compliance
+calendar and Telegram bot below do not depend on it.
 
-When the corpus exists, run the indexer from the instance (copy `data/`
-over first; it is not in the `scp` list above):
+The api container mounts the host folder `~/regulens/law-data` at `/app/data`
+(see `docker-compose.prod.yml`), so fetched and imported law text survives
+rebuilds. Create it before the first `up`: `mkdir -p ~/regulens/law-data`.
+This is deliberately not the repo's `./data`, which holds only a SAMPLE
+placeholder that the indexer ignores. The commands in the P2 section below
+write into this folder.
+
+Note: do not point an uptime monitor at `/health`; each call spends one
+embedding request from the shared free-tier quota. `/query` is an admin/dev
+endpoint (Bearer `ADMIN_TOKEN`); owners use the Telegram bot.
+
+To run the indexer by hand (after the P2 fetch/import steps):
 
 ```bash
 docker compose -f docker-compose.prod.yml exec api \
   python -m src.indexing.indexer --data-dir data
 ```
+
+If it logs `No legal documents found`, `law-data/india/` is empty: fetch or
+import the laws first.
 
 Re-running on unchanged files skips chunks already saved. The content hash
 includes each chunk's `source_url`, so if a source URL embeds a date and
@@ -160,6 +172,7 @@ refuses to start without them):
 ADMIN_TOKEN=<long random string; Bearer token for /admin/*>
 TELEGRAM_BOT_TOKEN=<token from @BotFather>
 TELEGRAM_WEBHOOK_SECRET=<random string, 1-256 chars of A-Z a-z 0-9 _ - only; Telegram sends it back in a header>
+ASK_DAILY_LIMIT=20   # optional: questions per user per day
 ```
 
 Then `docker compose -f docker-compose.prod.yml up -d --build`. The
@@ -204,7 +217,7 @@ git-ignored, so it lives on the server only.
 # fetch India Code laws (add --only cgst-2017 for one law)
 docker exec regulens-api python -m src.legal.india_code
 
-# PDFs: download them from India, docker cp them in (see below), then
+# PDFs: download them from India, copy them into ~/regulens/law-data/raw/pdf/ on the host, then
 docker exec regulens-api python -m src.legal.pdf_import --key it-act-2025 \
   --pdf data/raw/pdf/it-act-2025.pdf --source-url <official URL>
 
@@ -219,12 +232,19 @@ Optional: run the indexer daily from cron until the corpus is fully loaded
 # 30 3 * * * root docker exec regulens-api python -m src.indexing.indexer --data-dir data --max-new 900 >> /var/log/regulens-index.log 2>&1
 ```
 
-The image does not contain or mount `data/`, so files fetched in the container
-disappear when it is rebuilt (indexed chunks live in Postgres and persist). Index
-a law before rebuilding, or re-fetch it. Copy PDFs in with
-`docker cp it-act-2025.pdf regulens-api:/app/data/raw/pdf/` (create the folder
-first with `docker exec regulens-api mkdir -p data/raw/pdf`). Optionally set `ASK_DAILY_LIMIT` in `.env` (default 20
-questions per user per day).
+The container's `/app/data` is the host folder `~/regulens/law-data`, so fetched
+and imported files persist across rebuilds (indexed chunks live in Postgres).
+Copy PDFs straight into the host folder, no `docker cp` needed:
+`mkdir -p ~/regulens/law-data/raw/pdf && cp it-act-2025.pdf ~/regulens/law-data/raw/pdf/`
+(the container sees it as `data/raw/pdf/it-act-2025.pdf`).
+
+If India Code is unreachable from EC2, fetch and import on your laptop (from
+India), then copy the result over:
+`scp -i /path/to/your-key.pem -r data/india data/raw ec2-user@<PUBLIC_IP>:~/regulens/law-data/`
+and run only the indexer on the instance. Do not copy `data/india/sample/`.
+
+Optionally set `ASK_DAILY_LIMIT` in `.env` (default 20 questions per user
+per day; the compose file passes it to the container).
 
 ## If you hit an OOM kill
 
