@@ -27,7 +27,7 @@ _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "ID",
         re.compile(
-            _NOT_DIGIT_BEFORE + r"(?<!\d[ -])"
+            _NOT_DIGIT_BEFORE + r"(?<!\d[ -])(?<!\+)"
             r"(?:\d{12}|\d{4}([ -])\d{4}\1\d{4})"
             + _NOT_DIGIT_AFTER + r"(?![ -]\d)"
         ),
