@@ -24,6 +24,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from sqlalchemy import Engine, create_engine, text
 
 from src.api.admin import router as admin_router
+from src.ask.scrub import scrub
 from src.ask.service import AskUnavailable, answer_question
 from src.api.telegram_route import router as telegram_router
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
@@ -157,7 +158,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
                 current.reranker,
                 current.llm,
                 current.settings,
-                payload.question,
+                scrub(payload.question).text,
                 as_of=as_of,
                 filter_doc_type=payload.filter_doc_type,
             )

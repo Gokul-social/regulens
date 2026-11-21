@@ -167,3 +167,33 @@ def test_webhook_returns_ok_when_reply_send_fails():
     with _client("right", _RaisingChannel()) as c:
         r = c.post(HOOK, json=UPDATE, headers=_h("right"))
     assert r.status_code == 200 and r.json() == {"ok": True}
+
+
+def test_webhook_returns_before_processing(monkeypatch):
+    from fastapi import BackgroundTasks
+
+    import src.api.telegram_route as route
+
+    scheduled = []
+    ran = []
+    monkeypatch.setattr(route, "_process", lambda update, deps: ran.append(update))
+    monkeypatch.setattr(BackgroundTasks, "add_task", lambda self, fn, *a, **k: scheduled.append((fn, a)))
+    with _client("right", FakeChannel()) as c:
+        r = c.post(HOOK, json=UPDATE, headers=_h("right"))
+    assert r.status_code == 200 and r.json() == {"ok": True}
+    assert ran == []  # not run inline: only scheduled
+    assert len(scheduled) == 1 and scheduled[0][0] is route._process
+
+
+def test_webhook_background_swallows_unexpected_errors(monkeypatch, caplog):
+    import src.api.telegram_route as route
+
+    def boom(*a, **k):
+        raise RuntimeError("secret question text")
+
+    monkeypatch.setattr(route, "handle_update", boom)
+    with caplog.at_level("ERROR"):
+        with _client("right", FakeChannel()) as c:
+            r = c.post(HOOK, json=UPDATE, headers=_h("right"))
+    assert r.status_code == 200
+    assert "RuntimeError" in caplog.text and "secret question text" not in caplog.text

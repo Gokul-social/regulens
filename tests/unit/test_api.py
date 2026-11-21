@@ -43,13 +43,13 @@ class _FakeReranker:
         ]
 
 
-def _make_client(*, engine_healthy=True, hybrid_results=None, reranked=None, llm=None) -> TestClient:
+def _make_client(monkeypatch, *, engine_healthy=True, hybrid_results=None, reranked=None, llm=None) -> TestClient:
     import src.ask.service as ask_service
 
     def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
         return hybrid_results if hybrid_results is not None else []
 
-    ask_service.hybrid_search = fake_hybrid_search  # patched for this test module
+    monkeypatch.setattr(ask_service, "hybrid_search", fake_hybrid_search)
 
     deps = AppDependencies(
         engine=_FakeEngine(healthy=engine_healthy),
@@ -62,8 +62,8 @@ def _make_client(*, engine_healthy=True, hybrid_results=None, reranked=None, llm
     return TestClient(app)
 
 
-def test_health_reports_ok_when_db_and_embeddings_are_fine():
-    with _make_client() as client:
+def test_health_reports_ok_when_db_and_embeddings_are_fine(monkeypatch):
+    with _make_client(monkeypatch) as client:
         response = client.get("/health")
     assert response.status_code == 200
     body = response.json()
@@ -72,8 +72,8 @@ def test_health_reports_ok_when_db_and_embeddings_are_fine():
     assert body["embeddings"] is True
 
 
-def test_health_reports_degraded_when_db_is_down():
-    with _make_client(engine_healthy=False) as client:
+def test_health_reports_degraded_when_db_is_down(monkeypatch):
+    with _make_client(monkeypatch, engine_healthy=False) as client:
         response = client.get("/health")
     assert response.status_code == 200
     body = response.json()
@@ -81,13 +81,13 @@ def test_health_reports_degraded_when_db_is_down():
     assert body["database"] is False
 
 
-def test_health_reports_degraded_when_embeddings_call_fails():
+def test_health_reports_degraded_when_embeddings_call_fails(monkeypatch):
     import src.ask.service as ask_service
 
     def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
         return []
 
-    ask_service.hybrid_search = fake_hybrid_search
+    monkeypatch.setattr(ask_service, "hybrid_search", fake_hybrid_search)
 
     class _RaisingEmbeddings(FakeEmbeddings):
         def embed_query(self, text):
@@ -108,11 +108,11 @@ def test_health_reports_degraded_when_embeddings_call_fails():
     assert body["embeddings"] is False
 
 
-def test_query_returns_answer_with_sources_and_latency():
+def test_query_returns_answer_with_sources_and_latency(monkeypatch):
     candidate = SearchResult(id="12 CFR 1002.9", content="Notice within 30 days.", metadata={"citation": "12 CFR 1002.9"}, score=0.9, rank=1)
     ranked = [RankedResult(id="12 CFR 1002.9", content="Notice within 30 days.", metadata={"citation": "12 CFR 1002.9"}, relevance_score=0.95, citation="12 CFR 1002.9")]
 
-    with _make_client(hybrid_results=[candidate], reranked=ranked) as client:
+    with _make_client(monkeypatch, hybrid_results=[candidate], reranked=ranked) as client:
         response = client.post("/query", json={"question": "When must an adverse action notice be sent?"})
 
     assert response.status_code == 200
@@ -122,19 +122,19 @@ def test_query_returns_answer_with_sources_and_latency():
     assert body["latency_seconds"] >= 0
 
 
-def test_query_ignores_removed_filter_company_field():
-    with _make_client() as client:
+def test_query_ignores_removed_filter_company_field(monkeypatch):
+    with _make_client(monkeypatch) as client:
         response = client.post("/query", json={"question": "What is GST?", "filter_company": "acme"})
     assert response.status_code == 200
 
 
-def test_query_rejects_empty_question():
-    with _make_client() as client:
+def test_query_rejects_empty_question(monkeypatch):
+    with _make_client(monkeypatch) as client:
         response = client.post("/query", json={"question": ""})
     assert response.status_code == 422
 
 
-def test_query_returns_503_when_generation_fails():
+def test_query_returns_503_when_generation_fails(monkeypatch):
     def raising_llm(*args, **kwargs):
         raise RuntimeError("Gemini call failed")
 
@@ -148,7 +148,7 @@ def test_query_returns_503_when_generation_fails():
     # needs to simulate a downstream failure.
     object.__setattr__(llm, "invoke", raising_llm)
 
-    with _make_client(llm=llm) as client:
+    with _make_client(monkeypatch, llm=llm) as client:
         response = client.post("/query", json={"question": "What is Regulation B?"})
 
     assert response.status_code == 503
@@ -197,7 +197,7 @@ def test_query_defaults_as_of_to_today_ist(monkeypatch):
         return []
 
     monkeypatch.setattr(main_module, "today_ist", lambda: date(2026, 3, 5))
-    with _make_client() as client:
+    with _make_client(monkeypatch) as client:
         monkeypatch.setattr(ask_service, "hybrid_search", capturing_search)
         client.post("/query", json={"question": "What is GST?"})
         assert captured["as_of"] == date(2026, 3, 5)
@@ -206,16 +206,46 @@ def test_query_defaults_as_of_to_today_ist(monkeypatch):
         assert captured["filters"] == {"doc_type": "act"}
 
 
-def test_query_sources_expose_effective_from_status_confidence():
+def test_query_sources_expose_effective_from_status_confidence(monkeypatch):
     meta = {"citation": "Rule A", "effective_from": "2017-07-01", "status": "draft", "confidence": "secondary_only"}
     ranked = [RankedResult(id="a", content="Body.", metadata=meta, relevance_score=0.9, citation="Rule A")]
-    with _make_client(hybrid_results=[], reranked=ranked) as client:
+    with _make_client(monkeypatch, hybrid_results=[], reranked=ranked) as client:
         body = client.post("/query", json={"question": "Q?"}).json()
     src = body["sources"][0]
     assert (src["effective_from"], src["status"], src["confidence"]) == ("2017-07-01", "draft", "secondary_only")
 
 
-def test_query_ignores_old_filter_source_field():
-    with _make_client() as client:
+def test_query_ignores_old_filter_source_field(monkeypatch):
+    with _make_client(monkeypatch) as client:
         response = client.post("/query", json={"question": "What is GST?", "filter_source": "act"})
     assert response.status_code == 200
+
+
+def test_query_scrubs_question(monkeypatch):
+    seen = []
+
+    class _CapturingEmbeddings(FakeEmbeddings):
+        def embed_query(self, text):
+            seen.append(text)
+            return super().embed_query(text)
+
+    import src.ask.service as ask_service
+
+    monkeypatch.setattr(ask_service, "hybrid_search", _real_embedding_search)
+    deps = AppDependencies(
+        engine=_FakeEngine(),
+        embeddings=_CapturingEmbeddings(),
+        llm=FakeChatModel(),
+        reranker=_FakeReranker(),
+        settings=Settings(),
+    )
+    with TestClient(create_app(deps)) as client:
+        r = client.post("/query", json={"question": "My PAN ABCDE1234F, is TDS due?"})
+    assert r.status_code == 200
+    assert seen and all("ABCDE1234F" not in t for t in seen)
+    assert any("[PAN]" in t for t in seen)
+
+
+def _real_embedding_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
+    embeddings.embed_query(query)  # what the real hybrid_search does first
+    return []

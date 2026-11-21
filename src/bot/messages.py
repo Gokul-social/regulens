@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 from datetime import date
+from typing import TYPE_CHECKING
 
 from src.compliance.due_dates import DueItem
+
+if TYPE_CHECKING:
+    from src.ask.service import AskResult
 
 CA_FOOTER = "Confirm with your CA."
 
@@ -19,7 +23,8 @@ _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
 EMPTY_DUE_TEXT = "Nothing due in the next 30 days."
 
 HELP_TEXT = (
-    "I can show your compliance deadlines.\n"
+    "I can show your compliance deadlines and answer questions about the law.\n"
+    "Just type a question, for example: is ITC allowed on welding rods?\n"
     "/due - deadlines in the next 30 days\n"
     "/help - show this message\n"
     "\n" + CA_FOOTER
@@ -32,10 +37,18 @@ NOT_LINKED_TEXT = (
 
 LINKED_OK_TEXT = "Done, this chat is now linked. Send /due to see upcoming deadlines.\n\n" + CA_FOOTER
 
-ASK_COMING_SOON_TEXT = (
-    "Free-text questions about rules are coming soon. For now, send /due to see upcoming deadlines.\n\n"
-    + CA_FOOTER
+ASK_UNAVAILABLE_TEXT = (
+    "I can't answer questions right now. Please try again in a little while.\n\n" + CA_FOOTER
 )
+
+ASK_LIMIT_TEXT = (
+    "You have reached today's limit of questions. The limit resets tomorrow.\n\n" + CA_FOOTER
+)
+
+REDACTION_NOTE = "(I removed personal details such as GSTIN or phone numbers before searching.)"
+
+_CHUNK_LIMIT = 4000
+_MAX_SOURCES = 3
 
 
 def _days_left(n: int) -> str:
@@ -63,3 +76,47 @@ def format_alert(item: DueItem, days_left: int) -> str:
         f"Reminder: {item.name} ({item.period_label}) is due on {due} – "
         f"{_days_left(days_left)}{MARKERS[item.confidence]}\n" + CA_FOOTER
     )
+
+
+def _split_paragraph(paragraph: str, limit: int) -> list[str]:
+    return [paragraph[i : i + limit] for i in range(0, len(paragraph), limit)]
+
+
+def format_answer(result: AskResult, redacted: bool) -> list[str]:
+    """Answer + sources (+ redaction note) as Telegram-sized messages.
+
+    The CA footer appears exactly once, at the end of the last message. Every
+    message is at most 4000 characters (Telegram's cap is 4096).
+    """
+    answer = result.answer.strip()
+    if answer.endswith(CA_FOOTER):
+        answer = answer[: -len(CA_FOOTER)].rstrip()
+
+    source_lines = []
+    for src in result.sources[:_MAX_SOURCES]:
+        eff = src.metadata.get("effective_from")
+        in_force = f" (in force from {eff})" if eff else ""
+        marker = MARKERS.get(src.metadata.get("confidence") or "", "")
+        source_lines.append(f"• {src.citation}{in_force}{marker}")
+
+    paragraphs = answer.split("\n\n")
+    if source_lines:
+        paragraphs.append("\n".join(["Sources:", *source_lines]))
+    if redacted:
+        paragraphs.append(REDACTION_NOTE)
+
+    tail = "\n\n" + CA_FOOTER
+    limit = _CHUNK_LIMIT - len(tail)
+    chunks: list[str] = []
+    current = ""
+    for para in paragraphs:
+        for piece in _split_paragraph(para, limit):
+            joined = f"{current}\n\n{piece}" if current else piece
+            if len(joined) <= limit:
+                current = joined
+            else:
+                chunks.append(current)
+                current = piece
+    chunks.append(current)
+    chunks[-1] += tail
+    return chunks

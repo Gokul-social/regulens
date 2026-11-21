@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     fusion_top_n: int = 15
     final_top_n: int = 5
 
+    ask_daily_limit: int = 20
+
 
 def get_settings() -> Settings:
     return Settings()

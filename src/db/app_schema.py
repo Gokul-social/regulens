@@ -44,6 +44,17 @@ def ensure_app_schema(engine: Engine) -> None:
             PRIMARY KEY (business_id, obligation_id, due_date, bucket)
         );
         """,
+        """
+        CREATE TABLE IF NOT EXISTS ask_log (
+            id SERIAL PRIMARY KEY,
+            business_id INT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+            user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            ist_date DATE NOT NULL,
+            redaction_count INT NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
+        """,
+        "CREATE INDEX IF NOT EXISTS ask_log_user_date_idx ON ask_log (user_id, ist_date);",
     ]
     with engine.begin() as conn:
         for stmt in ddl:
