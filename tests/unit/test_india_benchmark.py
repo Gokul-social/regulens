@@ -104,9 +104,9 @@ def test_run_hybrid(fakes):
 
 
 def test_run_hybrid_rerank(fakes):
-    # final_top_n=5 chunks reversed: 5,4,3,2,1 -> docs c, t, b, a -> t rank 2
+    # reversed chunks 6,5,4,3,2 -> docs d, c, t, b, a -> t rank 3
     out = ib.run(None, _Emb(), _Reranker(), ROWS, mode="hybrid_rerank", as_of=AS_OF)
-    assert out["mrr"] == pytest.approx(1 / 2)
+    assert out["mrr"] == pytest.approx(1 / 3)
 
 
 def test_run_unknown_mode():
