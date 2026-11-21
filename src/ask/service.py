@@ -62,3 +62,15 @@ def answer_question(
     except Exception as exc:
         raise AskUnavailable(f"Retrieval or generation failed ({type(exc).__name__})") from exc
     return AskResult(answer=answer, sources=ranked)
+
+
+def make_ask(engine, embeddings, reranker, llm, settings: Settings):
+    """The `ask` callable the bot handler takes: question text in, AskResult out.
+
+    The caller (handle_update) is responsible for scrubbing before calling it.
+    """
+    from src.compliance.clock import today_ist
+
+    return lambda question: answer_question(
+        engine, embeddings, reranker, llm, settings, question, as_of=today_ist()
+    )

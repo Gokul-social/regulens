@@ -7,7 +7,7 @@ import secrets
 
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
 
-from src.ask.service import answer_question
+from src.ask.service import make_ask
 from src.bot.channel import TelegramSendError
 from src.bot.handlers import handle_update
 from src.compliance.clock import today_ist
@@ -25,9 +25,7 @@ def _process(update: dict, deps) -> None:
             deps.channel,
             deps.obligations,
             today_ist(),
-            ask=lambda q: answer_question(
-                deps.engine, deps.embeddings, deps.reranker, deps.llm, deps.settings, q, as_of=today_ist()
-            ),
+            ask=make_ask(deps.engine, deps.embeddings, deps.reranker, deps.llm, deps.settings),
             ask_daily_limit=deps.settings.ask_daily_limit,
         )
     except TelegramSendError as exc:

@@ -116,3 +116,19 @@ def test_format_answer_shows_unverified_marker_and_sources():
 def test_format_answer_no_redaction_note_when_not_redacted():
     (chunk,) = messages.format_answer(_ask_result("Yes."), redacted=False)
     assert messages.REDACTION_NOTE not in chunk
+
+
+def test_format_answer_missing_confidence_shows_unverified_marker():
+    (chunk,) = messages.format_answer(_ask_result("Yes.", [_ranked("Rule X")]), redacted=False)
+    assert "• Rule X" + messages.MARKERS["secondary_only"] in chunk
+
+
+def test_format_answer_strips_footer_everywhere_in_answer():
+    answer = f"First part. {CA_FOOTER}\n\nSecond part.\n\n{CA_FOOTER}"
+    chunks = messages.format_answer(_ask_result(answer), redacted=False)
+    assert sum(c.count(CA_FOOTER) for c in chunks) == 1
+    assert chunks[-1].endswith(CA_FOOTER)
+
+
+def test_format_answer_empty_answer_has_no_leading_blank_lines():
+    assert messages.format_answer(_ask_result(""), redacted=False) == [CA_FOOTER]

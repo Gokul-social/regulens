@@ -197,3 +197,17 @@ def test_webhook_background_swallows_unexpected_errors(monkeypatch, caplog):
             r = c.post(HOOK, json=UPDATE, headers=_h("right"))
     assert r.status_code == 200
     assert "RuntimeError" in caplog.text and "secret question text" not in caplog.text
+
+
+def test_poll_handler_passes_ask_and_configured_limit(monkeypatch):
+    import src.bot.poll as poll
+
+    calls = []
+    monkeypatch.setattr(poll, "handle_update", lambda *a, **k: calls.append((a, k)))
+    deps = AppDependencies(
+        engine="ENGINE", embeddings=None, llm=None, reranker=None, settings=Settings(ask_daily_limit=7)
+    )
+    poll.build_update_handler(deps, "CHANNEL")({"update_id": 1})
+    (args, kwargs), = calls
+    assert args[:3] == ({"update_id": 1}, "ENGINE", "CHANNEL")
+    assert callable(kwargs["ask"]) and kwargs["ask_daily_limit"] == 7

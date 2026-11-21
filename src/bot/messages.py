@@ -89,17 +89,18 @@ def format_answer(result: AskResult, redacted: bool) -> list[str]:
     message is at most 4000 characters (Telegram's cap is 4096).
     """
     answer = result.answer.strip()
-    if answer.endswith(CA_FOOTER):
-        answer = answer[: -len(CA_FOOTER)].rstrip()
+    answer = "\n\n".join(
+        p for p in (q.strip() for q in answer.replace(CA_FOOTER, "").split("\n\n")) if p
+    )
 
     source_lines = []
     for src in result.sources[:_MAX_SOURCES]:
         eff = src.metadata.get("effective_from")
         in_force = f" (in force from {eff})" if eff else ""
-        marker = MARKERS.get(src.metadata.get("confidence") or "", "")
+        marker = MARKERS.get(src.metadata.get("confidence") or "", MARKERS["secondary_only"])
         source_lines.append(f"• {src.citation}{in_force}{marker}")
 
-    paragraphs = answer.split("\n\n")
+    paragraphs = [answer] if answer else []
     if source_lines:
         paragraphs.append("\n".join(["Sources:", *source_lines]))
     if redacted:
@@ -118,5 +119,5 @@ def format_answer(result: AskResult, redacted: bool) -> list[str]:
                 chunks.append(current)
                 current = piece
     chunks.append(current)
-    chunks[-1] += tail
+    chunks[-1] = chunks[-1] + tail if chunks[-1] else CA_FOOTER
     return chunks
