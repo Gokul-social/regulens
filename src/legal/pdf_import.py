@@ -143,6 +143,7 @@ class _Split:
     toc_numbers: list[str] = field(default_factory=list)
     # (number, line number, line) of numbered lines dropped before the first section
     preamble_numbers: list[tuple[str, int, str]] = field(default_factory=list)
+    toc_chars: int = 0  # characters of table-of-contents text discarded
 
 
 def _split(text: str) -> _Split:
@@ -199,7 +200,7 @@ def _split(text: str) -> _Split:
             len(recorded), _list_preview(recorded), toc_chars,
         )
     found = [(num, heading, body.strip()) for num, heading, body in sections]
-    return _Split(_resolve_repeats(found), toc_seen, recorded, preamble)
+    return _Split(_resolve_repeats(found), toc_seen, recorded, preamble, toc_chars)
 
 
 def _resolve_repeats(sections: list[tuple[str, str, str]]) -> list[tuple[str, str, str]]:
@@ -243,7 +244,16 @@ class _Coverage:
     expected: list[str]  # TOC numbers minus the allowed-missing ones
     missing: list[str]  # expected but not imported
     extra: list[str]  # imported but not in the TOC
-    line: str  # one-line summary for the log, the error and the dry-run table
+    line: str  # one-line summary for the log and the error (lists cut after _LIST_LIMIT)
+    full_line: str  # the same with every number listed, for the dry run
+
+
+def _coverage_list(items: list[str], limit: int | None) -> str:
+    if not items:
+        return "none"
+    if limit is None or len(items) <= limit:
+        return ", ".join(items)
+    return f"{', '.join(items[:limit])} ({len(items) - limit} more — run --dry-run for the full list)"
 
 
 def _toc_coverage(split: _Split, allowed: set[str]) -> _Coverage:
@@ -254,37 +264,55 @@ def _toc_coverage(split: _Split, allowed: set[str]) -> _Coverage:
     missing = [num for num in expected if num.lower() not in got]
     extra = [num for num in imported if num.lower() not in listed]
     excused = [num for num in split.toc_numbers if num.lower() in allowed]
-    line = (
-        f"TOC numbers: {len(split.toc_numbers)}, imported: {len(imported)}, "
-        f"missing: {_list_preview(missing)}"
-    )
-    if excused:
-        line += f", allowed missing: {_list_preview(excused)}"
-    if extra:
-        line += f", not in TOC: {_list_preview(extra)}"
-    return _Coverage(expected, missing, extra, line)
+
+    def line(limit: int | None) -> str:
+        text = (
+            f"TOC numbers: {len(split.toc_numbers)}, imported: {len(imported)}, "
+            f"missing: {_coverage_list(missing, limit)}"
+        )
+        if excused:
+            text += f", allowed missing: {_coverage_list(excused, limit)}"
+        if extra:
+            text += f", not in TOC: {_coverage_list(extra, limit)}"
+        return text
+
+    return _Coverage(expected, missing, extra, line(_LIST_LIMIT), line(None))
+
+
+def _number_key(num: str) -> tuple[int, str]:
+    """Sort key for a section number: numeric part, then suffix (2 < 2A < 10 < 80-IA)."""
+    digits = re.match(r"\d+", num).group()
+    return int(digits), num[len(digits):].lstrip("-").lower()
 
 
 def _check_coverage(pdf_path: Path, imported: list[str], coverage: _Coverage) -> None:
-    """With a TOC: the first imported number must be the TOC's first, and at
-    least 90% of the TOC's numbers must be imported (allowed-missing excluded)."""
+    """With a TOC: the first imported number must be the TOC's lowest number, and
+    at least 90% of the TOC's numbers must be imported (allowed-missing excluded).
+    The lowest, not the first listed: when TOC mode starts late, the body's first
+    sections are read as TOC and their numbers are recorded after the rest."""
     expected, missing = coverage.expected, coverage.missing
     if not expected:
         return
+    lowest = min(expected, key=_number_key)
     found = len(expected) - len(missing)
-    if imported[0].lower() == expected[0].lower() and found * 100 >= _TOC_MIN_COVERAGE_PCT * len(expected):
+    if imported[0].lower() == lowest.lower() and found * 100 >= _TOC_MIN_COVERAGE_PCT * len(expected):
         if missing or coverage.extra:
             logger.warning("Table of contents coverage: %s", coverage.line)
         else:
             logger.info("Table of contents coverage: %s", coverage.line)
         return
-    proceed = (
-        f"if they are genuinely absent from the PDF, re-run with --allow-missing "
-        f"{','.join(missing[:_LIST_LIMIT])}" if missing else "check the PDF layout"
-    )
+    if missing:
+        more = len(missing) - _LIST_LIMIT
+        rest = f" and the {more} more that --dry-run lists" if more > 0 else ""
+        proceed = (
+            f"if they are genuinely absent from the PDF, re-run with --allow-missing "
+            f"{','.join(missing[:_LIST_LIMIT])}{rest}"
+        )
+    else:
+        proceed = "check the PDF layout"
     raise ValueError(
         f"{pdf_path}: sections listed in the table of contents were not imported ({coverage.line}; "
-        f"first imported section is {imported[0]}, the TOC starts at {expected[0]}). "
+        f"first imported section is {imported[0]}, lowest section number in the TOC is {lowest}). "
         f"Run with --dry-run and compare the table against the PDF; {proceed}"
     )
 
@@ -339,12 +367,14 @@ def _clip(text: str, width: int) -> str:
     return text if len(text) <= width else text[: width - 3] + "..."
 
 
-def _print_summary(rows: list[tuple[str, str, str]], coverage_line: str) -> None:
-    """Dry-run table: number, heading, body length, first 60 characters of body."""
+def _print_summary(rows: list[tuple[str, str, str]], *summary_lines: str) -> None:
+    """Dry-run table: number, heading, body length, first 60 characters of body;
+    then the summary lines."""
     print(f"{'No.':<8} {'Heading':<40} {'Chars':>6}  Body (first 60 characters)")
     for num, heading, body in rows:
         print(f"{num:<8} {_clip(heading, 40):<40} {len(body):>6}  {' '.join(body.split())[:60]}")
-    print(coverage_line)
+    for line in summary_lines:
+        print(line)
 
 
 def import_pdf(
@@ -361,9 +391,14 @@ def import_pdf(
     Acts and rules are split into one document per section; notifications,
     circulars and GOs are imported whole as a single document.
     `allow_missing`: section numbers the operator confirmed are absent from the
-    PDF; they are excused from the TOC coverage and numbered-preamble checks.
-    `dry_run`: split and run every check, print a per-section table and the TOC
-    coverage line, write nothing, and return the count that would be written."""
+    PDF; they are excused from the TOC coverage and numbered-preamble checks. A
+    plain str is refused (TypeError): it would be read character by character.
+    `dry_run`: split and run every check, print a per-section table, the TOC
+    coverage line (every missing number) and how many characters of TOC text were
+    discarded and of body text imported (a Schedule imported as the Act shows up
+    as a large TOC count), write nothing, and return the count that would be written."""
+    if isinstance(allow_missing, str):
+        raise TypeError("allow_missing must be a collection of section numbers, not a str")
     text = extract_text(pdf_path)
     if entry.doc_type in _WHOLE_DOCUMENT_TYPES:
         docs = [_import_whole_document(entry, text, source_url)]
@@ -374,7 +409,12 @@ def import_pdf(
         allowed = {num.strip().lower() for num in allow_missing}
         coverage = _toc_coverage(split, allowed) if split.toc_seen else None
         if dry_run:
-            _print_summary(split.sections, coverage.line if coverage else "TOC: none detected")
+            body_chars = sum(len(body) for _, _, body in split.sections)
+            _print_summary(
+                split.sections,
+                coverage.full_line if coverage else "TOC: none detected",
+                f"TOC text discarded: {split.toc_chars} chars; imported body text: {body_chars} chars",
+            )
         _check_sections(pdf_path, split, allowed, coverage)
         docs = [build_section_document(entry, n, h, b, source_url) for n, h, b in split.sections]
     if dry_run:

@@ -237,10 +237,21 @@ docker exec regulens-api python -m src.indexing.indexer --data-dir data --only c
 
 `--dry-run` is the mandatory first step for every PDF. Check the printed table
 against the PDF: the first and last sections, a few headings in between, and
-every number shown as `missing` or `not in TOC`. The importer refuses a PDF
-if the sections it found don't match the table of contents. If the PDF really
-does leave out some sections (check the PDF itself), re-run with
-`--allow-missing 4,5A,12`.
+every number shown as `missing` (the dry run lists all of them) or `not in TOC`.
+The last line, `TOC text discarded: C chars; imported body text: X chars`, is a
+warning sign when C is far larger than X: the Act was probably read as table of
+contents (for example, a Schedule imported in place of the Act).
+
+`--allow-missing 4,5A,12` overrides two refusals. Use it only after checking the
+PDF itself:
+
+- Sections genuinely absent from the PDF. The importer refuses a PDF if the
+  sections it found don't match its table of contents. If the PDF really does
+  leave those sections out, list them.
+- Numbered lines before the first section, in a PDF without a table of contents.
+  The importer refuses these because a section heading may have wrapped onto the
+  next line and lost its text. If those lines are not sections of the law (for
+  example, a numbered list on the cover page), list their numbers.
 
 Optional: run the indexer daily from cron until the corpus is fully loaded
 (commented out; enable it only if you want it):

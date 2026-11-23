@@ -641,3 +641,82 @@ def test_cli_dry_run_and_allow_missing(tmp_path, capsys):
     assert not target.exists()
     assert main([*base, "--allow-missing", " 1 ,9Z"]) == 0
     assert len(list(target.glob("*.json"))) == 4
+
+
+# ---- Fix round 5: lowest-number check, allow_missing type, full dry-run lists ----
+
+_DIGIT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
+
+
+def _name(k):
+    """A heading unique per number even with digits ignored (running-header keys drop digits)."""
+    return "Provision " + "".join(_DIGIT_WORDS[int(d)] for d in str(k))
+
+
+def _toc_page(heading, numbers):
+    return [*heading, *[f"{k}. {_name(k)}." for k in numbers]]
+
+
+def _paged(pages):
+    return ["\f".join("\n".join(page) for page in pages)]
+
+
+def _named_body(start, end):
+    return [f"{k}. {_name(k)}.—{_real('S' + str(k))}" for k in range(start, end + 1)]
+
+
+def _toc_continued_layout(first_heading, running_heading, n, first_page):
+    """TOC page 1 under `first_heading`, the rest of the TOC on pages headed `running_heading`."""
+    pages = [_toc_page(["THE IMAGINARY ACT, 2099", *first_heading], range(1, first_page + 1))]
+    for start in range(first_page + 1, n + 1, 10):
+        pages.append(_toc_page([running_heading], range(start, min(start + 10, n + 1))))
+    return _paged([*pages, _named_body(1, n)])
+
+
+@pytest.mark.parametrize("first_heading, running_heading, n, first_page, missing", [
+    (["TABLE OF CONTENTS"], "Contents", 40, 3, "1, 2, 3"),
+    (["ARRANGEMENT OF", "SECTIONS"], "ARRANGEMENT OF SECTIONS", 200, 10, "1, 2, 3, 4, 5, 6, 7, 8, 9, 10"),
+], ids=["table-of-contents-then-running-contents", "split-heading-200-sections"])
+def test_toc_heading_recognised_only_from_page_two_is_refused(
+    monkeypatch, tmp_path, first_heading, running_heading, n, first_page, missing
+):
+    """Body s1..sK are consumed as TOC, so the TOC's numbers read K+1..N, 1..K."""
+    lines = _toc_continued_layout(first_heading, running_heading, n, first_page)
+    with pytest.raises(ValueError, match=rf"missing: {missing};.*first imported section is "
+                                         rf"{first_page + 1}, lowest section number in the TOC is 1"):
+        _import_text(monkeypatch, tmp_path, lines)
+    assert not _written(tmp_path)
+
+
+def test_toc_heading_recognised_on_page_one_and_repeated_imports_every_section(monkeypatch, tmp_path):
+    lines = _toc_continued_layout(["CONTENTS"], "Contents", 40, 3)
+    assert _import_text(monkeypatch, tmp_path, lines) == 40
+
+
+def test_allow_missing_rejects_a_plain_string(monkeypatch, tmp_path):
+    lines = _period_toc(5) + _em_body(3, 5)
+    with pytest.raises(TypeError, match="allow_missing"):
+        _import_text(monkeypatch, tmp_path, lines, allow_missing="12")
+    assert not _written(tmp_path)
+
+
+def test_dry_run_lists_every_missing_number_and_the_error_points_to_it(monkeypatch, tmp_path, capsys):
+    lines = _toc_page(["ARRANGEMENT OF SECTIONS"], range(1, 41)) + _named_body(1, 1)
+    with pytest.raises(ValueError) as exc:
+        _import_text(monkeypatch, tmp_path, lines, dry_run=True)
+    out = capsys.readouterr().out
+    assert "missing: " + ", ".join(str(k) for k in range(2, 41)) + "\n" in out
+    shown = ", ".join(str(k) for k in range(2, 32))
+    assert f"missing: {shown} (9 more — run --dry-run for the full list)" in str(exc.value)
+    suggested = ",".join(str(k) for k in range(2, 32))
+    assert f"--allow-missing {suggested} and the 9 more that --dry-run lists" in str(exc.value)
+
+
+def test_dry_run_prints_discarded_toc_and_imported_body_characters(monkeypatch, tmp_path, capsys):
+    toc = _period_toc(3)
+    discarded = sum(len(line) for line in toc)
+    body = sum(len(_real(f"S{k}")) for k in (1, 2, 3))
+    assert _import_text(monkeypatch, tmp_path, toc + _em_body(1, 3), dry_run=True) == 3
+    assert f"TOC text discarded: {discarded} chars; imported body text: {body} chars" in capsys.readouterr().out
+    assert _import_text(monkeypatch, tmp_path, _em_body(1, 3), dry_run=True) == 3
+    assert f"TOC text discarded: 0 chars; imported body text: {body} chars" in capsys.readouterr().out
