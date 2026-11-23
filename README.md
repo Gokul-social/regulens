@@ -48,8 +48,9 @@ Linked users can type a law question in Telegram and get an answer with citation
 
 1. Fetch the India Code laws (cgst-2017, msmed-2006, code-wages-2019, ir-code-2020, ss-code-2020, osh-code-2020) into `data/india/indiacode/`:
    `python -m src.legal.india_code` (or `--only cgst-2017`; the cache is `data/raw/indiacode/`).
-2. For manifest rows with source `pdf` (it-act-2025, it-rules-2026, labour-central-rules-2026, tn-labour-draft-rules-2022, epf-ceiling-2026, it-act-1961), download each official PDF yourself to `data/raw/pdf/`, then run:
-   `python -m src.legal.pdf_import --key it-act-2025 --pdf data/raw/pdf/it-act-2025.pdf --source-url <official URL>`
+2. For manifest rows with source `pdf` (it-act-2025, it-rules-2026, labour-central-rules-2026, tn-labour-draft-rules-2022, epf-ceiling-2026, it-act-1961), download each official PDF yourself to `data/raw/pdf/`. For every PDF, the first step is always a dry run:
+   `python -m src.legal.pdf_import --key it-act-2025 --pdf data/raw/pdf/it-act-2025.pdf --source-url <official URL> --dry-run`
+   It runs every check, writes nothing, and prints one row per section (number, heading, body length, first 60 characters) plus a `TOC numbers: N, imported: M, missing: …` line. Compare that table against the PDF (first and last sections, a few headings in between, anything listed as missing or "not in TOC"). Run the same command without `--dry-run` only when the table matches the PDF. The importer refuses a PDF if the sections it found don't match the table of contents. If the PDF really does leave out some sections (check the PDF itself), add `--allow-missing 4,5A,12`.
    Official sites may block non-Indian IPs, so download from India. Scanned PDFs are rejected (no OCR).
 3. Index under the free tier (about 1,000 embeddings a day). The indexer resumes, so run it once a day:
    `python -m src.indexing.indexer --data-dir data --only cgst-2017 --max-new 900`

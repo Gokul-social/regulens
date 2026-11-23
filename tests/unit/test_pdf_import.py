@@ -459,3 +459,185 @@ def test_contents_line_inside_body_does_not_start_toc():
     lines = [f"{k}. Heading{k}.-{'Short.' if k > 2 else _real('S')}" for k in range(1, 6)]
     text = "\n".join(lines[:2] + ["Contents"] + lines[2:])
     assert [s[0] for s in split_sections(text)] == ["1", "2", "3", "4", "5"]
+
+
+# ---- Fix round 4: layout-independent safety (coverage, cover pages, dry run) ----
+
+
+def _import_text(monkeypatch, tmp_path, lines, **kwargs):
+    """import_pdf on plain text (keeps Unicode dashes; fixture PDFs are latin-1 only)."""
+    monkeypatch.setattr("src.legal.pdf_import.extract_text", lambda _path: "\n".join(lines))
+    return import_pdf(_entry(), tmp_path / "x.pdf", tmp_path / "o", source_url="u", **kwargs)
+
+
+def _written(tmp_path):
+    return sorted((tmp_path / "o" / "pdf" / "it-act-2025").glob("s*.json"))
+
+
+def _em_body(start, end):
+    return [f"{k}. Heading{k}.—{_real('S' + str(k))}" for k in range(start, end + 1)]
+
+
+WRAPPED_S1 = ["1. Short title, extent and", f"commencement.—{_real('S1')}"]
+
+
+def test_toc_with_wrapped_s1_heading_is_refused(monkeypatch, tmp_path):
+    with pytest.raises(ValueError, match=r"missing: 1\b"):
+        _import_text(monkeypatch, tmp_path, _period_toc(5) + LONG_TITLE + WRAPPED_S1 + _em_body(2, 5))
+    assert not _written(tmp_path)
+
+
+def test_toc_with_wrapped_s1_to_s3_headings_is_refused(monkeypatch, tmp_path):
+    wrapped = []
+    for k in (1, 2, 3):
+        wrapped += [f"{k}. Wrapped heading number {k} of the", f"imaginary Act.—{_real('S' + str(k))}"]
+    with pytest.raises(ValueError, match=r"missing: 1, 2, 3\b"):
+        _import_text(monkeypatch, tmp_path, _period_toc(5) + wrapped + _em_body(4, 5))
+
+
+def test_toc_numbers_that_differ_from_body_are_refused(monkeypatch, tmp_path):
+    toc = ["ARRANGEMENT OF SECTIONS", "10. Ten.", "11. Eleven.", "12. Twelve."]
+    with pytest.raises(ValueError, match=r"missing: 1, 2, 3\b"):
+        _import_text(monkeypatch, tmp_path, toc + _em_body(1, 3) + _em_body(10, 12))
+
+
+def test_no_toc_wrapped_s1_heading_is_refused(monkeypatch, tmp_path):
+    with pytest.raises(ValueError, match=r"before the first section were not imported: 1\b"):
+        _import_text(monkeypatch, tmp_path, WRAPPED_S1 + _em_body(2, 5))
+
+
+def test_no_toc_gazette_preamble_without_numbered_lines_still_imports(monkeypatch, tmp_path):
+    preamble = ["MINISTRY OF IMAGINARY AFFAIRS", "NOTIFICATION", "New Delhi, the 1st April, 2099",
+                "G.S.R. 123(E).—In exercise of the powers conferred by section 10 of the Imaginary Act,",
+                "the Central Government hereby makes the following rules, namely:—"]
+    assert _import_text(monkeypatch, tmp_path, preamble + _em_body(1, 4)) == 4
+
+
+SCHEDULE_PARAS = ["THE FIRST SCHEDULE", "[See section 3]",
+                  f"1. Interpretation.—In this Schedule {_real('P1')}",
+                  f"2. Application.—This Schedule {_real('P2')}"]
+
+
+@pytest.mark.parametrize("toc", [
+    ["ARRANGEMENT OF SECTIONS", "1.", "Short title.", "2.", "Definitions.", "3.", "Levy."],
+    ["ARRANGEMENT OF SECTIONS", "1 Short title", "2 Definitions", "3 Levy"],
+    ["CONTENTS", "CHAPTER I PRELIMINARY", "CHAPTER II LEVY"],
+    ["ARRANGEMENT OF RULES", "Rule 1. Short title.", "Rule 2. Definitions.", "Rule 3. Fee."],
+], ids=["numbers-on-own-lines", "no-period", "chapters-only", "rule-prefix"])
+def test_unrecorded_toc_numbers_with_body_schedule_are_refused(monkeypatch, tmp_path, toc):
+    lines = toc + ["THE FIRST SCHEDULE"] + _em_body(1, 3) + SCHEDULE_PARAS
+    with pytest.raises(ValueError, match=r"missing: 3\b"):
+        _import_text(monkeypatch, tmp_path, lines)
+    assert not _written(tmp_path)
+
+
+def test_toc_heading_after_numbered_cover_lines_is_refused(monkeypatch, tmp_path):
+    cover = ["THE IMAGINARY WIDGETS ACT, 2099", "AMENDING ACTS",
+             "1. The Imaginary Widgets (Amendment) Act, 2101 – 3 of 2101"]
+    lines = cover + _period_toc(5) + ["THE FIRST SCHEDULE."] + _em_body(1, 5)
+    msg = "table of contents heading found after section text"
+    with pytest.raises(ValueError, match=msg):
+        split_sections("\n".join(lines))
+    with pytest.raises(ValueError, match=msg):
+        _import_text(monkeypatch, tmp_path, lines)
+
+
+def test_toc_listing_en_dash_schedule_items_is_refused(monkeypatch, tmp_path):
+    toc = _period_toc(5) + ["THE FIRST SCHEDULE", "1. Imaginary goods – rates.", "2. Other imaginary goods.",
+                            "3. Imaginary services.", "4. Works contracts.", "THE SECOND SCHEDULE"]
+    with pytest.raises(ValueError, match=r"missing: 2, 3, 4, 5\b"):
+        _import_text(monkeypatch, tmp_path, toc + LONG_TITLE + _em_body(1, 5))
+
+
+def test_allow_missing_imports_act_with_genuinely_absent_section(monkeypatch, tmp_path):
+    lines = _period_toc(5) + LONG_TITLE + _em_body(2, 5)
+    with pytest.raises(ValueError, match=r"missing: 1\b.*--dry-run.*--allow-missing 1"):
+        _import_text(monkeypatch, tmp_path, lines)
+    assert not _written(tmp_path)
+    assert _import_text(monkeypatch, tmp_path, lines, allow_missing={"1"}) == 4
+    assert len(_written(tmp_path)) == 4
+
+
+def test_allow_missing_is_case_insensitive(monkeypatch, tmp_path):
+    toc = ["ARRANGEMENT OF SECTIONS", "1A. Alpha.", "2. Bravo.", "3. Charlie."]
+    lines = toc + _em_body(2, 3)
+    with pytest.raises(ValueError, match=r"missing: 1A\b"):
+        _import_text(monkeypatch, tmp_path, lines)
+    assert _import_text(monkeypatch, tmp_path, lines, allow_missing={"1a"}) == 2
+
+
+@pytest.mark.parametrize("absent, ok", [((5,), True), ((5, 6), False)], ids=["9-of-10", "8-of-10"])
+def test_toc_coverage_threshold_is_ninety_percent(monkeypatch, tmp_path, caplog, absent, ok):
+    body = [ln for k, ln in enumerate(_em_body(1, 10), start=1) if k not in absent]
+    lines = _period_toc(10) + body
+    if ok:
+        with caplog.at_level("WARNING"):
+            assert _import_text(monkeypatch, tmp_path, lines) == 9
+        assert "missing: 5" in caplog.text
+    else:
+        with pytest.raises(ValueError, match=r"missing: 5, 6\b"):
+            _import_text(monkeypatch, tmp_path, lines)
+
+
+@pytest.mark.parametrize("heading", [["TABLE OF CONTENTS"], ["ARRANGEMENT OF", "SECTIONS"]],
+                         ids=["table-of-contents", "split-heading"])
+@pytest.mark.parametrize("page_numbers", [False, True])
+def test_unrecognised_toc_heading_with_dash_entries_is_refused(monkeypatch, tmp_path, heading, page_numbers):
+    entries = [f"{k}. Name{k}.—" + (f" {k + 2}" if page_numbers else "") for k in (1, 2, 3)]
+    lines = heading + entries + ["THE FIRST SCHEDULE.", "THE SECOND SCHEDULE."] + _em_body(1, 3)
+    with pytest.raises(ValueError, match="no text"):
+        _import_text(monkeypatch, tmp_path, lines)
+
+
+def test_toc_heading_repeated_on_toc_pages_is_not_stripped_as_running_header(monkeypatch, tmp_path):
+    names = ["Alpha", "Bravo", "Charlie"]
+    pages = [["ARRANGEMENT OF SECTIONS", f"{k}. {names[k - 1]} entry.—", f"filler line {names[k - 1]}"]
+             for k in (1, 2, 3)]
+    pages[-1].append("THE FIRST SCHEDULE.")
+    text = "\f".join("\n".join(p) for p in pages) + "\f" + "\n".join(_em_body(1, 3))
+    _assert_full(split_sections(text), 3)
+
+
+def test_toc_warning_reports_discarded_characters_and_count(caplog):
+    toc = ["ARRANGEMENT OF SECTIONS", "CHAPTER I", "1. Short title.", "2. Definitions."]
+    with caplog.at_level("WARNING"):
+        split_sections("\n".join(toc + _em_body(1, 2)))
+    discarded = sum(len(line) for line in toc)
+    assert "2 section numbers recorded" in caplog.text
+    assert f"{discarded} characters of table-of-contents text discarded" in caplog.text
+
+
+def test_dry_run_writes_nothing_and_prints_summary(monkeypatch, tmp_path, capsys):
+    assert _import_text(monkeypatch, tmp_path, _period_toc(3) + _em_body(1, 3)) == 3
+    before = {f.name: f.read_text() for f in _written(tmp_path)}
+    capsys.readouterr()
+    lines = _period_toc(4) + _em_body(1, 4)
+    assert _import_text(monkeypatch, tmp_path, lines, dry_run=True) == 4
+    assert {f.name: f.read_text() for f in _written(tmp_path)} == before  # nothing written or deleted
+    out = capsys.readouterr().out
+    assert "TOC numbers: 4, imported: 4, missing: none" in out
+    for k in (1, 2, 3, 4):
+        assert f"Heading{k}" in out
+    assert _real("S1")[:60] in out and _real("S1")[:61] not in out
+    assert str(len(_real("S1"))) in out
+
+
+def test_dry_run_still_runs_every_check(monkeypatch, tmp_path, capsys):
+    with pytest.raises(ValueError, match=r"missing: 1\b"):
+        _import_text(monkeypatch, tmp_path, _period_toc(5) + WRAPPED_S1 + _em_body(2, 5), dry_run=True)
+    assert not (tmp_path / "o").exists()
+    assert "TOC numbers: 5, imported: 4, missing: 1" in capsys.readouterr().out
+
+
+def test_cli_dry_run_and_allow_missing(tmp_path, capsys):
+    path = _write(tmp_path, [_period_toc(5) + _body_lines(5)[1:]], "absent_s1.pdf")
+    base = ["--key", "it-act-2025", "--pdf", str(path), "--source-url", "u", "--data-dir", str(tmp_path)]
+    target = tmp_path / "india" / "pdf" / "it-act-2025"
+    assert main(base) == 1
+    assert "missing: 1" in capsys.readouterr().err
+    assert main([*base, "--dry-run", "--allow-missing", "1"]) == 0
+    out = capsys.readouterr().out
+    assert "TOC numbers: 5, imported: 4, missing: none" in out and "Heading2" in out
+    assert not target.exists()
+    assert main([*base, "--allow-missing", " 1 ,9Z"]) == 0
+    assert len(list(target.glob("*.json"))) == 4

@@ -224,12 +224,23 @@ git-ignored, so it lives on the server only.
 docker exec regulens-api python -m src.legal.india_code
 
 # PDFs: download them from India, copy them into ~/regulens/law-data/raw/pdf/ on the host, then
+# ALWAYS dry-run first (writes nothing, prints one row per section + the TOC coverage line)
+docker exec regulens-api python -m src.legal.pdf_import --key it-act-2025 \
+  --pdf data/raw/pdf/it-act-2025.pdf --source-url <official URL> --dry-run
+# compare the table against the PDF; only if it matches, run the real import
 docker exec regulens-api python -m src.legal.pdf_import --key it-act-2025 \
   --pdf data/raw/pdf/it-act-2025.pdf --source-url <official URL>
 
 # embed under the free tier (~1,000/day); resumable, re-run daily
 docker exec regulens-api python -m src.indexing.indexer --data-dir data --only cgst-2017 --max-new 900
 ```
+
+`--dry-run` is the mandatory first step for every PDF. Check the printed table
+against the PDF: the first and last sections, a few headings in between, and
+every number shown as `missing` or `not in TOC`. The importer refuses a PDF
+if the sections it found don't match the table of contents. If the PDF really
+does leave out some sections (check the PDF itself), re-run with
+`--allow-missing 4,5A,12`.
 
 Optional: run the indexer daily from cron until the corpus is fully loaded
 (commented out; enable it only if you want it):
