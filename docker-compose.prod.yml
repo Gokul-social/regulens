@@ -47,7 +47,8 @@ services:
     volumes:
       # Fetched/imported law text lives here so it survives rebuilds. Use this
       # dedicated host folder, not the repo's ./data (that holds the tracked
-      # SAMPLE placeholder). Git-ignored; create it with `mkdir -p law-data`.
+      # SAMPLE placeholder). Git-ignored; create it as the host user BEFORE the first `up`:
+      # `mkdir -p law-data/raw/pdf law-data/india` (the container runs as root).
       - ./law-data:/app/data
     ports:
       - "8080:8080"

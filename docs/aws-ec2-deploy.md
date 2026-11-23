@@ -72,6 +72,10 @@ default) and refuses to start with a clear error if any is missing — see the `
 
 ```bash
 cd ~/regulens
+# Create the law-data folder as ec2-user BEFORE the first `up`: the container
+# runs as root, so a folder it creates itself would be root-owned and the
+# host-side copy steps in sections 5 and P2 would fail.
+mkdir -p law-data/raw/pdf law-data/india
 docker compose -f docker-compose.prod.yml up -d --build
 ```
 
@@ -106,11 +110,8 @@ calendar and Telegram bot below do not depend on it.
 
 The api container mounts the host folder `~/regulens/law-data` at `/app/data`
 (see `docker-compose.prod.yml`), so fetched and imported law text survives
-rebuilds. Create it as `ec2-user` before the first `docker compose up` (the
-container runs as root, so a folder it creates itself would be root-owned and
-your host-side copy steps would fail):
-`mkdir -p ~/regulens/law-data/raw/pdf ~/regulens/law-data/india`.
-If it is already root-owned, recover with
+rebuilds. It was created as `ec2-user` in section 3. If it is already
+root-owned (the container created it), recover with
 `sudo chown -R ec2-user:ec2-user ~/regulens/law-data`.
 This is deliberately not the repo's `./data`, which holds only a SAMPLE
 placeholder that the indexer ignores. The commands in the P2 section below

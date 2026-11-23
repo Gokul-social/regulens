@@ -292,16 +292,18 @@ def test_chapter_lines_in_toc_do_not_end_toc(tmp_path):
 
 
 def test_toc_only_pdf_is_refused(tmp_path):
-    toc = ["ARRANGEMENT OF SECTIONS", "1. Short title.-", "2. Definitions.-", "3. Levy.-",
-           "THE FIRST SCHEDULE", "padding text so the pdf has enough characters to count as text "
-           "padding text so the pdf has enough characters to count as text padding"]
+    toc = ["padding text so the pdf has enough characters to count as text "
+           "padding text so the pdf has enough characters to count as text padding",
+           "ARRANGEMENT OF SECTIONS", "1. Short title.-", "2. Definitions.-", "3. Levy.-",
+           "THE FIRST SCHEDULE"]
     path = _write(tmp_path, [toc], "toc_only.pdf")
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="body never started"):
         import_pdf(_entry(), path, tmp_path / "o", source_url="u")
 
 
 def test_mostly_empty_bodies_refused(tmp_path):
-    lines = ["x " * 100, "1. Alpha.-", "2. Bravo.-", f"3. Charlie.-{_real('Charlie')}", "4. Delta.-"]
+    toc = ["x " * 100, "ARRANGEMENT OF SECTIONS", "1. Alpha.-", "2. Bravo.-", "3. Charlie.-", "4. Delta.-"]
+    lines = toc + ["1. Alpha.-", "2. Bravo.-", f"3. Charlie.-{_real('Charlie')}", "4. Delta.-"]
     path = _write(tmp_path, [lines], "empty.pdf")
     with pytest.raises(ValueError, match="empty"):
         import_pdf(_entry(), path, tmp_path / "o", source_url="u")
@@ -331,3 +333,77 @@ def test_uppercase_schedule_headings_cut(heading):
     text = "\n".join([f"1. Alpha.-{_real('Alpha')}", f"2. Bravo.-{_real('Bravo')}", heading,
                       f"3. Fake.-{_real('Fake')}"])
     assert [s[0] for s in split_sections(text)] == ["1", "2"]
+
+
+def _period_toc(n=5, extra=()):
+    names = ["Short title", "Definitions", "Levy", "Rate", "Returns", "Appeals", "Powers", "Rules",
+             "Savings", "Repeal", "Transition"]
+    return ["ARRANGEMENT OF SECTIONS", *extra, *[f"{k}. {names[k - 1]}." for k in range(1, n + 1)]]
+
+
+def _body_lines(n=5):
+    return [f"{k}. Heading{k}.-{_real('S' + str(k))}" for k in range(1, n + 1)]
+
+
+def _assert_full(sections, n):
+    assert [s[0] for s in sections] == [str(k) for k in range(1, n + 1)]
+    assert all(len(s[2]) >= 120 and "Body text" in s[2] for s in sections)
+
+
+def test_period_toc_with_one_en_dash_entry_keeps_all_bodies():
+    toc = _period_toc(5)
+    toc[3] = "3. Imaginary levy \u2013 general provisions."
+    toc.append("THE FIRST SCHEDULE.")
+    _assert_full(split_sections("\n".join(toc + _body_lines(5))), 5)
+
+
+def test_dash_heading_at_toc_entry_ten_keeps_s1_to_s10():
+    toc = _period_toc(10)
+    toc[10] = "10. Imaginary repeal \u2013 general provisions."
+    _assert_full(split_sections("\n".join(toc + _body_lines(10))), 10)
+
+
+def test_pure_period_toc_and_chapter_lines():
+    chapters = ["CHAPTER I", "PRELIMINARY"]
+    for toc in (_period_toc(4), _period_toc(4, chapters) + ["CHAPTER II", "ADMINISTRATION"]):
+        _assert_full(split_sections("\n".join(toc + ["THE FIRST SCHEDULE"] + _body_lines(4))), 4)
+
+
+def test_period_toc_then_body_then_schedule_with_numbered_paragraphs(tmp_path):
+    sched = ["THE FIRST SCHEDULE", "1. Schedule paragraph one is only a list entry.",
+             "2. Schedule paragraph two is only a list entry.",
+             "3. Schedule paragraph three is only a list entry."]
+    text = "\n".join(_period_toc(3) + ["THE FIRST SCHEDULE"] + _body_lines(3) + sched)
+    _assert_full(split_sections(text), 3)
+    # same through import_pdf (plain ASCII text in a PDF)
+    path = _write(tmp_path, [_period_toc(3) + ["THE FIRST SCHEDULE"] + _body_lines(3) + sched], "p.pdf")
+    assert import_pdf(_entry(), path, tmp_path / "o", source_url="u") == 3
+
+
+def test_arrangement_of_rules_and_contents_headings():
+    for heading in ("ARRANGEMENT OF RULES", "CONTENTS", "Arrangement of Regulations"):
+        toc = _period_toc(3)
+        toc[0] = heading
+        _assert_full(split_sections("\n".join(toc + _body_lines(3))), 3)
+
+
+def test_toc_with_no_body_raises_clear_error(tmp_path):
+    text = "\n".join(_period_toc(4))
+    with pytest.raises(ValueError, match="body never started"):
+        split_sections(text)
+
+
+def test_no_toc_short_rules_with_one_line_provisions_import(tmp_path):
+    lines = ["4. Form.\u2014The return shall be in Form A.", "5. Time.\u2014Within ten days.",
+             "6. Fee.\u2014No fee is payable."]
+    sections = split_sections("\n".join(lines))
+    assert [s[0] for s in sections] == ["4", "5", "6"]
+    path = _write(tmp_path, [[ln.replace("\u2014", "-") for ln in lines] + ["pad " * 60]], "r.pdf")
+    assert import_pdf(_entry(), path, tmp_path / "o", source_url="u") == 3
+
+
+def test_schedule_not_cut_by_guard_is_logged(caplog):
+    text = "\n".join(_period_toc(2) + ["1. Short.-Tiny body.", "2. Defs.-Tiny body.", "THE FIRST SCHEDULE"])
+    with caplog.at_level("WARNING"):
+        split_sections(text)
+    assert "NOT cut" in caplog.text
