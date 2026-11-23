@@ -27,13 +27,16 @@ HEADER_MIN_PAGES = 3
 # Number like 2, 2A, 80JJAA, 115BAC, 80-IA. The heading ends at ".—", ".–",
 # ".-" or a standalone dash; a plain hyphen inside a word ("income-tax") does not.
 _SECTION_START = re.compile(r"^\s*(\d{1,3}(?:-?[A-Z]{1,5})?)\.\s+(.{3,120}?)(?:\.\s?[—–-]|\s?[—–])")
+# A schedule heading is an ALL-UPPERCASE line ("THE THIRD SCHEDULE", "SCHEDULE II");
+# prose such as "the Third Schedule." must never cut the Act.
 _SCHEDULE = re.compile(
-    r"^\s*THE\s+(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH"
-    r"|ELEVENTH|TWELFTH|THIRTEENTH|FOURTEENTH)\s+)?SCHEDULE\b.{0,60}$",
-    re.IGNORECASE,
+    r"^\s*(?:THE\s+(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH"
+    r"|ELEVENTH|TWELFTH|THIRTEENTH|FOURTEENTH)\s+)?SCHEDULE|SCHEDULE\s+[IVXLC]+)\b.{0,60}$"
 )
-_ARRANGEMENT = re.compile(r"ARRANGEMENT\s+OF\s+SECTIONS", re.IGNORECASE)
-_TOC_BODY_CHARS = 25  # a table-of-contents entry has (almost) no body
+_ARRANGEMENT = re.compile(r"^\s*ARRANGEMENT\s+OF\s+SECTIONS\s*$", re.IGNORECASE)
+_TOC_BODY_CHARS = 25  # a repeated number with a body this long is not a TOC echo
+_REAL_BODY_CHARS = 120  # a section body this long is real law text, not a TOC entry
+_EMPTY_BODY_CHARS = 40  # bodies shorter than this count as empty
 _WHOLE_DOCUMENT_TYPES = ("notification", "circular", "go")
 
 
@@ -86,38 +89,57 @@ def split_sections(text: str) -> list[tuple[str, str, str]]:
     """Cut `text` into `(section_number, heading, body)` in document order,
     after removing running headers and footers.
 
-    A table of contents ("ARRANGEMENT OF SECTIONS") is skipped, a repeated
-    section number keeps the occurrence with a real body, and everything from
-    the first Schedule heading on is dropped (schedules are not sections)."""
-    return _split(text)[0]
+    A table of contents (a line that is just "ARRANGEMENT OF SECTIONS") is
+    skipped: TOC mode ends only when a section number already listed in the TOC
+    appears again (the body restarts), and TOC-only entries are discarded with a
+    WARNING. A repeated section number keeps the occurrence with a real body.
+    Everything from the first ALL-UPPERCASE Schedule heading on is dropped
+    (logged at WARNING) -- but never before a section with a real body
+    (>= 120 characters) has been seen after the TOC."""
+    return _split(text)
 
 
-def _split(text: str) -> tuple[list[tuple[str, str, str]], int]:
-    """`split_sections` plus the number of characters dropped as Schedules."""
-    sections: list[list[str]] = []
+def _is_schedule_heading(line: str) -> bool:
+    return not any(c.islower() for c in line) and _SCHEDULE.match(line) is not None
+
+
+def _split(text: str) -> list[tuple[str, str, str]]:
+    sections: list[list] = []  # [number, heading, body, from_toc]
     in_toc = False
-    dropped = 0
+    toc_seen = False
+    toc_numbers: set[str] = set()
     lines = _strip_running_lines(text).splitlines()
     for i, line in enumerate(lines):
-        if _ARRANGEMENT.search(line):
-            in_toc = True
+        if _ARRANGEMENT.match(line):
+            in_toc = toc_seen = True
             continue
-        if not in_toc and _SCHEDULE.match(line):
-            dropped = sum(len(rest) for rest in lines[i:])
-            break
+        if in_toc and _is_schedule_heading(line):
+            continue  # Schedules listed in the TOC
+        if _is_schedule_heading(line):
+            real = any(not s[3] and len(s[2]) >= _REAL_BODY_CHARS for s in sections)
+            if real or not toc_seen:
+                dropped = sum(len(rest) for rest in lines[i:])
+                logger.warning(
+                    "Schedule cut at line %d %r: dropped %d characters", i + 1, line.strip(), dropped
+                )
+                break
         m = _SECTION_START.match(line)
         if m:
-            rest = line[m.end():].strip()
-            if in_toc and rest:
-                in_toc = False
-            sections.append([m.group(1), m.group(2).strip(), rest, in_toc])
+            num = m.group(1).lower()
+            if in_toc and num in toc_numbers:
+                in_toc = False  # the body restarts at an already-listed number
+            if in_toc:
+                toc_numbers.add(num)
+            sections.append([m.group(1), m.group(2).strip(), line[m.end():].strip(), in_toc])
         elif sections and line.strip():
             sections[-1][2] += "\n" + line.strip()
-            if in_toc and len(sections[-1][2]) >= _TOC_BODY_CHARS:
-                in_toc = False
-                sections[-1][3] = False
-    found = [(num, heading, body.strip()) for num, heading, body, _ in sections]
-    return _resolve_repeats(found), dropped
+    toc_only = [s[0] for s in sections if s[3]]
+    if toc_only:
+        logger.warning(
+            "Table of contents entries without a body were discarded: %s", ", ".join(toc_only)
+        )
+    found = [(num, heading, body.strip()) for num, heading, body, from_toc in sections if not from_toc]
+    return _resolve_repeats(found)
 
 
 def _resolve_repeats(sections: list[tuple[str, str, str]]) -> list[tuple[str, str, str]]:
@@ -166,15 +188,19 @@ def import_pdf(entry: ManifestEntry, pdf_path: Path, out_dir: Path, *, source_ur
     if entry.doc_type in _WHOLE_DOCUMENT_TYPES:
         docs = [_import_whole_document(entry, text, source_url)]
     else:
-        sections, dropped = _split(text)
+        sections = _split(text)
         if not sections:
             raise ValueError(f"{pdf_path}: no numbered sections found; nothing to import")
         numbers = [num.lower() for num, _, _ in sections]
         dupes = sorted({n for n in numbers if numbers.count(n) > 1})
         if dupes:
             raise ValueError(f"{pdf_path}: duplicate section number(s): {', '.join(dupes)}")
-        if dropped:
-            logger.info("%s: dropped %d characters from the Schedule(s)", entry.key, dropped)
+        empty = sum(len(body) < _EMPTY_BODY_CHARS for _, _, body in sections)
+        if empty * 2 > len(sections):
+            raise ValueError(
+                f"{pdf_path}: {empty} of {len(sections)} sections have an empty body; "
+                "the table of contents was probably mistaken for the text"
+            )
         docs = [build_section_document(entry, n, h, b, source_url) for n, h, b in sections]
     target.mkdir(parents=True, exist_ok=True)
     for stale in target.glob("s*.json"):

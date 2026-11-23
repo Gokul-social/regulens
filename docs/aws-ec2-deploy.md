@@ -106,7 +106,12 @@ calendar and Telegram bot below do not depend on it.
 
 The api container mounts the host folder `~/regulens/law-data` at `/app/data`
 (see `docker-compose.prod.yml`), so fetched and imported law text survives
-rebuilds. Create it before the first `up`: `mkdir -p ~/regulens/law-data`.
+rebuilds. Create it as `ec2-user` before the first `docker compose up` (the
+container runs as root, so a folder it creates itself would be root-owned and
+your host-side copy steps would fail):
+`mkdir -p ~/regulens/law-data/raw/pdf ~/regulens/law-data/india`.
+If it is already root-owned, recover with
+`sudo chown -R ec2-user:ec2-user ~/regulens/law-data`.
 This is deliberately not the repo's `./data`, which holds only a SAMPLE
 placeholder that the indexer ignores. The commands in the P2 section below
 write into this folder.
@@ -235,13 +240,13 @@ Optional: run the indexer daily from cron until the corpus is fully loaded
 The container's `/app/data` is the host folder `~/regulens/law-data`, so fetched
 and imported files persist across rebuilds (indexed chunks live in Postgres).
 Copy PDFs straight into the host folder, no `docker cp` needed:
-`mkdir -p ~/regulens/law-data/raw/pdf && cp it-act-2025.pdf ~/regulens/law-data/raw/pdf/`
+`cp it-act-2025.pdf ~/regulens/law-data/raw/pdf/`
 (the container sees it as `data/raw/pdf/it-act-2025.pdf`).
 
 If India Code is unreachable from EC2, fetch and import on your laptop (from
 India), then copy the result over:
-`scp -i /path/to/your-key.pem -r data/india data/raw ec2-user@<PUBLIC_IP>:~/regulens/law-data/`
-and run only the indexer on the instance. Do not copy `data/india/sample/`.
+`scp -i /path/to/your-key.pem -r data/india/indiacode data/india/pdf ec2-user@<PUBLIC_IP>:~/regulens/law-data/india/`
+and run only the indexer on the instance. Do not copy `data/india/sample/` (or `data/raw`).
 
 Optionally set `ASK_DAILY_LIMIT` in `.env` (default 20 questions per user
 per day; the compose file passes it to the container).

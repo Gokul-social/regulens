@@ -268,7 +268,8 @@ def ingest_directory(
 ) -> IngestStats:
     """Ingest every legal document under `data_dir`.
 
-    `only_keys` keeps documents whose `doc_id` starts with `"<key>-"`.
+    `only_keys` keeps documents whose `doc_id` is `"<key>"` (whole-document
+    imports) or starts with `"<key>-"` (one document per section).
     `max_new_chunks` caps how many chunks are embedded in this run; when it
     is reached the run stops and the rest is picked up by a later run.
     Stale-chunk cleanup runs per document only once all of its chunks are
@@ -284,8 +285,10 @@ def ingest_directory(
             data_dir,
         )
     if only_keys is not None:
-        prefixes = tuple(f"{k}-" for k in only_keys)
-        docs = [d for d in docs if d.doc_id.startswith(prefixes)]
+        docs = [
+            d for d in docs
+            if any(d.doc_id == k or d.doc_id.startswith(f"{k}-") for k in only_keys)
+        ]
     chunked = [(doc, chunk_legal_document(doc)) for doc in docs]
     n_chunks = sum(len(c) for _, c in chunked)
 

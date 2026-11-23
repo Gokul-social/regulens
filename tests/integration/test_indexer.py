@@ -255,3 +255,13 @@ def test_cleanup_skipped_when_upsert_reports_errors(tmp_path: Path, pg_engine, m
 def test_negative_max_new_chunks_rejected(tmp_path: Path, pg_engine):
     with pytest.raises(ValueError):
         ingest_directory(tmp_path, pg_engine, FakeEmbeddings(), max_new_chunks=-1)
+
+
+def test_only_keys_keeps_whole_document_ids(tmp_path: Path, pg_engine):
+    _write_doc(tmp_path, "alpha", "Whole document.")
+    _write_doc(tmp_path, "alpha-s1", "Section.")
+    _write_doc(tmp_path, "alphabet", "Not alpha.")
+    stats = ingest_directory(tmp_path, pg_engine, FakeEmbeddings(), only_keys={"alpha"})
+    assert stats.inserted == 2
+    assert _count(pg_engine, "alpha") == 1 and _count(pg_engine, "alpha-s1") == 1
+    assert _count(pg_engine) == 2

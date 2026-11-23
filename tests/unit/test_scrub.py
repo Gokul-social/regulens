@@ -212,3 +212,12 @@ def test_udyam_redacted_before_digit_rules():
     r = scrub("Udyam no udyam-tn-01-1234567 registered")
     assert r.text == "Udyam no [UDYAM] registered"
     assert r.redactions == ["UDYAM"]
+
+
+@pytest.mark.parametrize(
+    "raw", ["UDYAM TN 01 1234567", "udyam-tn-01 1234567", "UDYAM TN-01-1234567", "Udyam-TN 01-1234567"]
+)
+def test_udyam_with_spaces_redacted(raw):
+    r = scrub(f"reg {raw} done")
+    assert r.text == "reg [UDYAM] done"
+    assert "1234567" not in r.text

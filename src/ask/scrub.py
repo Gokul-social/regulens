@@ -38,7 +38,7 @@ _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("EMAIL", re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}", _I)),
     ("PAN", re.compile(_NO_LETTER + r"[A-Z]{5}\d{4}[A-Z]" + _TAIL, _I)),
     ("IFSC", re.compile(_NO_LETTER + r"[A-Z]{4}0[A-Z0-9]{6}" + _TAIL, _I)),
-    ("UDYAM", re.compile(_NO_LETTER + r"UDYAM-[A-Z]{2}-\d{2}-\d{7}" + _TAIL, _I)),
+    ("UDYAM", re.compile(_NO_LETTER + r"UDYAM[ -][A-Z]{2}[ -]\d{2}[ -]\d{7}" + _TAIL, _I)),
     (
         # 12 contiguous digits, or 4-digit groups (12-digit Aadhaar, 16-digit
         # VID, cards) plus an optional short trailing group; all labelled ID.

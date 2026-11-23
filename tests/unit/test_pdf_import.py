@@ -246,3 +246,88 @@ def test_hyphen_inside_heading_word_does_not_cut():
     sections = split_sections("\n".join(lines))
     assert sections[0][1] == "Charge of income-tax"
     assert sections[1][1] == "Plain heading"
+
+
+def _real(label: str) -> str:
+    """A body comfortably over 120 characters."""
+    return _body(label) + " " + "More imaginary words fill the body out to a realistic length for tests."
+
+
+def _entry():
+    return next(e for e in load_manifest() if e.key == "it-act-2025")
+
+
+def test_toc_with_spaced_en_dash_heading_keeps_body():
+    toc = [
+        "ARRANGEMENT OF SECTIONS",
+        "1. Short title.-",
+        "2. Imaginary levy – general provisions.",
+        "3. Definitions.-",
+        "THE FIRST SCHEDULE",
+    ]
+    body = [f"1. Short title.-{_real('Alpha')}", f"2. Imaginary levy – {_real('Bravo')}",
+            f"3. Definitions.-{_real('Charlie')}"]
+    sections = split_sections("\n".join(toc + body))  # fixture PDFs are latin-1 only
+    assert [s[0] for s in sections] == ["1", "2", "3"]
+    assert all("Body text" in s[2] for s in sections)
+
+
+def test_dash_ending_toc_with_schedule_list_keeps_act(tmp_path, caplog):
+    toc = ["ARRANGEMENT OF SECTIONS", "1. Short title.-", "2. Definitions.-", "THE FIRST SCHEDULE",
+           "THE SECOND SCHEDULE", "THE THIRD SCHEDULE"]
+    body = [f"1. Short title.-{_real('Alpha')}", f"2. Definitions.-{_real('Bravo')}"]
+    sections = split_sections(extract_text(_write(tmp_path, [toc, body], "b.pdf")))
+    assert [s[0] for s in sections] == ["1", "2"]
+    assert all("Body text" in s[2] for s in sections)
+
+
+def test_chapter_lines_in_toc_do_not_end_toc(tmp_path):
+    toc = ["ARRANGEMENT OF SECTIONS", "CHAPTER I", "PRELIMINARY", "1. Short title.-",
+           "CHAPTER II", "ADMINISTRATION", "2. Definitions.-", "THE FIRST SCHEDULE"]
+    body = [f"1. Short title.-{_real('Alpha')}", f"2. Definitions.-{_real('Bravo')}"]
+    sections = split_sections(extract_text(_write(tmp_path, [toc, body], "c.pdf")))
+    assert [s[0] for s in sections] == ["1", "2"]
+    assert all("Body text" in s[2] for s in sections)
+    assert import_pdf(_entry(), tmp_path / "c.pdf", tmp_path / "o", source_url="u") == 2
+
+
+def test_toc_only_pdf_is_refused(tmp_path):
+    toc = ["ARRANGEMENT OF SECTIONS", "1. Short title.-", "2. Definitions.-", "3. Levy.-",
+           "THE FIRST SCHEDULE", "padding text so the pdf has enough characters to count as text "
+           "padding text so the pdf has enough characters to count as text padding"]
+    path = _write(tmp_path, [toc], "toc_only.pdf")
+    with pytest.raises(ValueError):
+        import_pdf(_entry(), path, tmp_path / "o", source_url="u")
+
+
+def test_mostly_empty_bodies_refused(tmp_path):
+    lines = ["x " * 100, "1. Alpha.-", "2. Bravo.-", f"3. Charlie.-{_real('Charlie')}", "4. Delta.-"]
+    path = _write(tmp_path, [lines], "empty.pdf")
+    with pytest.raises(ValueError, match="empty"):
+        import_pdf(_entry(), path, tmp_path / "o", source_url="u")
+
+
+def test_cut_logged_at_warning_with_line_and_count(caplog):
+    text = "\n".join([f"1. Alpha.-{_real('Alpha')}", "THE FIRST SCHEDULE", "junk after the cut"])
+    with caplog.at_level("WARNING"):
+        split_sections(text)
+    rec = [r for r in caplog.records if r.levelname == "WARNING"]
+    assert rec and "THE FIRST SCHEDULE" in rec[0].getMessage() and "36" in rec[0].getMessage()
+
+
+def test_schedule_prose_does_not_cut():
+    text = "\n".join([
+        f"1. Alpha.-{_real('Alpha')} as listed in",
+        "the Third Schedule.",
+        "2. Bravo.-The Schedule may be amended by notification. " + _real("Bravo"),
+        "3. Charlie.-" + _real("Charlie"),
+        "The Third Schedule.",
+    ])
+    assert [s[0] for s in split_sections(text)] == ["1", "2", "3"]
+
+
+@pytest.mark.parametrize("heading", ["THE THIRD SCHEDULE", "SCHEDULE II", "THE SCHEDULE"])
+def test_uppercase_schedule_headings_cut(heading):
+    text = "\n".join([f"1. Alpha.-{_real('Alpha')}", f"2. Bravo.-{_real('Bravo')}", heading,
+                      f"3. Fake.-{_real('Fake')}"])
+    assert [s[0] for s in split_sections(text)] == ["1", "2"]
