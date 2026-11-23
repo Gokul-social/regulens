@@ -40,7 +40,6 @@ _ARRANGEMENT = re.compile(
 # Any numbered line (period- or dash-ending); used to record what the TOC lists.
 _TOC_NUMBER = re.compile(r"^\s*(\d{1,3}(?:-?[A-Z]{1,5})?)\.\s+(\S.*)$")
 _TOC_BODY_CHARS = 25  # a repeated number with a body this long is not a TOC echo
-_REAL_BODY_CHARS = 120  # a section body this long is real law text, not a TOC entry
 _EMPTY_BODY_CHARS = 40  # bodies shorter than this count as empty
 _WHOLE_DOCUMENT_TYPES = ("notification", "circular", "go")
 
@@ -94,15 +93,18 @@ def split_sections(text: str) -> list[tuple[str, str, str]]:
     """Cut `text` into `(section_number, heading, body)` in document order,
     after removing running headers and footers.
 
-    A table of contents (a line that is just "ARRANGEMENT OF SECTIONS/RULES/
-    REGULATIONS" or "CONTENTS") is skipped. Every numbered TOC line (period- or
-    dash-ending) is recorded; TOC mode ends when a recorded number reappears as
-    a section heading (the body restarts), or when a TOC entry's text reaches
-    120 characters (it is then real text and is kept). Entries discarded as TOC
-    are logged at WARNING; a TOC that never ends raises ValueError.
-    Everything from the first ALL-UPPERCASE Schedule heading on is dropped
-    (logged at WARNING) -- but never before a section with a real body
-    (>= 120 characters) has been seen after the TOC."""
+    One rule for tables of contents: a heading line that is just "ARRANGEMENT OF
+    SECTIONS/RULES/REGULATIONS" or "CONTENTS" (recognised only before any
+    section has been parsed) starts TOC mode. In TOC mode every numbered line
+    (period- or dash-ending) only records its number; every other line (wrapped
+    headings, CHAPTER titles, long title, preamble) and every Schedule heading
+    is discarded. The body starts at the first section heading whose number was
+    already recorded. A TOC with no such repeat raises ValueError.
+    Outside TOC mode, the first ALL-UPPERCASE Schedule heading cuts the rest of
+    the text (logged at WARNING with line, text and characters dropped).
+
+    Known limitation: numbered Schedule paragraphs placed between the TOC and
+    section 1 would be mistaken for the start of the body."""
     return _split(text)[0]
 
 
@@ -112,59 +114,43 @@ def _is_schedule_heading(line: str) -> bool:
 
 def _split(text: str) -> tuple[list[tuple[str, str, str]], bool]:
     """`split_sections` plus whether a table of contents was seen."""
-    sections: list[list] = []  # [number, heading, body, from_toc]
+    sections: list[list[str]] = []  # [number, heading, body]
     in_toc = False
     toc_seen = False
-    toc_numbers: set[str] = set()
+    toc_numbers: dict[str, str] = {}  # lower-case number -> number as printed
     lines = _strip_running_lines(text).splitlines()
     for i, line in enumerate(lines):
-        if _ARRANGEMENT.match(line):
+        if not sections and not in_toc and _ARRANGEMENT.match(line):
             in_toc = toc_seen = True
             continue
-        if _is_schedule_heading(line):
-            has_body = any(len(s[2]) >= _REAL_BODY_CHARS for s in sections)
-            if in_toc and not has_body:
-                continue  # Schedules listed in the TOC
-            if has_body or not toc_seen:
-                dropped = sum(len(rest) for rest in lines[i:])
-                logger.warning(
-                    "Schedule cut at line %d %r: dropped %d characters", i + 1, line.strip(), dropped
-                )
-                break
-            logger.warning(
-                "Schedule heading at line %d %r NOT cut: no section with a real body "
-                "(>= %d chars) seen after the table of contents yet",
-                i + 1, line.strip(), _REAL_BODY_CHARS,
-            )
         m = _SECTION_START.match(line)
-        t = _TOC_NUMBER.match(line) if in_toc else None
-        if m:
-            num = m.group(1).lower()
-            if in_toc and num in toc_numbers:
+        if in_toc:
+            if m and m.group(1).lower() in toc_numbers:
                 in_toc = False  # the body restarts at an already-listed number
-            if in_toc:
-                toc_numbers.add(num)
-            sections.append([m.group(1), m.group(2).strip(), line[m.end():].strip(), in_toc])
-        elif t:
-            toc_numbers.add(t.group(1).lower())
-            sections.append([t.group(1), t.group(2).strip(), "", True])
-            continue
+            else:
+                t = _TOC_NUMBER.match(line)
+                if t:
+                    toc_numbers.setdefault(t.group(1).lower(), t.group(1))
+                continue  # everything else in the TOC is discarded
+        if _is_schedule_heading(line):
+            dropped = sum(len(rest) for rest in lines[i:])
+            logger.warning(
+                "Schedule cut at line %d %r: dropped %d characters", i + 1, line.strip(), dropped
+            )
+            break
+        if m:
+            sections.append([m.group(1), m.group(2).strip(), line[m.end():].strip()])
         elif sections and line.strip():
             sections[-1][2] += "\n" + line.strip()
-        if sections and sections[-1][3] and len(sections[-1][2]) >= _REAL_BODY_CHARS:
-            sections[-1][3] = False  # real text, not a TOC entry: keep it
-            in_toc = False
     if in_toc:
         raise ValueError(
             "table of contents detected but the body never started — check the PDF layout"
         )
-    discarded = [s[0] for s in sections if s[3]]
-    if discarded:
+    if toc_seen:
         logger.warning(
-            "Table of contents entries discarded (body < %d chars): %s",
-            _REAL_BODY_CHARS, ", ".join(discarded),
+            "Table of contents skipped; its entries (not imported): %s", ", ".join(toc_numbers.values())
         )
-    found = [(num, heading, body.strip()) for num, heading, body, from_toc in sections if not from_toc]
+    found = [(num, heading, body.strip()) for num, heading, body in sections]
     return _resolve_repeats(found), toc_seen
 
 

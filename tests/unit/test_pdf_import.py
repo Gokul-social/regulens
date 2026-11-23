@@ -292,10 +292,10 @@ def test_chapter_lines_in_toc_do_not_end_toc(tmp_path):
 
 
 def test_toc_only_pdf_is_refused(tmp_path):
-    toc = ["padding text so the pdf has enough characters to count as text "
-           "padding text so the pdf has enough characters to count as text padding",
-           "ARRANGEMENT OF SECTIONS", "1. Short title.-", "2. Definitions.-", "3. Levy.-",
-           "THE FIRST SCHEDULE"]
+    toc = ["ARRANGEMENT OF SECTIONS", "1. Short title.-", "2. Definitions.-", "3. Levy.-",
+           "THE FIRST SCHEDULE",
+           "padding text so the pdf has enough characters to count as text "
+           "padding text so the pdf has enough characters to count as text padding"]
     path = _write(tmp_path, [toc], "toc_only.pdf")
     with pytest.raises(ValueError, match="body never started"):
         import_pdf(_entry(), path, tmp_path / "o", source_url="u")
@@ -384,7 +384,9 @@ def test_arrangement_of_rules_and_contents_headings():
     for heading in ("ARRANGEMENT OF RULES", "CONTENTS", "Arrangement of Regulations"):
         toc = _period_toc(3)
         toc[0] = heading
-        _assert_full(split_sections("\n".join(toc + _body_lines(3))), 3)
+        # the Schedule line makes this discriminate: an unrecognised heading means
+        # no TOC mode, so the TOC's Schedule line would cut the whole Act
+        _assert_full(split_sections("\n".join(toc + ["THE FIRST SCHEDULE"] + _body_lines(3))), 3)
 
 
 def test_toc_with_no_body_raises_clear_error(tmp_path):
@@ -402,8 +404,58 @@ def test_no_toc_short_rules_with_one_line_provisions_import(tmp_path):
     assert import_pdf(_entry(), path, tmp_path / "o", source_url="u") == 3
 
 
-def test_schedule_not_cut_by_guard_is_logged(caplog):
-    text = "\n".join(_period_toc(2) + ["1. Short.-Tiny body.", "2. Defs.-Tiny body.", "THE FIRST SCHEDULE"])
-    with caplog.at_level("WARNING"):
-        split_sections(text)
-    assert "NOT cut" in caplog.text
+LONG_TITLE = [
+    "THE IMAGINARY TEST ACT, 2099", "ACT NO. 99 OF 2099", "[1st January, 2099.]",
+    "An Act to provide for imaginary levies and other matters made up for the test fixture.",
+    "BE it enacted by Parliament in the Seventieth Year of the Republic of India as follows:\u2014",
+]
+
+
+def _assert_clean(sections, n):
+    _assert_full(sections, n)
+    joined = "\n".join(s[2] for s in sections)
+    for junk in ("CHAPTER", "ARRANGEMENT", "BE it enacted", "ACT NO"):
+        assert junk not in joined
+
+
+def test_wrapped_toc_entry_long_chapter_title_and_wrapped_dash_heading():
+    wrapped = ["1. Short title and a very long wrapped heading that keeps going on and on", "and on across a second line of the table of contents for this imaginary",
+               "Act and finally a third line.", "2. Definitions."]
+    chapter = ["1. Short title.", "CHAPTER II", "OFFENCES AND PENALTIES AND OTHER VERY LONG IMAGINARY CHAPTER TITLE "
+               "THAT GOES ON AND ON AND ON FOR WELL OVER ONE HUNDRED AND TWENTY CHARACTERS", "2. Definitions."]
+    dash = ["1. Short title.", "2. Imaginary levy \u2013 general provisions", "that wraps onto a second line of the TOC and then keeps going for a while, "
+            "and then a third line to be long enough.", "3. Third."]
+    for toc, n in ((wrapped, 2), (chapter, 2), (dash, 3)):
+        text = "\n".join(["ARRANGEMENT OF SECTIONS", *toc, "THE FIRST SCHEDULE", "THE SECOND SCHEDULE"] + _body_lines(n))
+        _assert_clean(split_sections(text), n)
+
+
+@pytest.mark.parametrize("dash_toc", [False, True])
+@pytest.mark.parametrize("with_schedule", [False, True])
+def test_long_title_and_enacting_formula_between_toc_and_s1(dash_toc, with_schedule):
+    suffix = ".-" if dash_toc else "."
+    toc = ["ARRANGEMENT OF SECTIONS", *[f"{k}. Name{k}{suffix}" for k in range(1, 6)]]
+    if with_schedule:
+        toc.append("THE FIRST SCHEDULE")
+    _assert_clean(split_sections("\n".join(toc + LONG_TITLE + _body_lines(5))), 5)
+
+
+def test_short_last_section_keeps_real_text_not_preamble():
+    toc = ["ARRANGEMENT OF SECTIONS", *[f"{k}. Name{k}." for k in range(1, 6)]]
+    body = _body_lines(4) + ["5. Rules.\u2014[Omitted.]"]
+    sections = split_sections("\n".join(toc + LONG_TITLE + body))
+    assert [s[0] for s in sections] == ["1", "2", "3", "4", "5"]
+    assert sections[4][2] == "[Omitted.]"
+
+
+def test_unparseable_body_after_toc_raises():
+    toc = _period_toc(3)
+    body = [f"{k} . Heading.-{_real('X')}" for k in range(1, 4)]
+    with pytest.raises(ValueError, match="body never started"):
+        split_sections("\n".join(toc + body))
+
+
+def test_contents_line_inside_body_does_not_start_toc():
+    lines = [f"{k}. Heading{k}.-{'Short.' if k > 2 else _real('S')}" for k in range(1, 6)]
+    text = "\n".join(lines[:2] + ["Contents"] + lines[2:])
+    assert [s[0] for s in split_sections(text)] == ["1", "2", "3", "4", "5"]
