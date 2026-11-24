@@ -66,17 +66,7 @@ class RankedResult:
 
 
 def derive_citation(metadata: dict[str, Any]) -> str:
-    """Best-effort human-readable citation for a chunk's metadata.
-
-    eCFR chunks carry an exact citation string ("12 CFR 1002.2"). SEC chunks
-    don't, so one is built from company/form/date. Anything else falls back
-    to a heading or an explicit "unknown" marker — never a KeyError.
-    """
-    if metadata.get("citation"):
-        return metadata["citation"]
-    if metadata.get("company") and metadata.get("form"):
-        date = metadata.get("filing_date") or metadata.get("date") or "undated"
-        if metadata.get("item"):
-            return f"{metadata['company']} {metadata['form']} {metadata['item']} ({date})"
-        return f"{metadata['company']} {metadata['form']} ({date})"
-    return metadata.get("heading") or metadata.get("title") or "Unknown source"
+    """Best-effort human-readable citation for a chunk's metadata: an exact
+    `citation` if present, else a heading or title, else an explicit
+    "unknown" marker -- never a KeyError."""
+    return metadata.get("citation") or metadata.get("heading") or metadata.get("title") or "Unknown source"

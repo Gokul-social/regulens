@@ -1,8 +1,7 @@
 from dataclasses import dataclass
+from datetime import date
 
-import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import text
 
 from src.api.main import AppDependencies, create_app
 from src.common.models import RankedResult, SearchResult
@@ -47,7 +46,7 @@ class _FakeReranker:
 def _make_client(*, engine_healthy=True, hybrid_results=None, reranked=None, llm=None) -> TestClient:
     import src.api.main as main_module
 
-    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, company=None):
+    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
         return hybrid_results if hybrid_results is not None else []
 
     main_module.hybrid_search = fake_hybrid_search  # patched for this test module
@@ -85,7 +84,7 @@ def test_health_reports_degraded_when_db_is_down():
 def test_health_reports_degraded_when_embeddings_call_fails():
     import src.api.main as main_module
 
-    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, company=None):
+    def fake_hybrid_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
         return []
 
     main_module.hybrid_search = fake_hybrid_search
@@ -118,9 +117,15 @@ def test_query_returns_answer_with_sources_and_latency():
 
     assert response.status_code == 200
     body = response.json()
-    assert body["answer"] == "Regulation B requires written notice."
+    assert body["answer"] == "Regulation B requires written notice.\n\nConfirm with your CA."
     assert body["sources"][0]["citation"] == "12 CFR 1002.9"
     assert body["latency_seconds"] >= 0
+
+
+def test_query_ignores_removed_filter_company_field():
+    with _make_client() as client:
+        response = client.post("/query", json={"question": "What is GST?", "filter_company": "acme"})
+    assert response.status_code == 200
 
 
 def test_query_rejects_empty_question():
@@ -178,3 +183,38 @@ def test_build_real_dependencies_survives_a_missing_api_key(monkeypatch):
     assert deps.llm is None
     assert deps.reranker is None
     assert deps.engine is not None  # create_engine is lazy; never fails here
+
+
+def test_query_defaults_as_of_to_today_ist(monkeypatch):
+    import src.api.main as main_module
+
+    captured = {}
+
+    def capturing_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
+        captured["as_of"] = as_of
+        captured["filters"] = filters
+        return []
+
+    monkeypatch.setattr(main_module, "today_ist", lambda: date(2026, 3, 5))
+    with _make_client() as client:
+        main_module.hybrid_search = capturing_search
+        client.post("/query", json={"question": "What is GST?"})
+        assert captured["as_of"] == date(2026, 3, 5)
+        client.post("/query", json={"question": "What is GST?", "as_of": "2024-01-01", "filter_doc_type": "act"})
+        assert captured["as_of"] == date(2024, 1, 1)
+        assert captured["filters"] == {"doc_type": "act"}
+
+
+def test_query_sources_expose_effective_from_status_confidence():
+    meta = {"citation": "Rule A", "effective_from": "2017-07-01", "status": "draft", "confidence": "secondary_only"}
+    ranked = [RankedResult(id="a", content="Body.", metadata=meta, relevance_score=0.9, citation="Rule A")]
+    with _make_client(hybrid_results=[], reranked=ranked) as client:
+        body = client.post("/query", json={"question": "Q?"}).json()
+    src = body["sources"][0]
+    assert (src["effective_from"], src["status"], src["confidence"]) == ("2017-07-01", "draft", "secondary_only")
+
+
+def test_query_ignores_old_filter_source_field():
+    with _make_client() as client:
+        response = client.post("/query", json={"question": "What is GST?", "filter_source": "act"})
+    assert response.status_code == 200

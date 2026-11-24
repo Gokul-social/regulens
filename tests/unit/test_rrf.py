@@ -24,25 +24,7 @@ def test_reciprocal_rank_fusion_respects_top_n():
     assert len(fused) == 5
 
 
-def test_build_metadata_filter_normalizes_source_aliases():
-    assert build_metadata_filter("cfpb") == {"doc_type": "cfr_regulation"}
-    assert build_metadata_filter("SEC") == {"doc_type": "sec_filing"}
+def test_build_metadata_filter_maps_only_to_doc_type():
+    assert build_metadata_filter("act") == {"doc_type": "act"}
     assert build_metadata_filter(None) == {}
-
-
-def test_build_metadata_filter_passes_through_unrecognized_source_literally():
-    assert build_metadata_filter("eCFR (Electronic Code of Federal Regulations)") == {
-        "doc_type": "cfr_regulation"
-    }
-    assert build_metadata_filter("something-unmapped") == {"source": "something-unmapped"}
-
-
-def test_build_metadata_filter_no_longer_handles_company():
-    # Company filtering moved to a dedicated case-insensitive SQL clause
-    # (see hybrid_search's `company` parameter and _build_where) because
-    # real stored values ("JPMORGAN CHASE & CO") don't exact-match a
-    # user-friendly filter ("JPMorgan"), which is all JSONB containment
-    # can express. build_metadata_filter's output must never carry a
-    # "company" key -- any caller wiring it straight into `filters=` would
-    # silently fall back to a broken exact/case-sensitive match.
-    assert "company" not in build_metadata_filter("cfpb")
+    assert build_metadata_filter("") == {}

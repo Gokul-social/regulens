@@ -17,3 +17,6 @@ evals/benchmark_results.md
 
 # Local subset copies made for partial ingestion (derived from data/)
 data-cfpb/
+
+# Private business data (never commit)
+private/

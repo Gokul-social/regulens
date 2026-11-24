@@ -6,8 +6,13 @@ from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceI
 
 def test_query_request_requires_only_question():
     req = QueryRequest(question="What is Regulation B?")
-    assert req.filter_source is None
-    assert req.filter_company is None
+    assert req.filter_doc_type is None
+    assert req.as_of is None
+
+
+def test_query_request_ignores_removed_filter_company_field():
+    req = QueryRequest(question="What is GST?", filter_company="acme")
+    assert not hasattr(req, "filter_company")
 
 
 def test_query_request_rejects_missing_question():

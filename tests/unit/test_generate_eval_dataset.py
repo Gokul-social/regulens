@@ -29,7 +29,6 @@ def test_sample_chunks_never_exceeds_available_chunks():
 
 class _StructuredFakeLLM(FakeChatModel):
     def with_structured_output(self, schema):
-        outer = self
 
         class _Wrapped:
             def invoke(self, messages):

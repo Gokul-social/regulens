@@ -15,7 +15,7 @@ from __future__ import annotations
 import logging
 import time
 from contextlib import asynccontextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import AsyncIterator
 
 from fastapi import FastAPI, HTTPException, Request
@@ -23,10 +23,15 @@ from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 from sqlalchemy import Engine, create_engine, text
 
+from src.api.admin import router as admin_router
 from src.api.chain import generate_answer
+from src.api.telegram_route import router as telegram_router
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
+from src.bot.channel import MessageChannel, TelegramChannel
 from src.common.embeddings import build_embeddings
 from src.common.models import RankedResult, SearchResult
+from src.compliance.clock import today_ist
+from src.compliance.obligations import Obligation, load_obligations
 from src.config import Settings, get_settings
 from src.retrieval.hybrid_search import build_metadata_filter, hybrid_search
 from src.retrieval.reranker import CrossEncoderReranker, Reranker
@@ -41,6 +46,8 @@ class AppDependencies:
     llm: BaseChatModel | None
     reranker: Reranker | None
     settings: Settings
+    obligations: list[Obligation] = field(default_factory=list)
+    channel: MessageChannel | None = None
 
 
 def _build_real_dependencies() -> AppDependencies:
@@ -96,7 +103,15 @@ def _build_real_dependencies() -> AppDependencies:
         )
         reranker = None
 
-    return AppDependencies(engine=engine, embeddings=embeddings, llm=llm, reranker=reranker, settings=settings)
+    return AppDependencies(
+        engine=engine,
+        embeddings=embeddings,
+        llm=llm,
+        reranker=reranker,
+        settings=settings,
+        obligations=load_obligations(),
+        channel=TelegramChannel(settings.telegram_bot_token) if settings.telegram_bot_token else None,
+    )
 
 
 def create_app(deps: AppDependencies | None = None) -> FastAPI:
@@ -106,6 +121,9 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
         yield
 
     app = FastAPI(title="ReguLens Compliance API", lifespan=lifespan)
+
+    app.include_router(admin_router)
+    app.include_router(telegram_router)
 
     @app.get("/health", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:
@@ -132,7 +150,8 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
     def query(payload: QueryRequest, request: Request) -> QueryResponse:
         current: AppDependencies = request.app.state.deps
         start = time.perf_counter()
-        filters = build_metadata_filter(payload.filter_source) or None
+        filters = build_metadata_filter(payload.filter_doc_type) or None
+        as_of = payload.as_of or today_ist()
 
         try:
             candidates: list[SearchResult] = hybrid_search(
@@ -142,7 +161,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
                 top_k=current.settings.vector_top_k,
                 top_n=current.settings.fusion_top_n,
                 filters=filters,
-                company=payload.filter_company,
+                as_of=as_of,
             )
             ranked: list[RankedResult] = current.reranker.rerank(
                 payload.question, candidates, top_n=current.settings.final_top_n
@@ -158,6 +177,9 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
                 excerpt=r.content[:500],
                 source_url=r.metadata.get("source_url"),
                 relevance_score=r.relevance_score,
+                effective_from=r.metadata.get("effective_from"),
+                status=r.metadata.get("status"),
+                confidence=r.metadata.get("confidence"),
             )
             for r in ranked
         ]

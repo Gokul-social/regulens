@@ -1,4 +1,5 @@
 from src.api.chain import build_context, build_messages, generate_answer
+from src.bot.messages import CA_FOOTER
 from src.common.models import RankedResult
 from tests.fakes import FakeChatModel
 
@@ -39,7 +40,7 @@ def test_generate_answer_invokes_llm_with_built_messages_and_returns_content():
 
     answer = generate_answer(llm, "What is Regulation B?", results)
 
-    assert answer == "Regulation B requires a written notice."
+    assert answer == "Regulation B requires a written notice.\n\n" + CA_FOOTER
     assert len(captured["messages"]) == 2
 
 
@@ -62,4 +63,39 @@ def test_generate_answer_returns_plain_text_when_the_model_replies_in_content_bl
 
     answer = generate_answer(llm, "What does Regulation B implement?", [])
 
-    assert answer == "Regulation B implements the ECOA. See 12 CFR 1002.1."
+    assert answer == "Regulation B implements the ECOA. See 12 CFR 1002.1.\n\n" + CA_FOOTER
+
+
+def test_context_marks_draft_and_conflicting():
+    draft = RankedResult(id="a", content="Draft body.", metadata={"status": "draft"}, relevance_score=0.9, citation="Draft Rule")
+    conflict = RankedResult(id="b", content="Conflict body.", metadata={"confidence": "conflicting"}, relevance_score=0.8, citation="Conflict Rule")
+    both = RankedResult(id="c", content="Both body.", metadata={"status": "draft", "confidence": "conflicting"}, relevance_score=0.7, citation="Both Rule")
+    plain = _ranked("Plain Rule", "Plain body.", 0.6)
+    secondary = RankedResult(id="d", content="S body.", metadata={"confidence": "secondary_only"}, relevance_score=0.5, citation="Sec Rule")
+    context = build_context([draft, conflict, both, plain, secondary])
+    assert "[UNVERIFIED] [Sec Rule]" in context
+    assert "[DRAFT] [Draft Rule]" in context
+    assert "[SOURCES DISAGREE] [Conflict Rule]" in context
+    assert "[DRAFT] [SOURCES DISAGREE] [Both Rule]" in context
+    assert "[Plain Rule]" in context and "[DRAFT] [Plain Rule]" not in context
+
+
+def test_system_prompt_requires_effective_date_and_ca_footer():
+    from src.api.chain import SYSTEM_PROMPT
+
+    assert "effective date" in SYSTEM_PROMPT
+    assert "Confirm with your CA." in SYSTEM_PROMPT
+
+
+def test_generate_answer_appends_ca_footer_when_model_omits_it():
+    llm = FakeChatModel(canned_response="GSTR-3B is due on the 20th.\n")
+    answer = generate_answer(llm, "q", [])
+    assert answer.endswith(CA_FOOTER)
+    assert answer == "GSTR-3B is due on the 20th.\n\n" + CA_FOOTER
+
+
+def test_generate_answer_does_not_duplicate_existing_footer():
+    llm = FakeChatModel(canned_response="GSTR-3B is due on the 20th. " + CA_FOOTER + "\n")
+    answer = generate_answer(llm, "q", [])
+    assert answer == "GSTR-3B is due on the 20th. " + CA_FOOTER
+    assert answer.count(CA_FOOTER) == 1

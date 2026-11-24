@@ -33,6 +33,9 @@ services:
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-models/gemini-embedding-001}
       CHAT_MODEL: ${CHAT_MODEL:-gemini-3.8-flash}
       RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-base}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in .env}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in .env}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:?Set TELEGRAM_WEBHOOK_SECRET in .env}
       PORT: "8080"
       # A t3.micro/t2.micro has 1 vCPU; letting torch spin up its default
       # thread pool (one per detected core, but it also over-allocates on

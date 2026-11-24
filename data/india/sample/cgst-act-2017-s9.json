@@ -1,0 +1,16 @@
+{
+  "doc_id": "sample-cgst-act-2017-s9",
+  "title": "SAMPLE: CGST Act 2017, Section 9",
+  "text": "SAMPLE PLACEHOLDER TEXT FOR TESTS ONLY. This is not the statutory text of Section 9 of the Central Goods and Services Tax Act, 2017. It exists so that ingestion and retrieval tests have a document to work on. Replace it with the verified text from India Code before any real use.",
+  "source_url": "https://indiacode.gov.in/",
+  "issuer": "Parliament of India",
+  "doc_type": "act",
+  "notification_no": null,
+  "issue_date": null,
+  "effective_from": "2017-07-01",
+  "effective_to": null,
+  "jurisdiction": "central",
+  "status": "final",
+  "confidence": "secondary_only",
+  "language": "en"
+}

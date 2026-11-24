@@ -1,11 +1,10 @@
-import json
 from pathlib import Path
 
 import pytest
 from sqlalchemy import text
 
 from src.common.models import Chunk
-from src.indexing.indexer import compute_content_hash, embed_chunks, ensure_schema, ingest_directory, upsert_chunks
+from src.indexing.indexer import compute_content_hash, embed_chunks, ensure_schema, ingest_directory, upsert_chunks, _existing_hashes
 from tests.conftest import requires_postgres
 from tests.fakes import FakeEmbeddings
 
@@ -70,86 +69,63 @@ def test_upsert_chunks_populates_tsv_for_keyword_search(pg_engine):
     assert row is not None
 
 
-def _make_ecfr_part(part_id: str, section_id: str, text_: str) -> dict:
-    return {
-        "source": "eCFR (Electronic Code of Federal Regulations)",
-        "source_url": f"https://www.ecfr.gov/on/2026-09-23/title-12/part-{part_id}",
-        "title": f"PART {part_id}",
-        "date": "2026-09-23",
-        "metadata": {"cfr_title": 12, "part": part_id, "authority": None},
-        "sections": [
-            {
-                "id": section_id,
-                "citation": f"12 CFR {section_id}",
-                "heading": f"§ {section_id}",
-                "subpart": None,
-                "url": f"https://www.ecfr.gov/on/2026-09-23/title-12/section-{section_id}",
-                "source_citation": None,
-                "text": text_,
-            }
-        ],
-    }
-
-
-def test_ingest_directory_only_ingests_the_latest_ecfr_snapshot(tmp_path: Path, pg_engine):
-    # Two superseded (older) dated snapshots for title-12, plus the current one.
-    old_dir = tmp_path / "ecfr" / "title-12" / "2026-09-01"
-    old_dir.mkdir(parents=True)
-    (old_dir / "part-1002.json").write_text(
-        json.dumps(_make_ecfr_part("1002", "1002.1", "This is the STALE superseded text."))
-    )
-
-    new_dir = tmp_path / "ecfr" / "title-12" / "2026-09-23"
-    new_dir.mkdir(parents=True)
-    (new_dir / "part-1002.json").write_text(
-        json.dumps(_make_ecfr_part("1002", "1002.1", "This is the CURRENT text."))
-    )
-    (tmp_path / "sec").mkdir(parents=True)
-
+def test_ingest_directory_ingests_nothing_until_a_corpus_loader_exists(tmp_path: Path, pg_engine):
     stats = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
 
-    assert stats.errors == []
-    assert stats.inserted == 1  # only the latest snapshot's one section, not both
-
+    assert (stats.inserted, stats.updated, stats.skipped, stats.errors) == (0, 0, 0, [])
     with pg_engine.connect() as conn:
-        rows = conn.execute(text("SELECT content FROM documents")).scalars().all()
-    assert len(rows) == 1
-    assert "CURRENT" in rows[0]
-    assert "STALE" not in rows[0]
+        assert conn.execute(text("SELECT count(*) FROM documents")).scalar_one() == 0
 
 
-class _CountingEmbeddings(FakeEmbeddings):
-    """FakeEmbeddings that counts how many texts it was asked to embed."""
+def test_existing_hashes_reports_only_chunks_already_stored(pg_engine):
+    # The resume logic in ingest_directory skips chunks whose content_hash is
+    # already stored; exercise that lookup with directly-built chunks.
+    stored = Chunk(text="Section one text.", metadata={"citation": "Section 1", "chunk_index": 0})
+    fresh = Chunk(text="Section two text.", metadata={"citation": "Section 2", "chunk_index": 0})
+    upsert_chunks(pg_engine, embed_chunks([stored], FakeEmbeddings()))
 
-    def __init__(self):
-        super().__init__()
-        self.texts_embedded = 0
+    stored_hash = compute_content_hash(stored.text, stored.metadata)
+    fresh_hash = compute_content_hash(fresh.text, fresh.metadata)
 
-    def embed_documents(self, texts):
-        self.texts_embedded += len(texts)
-        return super().embed_documents(texts)
+    assert _existing_hashes(pg_engine, [stored_hash, fresh_hash]) == {stored_hash}
+    assert _existing_hashes(pg_engine, []) == set()
 
 
-def test_ingest_directory_resumes_by_skipping_chunks_already_stored(tmp_path: Path, pg_engine):
-    # Free-tier embedding quotas mean a full ingest can stop partway (a
-    # daily cap, a dropped connection). Re-running must pick up where it
-    # left off instead of paying to re-embed everything already saved.
-    snapshot = tmp_path / "ecfr" / "title-12" / "2026-09-23"
-    snapshot.mkdir(parents=True)
-    (snapshot / "part-1002.json").write_text(json.dumps(_make_ecfr_part("1002", "1002.1", "Section one text.")))
-    (snapshot / "part-1003.json").write_text(json.dumps(_make_ecfr_part("1003", "1003.1", "Section two text.")))
-    (tmp_path / "sec").mkdir(parents=True)
+def test_ingest_india_sample(pg_engine):
+    data_dir = Path(__file__).resolve().parents[2] / "data"
+    first = ingest_directory(data_dir, pg_engine, FakeEmbeddings())
+    assert first.inserted > 0
+    assert first.errors == []
 
-    first = _CountingEmbeddings()
-    first_stats = ingest_directory(tmp_path, pg_engine, first)
-    assert first_stats.inserted == 2
-    assert first.texts_embedded == 2
+    second = ingest_directory(data_dir, pg_engine, FakeEmbeddings())
+    assert second.inserted == 0
+    assert second.skipped == first.inserted
 
-    second = _CountingEmbeddings()
-    second_stats = ingest_directory(tmp_path, pg_engine, second)
 
-    assert second.texts_embedded == 0  # nothing re-embedded
-    assert second_stats.skipped == 2
-    assert second_stats.inserted == 0
+def test_reingest_refreshes_effective_to_without_reembedding(tmp_path: Path, pg_engine):
+    import json
+
+    doc = {
+        "doc_id": "d1", "title": "T", "text": "Some placeholder rule text.",
+        "source_url": "https://example.test", "issuer": "CBIC", "doc_type": "notification",
+        "notification_no": "1/2025", "effective_from": "2025-01-01", "effective_to": None,
+        "jurisdiction": "central", "status": "final", "confidence": "secondary_only",
+    }
+    path = tmp_path / "india" / "d1.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(doc))
+    first = ingest_directory(tmp_path, pg_engine, FakeEmbeddings())
+    n = first.inserted
+    assert n > 0
+
+    class ExplodingEmbeddings(FakeEmbeddings):
+        def embed_documents(self, texts):
+            raise AssertionError("must not re-embed")
+
+    path.write_text(json.dumps({**doc, "effective_to": "2025-09-21", "status": "repealed"}))
+    second = ingest_directory(tmp_path, pg_engine, ExplodingEmbeddings())
+    assert (second.inserted, second.updated, second.skipped, second.errors) == (0, n, 0, [])
     with pg_engine.connect() as conn:
-        assert conn.execute(text("SELECT count(*) FROM documents")).scalar_one() == 2
+        metas = conn.execute(text("SELECT metadata FROM documents")).scalars().all()
+    assert len(metas) == n
+    assert all(m["effective_to"] == "2025-09-21" and m["status"] == "repealed" for m in metas)
