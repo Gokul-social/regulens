@@ -34,6 +34,7 @@ services:
       CHAT_MODEL: ${CHAT_MODEL:-gemini-3.8-flash}
       RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-base}
       ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in .env}
+      ASK_DAILY_LIMIT: ${ASK_DAILY_LIMIT:-20}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in .env}
       TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:?Set TELEGRAM_WEBHOOK_SECRET in .env}
       PORT: "8080"
@@ -43,6 +44,12 @@ services:
       # here. Pin it to 1 thread.
       OMP_NUM_THREADS: "1"
       TORCH_NUM_THREADS: "1"
+    volumes:
+      # Fetched/imported law text lives here so it survives rebuilds. Use this
+      # dedicated host folder, not the repo's ./data (that holds the tracked
+      # SAMPLE placeholder). Git-ignored; create it as the host user BEFORE the first `up`:
+      # `mkdir -p law-data/raw/pdf law-data/india` (the container runs as root).
+      - ./law-data:/app/data
     ports:
       - "8080:8080"
 

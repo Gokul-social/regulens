@@ -18,22 +18,21 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from typing import AsyncIterator
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 from sqlalchemy import Engine, create_engine, text
 
-from src.api.admin import router as admin_router
-from src.api.chain import generate_answer
+from src.api.admin import require_admin, router as admin_router
+from src.ask.scrub import scrub
+from src.ask.service import AskUnavailable, answer_question
 from src.api.telegram_route import router as telegram_router
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
 from src.bot.channel import MessageChannel, TelegramChannel
 from src.common.embeddings import build_embeddings
-from src.common.models import RankedResult, SearchResult
 from src.compliance.clock import today_ist
 from src.compliance.obligations import Obligation, load_obligations
 from src.config import Settings, get_settings
-from src.retrieval.hybrid_search import build_metadata_filter, hybrid_search
 from src.retrieval.reranker import CrossEncoderReranker, Reranker
 
 log = logging.getLogger("api.main")
@@ -146,29 +145,27 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
         status = "ok" if database_ok and embeddings_ok else "degraded"
         return HealthResponse(status=status, database=database_ok, embeddings=embeddings_ok)
 
-    @app.post("/query", response_model=QueryResponse)
+    # Admin/dev endpoint: unauthenticated access would let anyone drain the
+    # shared Gemini quota. Owners use the Telegram bot instead.
+    @app.post("/query", response_model=QueryResponse, dependencies=[Depends(require_admin)])
     def query(payload: QueryRequest, request: Request) -> QueryResponse:
         current: AppDependencies = request.app.state.deps
         start = time.perf_counter()
-        filters = build_metadata_filter(payload.filter_doc_type) or None
         as_of = payload.as_of or today_ist()
 
         try:
-            candidates: list[SearchResult] = hybrid_search(
+            result = answer_question(
                 current.engine,
                 current.embeddings,
-                payload.question,
-                top_k=current.settings.vector_top_k,
-                top_n=current.settings.fusion_top_n,
-                filters=filters,
+                current.reranker,
+                current.llm,
+                current.settings,
+                scrub(payload.question).text,
                 as_of=as_of,
+                filter_doc_type=payload.filter_doc_type,
             )
-            ranked: list[RankedResult] = current.reranker.rerank(
-                payload.question, candidates, top_n=current.settings.final_top_n
-            )
-            answer = generate_answer(current.llm, payload.question, ranked)
-        except Exception as exc:
-            raise HTTPException(status_code=503, detail=f"Retrieval or generation failed: {exc}") from exc
+        except AskUnavailable as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
 
         latency = time.perf_counter() - start
         sources = [
@@ -181,9 +178,9 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
                 status=r.metadata.get("status"),
                 confidence=r.metadata.get("confidence"),
             )
-            for r in ranked
+            for r in result.sources
         ]
-        return QueryResponse(answer=answer, sources=sources, latency_seconds=latency)
+        return QueryResponse(answer=result.answer, sources=sources, latency_seconds=latency)
 
     return app
 

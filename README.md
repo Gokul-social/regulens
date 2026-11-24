@@ -38,6 +38,32 @@ Owner data never goes to the LLM, and the system only messages linked owners, ne
 
 Production uses a webhook instead of polling; see the deployment guide.
 
+## P2: Ask (Indian law corpus)
+
+Linked users can type a law question in Telegram and get an answer with citations and effective dates. In the bot, each source whose manifest `confidence` is not `verified_primary` is flagged: ` (secondary source, verify)` for `secondary_only`, and ` ⚠️ (sources disagree, confirm)` for `conflicting`. The `/query` model context uses the markers `[UNVERIFIED]`, `[DRAFT]` and `[SOURCES DISAGREE]`.
+
+**Privacy.** Before anything reaches the LLM the question is scrubbed (GSTIN, PAN, Udyam numbers, phone numbers, Aadhaar-like IDs, email, IFSC, account numbers, and the business's known names). No question text is stored. `/query` scrubs too and is an admin/dev endpoint (Bearer `ADMIN_TOKEN`; owners use the bot). Each linked user is limited to `ASK_DAILY_LIMIT` questions per day (default 20).
+
+**Load the corpus.** The manifest `src/legal/manifest.json` lists every law. Every entry starts as `confidence: secondary_only`.
+
+1. Fetch the India Code laws (cgst-2017, msmed-2006, code-wages-2019, ir-code-2020, ss-code-2020, osh-code-2020) into `data/india/indiacode/`:
+   `python -m src.legal.india_code` (or `--only cgst-2017`; the cache is `data/raw/indiacode/`).
+2. For manifest rows with source `pdf` (it-act-2025, it-rules-2026, labour-central-rules-2026, tn-labour-draft-rules-2022, epf-ceiling-2026, it-act-1961), download each official PDF yourself to `data/raw/pdf/`. For every PDF, the first step is always a dry run:
+   `python -m src.legal.pdf_import --key it-act-2025 --pdf data/raw/pdf/it-act-2025.pdf --source-url <official URL> --dry-run`
+   It runs every check, writes nothing, and prints one row per section (number, heading, body length, first 60 characters), a `TOC numbers: N, imported: M, missing: …` line that lists every missing number, and a `TOC text discarded: C chars; imported body text: X chars` line. Compare that table against the PDF (first and last sections, a few headings in between, anything listed as missing or "not in TOC"). If the discarded TOC text is far larger than the imported body text, the Act was probably read as table of contents (for example, a Schedule imported in place of the Act). Run the same command without `--dry-run` only when the table matches the PDF.
+   Official sites may block non-Indian IPs, so download from India. Scanned PDFs are rejected (no OCR).
+   `--allow-missing 4,5A,12` overrides two refusals. Use it only after checking the PDF itself:
+   - Sections genuinely absent from the PDF. The importer refuses a PDF if the sections it found don't match its table of contents. If the PDF really does leave those sections out, list them.
+   - Numbered lines before the first section, in a PDF without a table of contents. The importer refuses these because a section heading may have wrapped onto the next line and lost its text. If those lines are not sections of the law (for example, a numbered list on the cover page), list their numbers.
+3. Index under the free tier (about 1,000 embeddings a day). The indexer resumes, so run it once a day:
+   `python -m src.indexing.indexer --data-dir data --only cgst-2017 --max-new 900`
+   The tracked placeholder in `data/india/sample/` is skipped unless you pass `--include-sample` (dev only).
+4. Run the benchmark (a local/dev step; `evals/` is not in the Docker image): `python -m evals.india_benchmark --modes all` (optionally `--as-of YYYY-MM-DD`). It prints hit@5 and MRR per mode and writes `evals/india_benchmark_results.md` (git-ignored). Each mode ranks chunks, maps them to documents, drops repeats, and keeps the first 5 unique documents: `vector` is vector search alone, `keyword` is full-text alone, `hybrid` fuses both with Reciprocal Rank Fusion, and `hybrid_rerank` reranks all fused candidates before taking the first 5 unique documents.
+5. Spot-check a law against the Gazette, then set its manifest `confidence` to `verified_primary`.
+6. Ask from Telegram: send a question to the linked bot.
+
+Known limitations: sections inserted by an amendment inherit the Act's `effective_from`; when a document disappears from the source, its old chunks are not cleaned up automatically (no corpus-level orphan cleanup); OCR is not supported.
+
 ## Architecture
 
 ```
@@ -94,6 +120,7 @@ docker compose up -d          # local Postgres + pgvector on port 5433
 
 ```bash
 curl -s -X POST localhost:8080/query -H 'content-type: application/json' \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
   -d '{"question": "What is the time limit to claim input tax credit?"}'
 ```
 

@@ -2,25 +2,43 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date, datetime, timezone
 
 from sqlalchemy import Engine
 
+from src.ask.scrub import scrub
+from src.ask.service import AskResult, AskUnavailable
 from src.bot.channel import MessageChannel
 from src.bot.messages import (
-    ASK_COMING_SOON_TEXT,
+    ASK_LIMIT_TEXT,
+    ASK_UNAVAILABLE_TEXT,
     HELP_TEXT,
     LINKED_OK_TEXT,
     NOT_LINKED_TEXT,
+    format_answer,
     format_due_list,
 )
-from src.business.repo import find_user_by_chat, get_business, link_telegram
+from src.business.repo import (
+    count_asks_today,
+    find_user_by_chat,
+    get_business,
+    link_telegram,
+    list_user_names,
+    record_ask,
+)
 from src.compliance.calendar import upcoming
 from src.compliance.obligations import Obligation
 
 
 def handle_update(
-    update: dict, engine: Engine, channel: MessageChannel, obligations: list[Obligation], today: date
+    update: dict,
+    engine: Engine,
+    channel: MessageChannel,
+    obligations: list[Obligation],
+    today: date,
+    ask: Callable[[str], AskResult] | None = None,
+    ask_daily_limit: int = 20,
 ) -> None:
     message = update.get("message") or {}
     chat_id = (message.get("chat") or {}).get("id")
@@ -53,5 +71,22 @@ def handle_update(
         return
     if command == "/due":
         channel.send(chat_id, format_due_list(upcoming(profile, obligations, today), today))
-    else:
-        channel.send(chat_id, ASK_COMING_SOON_TEXT)
+        return
+
+    # Free text is a law question. Only the scrubbed text may go past this point.
+    names = [profile.name, *list_user_names(engine, user.business_id)]
+    scrubbed = scrub(text.strip(), known_names=names)
+    if count_asks_today(engine, user.id, today) >= ask_daily_limit:
+        channel.send(chat_id, ASK_LIMIT_TEXT)
+        return
+    if ask is None:
+        channel.send(chat_id, ASK_UNAVAILABLE_TEXT)
+        return
+    try:
+        result = ask(scrubbed.text)
+    except AskUnavailable:
+        channel.send(chat_id, ASK_UNAVAILABLE_TEXT)
+        return
+    record_ask(engine, user.business_id, user.id, today, len(scrubbed.redactions))
+    for chunk in format_answer(result, bool(scrubbed.redactions)):
+        channel.send(chat_id, chunk)

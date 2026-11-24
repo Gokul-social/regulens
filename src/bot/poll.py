@@ -8,12 +8,12 @@ import time
 from typing import Callable
 
 import httpx
-from sqlalchemy import create_engine
 
+from src.api.main import _build_real_dependencies
 from src.bot.channel import TelegramChannel, configure_logging, TelegramSendError, telegram_call
+from src.ask.service import make_ask
 from src.bot.handlers import handle_update
 from src.compliance.clock import today_ist
-from src.compliance.obligations import load_obligations
 from src.config import get_settings
 
 log = logging.getLogger("bot.poll")
@@ -43,18 +43,32 @@ def backoff_seconds(failures: int) -> float:
     return min(2.0 * 2 ** min(failures - 1, 4), 30.0)
 
 
+def build_update_handler(deps, channel) -> Callable[[dict], None]:
+    """Per-update handler wired to the real Ask backend (same wiring as the webhook)."""
+    ask = make_ask(deps.engine, deps.embeddings, deps.reranker, deps.llm, deps.settings)
+
+    def handle(update: dict) -> None:
+        handle_update(
+            update,
+            deps.engine,
+            channel,
+            deps.obligations,
+            today_ist(),
+            ask=ask,
+            ask_daily_limit=deps.settings.ask_daily_limit,
+        )
+
+    return handle
+
+
 def main() -> None:
     configure_logging()
     settings = get_settings()
     token = settings.telegram_bot_token
     if not token:
         sys.exit("TELEGRAM_BOT_TOKEN is not set. Put it in .env and try again.")
-    engine = create_engine(settings.database_url)
     channel = TelegramChannel(token)
-    obligations = load_obligations()
-
-    def handle(update: dict) -> None:
-        handle_update(update, engine, channel, obligations, today_ist())
+    handle = build_update_handler(_build_real_dependencies(), channel)
 
     offset: int | None = None
     failures = 0

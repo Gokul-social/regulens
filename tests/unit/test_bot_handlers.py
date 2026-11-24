@@ -1,8 +1,10 @@
 from datetime import date, datetime, timezone
 
+from src.ask.service import AskResult, AskUnavailable
 from src.bot.handlers import handle_update
 from src.bot.messages import (
-    ASK_COMING_SOON_TEXT,
+    ASK_UNAVAILABLE_TEXT,
+    REDACTION_NOTE,
     CA_FOOTER,
     HELP_TEXT,
     LINKED_OK_TEXT,
@@ -22,9 +24,9 @@ def _msg(text, chat=CHAT):
     return {"update_id": 1, "message": {"chat": {"id": chat}, "text": text}}
 
 
-def _send(engine, text, chat=CHAT):
+def _send(engine, text, chat=CHAT, ask=None, limit=20, today=TODAY):
     ch = FakeChannel()
-    handle_update(_msg(text, chat), engine, ch, load_obligations(), TODAY)
+    handle_update(_msg(text, chat), engine, ch, load_obligations(), today, ask=ask, ask_daily_limit=limit)
     return ch.sent
 
 
@@ -83,10 +85,74 @@ def test_help_works_unlinked_and_linked(pg_engine):
     assert _send(pg_engine, "/help") == [(CHAT, HELP_TEXT)]
 
 
+class _Ask:
+    def __init__(self, answer="ITC is allowed.\n\nConfirm with your CA."):
+        self.questions = []
+        self.answer = answer
+
+    def __call__(self, question):
+        self.questions.append(question)
+        return AskResult(answer=self.answer, sources=[])
+
+
+def _unavailable(question):
+    raise AskUnavailable("llm is not configured")
+
+
 @requires_postgres
-def test_free_text_linked_gets_coming_soon(pg_engine):
+def test_question_scrubbed_before_backend(pg_engine):
     _link(pg_engine)
-    assert _send(pg_engine, "what is GST?") == [(CHAT, ASK_COMING_SOON_TEXT)]
+    ask = _Ask()
+    q = "My GSTIN 33AAAAA0000A1Z5, phone 9876543210 — is ITC on welding rods allowed?"
+    sent = _send(pg_engine, q, ask=ask)
+    (seen,) = ask.questions
+    assert "33AAAAA0000A1Z5" not in seen and "9876543210" not in seen
+    assert "[GSTIN]" in seen and "[PHONE]" in seen
+    assert any(REDACTION_NOTE in text for _, text in sent)
+    assert sent[-1][1].endswith(CA_FOOTER) and sum(t.count(CA_FOOTER) for _, t in sent) == 1
+
+
+@requires_postgres
+def test_business_name_scrubbed(pg_engine):
+    _link(pg_engine)
+    from src.business.repo import get_business, list_user_names
+
+    profile = get_business(pg_engine, 1)
+    user_name = list_user_names(pg_engine, 1)[0]
+    ask = _Ask()
+    _send(pg_engine, f"Does {profile.name} owe GST? Ask {user_name} too.", ask=ask)
+    (seen,) = ask.questions
+    assert profile.name not in seen and user_name not in seen
+
+
+@requires_postgres
+def test_unlinked_chat_cannot_ask(pg_engine):
+    ask = _Ask()
+    assert _send(pg_engine, "what is GST?", ask=ask) == [(CHAT, NOT_LINKED_TEXT)]
+    assert ask.questions == []
+
+
+@requires_postgres
+def test_unavailable_reply_and_no_quota_used(pg_engine):
+    from src.business.repo import count_asks_today
+
+    _link(pg_engine)
+    assert _send(pg_engine, "what is GST?", ask=_unavailable) == [(CHAT, ASK_UNAVAILABLE_TEXT)]
+    assert _send(pg_engine, "what is GST?", ask=None) == [(CHAT, ASK_UNAVAILABLE_TEXT)]
+    assert count_asks_today(pg_engine, 1, TODAY) == 0
+
+
+@requires_postgres
+def test_ask_log_stores_no_question_text(pg_engine):
+    from sqlalchemy import text
+
+    _link(pg_engine)
+    _send(pg_engine, "PAN ABCDE1234F, what is GST?", ask=_Ask())
+    with pg_engine.connect() as conn:
+        cols = [c for c in conn.execute(text("SELECT * FROM ask_log")).keys()]
+        row = conn.execute(text("SELECT redaction_count FROM ask_log")).one()
+    assert row.redaction_count == 1
+    assert cols == ["id", "business_id", "user_id", "ist_date", "redaction_count", "created_at"]
 
 
 @requires_postgres
@@ -127,3 +193,47 @@ def test_start_code_is_normalised(pg_engine):
     seed_demo_business(pg_engine)
     code = issue_link_code(pg_engine, 1, datetime.now(timezone.utc))
     assert _send(pg_engine, f"/start {code.lower()}") == [(CHAT, LINKED_OK_TEXT)]
+
+
+@requires_postgres
+def test_end_to_end_nothing_raw_reaches_embeddings_reranker_or_llm(pg_engine, monkeypatch):
+    import src.ask.service as ask_service
+    from src.ask.service import make_ask
+    from src.business.repo import get_business
+    from src.common.models import RankedResult, SearchResult
+    from src.config import Settings
+    from tests.fakes import FakeChatModel, FakeEmbeddings
+
+    _link(pg_engine)
+    business = get_business(pg_engine, 1).name
+    seen: list[str] = []
+
+    class _Embeddings(FakeEmbeddings):
+        def embed_query(self, text):
+            seen.append(text)
+            return super().embed_query(text)
+
+    class _Reranker:
+        def rerank(self, query, candidates, *, top_n=5):
+            seen.append(query)
+            return [RankedResult(id=c.id, content=c.content, metadata=c.metadata,
+                                 relevance_score=1.0, citation=c.id) for c in candidates]
+
+    def fake_search(engine, embeddings, query, *, top_k, top_n, filters=None, as_of=None):
+        embeddings.embed_query(query)  # what the real hybrid_search does first
+        return [SearchResult(id="s1", content="Made-up rule text.", metadata={"citation": "Sec 1"},
+                             score=0.9, rank=1)]
+
+    llm = FakeChatModel(responder=lambda messages: (
+        seen.append("\n".join(str(m.content) for m in messages)) or "ITC is allowed.\n\nConfirm with your CA."
+    ))
+    monkeypatch.setattr(ask_service, "hybrid_search", fake_search)
+    ask = make_ask(pg_engine, _Embeddings(), _Reranker(), llm, Settings())
+
+    q = f"{business} PAN ABCDE1234F phone 9876543210 udyam-tn-01-1234567: is ITC allowed?"
+    sent = _send(pg_engine, q, ask=ask)
+    assert len(seen) >= 3  # embeddings, reranker and llm all ran
+    for text in seen:
+        for raw in (business, "ABCDE1234F", "9876543210", "1234567"):
+            assert raw not in text
+    assert any("ITC is allowed." in t for _, t in sent)

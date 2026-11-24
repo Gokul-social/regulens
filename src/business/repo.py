@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import secrets
 import string
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import IntegrityError
@@ -116,3 +116,33 @@ def list_linked_users(engine: Engine) -> list[UserRecord]:
             )
         ).all()
     return [_user(r) for r in rows]
+
+
+def list_user_names(engine: Engine, business_id: int) -> list[str]:
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text("SELECT name FROM users WHERE business_id = :b ORDER BY id"), {"b": business_id}
+        ).all()
+    return [r.name for r in rows]
+
+
+def count_asks_today(engine: Engine, user_id: int, ist_date: date) -> int:
+    with engine.connect() as conn:
+        return conn.execute(
+            text("SELECT count(*) FROM ask_log WHERE user_id = :u AND ist_date = :d"),
+            {"u": user_id, "d": ist_date},
+        ).scalar_one()
+
+
+def record_ask(
+    engine: Engine, business_id: int, user_id: int, ist_date: date, redaction_count: int
+) -> None:
+    """Counts only: the question text is never stored."""
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                "INSERT INTO ask_log (business_id, user_id, ist_date, redaction_count) "
+                "VALUES (:b, :u, :d, :r)"
+            ),
+            {"b": business_id, "u": user_id, "d": ist_date, "r": redaction_count},
+        )

@@ -22,11 +22,15 @@ class Settings(BaseSettings):
     reranker_model: str = "BAAI/bge-reranker-base"
     embedding_dim: int = 768
 
+    india_code_base_url: str = "https://indiacode.gov.in/server/api"
+
     vector_top_k: int = 20
     keyword_top_k: int = 20
     rrf_k: int = 60
     fusion_top_n: int = 15
     final_top_n: int = 5
+
+    ask_daily_limit: int = 20
 
 
 def get_settings() -> Settings:

@@ -32,7 +32,7 @@ requires_postgres = pytest.mark.skipif(
 def _truncate_all(engine: Engine) -> None:
     with engine.begin() as conn:
         conn.execute(text("TRUNCATE TABLE documents;"))
-        conn.execute(text("TRUNCATE TABLE alerts_sent, users, businesses RESTART IDENTITY CASCADE;"))
+        conn.execute(text("TRUNCATE TABLE alerts_sent, ask_log, users, businesses RESTART IDENTITY CASCADE;"))
 
 
 @pytest.fixture()

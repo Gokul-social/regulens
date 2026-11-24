@@ -2,6 +2,7 @@
 .venv311/
 .venv-eval/
 data/
+law-data/
 docs/
 tests/
 evals/eval_dataset.jsonl
