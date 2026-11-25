@@ -9,7 +9,9 @@ de-duplicated in order, and cut to the first 5 unique documents:
 - hybrid_rerank: the same fused candidates, ALL re-scored by the reranker,
   then the first 5 unique doc_ids (so it is compared like with like).
 
-Run: python -m evals.india_benchmark [--modes all] [--as-of YYYY-MM-DD]
+Run: python -m evals.india_benchmark [--modes all] [--as-of YYYY-MM-DD] [--golden PATH]
+--golden defaults to the 12-question india_golden.jsonl; the realistic
+owner-style set is evals/india_golden_realistic.jsonl.
 Costs one embedding call per question for each mode that embeds.
 """
 
@@ -105,16 +107,29 @@ def format_table(results: dict[str, dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def format_results(golden_name: str, results: dict[str, dict]) -> str:
+    return f"# India retrieval benchmark: {golden_name}\n\n" + format_table(results)
+
+
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Indian retrieval benchmark")
     p.add_argument("--modes", default="all", help="comma list of vector,keyword,hybrid,hybrid_rerank or 'all'")
     p.add_argument("--as-of", type=date.fromisoformat, default=None)
-    args = p.parse_args(argv)
+    p.add_argument("--golden", type=Path, default=GOLDEN_PATH, help="golden question file (JSONL)")
+    return p
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
     try:
         modes = parse_modes(args.modes)
     except ValueError as e:
         print(str(e), file=sys.stderr)
         return 1
+    if not args.golden.is_file():
+        print(f"golden file not found: {args.golden}", file=sys.stderr)
+        return 1
+    rows = load_golden(args.golden)
     as_of = args.as_of or today_ist()
 
     from src.api.main import _build_real_dependencies
@@ -131,14 +146,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("Reranker unavailable; cannot run hybrid_rerank.", file=sys.stderr)
         return 1
 
-    rows = load_golden()
     results = {
         m: run(deps.engine, deps.embeddings, deps.reranker, rows, mode=m, as_of=as_of)  # type: ignore[arg-type]
         for m in modes
     }
-    table = format_table(results)
-    print(table)
-    RESULTS_PATH.write_text(table)
+    report = format_results(args.golden.name, results)
+    print(report)
+    RESULTS_PATH.write_text(report)
     return 0
 
 
