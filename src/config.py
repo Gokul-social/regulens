@@ -19,6 +19,11 @@ class Settings(BaseSettings):
 
     embedding_model: str = "models/gemini-embedding-001"
     chat_model: str = "gemini-3.8-flash"
+    # Comma-separated, tried in order after chat_model when it is overloaded.
+    # Empty entries and repeats of chat_model are ignored.
+    chat_fallback_models: str = "gemini-3.8-flash"
+    llm_retry_attempts: int = 2  # per model, including the first attempt
+    llm_retry_wait_s: float = 2.0  # base backoff; exponential with jitter, capped at 10 s
     reranker_model: str = "BAAI/bge-reranker-base"
     embedding_dim: int = 768
 

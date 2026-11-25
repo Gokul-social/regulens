@@ -134,4 +134,5 @@ Optional filter: `filter_doc_type` (matches the chunk's `doc_type`).
 ## Limits worth knowing
 
 - **Gemini free tier:** 100 embeddings per minute and 1,000 per day. Loading a large corpus on the free tier can take several days. The indexer waits when it hits the per-minute limit, stops at the daily limit, and skips already-saved chunks when re-run.
+- **Answer models:** if the chat model is overloaded (503/429), each answer is retried and then handed to the next model in `CHAT_FALLBACK_MODELS`. The free tier allows `gemini-4-hydrogen` (5 requests per minute); Neon, Carbon and Argon need billing enabled.
 - **Memory:** the API container uses about 550–850 MB at idle, so a 1 GB server is tight. See the deployment guide.

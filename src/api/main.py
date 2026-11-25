@@ -24,6 +24,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from sqlalchemy import Engine, create_engine, text
 
 from src.api.admin import require_admin, router as admin_router
+from src.ask.llm import FallbackChat, build_chat_model
 from src.ask.scrub import scrub
 from src.ask.service import AskUnavailable, answer_question
 from src.api.telegram_route import router as telegram_router
@@ -42,7 +43,7 @@ log = logging.getLogger("api.main")
 class AppDependencies:
     engine: Engine
     embeddings: Embeddings | None
-    llm: BaseChatModel | None
+    llm: BaseChatModel | FallbackChat | None
     reranker: Reranker | None
     settings: Settings
     obligations: list[Obligation] = field(default_factory=list)
@@ -64,8 +65,6 @@ def _build_real_dependencies() -> AppDependencies:
     (calling a method on None raises AttributeError, which they already
     catch), so no other code changes are needed.
     """
-    from langchain_google_genai import ChatGoogleGenerativeAI
-
     settings = get_settings()
     engine = create_engine(settings.database_url)  # lazy — never raises here
 
@@ -80,9 +79,9 @@ def _build_real_dependencies() -> AppDependencies:
         )
         embeddings = None
 
-    llm: BaseChatModel | None
+    llm: FallbackChat | None
     try:
-        llm = ChatGoogleGenerativeAI(model=settings.chat_model, google_api_key=settings.google_api_key)
+        llm = build_chat_model(settings)
     except Exception:
         log.warning(
             "Could not construct ChatGoogleGenerativeAI (missing/invalid "
