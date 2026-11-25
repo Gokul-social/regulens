@@ -30,9 +30,9 @@ from src.config import Settings
 
 log = logging.getLogger("ask.llm")
 
-_TRANSIENT_CODES = frozenset({429, 500, 503, 504})
-_TRANSIENT_STATUSES = frozenset({"UNAVAILABLE", "RESOURCE_EXHAUSTED", "INTERNAL", "DEADLINE_EXCEEDED"})
-_TRANSIENT_MESSAGE = re.compile(r"\b(?:429|500|503|504|UNAVAILABLE|RESOURCE_EXHAUSTED|INTERNAL|DEADLINE_EXCEEDED)\b")
+_TRANSIENT_CODES = frozenset({429, 500, 502, 503, 504})
+_TRANSIENT_STATUSES = frozenset({"UNAVAILABLE", "RESOURCE_EXHAUSTED", "INTERNAL", "BAD_GATEWAY", "DEADLINE_EXCEEDED"})
+_TRANSIENT_MESSAGE = re.compile(r"\b(?:429|500|502|503|504|UNAVAILABLE|RESOURCE_EXHAUSTED|INTERNAL|BAD_GATEWAY|DEADLINE_EXCEEDED)\b")
 _MAX_WAIT_S = 10.0
 
 
@@ -106,7 +106,8 @@ class FallbackChat:
                 if position:
                     log.info("answered by fallback model %s", name)
                 return response
-            log.warning("answer model %s unavailable (%s); trying next", name, type(last_error).__name__)
+            outcome = "trying next" if position < len(self.models) - 1 else "no more fallbacks"
+            log.warning("answer model %s unavailable (%s); %s", name, type(last_error).__name__, outcome)
         assert last_error is not None
         raise last_error
 
@@ -125,10 +126,19 @@ def build_chat_model(settings: Settings) -> FallbackChat:
 
     `max_retries=1` disables the library's own retries (in langchain-google-genai
     4.x, 0 means "use Google's default", not "none"), so they don't multiply
-    with ours.
+    with ours. `timeout` bounds each request so a stalled call can't block the
+    worker forever.
     """
     models = [
-        (name, ChatGoogleGenerativeAI(model=name, google_api_key=settings.google_api_key, max_retries=1))
+        (
+            name,
+            ChatGoogleGenerativeAI(
+                model=name,
+                google_api_key=settings.google_api_key,
+                max_retries=1,
+                timeout=settings.llm_timeout_s,
+            ),
+        )
         for name in _model_names(settings)
     ]
     return FallbackChat(models, attempts=settings.llm_retry_attempts, wait_s=settings.llm_retry_wait_s)

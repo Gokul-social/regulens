@@ -14,6 +14,7 @@ import pytest
 from google.genai import errors as genai_errors
 from langchain_core.messages import AIMessage
 from langchain_google_genai.chat_models import GoogleAPIError, GoogleInvalidRequestError
+from pydantic import ValidationError
 
 import src.ask.llm as llm_module
 import src.ask.service as service
@@ -33,8 +34,10 @@ def _server_error(code: int = 503, status: str = "UNAVAILABLE") -> genai_errors.
     )
 
 
-def _client_error(code: int = 400, status: str = "INVALID_ARGUMENT") -> genai_errors.ClientError:
-    return genai_errors.ClientError(code, {"error": {"code": code, "message": "bad request", "status": status}})
+def _client_error(
+    code: int = 400, status: str = "INVALID_ARGUMENT", message: str = "bad request"
+) -> genai_errors.ClientError:
+    return genai_errors.ClientError(code, {"error": {"code": code, "message": message, "status": status}})
 
 
 def _langchain_503() -> GoogleAPIError:
@@ -47,8 +50,8 @@ def _langchain_503() -> GoogleAPIError:
         return exc
 
 
-def _langchain_400() -> GoogleInvalidRequestError:
-    cause = _client_error()
+def _langchain_400(message: str = "bad request") -> GoogleInvalidRequestError:
+    cause = _client_error(message=message)
     try:
         raise GoogleInvalidRequestError(f"Error calling model 'm' ({cause.status}): {cause}") from cause
     except GoogleInvalidRequestError as exc:
@@ -167,6 +170,16 @@ def test_all_fail_raises_last_transient():
     assert len(fallback.calls) == 2
 
 
+def test_last_model_warning_says_no_more_fallbacks(caplog):
+    primary, fallback = _ScriptedModel(_langchain_503()), _ScriptedModel(TimeoutError())
+    with caplog.at_level(logging.WARNING, logger="ask.llm"), pytest.raises(TimeoutError):
+        _chat([("primary-model", primary), ("fallback-model", fallback)]).invoke([("human", "Q")])
+    assert [r.getMessage() for r in caplog.records] == [
+        "answer model primary-model unavailable (GoogleAPIError); trying next",
+        "answer model fallback-model unavailable (TimeoutError); no more fallbacks",
+    ]
+
+
 def test_is_transient_unwraps_cause_chain():
     wrapped = _langchain_503()
     assert isinstance(wrapped.__cause__, genai_errors.ServerError)
@@ -185,12 +198,13 @@ def test_is_transient_unwraps_cause_chain():
         _server_error(503, "UNAVAILABLE"),
         _server_error(500, "INTERNAL"),
         _server_error(504, "DEADLINE_EXCEEDED"),
+        _server_error(502, "BAD_GATEWAY"),
         _client_error(429, "RESOURCE_EXHAUSTED"),
         httpx.ReadTimeout("timed out"),
         httpx.ConnectError("connection refused"),
         TimeoutError(),
     ],
-    ids=["503", "500", "504", "429", "httpx-timeout", "httpx-connect", "timeout"],
+    ids=["503", "500", "504", "502", "429", "httpx-timeout", "httpx-connect", "timeout"],
 )
 def test_is_transient_true(exc):
     assert is_transient(exc)
@@ -202,10 +216,11 @@ def test_is_transient_true(exc):
         _client_error(400, "INVALID_ARGUMENT"),
         _client_error(403, "PERMISSION_DENIED"),
         _langchain_400(),
+        _langchain_400("Request of 500 tokens exceeds the limit"),
         ValueError("503 in a value error is not a Google error"),
         RuntimeError("boom"),
     ],
-    ids=["400", "403", "langchain-400", "value-error", "runtime-error"],
+    ids=["400", "403", "langchain-400", "langchain-400-mentions-500", "value-error", "runtime-error"],
 )
 def test_is_transient_false(exc):
     assert not is_transient(exc)
@@ -245,15 +260,40 @@ def test_build_chat_model_dedupes_and_orders(monkeypatch):
     # max_retries=1 is the library's "no retries" (0 means "use Google's default")
     assert all(kw["max_retries"] == 1 for kw in built)
     assert all(kw["google_api_key"] == "test-key" for kw in built)
+    assert all(kw["timeout"] == 60.0 for kw in built)
     assert chat.attempts == 3
     assert chat.wait_s == 0.5
 
 
+def test_build_chat_model_passes_timeout(monkeypatch):
+    built: list[dict] = []
+    monkeypatch.setattr(llm_module, "ChatGoogleGenerativeAI", lambda **kw: built.append(kw))
+    build_chat_model(Settings(_env_file=None, google_api_key="k", llm_timeout_s=12.5))
+    assert built and all(kw["timeout"] == 12.5 for kw in built)
+
+
+def test_build_chat_model_defaults_give_real_fallback(monkeypatch):
+    monkeypatch.setattr(llm_module, "ChatGoogleGenerativeAI", lambda **kw: object())
+    chat = build_chat_model(Settings(_env_file=None, google_api_key="k"))
+    assert len(chat.models) == 2
+
+
 def test_settings_defaults():
     settings = Settings(_env_file=None)
-    assert settings.chat_fallback_models == "gemini-3.8-flash"
+    assert settings.chat_fallback_models == "gemini-3.8-flash,gemini-4-hydrogen"
     assert settings.llm_retry_attempts == 2
     assert settings.llm_retry_wait_s == 2.0
+    assert settings.llm_timeout_s == 60.0
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [{"llm_retry_attempts": 0}, {"llm_retry_wait_s": -1.0}, {"llm_timeout_s": 0}, {"llm_timeout_s": -5.0}],
+    ids=["attempts-0", "wait-negative", "timeout-0", "timeout-negative"],
+)
+def test_settings_reject_invalid_retry_values(overrides):
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, **overrides)
 
 
 class _Reranker:
