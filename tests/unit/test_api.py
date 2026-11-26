@@ -179,7 +179,7 @@ def test_build_real_dependencies_survives_a_missing_api_key(monkeypatch):
     def raising_reranker(*args, **kwargs):
         raise RuntimeError("model download failed")
 
-    monkeypatch.setattr(main_module, "CrossEncoderReranker", raising_reranker)
+    monkeypatch.setattr(main_module, "build_reranker", raising_reranker)
 
     deps = main_module._build_real_dependencies()  # must not raise
 
