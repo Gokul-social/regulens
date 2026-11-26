@@ -1,4 +1,4 @@
-"""Schema for owner-facing tables: businesses, users and the alert ledger.
+"""Schema for owner-facing tables: businesses, users, invoices and the alert ledger.
 
 Raw SQL, same pattern as `indexer.ensure_schema`. Every owner-data table
 carries a `business_id` (tenancy). Run `python -m src.db.app_schema` to set up
@@ -55,6 +55,22 @@ def ensure_app_schema(engine: Engine) -> None:
         );
         """,
         "CREATE INDEX IF NOT EXISTS ask_log_user_date_idx ON ask_log (user_id, ist_date);",
+        """
+        CREATE TABLE IF NOT EXISTS invoices (
+            id SERIAL PRIMARY KEY,
+            business_id INT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+            invoice_no TEXT NOT NULL,
+            client TEXT NOT NULL,
+            invoice_date DATE NOT NULL,
+            acceptance_date DATE NOT NULL,
+            agreed_days INT CHECK (agreed_days BETWEEN 0 AND 365),
+            amount NUMERIC(14, 2) NOT NULL CHECK (amount > 0),
+            paid_on DATE,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+            UNIQUE (business_id, invoice_no)
+        );
+        """,
+        "CREATE INDEX IF NOT EXISTS invoices_business_id_idx ON invoices (business_id);",
     ]
     with engine.begin() as conn:
         for stmt in ddl:

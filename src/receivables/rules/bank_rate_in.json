@@ -1,0 +1,16 @@
+[
+  {
+    "effective_from": null,
+    "rate_pct": "5.50",
+    "confidence": "secondary_only",
+    "source_url": "https://rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13727",
+    "note": "Bank Rate before the 7 Oct 2026 MPC hike. Earlier changes are not loaded, so periods before 7 Oct 2026 are estimates."
+  },
+  {
+    "effective_from": "2026-10-07",
+    "rate_pct": "5.75",
+    "confidence": "secondary_only",
+    "source_url": "https://rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13727",
+    "note": "Repo 5.50%, MSF and Bank Rate 5.75% from the 7 Oct 2026 MPC (RBI LAF circular, read via secondary sources). Recheck after each MPC."
+  }
+]
