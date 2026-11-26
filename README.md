@@ -45,6 +45,8 @@ Open `/ui` (for example `http://localhost:8080/ui`) and sign in with `ADMIN_TOKE
 - add people and issue Telegram link codes (they send `/start CODE` to the bot);
 - see upcoming due dates;
 - track client bills and MSMED late-payment interest (Receivables tab);
+- check an invoice's GST rate (GST check tab);
+- build the monthly compliance pack from a wage sheet (Compliance pack tab);
 - try a law question against `/query`.
 
 The page is plain HTML and JS with no build step, served from `src/web/`. It holds no data of its own: every call goes to the token-protected `/admin` and `/query` APIs. The token is kept in the browser tab only (sessionStorage).
@@ -68,6 +70,41 @@ Delayed client payments are the biggest money leak for a small contractor, so P3
 - **No LLM:** both commands are fixed calculations, and owner money data never goes to the LLM.
 
 `scripts/seed_demo_business.py` adds demo invoices dated relative to today, so overdue, due, paid-late and capped-term bills always show. All clients are fictional. A sample import file is in `data/india/sample/invoices_sample.csv`.
+
+## P4: GST invoice checker
+
+`src/gstcheck/` checks that an invoice carries the right GST rate.
+- **Rates as data:** dated rows per type of work (`rules/gst_service_rates_in.json`):
+  - job work (SAC 9988) went from 12% to 18% on 22 Sep 2025;
+  - manpower supply (9985) is 18%;
+  - works contracts (9954) are 18%;
+  - government works contracts are marked `conflicting`, because sources disagree on when that rate changed.
+- **Rate changes:** when a rate changes between the work, the invoice and the payment, CGST s.14 decides. Its six cases reduce to one rule: the rate in force on at least two of the three dates applies. An unpaid invoice assumes payment after today.
+- **What it flags:**
+  - GST short-charged or over-charged, with the rupee difference;
+  - a SAC outside the expected heading;
+  - a GST amount that doesn't match the rate;
+  - for a GST-inclusive PO priced before a rate rise, the margin lost.
+- **Where it runs:** stateless API (`POST /admin/gst-check`), the GST check tab, and bot `/gstrate`.
+
+## P5: Monthly compliance pack
+
+`src/payroll/` turns a wage sheet (CSV) into what principal employers ask for before releasing a bill.
+- **Wage sheet:** gross pay, with overtime at 2× (daily wage ÷ 8 per hour) and the Code on Wages 50% rule for PF wages.
+- **EPF and ESI:**
+  - EPF is 12% + 12%, with the employer share split into 8.33% EPS and the rest to EPF. The ceiling is ₹15,000, or ₹25,000 from 17 Sep 2026.
+  - ESI is 0.75% + 3.25% on gross wages up to ₹21,000.
+- **EPFO ECR text file:** 11 `#~#`-separated fields, in whole rupees.
+- **Wage register CSV,** with cells escaped so Excel can't run formulas from them.
+- **Checks:**
+  - the TN minimum wage (general engineering and fabrication, ₹402.08 a day from 1 Apr 2026);
+  - missing UAN or ESIC numbers;
+  - the PF cost jump after the ceiling rise;
+  - names against the muster roll (optional CSV).
+- **Due dates:** wages by the 7th, PF and ESI by the 15th.
+- **Refused month:** September 2026 is a split month where sources disagree, so the pack refuses to compute it.
+- **Privacy:** worker data is processed in memory and returned. Nothing is stored or logged.
+- **Sources:** parameters live in `rules/labour_params_in.json`, each with its source and confidence (secondary until checked against the Gazette or EPFO). EPFO admin and EDLI charges are not included; the portal adds them. Sample files: `data/india/sample/wages_sample.csv` and `muster_sample.csv`.
 
 ## P2: Ask (Indian law corpus)
 
@@ -116,6 +153,8 @@ Both the API and Postgres run as Docker containers. `docker-compose.prod.yml` ru
 | `src/retrieval/` | Hybrid search, RRF, and the optional cross-encoder reranker |
 | `src/business/`, `src/compliance/`, `src/bot/` | Business data, due-date calendar and alerts, Telegram bot |
 | `src/receivables/` | Invoices, MSMED due dates and interest, CSV import, reminder drafts |
+| `src/gstcheck/` | GST rate per invoice (CGST s.14 on rate changes), SAC and arithmetic checks |
+| `src/payroll/` | Monthly compliance pack: wage sheet, EPF/ESI, ECR file, wage register, muster check |
 | `src/web/` | The web admin page (`/ui`) |
 | `src/api/` | FastAPI app, request/response schemas, and the answer prompt |
 | `src/common/` | Shared data types, helpers, and the embeddings client |

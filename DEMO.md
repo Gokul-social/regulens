@@ -54,9 +54,18 @@ Open http://localhost:8080/ui and sign in with `ADMIN_TOKEN`.
 4. **Ask tab (1 min).** Ask: *My client is holding my bill for 4 months. Can I charge interest?* The answer cites MSMED s.16 and s.15 and ends with "Confirm with your CA."
    - "Hybrid retrieval: pgvector plus Postgres full-text search, merged with Reciprocal Rank Fusion."
    - "The question is scrubbed of GSTIN, PAN, phone numbers and names before it reaches Gemini."
-5. **Telegram (1 min, if set up).** In the People tab, click **Get link code** for Demo Owner. Then in Telegram send `/start CODE`, then `/due`, `/overdue`, `/interest alpha`. "The owner never opens a web page. The money commands are fixed calculations, so no owner data ever goes to the LLM."
+5. **GST check tab (1 min).** Choose *Job work for a GST-registered client*. Enter: work done 10 Sep 2025, invoice 25 Sep 2025, payment blank, PO date 1 Jun 2025, ₹2,50,000 taxable, rate charged 12%.
+   - The result says **Under-charged, short by ₹15,000**: "job work went from 12% to 18% on 22 Sep 2025."
+   - "When the rate changes mid-job, CGST s.14 decides. Its six cases reduce to one rule: the rate in force on two of the three dates (work done, invoice, payment) applies. I turned the statute into a tested function."
+   - Point to the PO warning: "a GST-inclusive price fixed at 12% loses about 5% of the bill as margin."
+6. **Compliance pack tab (1 min).** Pick October 2026, upload `data/india/sample/wages_sample.csv` and `muster_sample.csv`, then **Build pack**.
+   - "Principal employers hold my father's bills until he shows PF and ESI challans, the ECR and a wage register. This builds all of it from one sheet."
+   - Point at the checks: a worker below the TN minimum wage, a missing UAN, the PF cost jump from the new ₹25,000 ceiling, and the muster-roll name mismatch.
+   - Click **Download ECR**: "this is the EPFO upload format."
+   - "Worker data is processed in memory and never stored. That's the privacy-law-friendly default."
+7. **Telegram (1 min, if set up).** In the People tab, click **Get link code** for Demo Owner. Then in Telegram send `/start CODE`, then `/due`, `/overdue`, `/interest alpha`, `/gstrate`. "The owner never opens a web page. The money commands are fixed calculations, so no owner data ever goes to the LLM."
 
-**Closing line.** "It's built in phases with a test-first workflow (507 tests), CI on every PR and a measured benchmark. The next phases are an invoice checker for SAC codes and GST rates, and a monthly compliance-pack builder."
+**Closing line.** "It's built in phases with a test-first workflow (556 tests), CI on every PR and a measured benchmark. Next: verify every rate against the Gazette and EPFO originals, then add RBI/SEBI rules and onboarding for other businesses."
 
 ## 4. Talking points (for "tell me about a decision you made")
 
@@ -87,7 +96,7 @@ Open http://localhost:8080/ui and sign in with `ADMIN_TOKEN`.
 
 - **"Why Postgres for vectors instead of a vector DB?"** One database for vectors, full-text search and business data. Hybrid search is a single SQL round trip, and the HNSW index is plenty at this corpus size (about 1,300 chunks when every loaded law is indexed). It's also simpler to run on one small EC2 box.
 - **"How do you know answers are right?"** Retrieval is benchmarked (hit@5, MRR). Answers must cite retrieved sections. Unverified sources are flagged in the answer, and every answer tells the owner to confirm with a CA. Money figures come from tested code, not the model.
-- **"What would you do with more time?"** Verify every law and the Bank Rate against the Gazette and RBI originals and mark them `verified_primary`. Add the invoice checker (P4) and compliance-pack builder (P5). Move from Telegram to WhatsApp. Deploy on EC2 behind Nginx/TLS (the guide is in `docs/aws-ec2-deploy.md`).
+- **"What would you do with more time?"** Verify every law and the Bank Rate against the Gazette and RBI originals and mark them `verified_primary`. Add RBI/SEBI rules (P6; RBI blocks automated downloads, so documents would be added by hand). Track ESI contribution periods and the split EPF month. Move from Telegram to WhatsApp. Deploy on EC2 behind Nginx/TLS (the guide is in `docs/aws-ec2-deploy.md`).
 - **"How does it scale to other businesses?"** Rules are data rows with conditions (turnover, headcount, state, GST scheme). A new business only needs a profile, not new code.
 
 ## 6. If something breaks live

@@ -617,7 +617,7 @@
         el("td", null, r.label, r.confidence === "conflicting" ? el("span", { class: "badge conflicting", text: "Conflicting" }) : null),
         el("td", { "data-label": "SAC", text: r.sac }),
         el("td", { class: "num", "data-label": "Rate today", text: r.current_rate === null ? "—" : Number(r.current_rate) + "%" }),
-        el("td", { class: "note", "data-label": "History", text: history }),
+        el("td", { class: "muted", "data-label": "History", text: history }),
       ));
     }
   }
@@ -673,6 +673,77 @@
     const conf = r.confidence === "verified_primary" ? "Verified source" : r.confidence === "conflicting" ? "Sources disagree" : "Secondary source, verify";
     $("#gst-source").textContent = conf + ". " + r.note + " Confirm with your CA.";
     $("#gst-result").hidden = false;
+  }
+
+  // ---------- compliance pack (P5) ----------
+  const pack = { data: null };
+
+  function download(filename, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const link = el("a", { href: url, download: filename });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function buildPack(event) {
+    event.preventDefault();
+    const month = $("#pack-form").elements.month.value;
+    const wages = $("#pack-wages").files[0];
+    const muster = $("#pack-muster").files[0];
+    const local = [];
+    if (!month) local.push("Choose the wage month.");
+    if (!wages) local.push("Choose the wage sheet CSV.");
+    for (const f of [wages, muster]) if (f && f.size > 1000000) local.push(f.name + " is larger than 1 MB.");
+    showErrors("#pack-errors", local);
+    if (local.length) return;
+    await withBusy($("#pack-btn"), async () => {
+      try {
+        const body = { month, wages_csv: await wages.text(), muster_csv: muster ? await muster.text() : null };
+        pack.data = await api("POST", "/admin/businesses/" + encodeURIComponent(state.currentId) + "/compliance-pack", body);
+        renderPack();
+      } catch (err) {
+        $("#pack-result").hidden = true;
+        if (err instanceof ApiError && err.status === 422 && err.detail && Array.isArray(err.detail.errors)) {
+          showErrors("#pack-errors", ["Fix these rows and try again:",
+            ...err.detail.errors.map((e) => (e.line ? "Line " + e.line + ": " : "") + e.message)]);
+        } else if (err instanceof ApiError && err.status === 422) {
+          showErrors("#pack-errors", typeof err.detail === "string" ? [err.detail] : describeValidation(err.detail));
+        } else reportError(err);
+      }
+    });
+  }
+
+  function renderPack() {
+    const d = pack.data;
+    const t = d.totals;
+    $("#pack-gross").textContent = inr(t.gross);
+    $("#pack-pf").textContent = inr(t.epf_employee + t.eps_employer + t.epf_employer_diff);
+    $("#pack-esi").textContent = inr(Number(t.esi_employee) + Number(t.esi_employer));
+    $("#pack-dues").textContent =
+      d.month_label + ": pay wages by " + formatDate(d.wages_due) + "; deposit PF and ESI by " + formatDate(d.pf_esi_due) +
+      ". PF ceiling " + inr(d.epf_ceiling) + (d.min_wage_daily ? "; TN minimum wage ₹" + d.min_wage_daily + "/day" : "") +
+      ". PF shown excludes EPFO admin and EDLI charges, which the portal adds. Secondary sources; confirm with your CA.";
+    $("#pack-warnings").replaceChildren(...d.warnings.map((w) => el("li", { text: w })));
+    $("#pack-muster-issues").replaceChildren(...d.muster_issues.map((w) => el("li", { text: "Muster roll: " + w })));
+    $("#pack-clean").hidden = d.warnings.length + d.muster_issues.length > 0;
+    $("#pack-title").textContent = "Wage sheet · " + d.month_label + " · " + t.workers + " worker" + (t.workers === 1 ? "" : "s");
+    const rows = $("#pack-rows");
+    rows.replaceChildren();
+    for (const r of d.rows) {
+      rows.append(el("tr", { class: r.below_min_wage ? "soon" : null },
+        el("td", { class: "lead" }, r.name, el("span", { class: "note", text: r.uan ? "UAN " + r.uan : "No UAN" })),
+        el("td", { class: "num", "data-label": "Paid days", text: String(r.paid_days) }),
+        el("td", { class: "num", "data-label": "Gross", text: inr(r.gross) }),
+        el("td", { class: "num", "data-label": "PF (worker)", text: inr(r.epf_employee) }),
+        el("td", { class: "num", "data-label": "ESI (worker)", text: Number(r.esi_employee) > 0 ? inr(r.esi_employee) : "—" }),
+        el("td", { class: "num", "data-label": "Net pay", text: inr(r.net_pay) }),
+        el("td", { class: "num", "data-label": "Your cost", text: inr(r.employer_cost) }),
+      ));
+    }
+    $("#pack-notes").textContent = "EPF: " + d.notes.epf + " ESI: " + d.notes.esi;
+    $("#pack-result").hidden = false;
   }
 
   // ---------- ask ----------
@@ -758,6 +829,9 @@
     $("#reminder-copy").addEventListener("click", copyReminder);
     $("#gst-form").addEventListener("submit", checkGst);
     $("#gst-service").addEventListener("change", syncGstGuide);
+    $("#pack-form").addEventListener("submit", buildPack);
+    $("#pack-ecr").addEventListener("click", () => pack.data && download("ECR_" + pack.data.month_label.replace(" ", "_") + ".txt", pack.data.ecr_text, "text/plain"));
+    $("#pack-register").addEventListener("click", () => pack.data && download("wage_register_" + pack.data.month_label.replace(" ", "_") + ".csv", pack.data.register_csv, "text/csv"));
 
     if (memoryToken) signIn(memoryToken);
     else showSignedIn(false);

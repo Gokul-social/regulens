@@ -1,0 +1,37 @@
+{
+  "epf": {
+    "employee_pct": "12",
+    "employer_pct": "12",
+    "eps_pct": "8.33",
+    "ceiling": [
+      {"from": null, "to": "2026-09-16", "amount": "15000"},
+      {"from": "2026-09-17", "to": null, "amount": "25000"}
+    ],
+    "split_months": ["2026-09"],
+    "confidence": "secondary_only",
+    "source_url": "https://www.bdo.in/en-gb/insights/alerts-updates/alert-new-epf-ceiling-hiked",
+    "note": "12% + 12%. Ceiling ₹15,000 → ₹25,000 from 17 Sep 2026 (S.O. 5109(E), reported by BDO, CA Club India and Keka; Gazette not opened). Employer share split into 8.33% EPS and the rest to EPF (standard split, verify). September 2026 is computed in two parts and sources disagree, so it is not computed here."
+  },
+  "esi": {
+    "employee_pct": "0.75",
+    "employer_pct": "3.25",
+    "ceiling": "21000",
+    "confidence": "secondary_only",
+    "source_url": "https://www.greythr.com/resources/wiki/acts/employees-state-insurance-act1948/",
+    "note": "Unchanged since July 2019. Applies on gross wages up to ₹21,000 a month (₹25,000 for persons with disabilities). Usual trigger: 10 or more employees. Once covered, a worker stays covered for the whole contribution period even if wages rise; this pack does not track that."
+  },
+  "min_wage_tn": {
+    "category": "General Engineering & Fabrication Industry (daily, basic + VDA)",
+    "rows": [
+      {"from": null, "to": "2026-03-31", "daily": "400.46"},
+      {"from": "2026-04-01", "to": null, "daily": "402.08"}
+    ],
+    "confidence": "secondary_only",
+    "source_url": "https://wageindicator.org/work/minimum-wage/updates/2026/minimum-wage-increased-in-tamil-nadu-india-from-01-april-2026-april-02-2026",
+    "note": "TN notification Z3/3459/2026, effective 1 Apr 2026: ₹104 basic + ₹298.08 VDA. No skill grades were obtained, so skilled welders' minimums are likely higher. Check labour.tn.gov.in."
+  },
+  "overtime_multiplier": "2",
+  "hours_per_day": "8",
+  "wages_due_days_after_month": 7,
+  "pf_esi_due_day": 15
+}
