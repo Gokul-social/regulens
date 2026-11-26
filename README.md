@@ -15,7 +15,7 @@ If the retrieved text doesn't answer a question, the service says the regulatory
 1. Embed the question.
 2. Search two ways: vector similarity (pgvector, cosine distance, HNSW index) and keyword full-text search (`websearch_to_tsquery` + `ts_rank_cd`), top 20 each.
 3. Merge the two lists with Reciprocal Rank Fusion (`1 / (60 + rank)`), keeping the top 15.
-4. Keep the top 5 in fused order. (A local cross-encoder, `BAAI/bge-reranker-base`, can re-score them with `RERANK_ENABLED=true`. It is off by default: on the 52-question realistic benchmark, plain hybrid scored hit@5 1.000 / MRR 0.937, against 0.942 / 0.746 with the reranker.)
+4. Keep the top 5 in fused order. (A local cross-encoder, `BAAI/bge-reranker-base`, can re-score them with `RERANK_ENABLED=true`. It is off by default: on the 52-question realistic benchmark, plain hybrid scored hit@5 1.000 / MRR 0.937, against 0.942 / 0.746 with the reranker; see [`docs/benchmark-results.md`](docs/benchmark-results.md).)
 5. Ask Gemini (`gemini-3.8-flash`) to answer from only those 5 passages, citing sections.
 
 ## P1: compliance calendar and Telegram bot

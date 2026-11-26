@@ -63,7 +63,8 @@ Open http://localhost:8080/ui and sign in with `ADMIN_TOKEN`.
 - **Measured, then decided: dropping the reranker.**
   - I wrote a 52-question benchmark in the words an owner actually uses.
   - Plain hybrid search scored hit@5 1.000 / MRR 0.937. Adding the cross-encoder reranker *lowered* it to 0.942 / 0.746: it's English-only and reads only 512 tokens of chunks that are about 3,000 characters long.
-  - So I made it optional and off by default. That also made startup faster.
+  - So I made it optional and off by default. That also made startup faster. The recorded run is in `docs/benchmark-results.md`.
+  - Be honest about the limits: keyword search added almost nothing on owner-style wording (hybrid equals vector here), and the set is small and written by me, so it's a regression check, not an accuracy claim.
 - **Compute, don't generate.** Due dates, MSMED interest and totals are deterministic, tested code. The LLM only explains law, from retrieved text, with citations. If the retrieved text doesn't answer the question, it says so instead of guessing.
 - **Date-versioned law.**
   - Every legal chunk has effective-from/to dates, a status and a confidence. Queries default to the law in force today and accept an "as of" date.

@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     llm_timeout_s: float = Field(60.0, gt=0)  # per request
     reranker_model: str = "BAAI/bge-reranker-base"
     # Off by default: the cross-encoder lowered MRR from 0.937 to 0.746 on the
-    # realistic benchmark (evals/india_benchmark_results.md).
+    # realistic benchmark (docs/benchmark-results.md).
     rerank_enabled: bool = False
     embedding_dim: int = 768
 
