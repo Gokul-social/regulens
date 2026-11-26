@@ -22,9 +22,10 @@ class Settings(BaseSettings):
     chat_model: str = "gemini-3.8-flash"
     # Comma-separated, tried in order after chat_model when it is overloaded.
     # Empty entries and repeats of chat_model are ignored.
-    # The default lists both models so the chain has a real fallback whichever
-    # one is CHAT_MODEL.
-    chat_fallback_models: str = "gemini-3.8-flash,gemini-4-hydrogen"
+    # The default lists both main models so the chain has a real fallback
+    # whichever one is CHAT_MODEL, then a lite model: on 2026-11-26 every
+    # flash/hydrogen model returned 503 "high demand" while flash-lite answered.
+    chat_fallback_models: str = "gemini-3.8-flash,gemini-4-hydrogen,gemini-3.5-flash-lite"
     llm_retry_attempts: int = Field(2, ge=1)  # per model, including the first attempt
     llm_retry_wait_s: float = Field(2.0, ge=0)  # base backoff; exponential with jitter, capped at 10 s
     llm_timeout_s: float = Field(60.0, gt=0)  # per request

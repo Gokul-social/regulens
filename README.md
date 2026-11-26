@@ -15,7 +15,7 @@ If the retrieved text doesn't answer a question, the service says the regulatory
 1. Embed the question.
 2. Search two ways: vector similarity (pgvector, cosine distance, HNSW index) and keyword full-text search (`websearch_to_tsquery` + `ts_rank_cd`), top 20 each.
 3. Merge the two lists with Reciprocal Rank Fusion (`1 / (60 + rank)`), keeping the top 15.
-4. Re-score those 15 with a local cross-encoder (`BAAI/bge-reranker-base`) and keep the top 5.
+4. Keep the top 5 in fused order. (A local cross-encoder, `BAAI/bge-reranker-base`, can re-score them with `RERANK_ENABLED=true`. It is off by default: on the 52-question realistic benchmark, plain hybrid scored hit@5 1.000 / MRR 0.937, against 0.942 / 0.746 with the reranker.)
 5. Ask Gemini (`gemini-3.8-flash`) to answer from only those 5 passages, citing sections.
 
 ## P1: compliance calendar and Telegram bot
@@ -44,9 +44,30 @@ Open `/ui` (for example `http://localhost:8080/ui`) and sign in with `ADMIN_TOKE
 - create and edit business profiles;
 - add people and issue Telegram link codes (they send `/start CODE` to the bot);
 - see upcoming due dates;
+- track client bills and MSMED late-payment interest (Receivables tab);
 - try a law question against `/query`.
 
 The page is plain HTML and JS with no build step, served from `src/web/`. It holds no data of its own: every call goes to the token-protected `/admin` and `/query` APIs. The token is kept in the browser tab only (sessionStorage).
+
+## P3: Track receivables (MSMED late-payment interest)
+
+Delayed client payments are the biggest money leak for a small contractor, so P3 tracks every bill and the interest the law lets the owner claim.
+
+- **The law, as code** (`src/receivables/msmed.py`, checked against the Act text in the corpus):
+  - **Due date (s.15):** the buyer pays within the period agreed in writing, never more than 45 days from acceptance of the work. With no written agreement, the limit is 15 days.
+  - **Interest (s.16):** a late payment carries compound interest with monthly rests at 3 × the RBI Bank Rate, from the day after the due date.
+  - **Part months:** the law doesn't say how to handle them, so a part month is pro-rated by its days.
+  - **Rate changes:** each monthly rest uses the Bank Rate in force on the day that month starts.
+- **Bank Rate as data:** `src/receivables/rules/bank_rate_in.json` holds dated rows marked `secondary_only` until checked against the RBI circular. Add a row after each RBI policy meeting.
+- **Admin:** in the web admin's Receivables tab you can:
+  - add bills, or import them from a CSV saved from Excel (all rows or none);
+  - mark bills paid;
+  - see totals per client;
+  - open a draft reminder letter that cites s.15 and s.16, for the owner to review and send.
+- **Bot:** `/overdue` lists overdue bills by client, and `/interest <client>` shows the interest per bill, including bills that were paid late.
+- **No LLM:** both commands are fixed calculations, and owner money data never goes to the LLM.
+
+`scripts/seed_demo_business.py` adds demo invoices dated relative to today, so overdue, due, paid-late and capped-term bills always show. All clients are fictional. A sample import file is in `data/india/sample/invoices_sample.csv`.
 
 ## P2: Ask (Indian law corpus)
 
@@ -78,7 +99,8 @@ Known limitations: sections inserted by an amendment inherit the Act's `effectiv
 
 ```
 client ──► FastAPI (/health, /query, /admin, /telegram) ──► Postgres + pgvector
-               │   (reranker runs here)     (chunks, vectors, full-text index)
+               │   /ui web admin            (chunks, vectors, full-text index,
+               │                             businesses, users, invoices)
                ▼
           Google Gemini API (embeddings + answers)
 ```
@@ -91,8 +113,10 @@ Both the API and Postgres run as Docker containers. `docker-compose.prod.yml` ru
 |---|---|
 | `data/` | Source corpus (Indian law documents to be added) |
 | `src/indexing/` | Chunker, schema, and the batch indexer (embed and store) |
-| `src/retrieval/` | Hybrid search, RRF, and the cross-encoder reranker |
+| `src/retrieval/` | Hybrid search, RRF, and the optional cross-encoder reranker |
 | `src/business/`, `src/compliance/`, `src/bot/` | Business data, due-date calendar and alerts, Telegram bot |
+| `src/receivables/` | Invoices, MSMED due dates and interest, CSV import, reminder drafts |
+| `src/web/` | The web admin page (`/ui`) |
 | `src/api/` | FastAPI app, request/response schemas, and the answer prompt |
 | `src/common/` | Shared data types, helpers, and the embeddings client |
 | `evals/` | Synthetic eval-set generator and benchmark (retrieval metrics + Ragas) |
@@ -144,5 +168,5 @@ Optional filter: `filter_doc_type` (matches the chunk's `doc_type`).
 ## Limits worth knowing
 
 - **Gemini free tier:** 100 embeddings per minute and 1,000 per day. Loading a large corpus on the free tier can take several days. The indexer waits when it hits the per-minute limit, stops at the daily limit, and skips already-saved chunks when re-run.
-- **Answer models:** if the chat model is overloaded (503/429), each answer is retried and then handed to the next model in `CHAT_FALLBACK_MODELS`. The free tier allows `gemini-4-hydrogen` (5 requests per minute); Neon, Carbon and Argon need billing enabled.
+- **Answer models:** if the chat model is overloaded (503/429), each answer is retried and then handed to the next model in `CHAT_FALLBACK_MODELS` (default: flash, hydrogen, then `gemini-3.5-flash-lite`, which often still answers when the larger models report high demand). The free tier allows `gemini-4-hydrogen` (5 requests per minute); Neon, Carbon and Argon need billing enabled.
 - **Memory:** the API container uses about 550–850 MB at idle, so a 1 GB server is tight. See the deployment guide.
