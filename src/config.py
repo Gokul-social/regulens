@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     llm_retry_wait_s: float = Field(2.0, ge=0)  # base backoff; exponential with jitter, capped at 10 s
     llm_timeout_s: float = Field(60.0, gt=0)  # per request
     reranker_model: str = "BAAI/bge-reranker-base"
+    # Off by default: the cross-encoder lowered MRR from 0.937 to 0.746 on the
+    # realistic benchmark (evals/india_benchmark_results.md).
+    rerank_enabled: bool = False
     embedding_dim: int = 768
 
     india_code_base_url: str = "https://indiacode.gov.in/server/api"

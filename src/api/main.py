@@ -35,7 +35,7 @@ from src.common.embeddings import build_embeddings
 from src.compliance.clock import today_ist
 from src.compliance.obligations import Obligation, load_obligations
 from src.config import Settings, get_settings
-from src.retrieval.reranker import CrossEncoderReranker, Reranker
+from src.retrieval.reranker import Reranker, build_reranker
 
 log = logging.getLogger("api.main")
 
@@ -93,7 +93,7 @@ def _build_real_dependencies() -> AppDependencies:
 
     reranker: Reranker | None
     try:
-        reranker = CrossEncoderReranker(model_name=settings.reranker_model)
+        reranker = build_reranker(settings)
     except Exception:
         log.warning(
             "Could not construct CrossEncoderReranker (model download failed?); "
