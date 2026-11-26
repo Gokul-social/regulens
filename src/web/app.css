@@ -266,6 +266,10 @@ button.link { padding: 0.25rem 0.6rem; font-size: 0.85rem; font-weight: 500; }
   .row-actions { justify-content: flex-start; }
 }
 
+.gst-figures { font-size: 1.1rem; font-weight: 650; margin: 0.25rem 0 0.5rem; }
+.warn-list { margin: 0.5rem 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; color: var(--warn); }
+.warn-list:empty { display: none; }
+
 @media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; padding: 1rem; }
   .grid-form { grid-template-columns: 1fr; }

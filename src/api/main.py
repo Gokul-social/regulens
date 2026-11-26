@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from typing import AsyncIterator
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 from sqlalchemy import Engine, create_engine, text
@@ -27,6 +28,8 @@ from src.api.admin import require_admin, router as admin_router
 from src.ask.llm import FallbackChat, build_chat_model
 from src.ask.scrub import scrub
 from src.ask.service import AskUnavailable, answer_question
+from src.api.gstcheck import router as gstcheck_router
+from src.api.payroll import router as payroll_router
 from src.api.receivables import router as receivables_router
 from src.api.telegram_route import router as telegram_router
 from src.api.web import router as web_router
@@ -39,6 +42,7 @@ from src.config import Settings, get_settings
 from src.retrieval.reranker import Reranker, build_reranker
 
 log = logging.getLogger("api.main")
+MAX_BODY_BYTES = 2_500_000  # two 1 MB CSV uploads plus JSON overhead
 
 
 @dataclass
@@ -122,8 +126,18 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
 
     app = FastAPI(title="ReguLens Compliance API", lifespan=lifespan)
 
+    @app.middleware("http")
+    async def limit_body_size(request: Request, call_next):
+        # Uploads are capped at 1 MB per file; refuse anything far larger before reading it.
+        length = request.headers.get("content-length")
+        if length is not None and (not length.isdigit() or int(length) > MAX_BODY_BYTES):
+            return JSONResponse(status_code=413, content={"detail": "Request is too large"})
+        return await call_next(request)
+
     app.include_router(admin_router)
     app.include_router(receivables_router)
+    app.include_router(gstcheck_router)
+    app.include_router(payroll_router)
     app.include_router(telegram_router)
     app.include_router(web_router)
 

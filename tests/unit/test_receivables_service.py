@@ -149,3 +149,8 @@ def test_day_wording_is_singular_for_one():
     one_day = view_invoice(rec(accepted=date(2026, 11, 10)), date(2026, 11, 26), RATES)  # due 25 Nov
     assert one_day.days_late == 1
     assert "is 1 day overdue" in reminder_letter(one_day, "Demo Fabricators", date(2026, 11, 26))
+
+
+def test_invoice_csv_with_an_enormous_cell_is_an_error_not_a_crash():
+    rows, errors = parse_csv("invoice_no,client,invoice_date,amount\nA," + "X" * 200_000 + ",2026-01-01,5\n")
+    assert rows == [] and errors

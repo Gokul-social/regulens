@@ -221,8 +221,11 @@ def _parse_amount(raw: str) -> Decimal:
 
 def parse_csv(text: str) -> tuple[list[InvoiceIn], list[RowError]]:
     """All rows or none: the caller should save nothing when errors is non-empty."""
-    reader = csv.reader(io.StringIO(text.lstrip("﻿")))
-    header = next(reader, None)
+    reader = csv.reader(io.StringIO(text.lstrip("\ufeff")))
+    try:
+        header = next(reader, None)
+    except csv.Error:
+        return [], [RowError(1, "The header row is far too long, or this is not a valid CSV file.")]
     if not header:
         return [], [RowError(1, "The file is empty.")]
     columns = [_canonical(h) for h in header]
@@ -238,7 +241,13 @@ def parse_csv(text: str) -> tuple[list[InvoiceIn], list[RowError]]:
     errors: list[RowError] = []
     seen: set[str] = set()
     count = 0
-    for cells in reader:
+    while True:
+        try:
+            cells = next(reader)
+        except StopIteration:
+            break
+        except csv.Error:
+            return [], [RowError(reader.line_num, "A cell is far too long, or this is not a valid CSV file.")]
         line = reader.line_num
         if not any(c.strip() for c in cells):
             continue

@@ -19,6 +19,7 @@ from src.receivables.service import (
 
 if TYPE_CHECKING:
     from src.ask.service import AskResult
+    from src.gstcheck.rates import ServiceRate
     from src.receivables.msmed import BankRate
 
 CA_FOOTER = "Confirm with your CA."
@@ -39,6 +40,7 @@ HELP_TEXT = (
     "/due - deadlines in the next 30 days\n"
     "/overdue - client bills past their due date\n"
     "/interest <client> - MSMED late-payment interest you can claim\n"
+    "/gstrate - GST rates for your service types today\n"
     "/help - show this message\n"
     "\n" + CA_FOOTER
 )
@@ -230,4 +232,26 @@ def format_interest(query: str, views: list[InvoiceView], rate: "BankRate") -> s
     if any(v.rate_unverified for v in late):
         lines.append("Some months fall before the current rate, where an older, unverified Bank Rate is used.")
     lines += ["", MSMED_NOTE, "", CA_FOOTER]
+    return "\n".join(lines)
+
+
+# ---------- GST rates (P4) ----------
+
+
+def format_gst_rates(rates: dict[str, "ServiceRate"], today: date) -> str:
+    lines = [f"GST rates on {format_day(today)}:"]
+    for svc in rates.values():
+        current = next((p for p in svc.periods if p.start <= today and (p.to is None or today <= p.to)), None)
+        if current is None:
+            continue
+        line = f"• {svc.label} (SAC {svc.sac}): {current.rate.normalize():f}%"
+        earlier = [p for p in svc.periods if p.to is not None and p.to < today]
+        if earlier:
+            prev = earlier[-1]
+            line += f" (was {prev.rate.normalize():f}% until {format_day(prev.to)})"
+        if svc.confidence == "conflicting":
+            line += " ⚠️ sources disagree, confirm"
+        lines.append(line)
+    lines += ["", "Classification decides the rate. Use the GST check in the admin page for a full invoice check.",
+              "", CA_FOOTER]
     return "\n".join(lines)
