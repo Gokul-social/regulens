@@ -18,6 +18,7 @@ from src.bot.messages import (
     NOT_LINKED_TEXT,
     format_answer,
     format_due_list,
+    format_gst_rates,
     format_interest,
     format_overdue,
     split_message,
@@ -32,6 +33,7 @@ from src.business.repo import (
 )
 from src.compliance.calendar import upcoming
 from src.compliance.obligations import Obligation
+from src.gstcheck.rates import default_service_rates
 from src.receivables.msmed import bank_rate_on
 from src.receivables.repo import list_invoices
 from src.receivables.service import client_key, default_bank_rates, summarise, view_invoice
@@ -77,6 +79,9 @@ def handle_update(
         return
     if command == "/due":
         channel.send(chat_id, format_due_list(upcoming(profile, obligations, today), today))
+        return
+    if command == "/gstrate":
+        channel.send(chat_id, format_gst_rates(default_service_rates(), today))
         return
     if command in ("/overdue", "/interest"):
         # Owner money data: deterministic commands only, never sent to the LLM.

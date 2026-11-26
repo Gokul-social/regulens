@@ -1,0 +1,58 @@
+{
+  "job_work": {
+    "label": "Job work for a GST-registered client (welding, grinding or fabrication on the client's own steel)",
+    "sac": "9988",
+    "guide": "Use when you process goods that belong to a GST-registered client. Job work is defined in CGST s.2(68).",
+    "periods": [
+      {"from": "2019-10-01", "to": "2025-09-21", "rate": "12"},
+      {"from": "2025-09-22", "to": null, "rate": "18"}
+    ],
+    "confidence": "secondary_only",
+    "source_url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/alerts-hub/2025/09/gst-council-announces-major-rate-rationalization-and-trade-facilitation-measures.pdf",
+    "note": "Residual job work moved from 12% to 18% on 22 Sep 2025 (Notification 15/2025-CT(Rate)). Gazette text not read; EY and TaxGuru agree."
+  },
+  "job_work_unregistered": {
+    "label": "Processing goods owned by an unregistered person",
+    "sac": "9988",
+    "guide": "Use when the owner of the goods is not GST-registered. This is not 'job work' under s.2(68); it falls in the residual entry.",
+    "periods": [
+      {"from": "2017-07-01", "to": null, "rate": "18"}
+    ],
+    "confidence": "secondary_only",
+    "source_url": "https://taxinformation.cbic.gov.in/",
+    "note": "18% residual before and after Sep 2025."
+  },
+  "manpower_supply": {
+    "label": "Manpower supply (welders or helpers billed per man-day, working under the client's supervision)",
+    "sac": "9985",
+    "guide": "Use when you supply workers and the client directs their work. Common SAC 998519.",
+    "periods": [
+      {"from": "2017-07-01", "to": null, "rate": "18"}
+    ],
+    "confidence": "secondary_only",
+    "source_url": "https://taxinformation.cbic.gov.in/",
+    "note": "Notification 11/2017-CT(Rate), serial 23 residual. No change in Sep 2025."
+  },
+  "works_contract_private": {
+    "label": "Works contract for a private client (fabrication and erection with your own material, fixed at site)",
+    "sac": "9954",
+    "guide": "Use only when the result is immovable property and your own material goes into it. Fabricating movable equipment with your own steel is a supply of goods instead.",
+    "periods": [
+      {"from": "2017-07-01", "to": null, "rate": "18"}
+    ],
+    "confidence": "secondary_only",
+    "source_url": "https://taxinformation.cbic.gov.in/",
+    "note": "Residual serial 3(xii). EY lists no change in Sep 2025."
+  },
+  "works_contract_government": {
+    "label": "Works contract for Central/State Government or a local authority",
+    "sac": "9954",
+    "guide": "Use for government works contracts. Sources disagree about when this rate changed, so confirm with your CA.",
+    "periods": [
+      {"from": "2022-07-18", "to": null, "rate": "18"}
+    ],
+    "confidence": "conflicting",
+    "source_url": "https://gstcouncil.gov.in/",
+    "note": "Notification 03/2022-CT(Rate) moved these to 18% from 18 Jul 2022; other reports say some moved from 12% to 18% in Sep 2025. Earlier dates are not loaded."
+  }
+}

@@ -599,6 +599,82 @@
     }
   }
 
+  // ---------- GST check (P4) ----------
+  const gst = { rates: null };
+
+  async function loadGst() {
+    if (!gst.rates) gst.rates = await api("GET", "/admin/gst-rates");
+    const select = $("#gst-service");
+    if (!select.options.length) {
+      select.replaceChildren(...gst.rates.map((r) => el("option", { value: r.key, text: r.label })));
+      syncGstGuide();
+    }
+    const rows = $("#gst-rates");
+    rows.replaceChildren();
+    for (const r of gst.rates) {
+      const history = r.periods.map((p) => Number(p.rate) + "% from " + formatDate(p.start)).join(" → ");
+      rows.append(el("tr", null,
+        el("td", null, r.label, r.confidence === "conflicting" ? el("span", { class: "badge conflicting", text: "Conflicting" }) : null),
+        el("td", { "data-label": "SAC", text: r.sac }),
+        el("td", { class: "num", "data-label": "Rate today", text: r.current_rate === null ? "—" : Number(r.current_rate) + "%" }),
+        el("td", { class: "note", "data-label": "History", text: history }),
+      ));
+    }
+  }
+
+  function syncGstGuide() {
+    const r = (gst.rates || []).find((x) => x.key === $("#gst-service").value);
+    $("#gst-guide").textContent = r ? r.guide + " SAC heading " + r.sac + "." : "";
+  }
+
+  async function checkGst(event) {
+    event.preventDefault();
+    const f = $("#gst-form").elements;
+    const body = {
+      service: f.service.value,
+      supply_date: f.supply_date.value,
+      invoice_date: f.invoice_date.value,
+      taxable_value: f.taxable_value.value.trim(),
+      rate_charged: f.rate_charged.value,
+      payment_date: f.payment_date.value || null,
+      po_date: f.po_date.value || null,
+      gst_amount: f.gst_amount.value.trim() || null,
+      sac: f.sac.value.trim() || null,
+    };
+    const local = [];
+    if (!body.supply_date) local.push("Enter the date the work was done.");
+    if (!body.invoice_date) local.push("Enter the invoice date.");
+    if (!(Number(body.taxable_value) > 0)) local.push("Taxable value must be more than zero.");
+    if (body.sac && !/^\d{4,8}$/.test(body.sac)) local.push("SAC must be 4 to 8 digits.");
+    showErrors("#gst-errors", local);
+    if (local.length) return;
+    await withBusy($("#gst-btn"), async () => {
+      try {
+        renderGst(await api("POST", "/admin/gst-check", body));
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 422) showErrors("#gst-errors", describeValidation(err.detail));
+        else reportError(err);
+      }
+    });
+  }
+
+  function renderGst(r) {
+    const labels = { ok: ["Correct rate", "ok"], under_charged: ["Under-charged", "bad"], over_charged: ["Over-charged", "warn"], unknown: ["Can't tell", "muted"] };
+    const [text, kind] = labels[r.status] || [r.status, "muted"];
+    const pill = $("#gst-status");
+    pill.textContent = text;
+    pill.className = "pill " + kind;
+    $("#gst-expected").textContent = r.expected_rate === null ? "Expected rate: unknown" : "Expected rate: " + Number(r.expected_rate) + "%";
+    const diff = Number(r.tax_difference);
+    $("#gst-diff").textContent = diff > 0 ? "· short by " + inr(diff) : diff < 0 ? "· over by " + inr(-diff) : "";
+    $("#gst-basis").textContent = r.basis;
+    const warns = $("#gst-warnings");
+    warns.replaceChildren(...r.warnings.map((w) => el("li", { text: w })));
+    const conf = r.confidence === "verified_primary" ? "Verified source" : r.confidence === "conflicting" ? "Sources disagree" : "Secondary source, verify";
+    $("#gst-source").textContent = conf + ". " + r.note + " Confirm with your CA.";
+    $("#gst-result").hidden = false;
+  }
+
   // ---------- ask ----------
   async function ask(event) {
     event.preventDefault();
@@ -647,6 +723,7 @@
       if (name === "people") await loadPeople();
       else if (name === "calendar") await loadCalendar();
       else if (name === "receivables") await loadReceivables();
+      else if (name === "gst") await loadGst();
     } catch (err) { reportError(err); }
   }
 
@@ -679,6 +756,8 @@
     $("#paid-cancel").addEventListener("click", () => $("#paid-dialog").close());
     $("#reminder-close").addEventListener("click", () => $("#reminder-dialog").close());
     $("#reminder-copy").addEventListener("click", copyReminder);
+    $("#gst-form").addEventListener("submit", checkGst);
+    $("#gst-service").addEventListener("change", syncGstGuide);
 
     if (memoryToken) signIn(memoryToken);
     else showSignedIn(false);

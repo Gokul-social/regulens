@@ -55,6 +55,7 @@
           <button type="button" role="tab" data-tab="people">People</button>
           <button type="button" role="tab" data-tab="calendar">Calendar</button>
           <button type="button" role="tab" data-tab="receivables">Receivables</button>
+          <button type="button" role="tab" data-tab="gst">GST check</button>
           <button type="button" role="tab" data-tab="ask">Ask</button>
         </nav>
       </div>
@@ -215,6 +216,64 @@
             <button type="button" id="csv-import">Import</button>
           </div>
           <ul id="csv-errors" class="errors" hidden></ul>
+        </div>
+      </div>
+
+      <!-- GST check (P4) -->
+      <div class="panel" data-panel="gst" hidden>
+        <form id="gst-form" class="card grid-form" novalidate autocomplete="off">
+          <h3 class="card-title span-2">Check an invoice's GST rate</h3>
+          <label class="span-2">Type of work
+            <select name="service" id="gst-service" required></select>
+            <span class="hint" id="gst-guide"></span>
+          </label>
+          <label>Work done on <input name="supply_date" type="date" required></label>
+          <label>Invoice date <input name="invoice_date" type="date" required></label>
+          <label><span>Payment received on <span class="muted">(optional)</span></span>
+            <input name="payment_date" type="date">
+            <span class="hint">Leave blank if not received yet.</span>
+          </label>
+          <label><span>Price agreed (PO date) <span class="muted">(optional)</span></span>
+            <input name="po_date" type="date">
+          </label>
+          <label>Taxable value (₹) <input name="taxable_value" type="number" min="0.01" step="0.01" required></label>
+          <label>GST rate charged (%)
+            <select name="rate_charged">
+              <option value="18">18%</option>
+              <option value="12">12%</option>
+              <option value="5">5%</option>
+              <option value="28">28%</option>
+              <option value="0">0%</option>
+            </select>
+          </label>
+          <label><span>GST amount on invoice (₹) <span class="muted">(optional)</span></span>
+            <input name="gst_amount" type="number" min="0" step="0.01">
+          </label>
+          <label><span>SAC on invoice <span class="muted">(optional)</span></span>
+            <input name="sac" inputmode="numeric" maxlength="8" placeholder="e.g. 998898">
+          </label>
+          <ul id="gst-errors" class="errors span-2" hidden></ul>
+          <div class="actions span-2"><button type="submit" id="gst-btn">Check invoice</button></div>
+        </form>
+
+        <div id="gst-result" class="card" hidden>
+          <div class="card-head">
+            <h3 class="card-title">Result</h3>
+            <span id="gst-status" class="pill"></span>
+          </div>
+          <p class="gst-figures"><span id="gst-expected"></span> <span id="gst-diff" class="muted"></span></p>
+          <p id="gst-basis"></p>
+          <ul id="gst-warnings" class="warn-list"></ul>
+          <p class="muted small-print" id="gst-source"></p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Rates by type of work</h3>
+          <table class="table">
+            <thead><tr><th>Type of work</th><th>SAC</th><th>Rate today</th><th>History</th></tr></thead>
+            <tbody id="gst-rates"></tbody>
+          </table>
+          <p class="muted small-print">From research notes; marked as secondary sources until checked against the Gazette. Confirm with your CA.</p>
         </div>
       </div>
 

@@ -27,6 +27,7 @@ from src.api.admin import require_admin, router as admin_router
 from src.ask.llm import FallbackChat, build_chat_model
 from src.ask.scrub import scrub
 from src.ask.service import AskUnavailable, answer_question
+from src.api.gstcheck import router as gstcheck_router
 from src.api.receivables import router as receivables_router
 from src.api.telegram_route import router as telegram_router
 from src.api.web import router as web_router
@@ -124,6 +125,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
 
     app.include_router(admin_router)
     app.include_router(receivables_router)
+    app.include_router(gstcheck_router)
     app.include_router(telegram_router)
     app.include_router(web_router)
 
