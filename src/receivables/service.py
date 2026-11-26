@@ -97,6 +97,15 @@ class RowError:
     message: str
 
 
+def days_text(n: int) -> str:
+    return f"{n} day" if n == 1 else f"{n} days"
+
+
+def client_key(name: str) -> str:
+    """Grouping key: case and spacing differences are the same client."""
+    return " ".join(name.split()).casefold()
+
+
 def view_invoice(rec: InvoiceRecord, today: date, rates) -> InvoiceView:
     terms = payment_due(rec.acceptance_date, rec.agreed_days)
     result = msmed_interest(rec.amount, terms.due_date, rec.paid_on or today, list(rates))
@@ -118,10 +127,14 @@ def view_invoice(rec: InvoiceRecord, today: date, rates) -> InvoiceView:
 
 def summarise(views: list[InvoiceView]) -> tuple[list[ClientSummary], Totals]:
     by_client: dict[str, list[InvoiceView]] = {}
+    display: dict[str, str] = {}
     for v in views:
-        by_client.setdefault(v.record.client, []).append(v)
+        key = client_key(v.record.client)
+        display.setdefault(key, " ".join(v.record.client.split()))
+        by_client.setdefault(key, []).append(v)
     clients = []
-    for name, items in by_client.items():
+    for key, items in by_client.items():
+        name = display[key]
         unpaid = [v for v in items if v.record.paid_on is None]
         clients.append(
             ClientSummary(
@@ -213,6 +226,10 @@ def parse_csv(text: str) -> tuple[list[InvoiceIn], list[RowError]]:
     if not header:
         return [], [RowError(1, "The file is empty.")]
     columns = [_canonical(h) for h in header]
+    for canon in {c for c in columns if c}:
+        same = [h.strip() for h, c in zip(header, columns) if c == canon]
+        if len(same) > 1:
+            return [], [RowError(1, f"Columns {' and '.join(same)} both mean {canon}; keep only one.")]
     missing = [c for c in _REQUIRED if c not in columns]
     if missing:
         return [], [RowError(1, "Missing column(s): " + ", ".join(missing))]
@@ -267,7 +284,7 @@ def parse_csv(text: str) -> tuple[list[InvoiceIn], list[RowError]]:
 def reminder_letter(view: InvoiceView, business_name: str, today: date) -> str:
     r = view.record
     late = (
-        f"It was due for payment on {format_day(view.due_date)} and is {view.days_late} days overdue today."
+        f"It was due for payment on {format_day(view.due_date)} and is {days_text(view.days_late)} overdue today."
         if view.status == "overdue"
         else f"It is due for payment on {format_day(view.due_date)}."
     )

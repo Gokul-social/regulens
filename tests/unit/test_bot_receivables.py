@@ -100,3 +100,25 @@ def test_interest_without_name_covers_all_and_unknown_client(pg_engine):
     assert unknown.startswith("No bills found for “zeta”") and unknown.endswith(CA_FOOTER)
     [on_time] = _send(pg_engine, "/interest delta")
     assert on_time.startswith("No interest due from Delta Works")
+
+
+def test_long_replies_are_split_under_telegram_limit():
+    from src.bot.messages import split_message
+
+    text = "\n".join(f"• line {i} " + "x" * 150 for i in range(60)) + "\n\n" + CA_FOOTER
+    chunks = split_message(text)
+    assert len(chunks) > 1 and all(len(c) <= 4000 for c in chunks)
+    assert "".join(c + "\n" for c in chunks).count(CA_FOOTER) == 1 and chunks[-1].endswith(CA_FOOTER)
+    assert split_message("short\n\n" + CA_FOOTER) == ["short\n\n" + CA_FOOTER]
+
+
+@requires_postgres
+def test_worst_case_interest_reply_is_sent_in_parts(pg_engine):
+    bid = _setup(pg_engine, invoices=False)
+    long_client = "C" * 120
+    for i in range(40):
+        create_invoice(pg_engine, bid, InvoiceIn(invoice_no=f"N{i:02d}" + "9" * 46, client=long_client,
+                                                 invoice_date=date(2026, 8, 1), amount=Decimal("99999999.99")))
+    sent = _send(pg_engine, "/interest c")
+    assert len(sent) >= 2 and all(len(t) <= 4000 for t in sent)
+    assert sent[-1].endswith(CA_FOOTER)

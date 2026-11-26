@@ -7,7 +7,15 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from src.compliance.due_dates import DueItem
-from src.receivables.service import ClientSummary, InvoiceView, Totals, format_day, format_inr
+from src.receivables.service import (
+    ClientSummary,
+    InvoiceView,
+    Totals,
+    client_key,
+    days_text,
+    format_day,
+    format_inr,
+)
 
 if TYPE_CHECKING:
     from src.ask.service import AskResult
@@ -130,6 +138,28 @@ def format_answer(result: AskResult, redacted: bool) -> list[str]:
 
 # ---------- receivables (P3) ----------
 
+
+def split_message(text: str, limit: int = _CHUNK_LIMIT) -> list[str]:
+    """Split on line breaks into Telegram-sized parts (each at most `limit` chars).
+    The text's own ending (the CA footer) stays at the end of the last part."""
+    parts: list[str] = []
+    current = ""
+    for line in text.split("\n"):
+        while len(line) > limit:  # a single overlong line: hard-split it
+            if current:
+                parts.append(current)
+                current = ""
+            parts.append(line[:limit])
+            line = line[limit:]
+        candidate = f"{current}\n{line}" if current else line
+        if len(candidate) <= limit:
+            current = candidate
+        else:
+            parts.append(current)
+            current = line
+    parts.append(current)
+    return [p for p in parts if p.strip()] or [text]
+
 MSMED_NOTE = (
     "Interest is under MSMED Act s.16: compound interest with monthly rests at 3 × the RBI Bank Rate. "
     "It applies if you are a Udyam-registered micro or small enterprise."
@@ -150,7 +180,7 @@ def format_overdue(clients: list[ClientSummary], totals: Totals, today: date) ->
     lines = [f"Overdue bills as of {format_day(today)}:"]
     lines += _capped(
         [
-            f"• {c.client} – {format_inr(c.overdue)} overdue, up to {c.max_days_late} days late"
+            f"• {c.client} – {format_inr(c.overdue)} overdue, up to {days_text(c.max_days_late)} late"
             f" – interest {format_inr(c.interest)}"
             for c in late
         ],
@@ -175,8 +205,8 @@ def format_interest(query: str, views: list[InvoiceView], rate: "BankRate") -> s
         return "No bills recorded yet. Ask your administrator to add them.\n\n" + CA_FOOTER
     if not views:
         return f"No bills found for “{query}”. Check the client name and try again.\n\n" + CA_FOOTER
-    clients = sorted({v.record.client for v in views})
-    who = clients[0] if len(clients) == 1 else (f"“{query}”" if query else "any client")
+    keys = {client_key(v.record.client) for v in views}
+    who = " ".join(views[0].record.client.split()) if len(keys) == 1 else (f"“{query}”" if query else "any client")
     late = [v for v in views if v.interest > 0]
     if not late:
         return f"No interest due from {who}. Their bills are paid on time or not yet due.\n\n" + CA_FOOTER
@@ -185,9 +215,9 @@ def format_interest(query: str, views: list[InvoiceView], rate: "BankRate") -> s
     for v in late:
         r = v.record
         state = (
-            f"paid {format_day(r.paid_on)}, {v.days_late} days late"
+            f"paid {format_day(r.paid_on)}, {days_text(v.days_late)} late"
             if r.paid_on
-            else f"unpaid, {v.days_late} days late"
+            else f"unpaid, {days_text(v.days_late)} late"
         )
         rows.append(f"• {r.client} {r.invoice_no}: {format_inr(r.amount)} – {state} – interest {format_inr(v.interest)}")
     total = sum((v.interest for v in late), Decimal(0))

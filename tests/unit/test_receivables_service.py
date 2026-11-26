@@ -125,3 +125,27 @@ def test_reminder_letter_is_a_draft_with_the_numbers():
     for needle in ("INV-77", "Alpha Engineering Ltd", "₹1,00,000", format_inr(v.interest),
                    "section 15", "section 16", "Demo Fabricators", "[Udyam registration number]"):
         assert needle in text, needle
+
+
+def test_parse_csv_rejects_two_columns_with_the_same_meaning():
+    rows, errors = parse_csv("Bill No,Customer,Date,Total,GST,Amount\nA,X,2026-01-01,118000,18000,100000\n")
+    assert rows == [] and errors[0].line == 1
+    assert "Total" in errors[0].message and "Amount" in errors[0].message
+
+
+def test_summarise_groups_client_names_ignoring_case_and_spaces():
+    views = [
+        view_invoice(rec(1, "Alpha Engineering Ltd", "100000", date(2026, 9, 1)), TODAY, RATES),
+        view_invoice(rec(2, "alpha engineering ltd ", "50000", date(2026, 9, 1)), TODAY, RATES),
+    ]
+    clients, _ = summarise(views)
+    assert len(clients) == 1
+    assert clients[0].client == "Alpha Engineering Ltd" and clients[0].open_invoices == 2
+
+
+def test_day_wording_is_singular_for_one():
+    from src.receivables.service import days_text
+    assert (days_text(1), days_text(2), days_text(0)) == ("1 day", "2 days", "0 days")
+    one_day = view_invoice(rec(accepted=date(2026, 11, 10)), date(2026, 11, 26), RATES)  # due 25 Nov
+    assert one_day.days_late == 1
+    assert "is 1 day overdue" in reminder_letter(one_day, "Demo Fabricators", date(2026, 11, 26))

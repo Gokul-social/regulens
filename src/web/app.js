@@ -386,7 +386,7 @@
 
   function statusPill(inv) {
     if (inv.status === "overdue") return el("span", { class: "pill bad", text: inv.days_late + (inv.days_late === 1 ? " day late" : " days late") });
-    if (inv.status === "paid_late") return el("span", { class: "pill warn", text: "Paid " + inv.days_late + " days late" });
+    if (inv.status === "paid_late") return el("span", { class: "pill warn", text: "Paid " + inv.days_late + (inv.days_late === 1 ? " day late" : " days late") });
     if (inv.status === "paid") return el("span", { class: "pill ok", text: "Paid on time" });
     const left = daysFromToday(inv.due_date);
     return el("span", { class: "pill muted", text: left <= 0 ? "Due today" : "Due in " + left + (left === 1 ? " day" : " days") });
