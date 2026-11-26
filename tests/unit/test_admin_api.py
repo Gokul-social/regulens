@@ -133,3 +133,37 @@ def test_admin_calendar_endpoint(pg_engine, monkeypatch):
         assert c.get(f"/admin/businesses/{bid}/calendar?days=367", headers=AUTH).status_code == 422
         assert c.get("/admin/businesses/9999/calendar", headers=AUTH).status_code == 404
         assert c.get(f"/admin/businesses/{bid}/calendar").status_code == 401
+
+
+@requires_postgres
+def test_list_businesses_returns_id_and_name(pg_engine):
+    with _client(pg_engine) as c:
+        assert c.get("/admin/businesses", headers=AUTH).json() == []
+        a = c.post("/admin/businesses", json=PROFILE, headers=AUTH).json()["id"]
+        b = c.post("/admin/businesses", json={**PROFILE, "name": "Beta"}, headers=AUTH).json()["id"]
+        r = c.get("/admin/businesses", headers=AUTH)
+    assert r.status_code == 200
+    assert r.json() == [{"id": a, "name": "Acme Works"}, {"id": b, "name": "Beta"}]
+
+
+def test_list_businesses_requires_token():
+    with _client(None) as c:
+        assert c.get("/admin/businesses").status_code == 401
+
+
+@requires_postgres
+def test_list_users_shows_linked_flag_but_never_chat_id(pg_engine):
+    with _client(pg_engine) as c:
+        bid = c.post("/admin/businesses", json=PROFILE, headers=AUTH).json()["id"]
+        owner = c.post(f"/admin/businesses/{bid}/users", json={"name": "Dad", "role": "owner"}, headers=AUTH).json()["id"]
+        ca = c.post(f"/admin/businesses/{bid}/users", json={"name": "CA", "role": "ca"}, headers=AUTH).json()["id"]
+        with pg_engine.begin() as conn:
+            conn.execute(text("UPDATE users SET telegram_chat_id = 4242 WHERE id = :u"), {"u": owner})
+        r = c.get(f"/admin/businesses/{bid}/users", headers=AUTH)
+        assert c.get("/admin/businesses/9999/users", headers=AUTH).status_code == 404
+    assert r.status_code == 200
+    assert r.json() == [
+        {"id": owner, "name": "Dad", "role": "owner", "linked": True},
+        {"id": ca, "name": "CA", "role": "ca", "linked": False},
+    ]
+    assert "4242" not in r.text

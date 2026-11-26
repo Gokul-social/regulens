@@ -159,9 +159,10 @@ certificate in front of port 8080, as described in
 the usual Nginx reverse-proxy setup. Open inbound 80 and 443 in the security
 group for that.
 
-**Admin API and `/docs`.** Reach them only at `https://<host>/docs` (through
-Nginx/TLS) or over an SSH tunnel (`ssh -L 8080:localhost:8080 ec2-user@<ip>`,
-then `http://localhost:8080/docs`). Never browse to `http://<ip>:8080`: the
+**Admin API, web admin (`/ui`) and `/docs`.** Reach them only at
+`https://<host>/ui` or `https://<host>/docs` (through Nginx/TLS) or over an SSH
+tunnel (`ssh -L 8080:localhost:8080 ec2-user@<ip>`, then
+`http://localhost:8080/ui`). Never browse to `http://<ip>:8080`: the
 `ADMIN_TOKEN` would travel in clear text. Once Nginx is in place, restrict
 port 8080 in the security group to My IP or close it.
 

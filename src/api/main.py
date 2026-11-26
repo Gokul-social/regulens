@@ -28,6 +28,7 @@ from src.ask.llm import FallbackChat, build_chat_model
 from src.ask.scrub import scrub
 from src.ask.service import AskUnavailable, answer_question
 from src.api.telegram_route import router as telegram_router
+from src.api.web import router as web_router
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
 from src.bot.channel import MessageChannel, TelegramChannel
 from src.common.embeddings import build_embeddings
@@ -122,6 +123,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
 
     app.include_router(admin_router)
     app.include_router(telegram_router)
+    app.include_router(web_router)
 
     @app.get("/health", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:

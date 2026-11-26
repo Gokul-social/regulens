@@ -118,6 +118,21 @@ def list_linked_users(engine: Engine) -> list[UserRecord]:
     return [_user(r) for r in rows]
 
 
+def list_businesses(engine: Engine) -> list[tuple[int, str]]:
+    with engine.connect() as conn:
+        rows = conn.execute(text("SELECT id, profile->>'name' AS name FROM businesses ORDER BY id")).all()
+    return [(r.id, r.name) for r in rows]
+
+
+def list_users(engine: Engine, business_id: int) -> list[UserRecord]:
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text(f"SELECT {_USER_COLS} FROM users WHERE business_id = :b ORDER BY id"),
+            {"b": business_id},
+        ).all()
+    return [_user(r) for r in rows]
+
+
 def list_user_names(engine: Engine, business_id: int) -> list[str]:
     with engine.connect() as conn:
         rows = conn.execute(
