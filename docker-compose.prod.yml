@@ -32,8 +32,9 @@ services:
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:?Set GOOGLE_API_KEY in .env}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-models/gemini-embedding-001}
       CHAT_MODEL: ${CHAT_MODEL:-gemini-3.8-flash}
-      CHAT_FALLBACK_MODELS: ${CHAT_FALLBACK_MODELS:-gemini-3.8-flash,gemini-4-hydrogen}
+      CHAT_FALLBACK_MODELS: ${CHAT_FALLBACK_MODELS:-gemini-3.8-flash,gemini-4-hydrogen,gemini-3.5-flash-lite}
       RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-base}
+      RERANK_ENABLED: ${RERANK_ENABLED:-false}
       ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in .env}
       ASK_DAILY_LIMIT: ${ASK_DAILY_LIMIT:-20}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in .env}

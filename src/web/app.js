@@ -376,6 +376,229 @@
     $("#cal-count").textContent = items.length ? items.length + " filing" + (items.length === 1 ? "" : "s") + " due" : "";
   }
 
+  // ---------- receivables ----------
+  const rcv = { data: null, paidInvoiceId: null };
+
+  function inr(value) {
+    const n = Math.round(Number(value));
+    return Number.isFinite(n) ? "₹" + n.toLocaleString("en-IN") : "—";
+  }
+
+  function statusPill(inv) {
+    if (inv.status === "overdue") return el("span", { class: "pill bad", text: inv.days_late + (inv.days_late === 1 ? " day late" : " days late") });
+    if (inv.status === "paid_late") return el("span", { class: "pill warn", text: "Paid " + inv.days_late + (inv.days_late === 1 ? " day late" : " days late") });
+    if (inv.status === "paid") return el("span", { class: "pill ok", text: "Paid on time" });
+    const left = daysFromToday(inv.due_date);
+    return el("span", { class: "pill muted", text: left <= 0 ? "Due today" : "Due in " + left + (left === 1 ? " day" : " days") });
+  }
+
+  function sortInvoices(list) {
+    const rank = { overdue: 0, due: 1, paid_late: 2, paid: 3 };
+    return [...list].sort((a, b) =>
+      rank[a.status] - rank[b.status] ||
+      (a.status === "overdue" ? b.days_late - a.days_late : 0) ||
+      a.due_date.localeCompare(b.due_date) ||
+      a.invoice_no.localeCompare(b.invoice_no));
+  }
+
+  async function loadReceivables() {
+    rcv.data = await api("GET", "/admin/businesses/" + encodeURIComponent(state.currentId) + "/invoices");
+    renderReceivables();
+  }
+
+  function renderReceivables() {
+    const d = rcv.data;
+    if (!d) return;
+    $("#rcv-outstanding").textContent = inr(d.totals.outstanding);
+    $("#rcv-overdue").textContent = inr(d.totals.overdue);
+    $("#rcv-interest").textContent = inr(d.totals.interest);
+
+    const r = d.bank_rate;
+    const pct = Number(r.rate_pct);
+    const since = r.effective_from ? ", in force from " + formatDate(r.effective_from) : "";
+    const src = r.confidence === "verified_primary" ? "" : " (secondary source, verify)";
+    $("#rcv-rate").textContent =
+      "MSMED Act s.16 interest: compound with monthly rests at 3 × RBI Bank Rate " + pct.toFixed(2) + "% = " +
+      (pct * 3).toFixed(2) + "% a year" + since + src + ". Applies if you are a Udyam-registered micro or small enterprise. Confirm with your CA.";
+
+    const clients = $("#rcv-clients");
+    clients.replaceChildren();
+    for (const c of d.clients) {
+      clients.append(el("tr", null,
+        el("td", { class: "lead", text: c.client }),
+        el("td", { class: "num", "data-label": "Open bills", text: String(c.open_invoices) }),
+        el("td", { class: "num", "data-label": "Outstanding", text: inr(c.outstanding) }),
+        el("td", { class: "num", "data-label": "Overdue", text: Number(c.overdue) > 0 ? inr(c.overdue) + " · " + c.max_days_late + "d" : "—" }),
+        el("td", { class: "num", "data-label": "Interest", text: Number(c.interest) > 0 ? inr(c.interest) : "—" }),
+      ));
+    }
+    $("#rcv-empty").hidden = d.clients.length > 0;
+
+    const names = $("#client-names");
+    names.replaceChildren(...d.clients.map((c) => el("option", { value: c.client })));
+
+    const showPaid = $("#rcv-show-paid").checked;
+    const rows = $("#rcv-rows");
+    rows.replaceChildren();
+    const visible = sortInvoices(d.invoices).filter((inv) => showPaid || !inv.paid_on);
+    for (const inv of visible) {
+      const actions = el("div", { class: "row-actions" });
+      if (!inv.paid_on) {
+        const paid = el("button", { type: "button", class: "link", text: "Mark paid" });
+        paid.addEventListener("click", () => openPaidDialog(inv));
+        const remind = el("button", { type: "button", class: "link", text: "Reminder" });
+        remind.addEventListener("click", () => withBusy(remind, () => showReminder(inv)).catch(reportError));
+        actions.append(paid, remind);
+      } else {
+        const undo = el("button", { type: "button", class: "link", text: "Undo paid" });
+        undo.addEventListener("click", () => withBusy(undo, () => setPaid(inv, null)).catch(reportError));
+        actions.append(undo);
+      }
+      const del = el("button", { type: "button", class: "link danger", text: "Delete" });
+      del.addEventListener("click", () => deleteInvoice(inv).catch(reportError));
+      actions.append(del);
+
+      const due = el("td", { class: "when", "data-label": "Due" }, formatDate(inv.due_date),
+        el("small", { text: inv.term_capped ? "term capped at 45 days by law" : inv.term_days + "-day term" }));
+      rows.append(el("tr", null,
+        el("td", { text: inv.invoice_no }),
+        el("td", { text: inv.client }),
+        el("td", { class: "num", "data-label": "Amount", text: inr(inv.amount) }),
+        due,
+        el("td", null, statusPill(inv)),
+        el("td", { class: "num", "data-label": "Interest", text: Number(inv.interest) > 0 ? inr(inv.interest) : "—" }),
+        el("td", null, actions),
+      ));
+    }
+    $("#rcv-rows-empty").hidden = visible.length > 0;
+    $("#rcv-rows-empty").textContent = d.invoices.length && !showPaid ? "No unpaid bills. Tick “Show paid bills” to see the rest." : "No invoices yet.";
+  }
+
+  function readInvoice() {
+    const f = $("#invoice-form").elements;
+    const body = {
+      invoice_no: f.invoice_no.value.trim(),
+      client: f.client.value.trim(),
+      invoice_date: f.invoice_date.value,
+      amount: f.amount.value.trim(),
+    };
+    if (f.acceptance_date.value) body.acceptance_date = f.acceptance_date.value;
+    if (f.agreed_days.value !== "") body.agreed_days = Number(f.agreed_days.value);
+    if (f.paid_on.value) body.paid_on = f.paid_on.value;
+    return body;
+  }
+
+  function showErrors(selector, messages) {
+    const box = $(selector);
+    box.replaceChildren(...messages.map((m) => el("li", { text: m })));
+    box.hidden = !messages.length;
+  }
+
+  async function addInvoice(event) {
+    event.preventDefault();
+    const body = readInvoice();
+    const local = [];
+    if (!body.invoice_no) local.push("Invoice number is required.");
+    if (!body.client) local.push("Client is required.");
+    if (!body.invoice_date) local.push("Invoice date is required.");
+    if (!(Number(body.amount) > 0)) local.push("Amount must be more than zero.");
+    if ("agreed_days" in body && !(Number.isInteger(body.agreed_days) && body.agreed_days >= 0 && body.agreed_days <= 365)) {
+      local.push("Credit days must be a whole number from 0 to 365.");
+    }
+    showErrors("#invoice-errors", local);
+    if (local.length) return;
+    await withBusy($("#invoice-save"), async () => {
+      try {
+        await api("POST", "/admin/businesses/" + encodeURIComponent(state.currentId) + "/invoices", body);
+        $("#invoice-form").reset();
+        toast("Invoice " + body.invoice_no + " added.", "success");
+        await loadReceivables();
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 422) showErrors("#invoice-errors", describeValidation(err.detail));
+        else if (err instanceof ApiError && err.status === 409) showErrors("#invoice-errors", [String(err.detail)]);
+        else reportError(err);
+      }
+    });
+  }
+
+  async function importCsv() {
+    const file = $("#csv-file").files[0];
+    showErrors("#csv-errors", []);
+    if (!file) { toast("Choose a CSV file first.", "error"); return; }
+    if (file.size > 1000000) { showErrors("#csv-errors", ["The file is larger than 1 MB. Split it and import in parts."]); return; }
+    await withBusy($("#csv-import"), async () => {
+      try {
+        const res = await api("POST", "/admin/businesses/" + encodeURIComponent(state.currentId) + "/invoices/import", { csv: await file.text() });
+        $("#csv-file").value = "";
+        toast("Imported " + res.created + " invoice" + (res.created === 1 ? "" : "s") + ".", "success");
+        await loadReceivables();
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 422 && err.detail && Array.isArray(err.detail.errors)) {
+          showErrors("#csv-errors", ["Nothing was imported. Fix these rows and try again:",
+            ...err.detail.errors.map((e) => (e.line ? "Line " + e.line + ": " : "") + e.message)]);
+        } else if (err instanceof ApiError && (err.status === 409 || err.status === 422)) {
+          showErrors("#csv-errors", [typeof err.detail === "string" ? err.detail : "The file could not be imported."]);
+        } else reportError(err);
+      }
+    });
+  }
+
+  function openPaidDialog(inv) {
+    rcv.paidInvoiceId = inv.id;
+    $("#paid-invoice").textContent = inv.invoice_no;
+    const input = $("#paid-form").elements.paid_on;
+    input.value = rcv.data.today;
+    input.max = rcv.data.today;
+    $("#paid-dialog").showModal();
+  }
+
+  async function setPaid(inv, paidOn) {
+    await api("PUT", "/admin/invoices/" + encodeURIComponent(inv.id) + "/paid", { paid_on: paidOn });
+    toast(paidOn ? inv.invoice_no + " marked paid." : inv.invoice_no + " marked unpaid.", "success");
+    await loadReceivables();
+  }
+
+  async function savePaid(event) {
+    event.preventDefault();
+    const paidOn = $("#paid-form").elements.paid_on.value;
+    if (!paidOn) return;
+    const inv = rcv.data.invoices.find((i) => i.id === rcv.paidInvoiceId);
+    if (!inv) return;
+    try {
+      await setPaid(inv, paidOn);
+      $("#paid-dialog").close();
+    } catch (err) {
+      reportError(err);
+    }
+  }
+
+  async function deleteInvoice(inv) {
+    if (!window.confirm("Delete invoice " + inv.invoice_no + " for " + inv.client + "? This cannot be undone.")) return;
+    await api("DELETE", "/admin/invoices/" + encodeURIComponent(inv.id));
+    toast(inv.invoice_no + " deleted.", "success");
+    await loadReceivables();
+  }
+
+  async function showReminder(inv) {
+    const res = await api("GET", "/admin/invoices/" + encodeURIComponent(inv.id) + "/reminder");
+    const box = $("#reminder-text");
+    box.value = res.text;
+    $("#reminder-dialog").showModal();
+    box.setSelectionRange(0, 0);
+    box.scrollTop = 0;
+  }
+
+  async function copyReminder() {
+    const text = $("#reminder-text").value;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("Copied. Paste it into your email or WhatsApp.", "success");
+    } catch {
+      $("#reminder-text").select();
+      toast("Press Ctrl+C (or ⌘C) to copy the selected text.", "");
+    }
+  }
+
   // ---------- ask ----------
   async function ask(event) {
     event.preventDefault();
@@ -423,6 +646,7 @@
     try {
       if (name === "people") await loadPeople();
       else if (name === "calendar") await loadCalendar();
+      else if (name === "receivables") await loadReceivables();
     } catch (err) { reportError(err); }
   }
 
@@ -448,6 +672,13 @@
     $("#person-form").addEventListener("submit", addPerson);
     $("#cal-days").addEventListener("change", () => loadCalendar().catch(reportError));
     $("#ask-form").addEventListener("submit", ask);
+    $("#invoice-form").addEventListener("submit", addInvoice);
+    $("#csv-import").addEventListener("click", importCsv);
+    $("#rcv-show-paid").addEventListener("change", renderReceivables);
+    $("#paid-form").addEventListener("submit", savePaid);
+    $("#paid-cancel").addEventListener("click", () => $("#paid-dialog").close());
+    $("#reminder-close").addEventListener("click", () => $("#reminder-dialog").close());
+    $("#reminder-copy").addEventListener("click", copyReminder);
 
     if (memoryToken) signIn(memoryToken);
     else showSignedIn(false);

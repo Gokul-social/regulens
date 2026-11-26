@@ -54,6 +54,7 @@
           <button type="button" role="tab" data-tab="profile" aria-selected="true">Profile</button>
           <button type="button" role="tab" data-tab="people">People</button>
           <button type="button" role="tab" data-tab="calendar">Calendar</button>
+          <button type="button" role="tab" data-tab="receivables">Receivables</button>
           <button type="button" role="tab" data-tab="ask">Ask</button>
         </nav>
       </div>
@@ -154,6 +155,69 @@
         </div>
       </div>
 
+      <!-- Receivables -->
+      <div class="panel" data-panel="receivables" hidden>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Outstanding</span><span class="stat-value" id="rcv-outstanding">—</span></div>
+          <div class="stat stat-bad"><span class="stat-label">Overdue</span><span class="stat-value" id="rcv-overdue">—</span></div>
+          <div class="stat stat-accent"><span class="stat-label">Interest you can claim</span><span class="stat-value" id="rcv-interest">—</span></div>
+        </div>
+        <p id="rcv-rate" class="muted small-print rate-note"></p>
+
+        <div class="card">
+          <h3 class="card-title">By client</h3>
+          <table class="table">
+            <thead><tr><th>Client</th><th>Open bills</th><th>Outstanding</th><th>Overdue</th><th>Interest</th></tr></thead>
+            <tbody id="rcv-clients"></tbody>
+          </table>
+          <p id="rcv-empty" class="muted" hidden>No invoices yet. Add one below or import a CSV.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Invoices</h3>
+            <label class="check"><input type="checkbox" id="rcv-show-paid"> Show paid bills</label>
+          </div>
+          <table class="table">
+            <thead><tr><th>Invoice</th><th>Client</th><th>Amount</th><th>Due</th><th>Status</th><th>Interest</th><th></th></tr></thead>
+            <tbody id="rcv-rows"></tbody>
+          </table>
+          <p id="rcv-rows-empty" class="muted" hidden>No unpaid bills.</p>
+        </div>
+
+        <form id="invoice-form" class="card grid-form" novalidate autocomplete="off">
+          <h3 class="card-title span-2">Add an invoice</h3>
+          <label>Invoice number <input name="invoice_no" required maxlength="50"></label>
+          <label>Client <input name="client" required maxlength="120" list="client-names"></label>
+          <datalist id="client-names"></datalist>
+          <label>Invoice date <input name="invoice_date" type="date" required></label>
+          <label>Amount due (₹) <input name="amount" type="number" min="0.01" step="0.01" required></label>
+          <label><span>Work accepted on <span class="muted">(optional)</span></span>
+            <input name="acceptance_date" type="date">
+            <span class="hint">Blank means the invoice date.</span>
+          </label>
+          <label><span>Credit days agreed in writing <span class="muted">(optional)</span></span>
+            <input name="agreed_days" type="number" min="0" max="365" step="1">
+            <span class="hint">Blank means no written agreement: 15 days. The law caps any agreement at 45.</span>
+          </label>
+          <label><span>Paid on <span class="muted">(optional)</span></span>
+            <input name="paid_on" type="date">
+          </label>
+          <ul id="invoice-errors" class="errors span-2" hidden></ul>
+          <div class="actions span-2"><button type="submit" id="invoice-save">Add invoice</button></div>
+        </form>
+
+        <div class="card">
+          <h3 class="card-title">Import from Excel (CSV)</h3>
+          <p class="muted small-print">Save the sheet as CSV first. Needed columns: invoice_no, client, invoice_date, amount. Optional: acceptance_date, agreed_days, paid_on. Dates as DD/MM/YYYY. Either every row is saved or none is.</p>
+          <div class="inline-form">
+            <label class="file-label">CSV file <input type="file" id="csv-file" accept=".csv,text/csv"></label>
+            <button type="button" id="csv-import">Import</button>
+          </div>
+          <ul id="csv-errors" class="errors" hidden></ul>
+        </div>
+      </div>
+
       <!-- Ask -->
       <div class="panel" data-panel="ask" hidden>
         <form id="ask-form" class="card ask-form">
@@ -175,5 +239,26 @@
       </div>
     </section>
   </div>
+
+  <dialog id="reminder-dialog" class="dialog" aria-labelledby="reminder-title">
+    <h3 id="reminder-title">Reminder letter (draft)</h3>
+    <p class="muted small-print">Review and edit before sending. Fill in your Udyam number.</p>
+    <textarea id="reminder-text" rows="16"></textarea>
+    <div class="actions">
+      <button type="button" class="ghost" id="reminder-close">Close</button>
+      <button type="button" id="reminder-copy">Copy text</button>
+    </div>
+  </dialog>
+
+  <dialog id="paid-dialog" class="dialog" aria-labelledby="paid-title">
+    <form id="paid-form" class="paid-form">
+      <h3 id="paid-title">Mark <span id="paid-invoice"></span> as paid</h3>
+      <label>Paid on <input type="date" name="paid_on" required></label>
+      <div class="actions">
+        <button type="button" class="ghost" id="paid-cancel">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

@@ -12,7 +12,10 @@ de-duplicated in order, and cut to the first 5 unique documents:
 Run: python -m evals.india_benchmark [--modes all] [--as-of YYYY-MM-DD] [--golden PATH]
 --golden defaults to the 12-question india_golden.jsonl; the realistic
 owner-style set is evals/india_golden_realistic.jsonl.
-Costs one embedding call per question for each mode that embeds.
+Each question is embedded once and the vector is reused by every mode, so
+`--modes all` on the 52-question set fits the free tier's 100 embeddings/min.
+hybrid_rerank always loads the real cross-encoder (the app's default ranker
+keeps fusion order, which would make it identical to hybrid).
 """
 
 from __future__ import annotations
@@ -27,12 +30,29 @@ from typing import Literal, Sequence
 from src.compliance.clock import today_ist
 from src.config import get_settings
 from src.retrieval.hybrid_search import hybrid_search, keyword_search, vector_search
+from src.retrieval.reranker import CrossEncoderReranker
 
 Mode = Literal["vector", "keyword", "hybrid", "hybrid_rerank"]
 MODES: tuple[str, ...] = ("vector", "keyword", "hybrid", "hybrid_rerank")
 EMBEDDING_MODES = {"vector", "hybrid", "hybrid_rerank"}
 GOLDEN_PATH = Path(__file__).parent / "india_golden.jsonl"
 RESULTS_PATH = Path(__file__).parent / "india_benchmark_results.md"
+
+
+class CachedEmbeddings:
+    """Memoises embed_query so every mode reuses one vector per question."""
+
+    def __init__(self, inner) -> None:
+        self._inner = inner
+        self._cache: dict[str, list[float]] = {}
+
+    def embed_query(self, text: str) -> list[float]:
+        if text not in self._cache:
+            self._cache[text] = self._inner.embed_query(text)
+        return self._cache[text]
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return self._inner.embed_documents(texts)
 
 
 def hit_at_k(ranked_doc_ids: Sequence[str], expected: Sequence[str], k: int = 5) -> float:
@@ -142,12 +162,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
-    if "hybrid_rerank" in modes and deps.reranker is None:
-        print("Reranker unavailable; cannot run hybrid_rerank.", file=sys.stderr)
-        return 1
+    reranker = None
+    if "hybrid_rerank" in modes:
+        try:
+            reranker = CrossEncoderReranker(model_name=get_settings().reranker_model)
+        except Exception as exc:
+            print(f"Reranker unavailable ({type(exc).__name__}); cannot run hybrid_rerank.", file=sys.stderr)
+            return 1
 
+    embeddings = CachedEmbeddings(deps.embeddings) if deps.embeddings is not None else None
     results = {
-        m: run(deps.engine, deps.embeddings, deps.reranker, rows, mode=m, as_of=as_of)  # type: ignore[arg-type]
+        m: run(deps.engine, embeddings, reranker, rows, mode=m, as_of=as_of)  # type: ignore[arg-type]
         for m in modes
     }
     report = format_results(args.golden.name, results)

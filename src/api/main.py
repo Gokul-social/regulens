@@ -27,6 +27,7 @@ from src.api.admin import require_admin, router as admin_router
 from src.ask.llm import FallbackChat, build_chat_model
 from src.ask.scrub import scrub
 from src.ask.service import AskUnavailable, answer_question
+from src.api.receivables import router as receivables_router
 from src.api.telegram_route import router as telegram_router
 from src.api.web import router as web_router
 from src.api.schemas import HealthResponse, QueryRequest, QueryResponse, SourceItem
@@ -35,7 +36,7 @@ from src.common.embeddings import build_embeddings
 from src.compliance.clock import today_ist
 from src.compliance.obligations import Obligation, load_obligations
 from src.config import Settings, get_settings
-from src.retrieval.reranker import CrossEncoderReranker, Reranker
+from src.retrieval.reranker import Reranker, build_reranker
 
 log = logging.getLogger("api.main")
 
@@ -93,7 +94,7 @@ def _build_real_dependencies() -> AppDependencies:
 
     reranker: Reranker | None
     try:
-        reranker = CrossEncoderReranker(model_name=settings.reranker_model)
+        reranker = build_reranker(settings)
     except Exception:
         log.warning(
             "Could not construct CrossEncoderReranker (model download failed?); "
@@ -122,6 +123,7 @@ def create_app(deps: AppDependencies | None = None) -> FastAPI:
     app = FastAPI(title="ReguLens Compliance API", lifespan=lifespan)
 
     app.include_router(admin_router)
+    app.include_router(receivables_router)
     app.include_router(telegram_router)
     app.include_router(web_router)
 

@@ -275,12 +275,13 @@ def test_build_chat_model_passes_timeout(monkeypatch):
 def test_build_chat_model_defaults_give_real_fallback(monkeypatch):
     monkeypatch.setattr(llm_module, "ChatGoogleGenerativeAI", lambda **kw: object())
     chat = build_chat_model(Settings(_env_file=None, google_api_key="k"))
-    assert len(chat.models) == 2
+    assert [name for name, _ in chat.models][-1] == "gemini-3.5-flash-lite"
+    assert len(chat.models) == 3
 
 
 def test_settings_defaults():
     settings = Settings(_env_file=None)
-    assert settings.chat_fallback_models == "gemini-3.8-flash,gemini-4-hydrogen"
+    assert settings.chat_fallback_models == "gemini-3.8-flash,gemini-4-hydrogen,gemini-3.5-flash-lite"
     assert settings.llm_retry_attempts == 2
     assert settings.llm_retry_wait_s == 2.0
     assert settings.llm_timeout_s == 60.0

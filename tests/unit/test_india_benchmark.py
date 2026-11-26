@@ -196,3 +196,59 @@ def test_format_results_names_golden_file():
 def test_main_missing_golden_file_fails_fast(tmp_path, capsys):
     assert ib.main(["--golden", str(tmp_path / "missing.jsonl")]) == 1
     assert "golden file not found" in capsys.readouterr().err
+
+
+def test_cached_embeddings_embed_each_question_once():
+    calls = []
+
+    class E:
+        def embed_query(self, text):
+            calls.append(text)
+            return [1.0]
+
+        def embed_documents(self, texts):
+            return [[1.0] for _ in texts]
+
+    cached = ib.CachedEmbeddings(E())
+    assert cached.embed_query("q1") == [1.0]
+    cached.embed_query("q1")
+    cached.embed_query("q2")
+    assert calls == ["q1", "q2"]
+
+
+def test_main_uses_real_cross_encoder_for_rerank_mode(monkeypatch, tmp_path):
+    """The app's default ranker keeps fusion order; the benchmark must not
+    silently measure that as hybrid_rerank."""
+    import src.api.main as api_main
+    from src.retrieval.reranker import FusionOrderRanker
+
+    built = []
+
+    class FakeCE:
+        def __init__(self, model_name):
+            built.append(model_name)
+
+        def rerank(self, query, candidates, *, top_n=5):
+            return []
+
+    class Deps:
+        engine = object()
+        embeddings = object()
+        reranker = FusionOrderRanker()
+
+    seen = {}
+
+    def fake_run(engine, embeddings, reranker, rows, *, mode, as_of):
+        seen[mode] = (reranker, embeddings)
+        return {"hit@5": 0.0, "mrr": 0.0, "n": len(rows)}
+
+    golden = tmp_path / "g.jsonl"
+    golden.write_text('{"question": "q", "expected_doc_ids": ["a"], "note": ""}\n')
+    monkeypatch.setattr(api_main, "_build_real_dependencies", lambda: Deps())
+    monkeypatch.setattr(ib, "CrossEncoderReranker", FakeCE)
+    monkeypatch.setattr(ib, "run", fake_run)
+    monkeypatch.setattr(ib, "RESULTS_PATH", tmp_path / "out.md")
+    assert ib.main(["--modes", "hybrid,hybrid_rerank", "--golden", str(golden)]) == 0
+    assert built and isinstance(seen["hybrid_rerank"][0], FakeCE)
+    assert isinstance(seen["hybrid"][1], ib.CachedEmbeddings)
+    assert seen["hybrid"][1] is seen["hybrid_rerank"][1]  # one cache shared by all modes

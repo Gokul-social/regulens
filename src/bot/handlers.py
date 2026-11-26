@@ -18,6 +18,9 @@ from src.bot.messages import (
     NOT_LINKED_TEXT,
     format_answer,
     format_due_list,
+    format_interest,
+    format_overdue,
+    split_message,
 )
 from src.business.repo import (
     count_asks_today,
@@ -29,6 +32,9 @@ from src.business.repo import (
 )
 from src.compliance.calendar import upcoming
 from src.compliance.obligations import Obligation
+from src.receivables.msmed import bank_rate_on
+from src.receivables.repo import list_invoices
+from src.receivables.service import client_key, default_bank_rates, summarise, view_invoice
 
 
 def handle_update(
@@ -71,6 +77,20 @@ def handle_update(
         return
     if command == "/due":
         channel.send(chat_id, format_due_list(upcoming(profile, obligations, today), today))
+        return
+    if command in ("/overdue", "/interest"):
+        # Owner money data: deterministic commands only, never sent to the LLM.
+        rates = default_bank_rates()
+        views = [view_invoice(r, today, rates) for r in list_invoices(engine, user.business_id)]
+        if command == "/overdue":
+            reply = format_overdue(*summarise(views), today)
+        else:
+            query = " ".join(parts[1:]).strip()
+            if query:
+                views = [v for v in views if client_key(query) in client_key(v.record.client)]
+            reply = format_interest(query, views, bank_rate_on(list(rates), today))
+        for chunk in split_message(reply):
+            channel.send(chat_id, chunk)
         return
 
     # Free text is a law question. Only the scrubbed text may go past this point.
