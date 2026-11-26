@@ -80,10 +80,17 @@ def test_unpaid_invoice_assumes_payment_after_today():
     assert any("not received" in w for w in r.warnings)
 
 
-def test_payment_soon_after_change_mentions_bank_credit_proviso():
-    r = chk(supply_date="2025-09-10", invoice_date="2025-09-25", payment_date="2025-09-23", rate_charged="18")
-    assert r.expected_rate == Decimal("18")  # invoice and payment both after the change
+def test_bank_credit_proviso_warns_only_when_it_could_flip_the_rate():
+    # Paid (in the books) before the change, invoice after: a late bank credit would flip to 18%.
+    r = chk(supply_date="2025-09-15", invoice_date="2025-09-25", payment_date="2025-09-20", rate_charged="12")
+    assert r.expected_rate == Decimal("12")
     assert any("four working days" in w for w in r.warnings)
+    # Payment after the change: the credit is after it too, so nothing can flip.
+    r = chk(supply_date="2025-09-10", invoice_date="2025-09-25", payment_date="2025-09-23", rate_charged="18")
+    assert not any("four working days" in w for w in r.warnings)
+    # Everything before the change: no warning either.
+    r = chk(supply_date="2025-09-01", invoice_date="2025-09-05", payment_date="2025-09-10", rate_charged="12")
+    assert not any("four working days" in w for w in r.warnings)
 
 
 def test_dates_before_loaded_history_are_unknown():
@@ -101,7 +108,7 @@ def test_sac_mismatch_and_arithmetic_error():
 def test_escalation_prompt_when_po_priced_before_change():
     r = chk(po_date="2025-06-01")
     msg = next(w for w in r.warnings if "PO" in w)
-    assert "12%" in msg and "18%" in msg and "5.08%" in msg
+    assert "12%" in msg and "18%" in msg and "5.08%" in msg and "before GST" in msg
 
 
 def test_conflicting_rate_is_surfaced():

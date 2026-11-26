@@ -143,6 +143,7 @@
   }
 
   function signOut() {
+    clearPack();
     setToken("");
     state.businesses = [];
     state.currentId = null;
@@ -207,6 +208,7 @@
     const profile = await api("GET", "/admin/businesses/" + encodeURIComponent(id));
     state.currentId = id;
     state.isNew = false;
+    clearPack();
     $("#business-title").textContent = profile.name;
     fillProfile(profile);
     renderBusinessList();
@@ -678,6 +680,13 @@
   // ---------- compliance pack (P5) ----------
   const pack = { data: null };
 
+  function clearPack() {
+    pack.data = null;
+    $("#pack-result").hidden = true;
+    $("#pack-rows").replaceChildren();
+    $("#pack-form").reset();
+  }
+
   function download(filename, text, type) {
     const url = URL.createObjectURL(new Blob([text], { type }));
     const link = el("a", { href: url, download: filename });
@@ -724,7 +733,7 @@
     $("#pack-dues").textContent =
       d.month_label + ": pay wages by " + formatDate(d.wages_due) + "; deposit PF and ESI by " + formatDate(d.pf_esi_due) +
       ". PF ceiling " + inr(d.epf_ceiling) + (d.min_wage_daily ? "; TN minimum wage ₹" + d.min_wage_daily + "/day" : "") +
-      ". PF shown excludes EPFO admin and EDLI charges, which the portal adds. Secondary sources; confirm with your CA.";
+      ". PF shown excludes EPFO admin and EDLI charges, which the portal adds. ESI is shown to the paisa; the ESIC portal works out the final figure. Secondary sources; confirm with your CA.";
     $("#pack-warnings").replaceChildren(...d.warnings.map((w) => el("li", { text: w })));
     $("#pack-muster-issues").replaceChildren(...d.muster_issues.map((w) => el("li", { text: "Muster roll: " + w })));
     $("#pack-clean").hidden = d.warnings.length + d.muster_issues.length > 0;

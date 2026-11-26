@@ -86,7 +86,10 @@ def post_compliance_pack(business_id: int, body: PackIn, request: Request) -> Pa
     if not m or not 1 <= int(m.group(2)) <= 12:
         raise HTTPException(status_code=422, detail="Month must look like 2026-10")
     year, month = int(m.group(1)), int(m.group(2))
-    if date(year, month, 1) > today_ist():
+    today = today_ist()
+    if not 2017 <= year <= today.year:
+        raise HTTPException(status_code=422, detail=f"Choose a month from 2017 to {today.year}")
+    if date(year, month, 1) > today:
         raise HTTPException(status_code=422, detail="That month has not started yet")
     if len(body.wages_csv) > MAX_CSV_CHARS or len(body.muster_csv or "") > MAX_CSV_CHARS:
         raise HTTPException(status_code=422, detail="A file is larger than 1 MB")

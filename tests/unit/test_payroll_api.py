@@ -53,6 +53,16 @@ def test_pack_errors(pg_engine):
         bad = c.post(url, headers=AUTH, json={"month": "2026-10", "wages_csv": "name,paid_days,daily_wage\nX,abc,800\n"})
         assert bad.status_code == 422 and bad.json()["detail"]["errors"][0]["line"] == 2
         assert c.post(url, headers=AUTH, json={"month": "2026-13", "wages_csv": WAGES}).status_code == 422
+        for month in ("0000-01", "0001-01", "1900-01", "2016-12"):
+            assert c.post(url, headers=AUTH, json={"month": month, "wages_csv": WAGES}).status_code == 422, month
+        huge_cell = "name,paid_days,daily_wage,allowances\nX,26,800," + "9" * 200_000 + "\n"
+        assert c.post(url, headers=AUTH, json={"month": "2026-10", "wages_csv": huge_cell}).status_code == 422
         assert c.post(url, headers=AUTH, json={"month": "2026-10", "wages_csv": "x" * 1_000_001}).status_code == 422
         future = date.today().replace(year=date.today().year + 2).strftime("%Y-%m")
         assert c.post(url, headers=AUTH, json={"month": future, "wages_csv": WAGES}).status_code == 422
+
+
+def test_oversized_request_body_is_refused():
+    with _client(None) as c:
+        r = c.post("/admin/businesses/1/compliance-pack", headers={**AUTH, "content-length": "3000000"}, content=b"x")
+    assert r.status_code == 413

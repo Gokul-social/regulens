@@ -80,7 +80,7 @@ def test_invalid_rows():
 
 
 def test_missing_uan_is_left_out_of_ecr_with_a_warning():
-    pack = build_pack([w(), w(name="No Uan", uan=None)], 2026, 10, "TN", P)
+    pack = build_pack([w(), w(name="No Uan", uan=None, ip=None)], 2026, 10, "TN", P)
     assert len(pack.ecr_text.strip().splitlines()) == 1
     assert any("No Uan" in x and "UAN" in x for x in pack.warnings)
 
@@ -138,3 +138,37 @@ def test_shipped_params_are_sane():
     assert P.epf_ceiling_on(date(2026, 9, 16)) == Decimal("15000")
     assert P.epf_ceiling_on(date(2026, 9, 17)) == Decimal("25000")
     assert P.min_wage_tn_on(date(2026, 4, 1)) == Decimal("402.08")
+
+
+def test_ecr_contributions_follow_the_whole_rupee_epf_wage():
+    r = build_pack([w(days=10, daily="417.06")], 2026, 10, "TN", P).rows[0]
+    assert r.epf_wages == 4171
+    assert (r.epf_employee, r.eps_employer, r.epf_employer_diff) == (501, 347, 154)
+
+
+def test_csv_with_an_enormous_cell_is_a_row_error_not_a_crash():
+    rows, errors = parse_wage_csv("name,paid_days,daily_wage,allowances\nX,26,800," + "9" * 200_000 + "\n")
+    assert rows == [] and errors
+    with pytest.raises(PackError):
+        parse_muster_csv("name,uan\n" + "A" * 200_000 + ",100000000001\n")
+
+
+def test_muster_uan_and_duplicate_esic_and_control_chars():
+    with pytest.raises(PackError, match="UAN"):
+        parse_muster_csv("name,uan\nRavi,abc\n")
+    with pytest.raises(PackError, match="ESIC"):
+        build_pack([w(), w(name="B", uan="100000000002")], 2026, 10, "TN", P)  # same ESIC IP
+    with pytest.raises(ValueError):
+        w(name="Bad\x00Name")
+
+
+def test_min_wage_change_warning_only_in_the_revision_month():
+    april = build_pack([w()], 2026, 4, "TN", P)
+    assert any("changed" in x and "402.08" in x for x in april.warnings)
+    july = build_pack([w()], 2026, 7, "TN", P)
+    assert not any("changed recently" in x for x in july.warnings)
+
+
+def test_months_before_the_verified_minimum_wage_row_are_flagged():
+    pack = build_pack([w()], 2025, 10, "TN", P)
+    assert any("400.46" in x and "not verified" in x for x in pack.warnings)

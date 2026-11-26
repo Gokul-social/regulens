@@ -57,7 +57,7 @@ Open http://localhost:8080/ui and sign in with `ADMIN_TOKEN`.
 5. **GST check tab (1 min).** Choose *Job work for a GST-registered client*. Enter: work done 10 Sep 2025, invoice 25 Sep 2025, payment blank, PO date 1 Jun 2025, ₹2,50,000 taxable, rate charged 12%.
    - The result says **Under-charged, short by ₹15,000**: "job work went from 12% to 18% on 22 Sep 2025."
    - "When the rate changes mid-job, CGST s.14 decides. Its six cases reduce to one rule: the rate in force on two of the three dates (work done, invoice, payment) applies. I turned the statute into a tested function."
-   - Point to the PO warning: "a GST-inclusive price fixed at 12% loses about 5% of the bill as margin."
+   - Point to the PO warning: "on a GST-inclusive price fixed at 12%, he now keeps about 5% less before GST."
 6. **Compliance pack tab (1 min).** Pick October 2026, upload `data/india/sample/wages_sample.csv` and `muster_sample.csv`, then **Build pack**.
    - "Principal employers hold my father's bills until he shows PF and ESI challans, the ECR and a wage register. This builds all of it from one sheet."
    - Point at the checks: a worker below the TN minimum wage, a missing UAN, the PF cost jump from the new ₹25,000 ceiling, and the muster-roll name mismatch.

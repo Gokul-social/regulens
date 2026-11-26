@@ -141,7 +141,11 @@ class WorkerRow(BaseModel):
     @field_validator("name", mode="before")
     @classmethod
     def _name(cls, v: object) -> object:
-        return " ".join(v.split()) if isinstance(v, str) else v
+        if isinstance(v, str):
+            if re.search(r"[\x00-\x08\x0a-\x1f\x7f]", v):
+                raise ValueError("name contains control characters")
+            return " ".join(v.split())
+        return v
 
     @field_validator("uan")
     @classmethod
@@ -248,6 +252,10 @@ def build_pack(
     dupes = sorted({u for u in uans if uans.count(u) > 1})
     if dupes:
         raise PackError("The same UAN appears more than once: " + ", ".join(dupes))
+    ips = [w.esic_ip for w in workers if w.esic_ip]
+    dupe_ips = sorted({i for i in ips if ips.count(i) > 1})
+    if dupe_ips:
+        raise PackError("The same ESIC IP number appears more than once: " + ", ".join(dupe_ips))
     for w in workers:
         if w.paid_days > days_in_month:
             raise PackError(f"{w.name}: {w.paid_days} paid days, but the month has {days_in_month}.")
@@ -265,11 +273,10 @@ def build_pack(
         gross = basic_da + _p(w.allowances) + ot_pay
         excluded = _p(w.allowances) + ot_pay
         pf_base = basic_da + max(Decimal(0), excluded - _p(gross / 2))
-        capped = min(pf_base, ceiling)
-        epf_w = _r(capped)
-        ee = _r(capped * params.epf_employee_pct / 100)
-        er_total = _r(capped * params.epf_employer_pct / 100)
-        eps = _r(capped * params.eps_pct / 100)
+        epf_w = _r(min(pf_base, ceiling))  # ECR carries whole-rupee wages; contributions follow them
+        ee = _r(Decimal(epf_w) * params.epf_employee_pct / 100)
+        er_total = _r(Decimal(epf_w) * params.epf_employer_pct / 100)
+        eps = _r(Decimal(epf_w) * params.eps_pct / 100)
         if gross <= params.esi_ceiling:
             esi_ee = _p(gross * params.esi_employee_pct / 100)
             esi_er = _p(gross * params.esi_employer_pct / 100)
@@ -313,11 +320,16 @@ def build_pack(
                 "escalation clauses in your POs."
             )
     if min_wage is not None:
-        prior = params.min_wage_tn_on(first - timedelta(days=92))
+        prior = params.min_wage_tn_on(first - timedelta(days=1))
         if prior is not None and prior != min_wage:
             warnings.append(
-                f"The TN minimum wage changed recently (₹{prior} → ₹{min_wage} a day). Check your POs' "
+                f"The TN minimum wage changed this month (₹{prior} → ₹{min_wage} a day). Check your POs' "
                 "escalation clauses."
+            )
+        if params.min_wage_tn[0].start is None and params.min_wage_tn_on(first) == params.min_wage_tn[0].amount:
+            warnings.append(
+                f"For this month the TN minimum wage used is ₹{min_wage} a day, the pre-revision rate; its start "
+                "date is not verified."
             )
 
     issues: list[str] = []
@@ -424,8 +436,11 @@ def _num(raw: str) -> str:
 
 def parse_wage_csv(text: str) -> tuple[list[WorkerRow], list[RowError]]:
     """All rows or none: the caller should build nothing when errors is non-empty."""
-    reader = csv.reader(io.StringIO(text.lstrip("﻿")))
-    header = next(reader, None)
+    reader = csv.reader(io.StringIO(text.lstrip("\ufeff")))
+    try:
+        header = next(reader, None)
+    except csv.Error:
+        return [], [RowError(1, "The header row is far too long, or this is not a valid CSV file.")]
     if not header:
         return [], [RowError(1, "The file is empty.")]
     cols = [_canon(h, _WAGE_HEADERS) for h in header]
@@ -438,7 +453,13 @@ def parse_wage_csv(text: str) -> tuple[list[WorkerRow], list[RowError]]:
     rows: list[WorkerRow] = []
     errors: list[RowError] = []
     count = 0
-    for cells in reader:
+    while True:
+        try:
+            cells = next(reader)
+        except StopIteration:
+            break
+        except csv.Error:
+            return [], [RowError(reader.line_num, "A cell is far too long, or this is not a valid CSV file.")]
         if not any(c.strip() for c in cells):
             continue
         count += 1
@@ -473,18 +494,27 @@ def parse_wage_csv(text: str) -> tuple[list[WorkerRow], list[RowError]]:
 
 def parse_muster_csv(text: str) -> list[tuple[str, str | None]]:
     """Muster roll: name (required) and UAN (optional). Raises PackError if unusable."""
-    reader = csv.reader(io.StringIO(text.lstrip("﻿")))
-    header = next(reader, None) or []
-    cols = [_canon(h, {"name": _WAGE_HEADERS["name"], "uan": _WAGE_HEADERS["uan"]}) for h in header]
-    if "name" not in cols:
-        raise PackError("The muster roll needs a name column.")
-    out: list[tuple[str, str | None]] = []
-    for cells in reader:
-        values = {c: v.strip() for c, v in zip(cols, cells) if c and v.strip()}
-        if values.get("name"):
-            out.append((" ".join(values["name"].split()), values.get("uan")))
-        if len(out) > MAX_ROWS:
-            raise PackError(f"The muster roll has more than {MAX_ROWS} rows.")
+    reader = csv.reader(io.StringIO(text.lstrip("\ufeff")))
+    try:
+        header = next(reader, None) or []
+        cols = [_canon(h, {"name": _WAGE_HEADERS["name"], "uan": _WAGE_HEADERS["uan"]}) for h in header]
+        if "name" not in cols:
+            raise PackError("The muster roll needs a name column.")
+        out: list[tuple[str, str | None]] = []
+        for cells in reader:
+            values = {c: v.strip() for c, v in zip(cols, cells) if c and v.strip()}
+            name, uan = values.get("name"), values.get("uan")
+            if not name:
+                continue
+            if re.search(r"[\x00-\x08\x0a-\x1f\x7f]", name):
+                raise PackError(f"Muster roll line {reader.line_num}: the name contains control characters.")
+            if uan is not None and not re.fullmatch(r"\d{12}", uan):
+                raise PackError(f"Muster roll line {reader.line_num}: UAN must be 12 digits.")
+            out.append((" ".join(name.split()), uan))
+            if len(out) > MAX_ROWS:
+                raise PackError(f"The muster roll has more than {MAX_ROWS} rows.")
+    except csv.Error:
+        raise PackError("The muster roll has a cell that is far too long, or is not a valid CSV file.") from None
     return out
 
 

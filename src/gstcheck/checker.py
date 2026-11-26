@@ -9,7 +9,7 @@ issued, payment received). Pure functions: no DB, no LLM.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Literal
 
@@ -20,7 +20,6 @@ from src.receivables.service import format_day, format_inr
 
 Status = Literal["ok", "under_charged", "over_charged", "unknown"]
 _PAISA = Decimal("0.01")
-_PROVISO_WINDOW = timedelta(days=6)  # about four working days after a rate change
 
 
 class GstCheckIn(BaseModel):
@@ -103,10 +102,11 @@ def check_invoice(inv: GstCheckIn, rates: dict[str, ServiceRate], today: date) -
                     "Payment not received yet, so it is assumed to come after today. "
                     "If it was received earlier, enter the date and re-check."
                 )
-            elif change <= inv.payment_date <= change + _PROVISO_WINDOW:
+            elif inv.payment_date < change and (inv.supply_date >= change or inv.invoice_date >= change):
                 warnings.append(
-                    "Payment came within about four working days of the rate change. Under the s.14 proviso, "
-                    "the bank-credit date counts if the credit came later than that. Check the credit date."
+                    "The payment is dated before the rate change. Under the s.14 proviso, if the money reached "
+                    "your bank more than four working days after the change, the bank-credit date counts as the "
+                    "payment date, and that would change the rate. Check the credit date."
                 )
 
     charged_tax = (inv.taxable_value * inv.rate_charged / 100).quantize(_PAISA, rounding=ROUND_HALF_UP)
@@ -147,7 +147,7 @@ def check_invoice(inv: GstCheckIn, rates: dict[str, ServiceRate], today: date) -
             drop = ((expected - then) / (100 + expected) * 100).quantize(_PAISA, rounding=ROUND_HALF_UP)
             warnings.append(
                 f"Your PO dated {format_day(inv.po_date)} was priced when GST was {_pct(then)}; it is now "
-                f"{_pct(expected)}. If the price is GST-inclusive, your margin drops by about {drop}% of the bill. "
+                f"{_pct(expected)}. If the price is GST-inclusive, what you keep before GST drops by about {drop}%. "
                 "Check the PO's tax-change clause and ask for a revision."
             )
 
