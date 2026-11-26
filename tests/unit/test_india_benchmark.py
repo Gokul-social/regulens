@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -129,3 +130,69 @@ def test_parse_modes():
     assert ib.parse_modes("vector,keyword") == ["vector", "keyword"]
     with pytest.raises(ValueError):
         ib.parse_modes("nope")
+
+
+REALISTIC_PATH = Path(ib.__file__).parent / "india_golden_realistic.jsonl"
+CORPUS_DIR = Path(ib.__file__).parent.parent / "data" / "india" / "indiacode"
+INDEXED_CORPORA = ("cgst-2017", "msmed-2006", "code-wages-2019")
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def _longest_shared_run(question: str, title: str) -> int:
+    """Length of the longest run of consecutive words shared by question and title."""
+    q, t = _words(question), _words(title)
+    best = 0
+    for i in range(len(q)):
+        for j in range(len(t)):
+            n = 0
+            while i + n < len(q) and j + n < len(t) and q[i + n] == t[j + n]:
+                n += 1
+            best = max(best, n)
+    return best
+
+
+def test_longest_shared_run():
+    assert _longest_shared_run("can I take input tax credit?", "Section 16: taking input tax credit") == 3
+    assert _longest_shared_run("Time limit for payment of my wages", "Time limit for payment of wages") == 5
+    assert _longest_shared_run("nothing shared", "Fines") == 0
+
+
+def test_realistic_golden_valid():
+    rows = ib.load_golden(REALISTIC_PATH)
+    assert 48 <= len(rows) <= 55
+    for r in rows:
+        assert set(r) == {"question", "expected_doc_ids", "note"}
+        assert r["question"].strip() and r["note"].strip()
+        assert r["expected_doc_ids"] and all(d.startswith(INDEXED_CORPORA) for d in r["expected_doc_ids"])
+    if not CORPUS_DIR.is_dir():
+        pytest.skip("corpus not present (data/india/indiacode is git-ignored)")
+    titles = {}
+    for key in INDEXED_CORPORA:
+        for f in (CORPUS_DIR / key).glob("s*.json"):
+            doc = json.loads(f.read_text())
+            titles[doc["doc_id"]] = doc["title"]
+    for r in rows:
+        for doc_id in r["expected_doc_ids"]:
+            assert doc_id in titles, f"unknown doc_id {doc_id}"
+            run = _longest_shared_run(r["question"], titles[doc_id])
+            assert run <= 3, f"{r['question']!r} copies {run} words of {titles[doc_id]!r}"
+
+
+def test_cli_golden_flag():
+    parser = ib.build_parser()
+    assert parser.parse_args([]).golden == ib.GOLDEN_PATH
+    assert parser.parse_args(["--golden", "evals/x.jsonl"]).golden == Path("evals/x.jsonl")
+
+
+def test_format_results_names_golden_file():
+    out = ib.format_results("india_golden_realistic.jsonl", {"vector": {"hit@5": 0.5, "mrr": 0.25}})
+    assert out.splitlines()[0] == "# India retrieval benchmark: india_golden_realistic.jsonl"
+    assert "| vector | 0.500 | 0.250 |" in out
+
+
+def test_main_missing_golden_file_fails_fast(tmp_path, capsys):
+    assert ib.main(["--golden", str(tmp_path / "missing.jsonl")]) == 1
+    assert "golden file not found" in capsys.readouterr().err

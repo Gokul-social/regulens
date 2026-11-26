@@ -68,6 +68,8 @@ EOF
 automatically (`docker compose` loads `.env` from the current directory by
 default) and refuses to start with a clear error if any is missing — see the `${VAR:?...}` guards in the compose file.
 
+Optional: `CHAT_MODEL` and `CHAT_FALLBACK_MODELS` (comma-separated, tried in order when the chat model returns 503/429) can go in `.env` too. The free tier allows `gemini-4-hydrogen` (5 requests per minute); Neon, Carbon and Argon need billing enabled.
+
 ## 3. Build and start
 
 ```bash

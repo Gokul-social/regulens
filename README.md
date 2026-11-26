@@ -58,7 +58,7 @@ Linked users can type a law question in Telegram and get an answer with citation
 3. Index under the free tier (about 1,000 embeddings a day). The indexer resumes, so run it once a day:
    `python -m src.indexing.indexer --data-dir data --only cgst-2017 --max-new 900`
    The tracked placeholder in `data/india/sample/` is skipped unless you pass `--include-sample` (dev only).
-4. Run the benchmark (a local/dev step; `evals/` is not in the Docker image): `python -m evals.india_benchmark --modes all` (optionally `--as-of YYYY-MM-DD`). It prints hit@5 and MRR per mode and writes `evals/india_benchmark_results.md` (git-ignored). Each mode ranks chunks, maps them to documents, drops repeats, and keeps the first 5 unique documents: `vector` is vector search alone, `keyword` is full-text alone, `hybrid` fuses both with Reciprocal Rank Fusion, and `hybrid_rerank` reranks all fused candidates before taking the first 5 unique documents.
+4. Run the benchmark (a local/dev step; `evals/` is not in the Docker image): `python -m evals.india_benchmark --modes all` (optionally `--as-of YYYY-MM-DD`). It prints hit@5 and MRR per mode and writes `evals/india_benchmark_results.md` (git-ignored), headed with the golden file's name. `--golden PATH` picks the question set: the default `evals/india_golden.jsonl` has 12 questions phrased like section titles, and `evals/india_golden_realistic.jsonl` has 52 questions phrased the way a Tamil Nadu fabrication or labour contractor types them (30 CGST, 10 MSMED, 12 Code on Wages; 15 expect more than one section, and a hit on any of them counts). Each realistic row's `note` names the sub-section that answers it. Each mode ranks chunks, maps them to documents, drops repeats, and keeps the first 5 unique documents: `vector` is vector search alone, `keyword` is full-text alone, `hybrid` fuses both with Reciprocal Rank Fusion, and `hybrid_rerank` reranks all fused candidates before taking the first 5 unique documents.
 5. Spot-check a law against the Gazette, then set its manifest `confidence` to `verified_primary`.
 6. Ask from Telegram: send a question to the linked bot.
 
@@ -134,4 +134,5 @@ Optional filter: `filter_doc_type` (matches the chunk's `doc_type`).
 ## Limits worth knowing
 
 - **Gemini free tier:** 100 embeddings per minute and 1,000 per day. Loading a large corpus on the free tier can take several days. The indexer waits when it hits the per-minute limit, stops at the daily limit, and skips already-saved chunks when re-run.
+- **Answer models:** if the chat model is overloaded (503/429), each answer is retried and then handed to the next model in `CHAT_FALLBACK_MODELS`. The free tier allows `gemini-4-hydrogen` (5 requests per minute); Neon, Carbon and Argon need billing enabled.
 - **Memory:** the API container uses about 550–850 MB at idle, so a 1 GB server is tight. See the deployment guide.
