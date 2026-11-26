@@ -38,6 +38,16 @@ Owner data never goes to the LLM, and the system only messages linked owners, ne
 
 Production uses a webhook instead of polling; see the deployment guide.
 
+## Web admin
+
+Open `/ui` (for example `http://localhost:8080/ui`) and sign in with `ADMIN_TOKEN`. From there you can:
+- create and edit business profiles;
+- add people and issue Telegram link codes (they send `/start CODE` to the bot);
+- see upcoming due dates;
+- try a law question against `/query`.
+
+The page is plain HTML and JS with no build step, served from `src/web/`. It holds no data of its own: every call goes to the token-protected `/admin` and `/query` APIs. The token is kept in the browser tab only (sessionStorage).
+
 ## P2: Ask (Indian law corpus)
 
 Linked users can type a law question in Telegram and get an answer with citations and effective dates. In the bot, each source whose manifest `confidence` is not `verified_primary` is flagged: ` (secondary source, verify)` for `secondary_only`, and ` ⚠️ (sources disagree, confirm)` for `conflicting`. The `/query` model context uses the markers `[UNVERIFIED]`, `[DRAFT]` and `[SOURCES DISAGREE]`.

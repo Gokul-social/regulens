@@ -19,6 +19,8 @@ from src.business.repo import (
     create_user,
     get_business,
     issue_link_code,
+    list_businesses,
+    list_users,
     update_business,
 )
 from src.compliance.calendar import upcoming
@@ -39,6 +41,20 @@ def require_admin(request: Request) -> None:
 router = APIRouter(prefix="/admin", dependencies=[Depends(require_admin)])
 
 
+class BusinessSummary(BaseModel):
+    id: int
+    name: str
+
+
+class UserSummary(BaseModel):
+    """What the admin page shows. The Telegram chat id is deliberately left out."""
+
+    id: int
+    name: str
+    role: str
+    linked: bool
+
+
 class NewUser(BaseModel):
     name: str
     role: Literal["owner", "admin", "ca"]
@@ -46,6 +62,11 @@ class NewUser(BaseModel):
 
 def _engine(request: Request):
     return request.app.state.deps.engine
+
+
+@router.get("/businesses")
+def read_businesses(request: Request) -> list[BusinessSummary]:
+    return [BusinessSummary(id=i, name=n) for i, n in list_businesses(_engine(request))]
 
 
 @router.post("/businesses")
@@ -74,6 +95,17 @@ def post_user(business_id: int, body: NewUser, request: Request) -> dict:
     if get_business(engine, business_id) is None:
         raise HTTPException(status_code=404, detail="Business not found")
     return {"id": create_user(engine, business_id, body.name, body.role)}
+
+
+@router.get("/businesses/{business_id}/users")
+def read_users(business_id: int, request: Request) -> list[UserSummary]:
+    engine = _engine(request)
+    if get_business(engine, business_id) is None:
+        raise HTTPException(status_code=404, detail="Business not found")
+    return [
+        UserSummary(id=u.id, name=u.name, role=u.role, linked=u.telegram_chat_id is not None)
+        for u in list_users(engine, business_id)
+    ]
 
 
 @router.post("/users/{user_id}/link-code")

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>ReguLens Admin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/ui/app.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">R</span>
+      <div>
+        <h1>ReguLens Admin</h1>
+        <p class="sub">Profiles, people, due dates and law Q&amp;A</p>
+      </div>
+    </div>
+    <div class="session">
+      <button type="button" id="health-btn" class="ghost" title="Checks the database and the embedding key. Uses one embedding call.">Check health</button>
+      <span id="health" class="pill muted" role="status">Health not checked</span>
+      <form id="token-form" class="token-form" autocomplete="off">
+        <label class="sr-only" for="token">Admin token</label>
+        <input id="token" type="password" placeholder="Admin token" autocomplete="off" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <button type="button" id="signout" class="ghost" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="alert" hidden></div>
+
+  <main id="signed-out" class="empty-state">
+    <h2>Sign in with the admin token</h2>
+    <p>Use the <code>ADMIN_TOKEN</code> value from the server's <code>.env</code>. It stays in this tab only and is cleared when you close it.</p>
+    <p class="muted">Open this page over HTTPS or an SSH tunnel, never plain HTTP on a public IP.</p>
+  </main>
+
+  <div id="app" class="layout" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>Businesses</h2>
+        <button type="button" id="new-business" class="small">+ New</button>
+      </div>
+      <ul id="business-list" class="business-list"></ul>
+    </aside>
+
+    <section class="content">
+      <div class="content-head">
+        <h2 id="business-title">Select a business</h2>
+        <nav class="tabs" role="tablist">
+          <button type="button" role="tab" data-tab="profile" aria-selected="true">Profile</button>
+          <button type="button" role="tab" data-tab="people">People</button>
+          <button type="button" role="tab" data-tab="calendar">Calendar</button>
+          <button type="button" role="tab" data-tab="ask">Ask</button>
+        </nav>
+      </div>
+
+      <!-- Profile -->
+      <div class="panel" data-panel="profile">
+        <form id="profile-form" class="card grid-form" novalidate>
+          <label class="span-2">Business name
+            <input name="name" required maxlength="200">
+          </label>
+          <label>Legal form
+            <select name="legal_form" required>
+              <option value="proprietorship">Proprietorship</option>
+              <option value="partnership">Partnership</option>
+              <option value="llp">LLP</option>
+              <option value="company">Company</option>
+            </select>
+          </label>
+          <label>State code
+            <input name="state" required minlength="2" maxlength="2" value="TN" class="upper">
+          </label>
+          <label><span>GSTIN <span class="muted">(optional)</span></span>
+            <input name="gstin" maxlength="15" class="upper" placeholder="15 characters">
+          </label>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="gst_registered"> GST registered</label>
+          </div>
+          <label>GST return scheme
+            <select name="gst_scheme">
+              <option value="monthly">Monthly (GSTR-1 + 3B)</option>
+              <option value="qrmp">QRMP (quarterly)</option>
+            </select>
+          </label>
+          <label>Turnover last FY (₹)
+            <input name="turnover_inr" type="number" min="0" step="1" required>
+            <span id="turnover-hint" class="hint"></span>
+          </label>
+          <label>Employees
+            <input name="employee_count" type="number" min="0" step="1" required>
+          </label>
+          <div class="checks span-2">
+            <label class="check"><input type="checkbox" name="tds_deductor"> Deducts TDS</label>
+            <label class="check"><input type="checkbox" name="tax_audit_required"> Tax audit required</label>
+          </div>
+          <ul id="profile-errors" class="errors span-2" hidden></ul>
+          <div class="actions span-2">
+            <button type="submit" id="profile-save">Save profile</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- People -->
+      <div class="panel" data-panel="people" hidden>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Name</th><th>Role</th><th>Telegram</th><th></th></tr></thead>
+            <tbody id="people-rows"></tbody>
+          </table>
+          <p id="people-empty" class="muted" hidden>No people yet. Add the owner first.</p>
+        </div>
+        <form id="person-form" class="card inline-form" autocomplete="off">
+          <label>Name <input name="name" required maxlength="100"></label>
+          <label>Role
+            <select name="role">
+              <option value="owner">Owner</option>
+              <option value="admin">Admin</option>
+              <option value="ca">CA</option>
+            </select>
+          </label>
+          <button type="submit">Add person</button>
+        </form>
+        <div id="link-code" class="card callout" hidden>
+          <h3>Link code for <span id="link-name"></span></h3>
+          <p class="code" id="link-value"></p>
+          <p>Ask them to open the bot in Telegram and send <code id="link-cmd"></code>. The code works once and expires <span id="link-exp"></span>.</p>
+        </div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="panel" data-panel="calendar" hidden>
+        <div class="toolbar">
+          <label>Show next
+            <select id="cal-days">
+              <option value="30">30 days</option>
+              <option value="60">60 days</option>
+              <option value="90">90 days</option>
+              <option value="366">12 months</option>
+            </select>
+          </label>
+          <span id="cal-count" class="muted"></span>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Due</th><th>Filing</th><th>Period</th><th>Source</th></tr></thead>
+            <tbody id="cal-rows"></tbody>
+          </table>
+          <p id="cal-empty" class="muted" hidden>Nothing due in this window.</p>
+        </div>
+      </div>
+
+      <!-- Ask -->
+      <div class="panel" data-panel="ask" hidden>
+        <form id="ask-form" class="card ask-form">
+          <label>Question
+            <textarea name="question" rows="3" required maxlength="2000" placeholder="e.g. My client has held my bill for 4 months. Can I charge interest?"></textarea>
+          </label>
+          <div class="ask-row">
+            <label>Law as of <input type="date" name="as_of"></label>
+            <button type="submit" id="ask-btn">Ask</button>
+          </div>
+          <p class="muted small-print">Uses the shared Gemini quota. Personal details are scrubbed before sending. Don't type real names, GSTINs or account numbers.</p>
+        </form>
+        <div id="ask-result" class="card" hidden>
+          <div class="answer" id="ask-answer"></div>
+          <p class="muted" id="ask-meta"></p>
+          <h3>Sources</h3>
+          <ol id="ask-sources" class="sources"></ol>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
